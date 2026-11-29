@@ -3,7 +3,7 @@
  * target that is not provably local, and any BKS checkout that is not the expected repository inside this workspace.
  */
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
@@ -33,7 +33,7 @@ export function requireBksRoot(value: string | undefined): string {
   if (!existsSync(value)) throw new Error("WI05_GUARD: WI05_BKS_ROOT does not exist");
   const root = realpathSync(value);
   const inside = relative(bellLabsRoot(), root);
-  if (inside.startsWith("..") || resolve(bellLabsRoot(), inside) !== root) {
+  if (isAbsolute(inside) || inside.startsWith("..") || resolve(bellLabsRoot(), inside) !== root) {
     throw new Error("WI05_GUARD: WI05_BKS_ROOT is outside the BellLabs workspace");
   }
   const manifest = join(root, "package.json");
