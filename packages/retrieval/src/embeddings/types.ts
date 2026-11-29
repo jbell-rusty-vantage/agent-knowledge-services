@@ -66,6 +66,7 @@ export interface EmbedBatchReceipt {
   readonly items: readonly EmbeddedItem[];
   readonly usageTokens: number;
   readonly costUsd: number;
+  readonly costBasis?: "estimated" | "cache";
   readonly latencyMs: number;
   readonly retryHistory: readonly RetryAttempt[];
 }

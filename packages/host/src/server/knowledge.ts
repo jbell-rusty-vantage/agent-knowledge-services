@@ -10,7 +10,7 @@ import {
   type PostgresCanonicalRepository,
   type ResourceReadRepository,
 } from "@aiengineer/knowledge-persistence";
-import { createGatewayEmbeddingAdapterFromEnvironment } from "@aiengineer/knowledge-retrieval";
+import { createEmbeddingAdapterFromEnvironment } from "@aiengineer/knowledge-retrieval";
 import type { HostEnvironment } from "./shared.js";
 
 /** Knowledge services composed identically for every in-process server transport. */
@@ -37,7 +37,7 @@ function composeCitationReplay(database: PostgresCanonicalRepository, environmen
 
 /**
  * Canonical resource reads, evidence packets, citation replay and retrieval execution.
- * Retrieval needs the accounted gateway embedding adapter; without gateway credentials
+ * Retrieval needs credentials for the configured embedding provider; without them
  * it is absent and transports report it unavailable.
  */
 export function composeKnowledgeServices(
@@ -46,12 +46,12 @@ export function composeKnowledgeServices(
 ): KnowledgeServices {
   if (!database) return {};
   // Construction order matches the previous API bootstrap: executor, then citation replay.
-  const gatewayConfigured = Boolean(environment.AI_GATEWAY_API_KEY?.trim() || environment.VERCEL_OIDC_TOKEN?.trim());
-  const canonicalRetrievalExecutor = gatewayConfigured
-    ? new CanonicalRetrievalExecutor(
-        database,
-        createGatewayEmbeddingAdapterFromEnvironment(environment as NodeJS.ProcessEnv),
-      )
+  const embeddingConfigured =
+    environment.KS_EMBEDDING_PROVIDER === "direct-openai"
+      ? Boolean(environment.OPENAI_API_KEY?.trim())
+      : Boolean(environment.AI_GATEWAY_API_KEY?.trim() || environment.VERCEL_OIDC_TOKEN?.trim());
+  const canonicalRetrievalExecutor = embeddingConfigured
+    ? new CanonicalRetrievalExecutor(database, createEmbeddingAdapterFromEnvironment(environment as NodeJS.ProcessEnv))
     : undefined;
   const replayEvidencePacketCitations = composeCitationReplay(database, environment);
   return {

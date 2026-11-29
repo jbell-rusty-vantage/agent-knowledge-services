@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { MemoryEmbeddingCache } from "./cache.js";
 import {
   createGatewayEmbeddingAdapterFromEnvironment,
+  createEmbeddingAdapterFromEnvironment,
+  DirectOpenAIEmbeddingAdapter,
   retryDelay,
   VercelAiGatewayEmbeddingAdapter,
 } from "./gateway.js";
@@ -15,6 +17,47 @@ const request = {
     { projectionId: "b", text: "beta" },
   ],
 };
+
+describe("DirectOpenAIEmbeddingAdapter", () => {
+  it("binds the origin, removes gateway fields and accounts for usage and cache hits", async () => {
+    const fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      expect(url).toBe("https://api.openai.com/v1/embeddings");
+      expect(JSON.parse(String(init?.body))).toEqual({
+        model: "text-embedding-3-small",
+        input: ["alpha", "beta"],
+        dimensions: 3,
+      });
+      return Response.json(
+        {
+          model: "text-embedding-3-small",
+          usage: { total_tokens: 2 },
+          data: [
+            { index: 0, embedding: [1, 0, 0] },
+            { index: 1, embedding: [0, 1, 0] },
+          ],
+        },
+        { headers: { "x-request-id": "unit-request" } },
+      );
+    });
+    const adapter = new DirectOpenAIEmbeddingAdapter({ apiKey: "test", fetch });
+    const cold = await adapter.embedMany(request);
+    expect(cold).toMatchObject({
+      requestId: "unit-request",
+      costBasis: "estimated",
+      usageTokens: 2,
+      observedProviderRoute: "direct-openai",
+    });
+    expect(cold.costUsd).toBeCloseTo((2 * 0.02) / 1_000_000, 12);
+    expect(await adapter.embedMany(request)).toMatchObject({ costBasis: "cache", costUsd: 0, usageTokens: 0 });
+    await expect(adapter.embedMany({ ...request, providerRoute: ["other"] })).rejects.toThrow(
+      "OPENAI_EMBEDDING_ROUTE_MISMATCH",
+    );
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(() =>
+      createEmbeddingAdapterFromEnvironment({ KS_EMBEDDING_PROVIDER: "direct-openai", AI_GATEWAY_API_KEY: "unused" }),
+    ).toThrow("OPENAI_CREDENTIAL_MISSING");
+  });
+});
 
 describe("VercelAiGatewayEmbeddingAdapter", () => {
   it("retries with one idempotency key, validates provider order, and caches per version", async () => {
