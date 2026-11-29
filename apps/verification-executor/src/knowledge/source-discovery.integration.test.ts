@@ -46,7 +46,10 @@ describe.skipIf(!databaseUrl || !storage)("public source discovery through real 
       const knowledge = createKnowledgeServices(
         {
           databaseUrl: databaseUrl!,
-          workspaceDir: resolve(import.meta.dirname, "../../../../../../aiengineer/agent-engineer-db-contract/workspace"),
+          workspaceDir: resolve(
+            import.meta.dirname,
+            "../../../../../../aiengineer/agent-engineer-db-contract/workspace",
+          ),
           artifactDir: join(directory, "ledger"),
           defaultTenantId: tenantId,
           allowStale: false,
