@@ -83,7 +83,7 @@ const committing = process.env.KS_TEST_ALLOW_COMMITTED_FIXTURES === "1";
 describe.skipIf(!url || !committing)("P1 temporal current-schema proof (explicit synthetic admission adapter)", () => {
   beforeAll(() => {
     workspace = loadWorkspace(
-      resolve(import.meta.dirname, "../../../../../../aiengineer/ai-engineer-db-contract/workspace"),
+      resolve(import.meta.dirname, "../../../../../../aiengineer/agent-engineer-db-contract/workspace"),
     );
   });
   it("T05/T06/T08 corrects one existing price series over a bounded interval and preserves K0 and adjacent evidence", async () => {

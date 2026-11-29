@@ -18,7 +18,7 @@ describe("local knowledge host composition", () => {
       // No database stands behind this DSN, so the release check that opening the services runs is switched off.
       AIENG_DB_RELEASE_CHECK: "off",
       SCHEMA_WORKSPACE_DIR: fileURLToPath(
-        new URL("../../../../../aiengineer/ai-engineer-db-contract/workspace", import.meta.url),
+        new URL("../../../../../aiengineer/agent-engineer-db-contract/workspace", import.meta.url),
       ),
       KNOWLEDGE_ARTIFACT_DIR: join(root, "artifacts"),
       VERIFY_STORE_DIR: join(root, "verification"),

@@ -48,7 +48,7 @@ CUTOVER = "2026-11-18"
 # Mission Control's goals page when the sibling checkout is present; with neither file the goal
 # check is skipped.
 GOALS = Path("docs") / "knowledge" / "goals.md"
-SIBLING_GOALS = Path("..") / "mission-control" / "docs" / "knowledge" / "goals.md"
+SIBLING_GOALS = Path("..") / "agentic-mission-control" / "docs" / "knowledge" / "goals.md"
 ADR_DIR = "docs/architecture/"
 TRACE_DIR = Path(".sdlc") / "trace"
 LINEAR_URL = "https://api.linear.app/graphql"
@@ -79,7 +79,7 @@ CHAIN_ORDER = ("idea", "session", "decision", "spec", "adr", "issue", "commit", 
 EXTERNAL_SOURCES: tuple[dict[str, Any], ...] = (
     {
         "name": "mission-control",
-        "root": Path("..") / "mission-control",
+        "root": Path("..") / "agentic-mission-control",
         "answers_glob": "docs/specs/*/answers/*.md",
         "families": None,
     },

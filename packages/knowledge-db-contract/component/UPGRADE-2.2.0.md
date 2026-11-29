@@ -1,6 +1,6 @@
 # knowledge_verification 2.2.0 (migration 0005): consumer notes
 
-For application bindings (AI Engineer `aiengineer/ai-engineer-db-contract`, Biotech) and their SQL tests. The
+For application bindings (AI Engineer `aiengineer/agent-engineer-db-contract`, Biotech) and their SQL tests. The
 component is installed by its own installer before the application's migrations; 2.0.0/2.1.0 installs upgrade by
 applying `0005_signatures_review_and_outbox` only. Rows written before 2.2.0 are not revalidated (checks `NOT VALID`).
 

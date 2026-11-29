@@ -10,7 +10,7 @@ Three authorities remain separate:
 
 | Authority | AI Engineer | Biotech | Boundary |
 | --- | --- | --- | --- |
-| Knowledge | Existing PostgreSQL/Supabase contract owned by `aiengineer/ai-engineer-db-contract` | Biotech owns graph/schema authority; the deployed original-pin GraphQL service, current graph data and unaccepted v2 proposal are separate evidence states | Identity, assertions, time, provenance, admission and canonical effects belong to the domain backend. |
+| Knowledge | Existing PostgreSQL/Supabase contract owned by `aiengineer/agent-engineer-db-contract` | Biotech owns graph/schema authority; the deployed original-pin GraphQL service, current graph data and unaccepted v2 proposal are separate evidence states | Identity, assertions, time, provenance, admission and canonical effects belong to the domain backend. |
 | Product and user | Application-owned learner profile, preferences, progress, notes, authored content and entitlements, extending the existing app contract | Application-owned profile, saved research, notes, authored reports/protocol views and entitlements in its app PostgreSQL contract; public graph remains separate | A bookmark, note, generated lesson or accepted user edit never becomes canonical knowledge implicitly. Private-personal data never enters the shared Biotech graph. |
 | Execution and capability | AI Engineer's existing Mission Control catalog and mission records in its application PostgreSQL database | Biotech's existing Mission Control catalog and mission records in its separate application PostgreSQL database | The same common Mission Control schema/runtime is reused; neither catalog is hosted in Neo4j or a new shared third database. |
 

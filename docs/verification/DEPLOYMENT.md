@@ -13,7 +13,7 @@ Processes, environment, rollout, and rollback for the verification module. Runti
 
 `services/docling` is a separate conversion boundary, not the verification parser.
 
-Mission Control / Temporal (`BellLabs/platform/mission-control`) dispatches KS capabilities through the K01 knowledge-operation surface (the retired `ai-engineer-mission-control` is not a deployment target). The Temporal namespace is operator-provisioned. Credentials stay in server/activity configuration; source bytes and bearer tokens do not belong in workflow history.
+Mission Control / Temporal (`BellLabs/platform/agentic-mission-control`) dispatches KS capabilities through the K01 knowledge-operation surface (the retired `ai-engineer-mission-control` is not a deployment target). The Temporal namespace is operator-provisioned. Credentials stay in server/activity configuration; source bytes and bearer tokens do not belong in workflow history.
 
 ## Environment variable matrix
 
@@ -207,7 +207,7 @@ PEM private keys and grants JSON come from a secret manager. Inject them into th
 
 Pinned: `@aiengineer/database-contract` → `file:vendor/aiengineer-database-contract-0.2.38.tgz` (`packages/persistence/package.json`).
 
-Migrations are owned by `../../aiengineer/ai-engineer-db-contract`. Do not author KS-local migrations for shared schema.
+Migrations are owned by `../../aiengineer/agent-engineer-db-contract`. Do not author KS-local migrations for shared schema.
 
 Remote ledger (engineering handoff 2026-09-08): approved 49 remote migrations plus reviewed drift migration applied; remote migration ledger **209**; local canonical migrations **143**; installed contract **0.2.38**.
 

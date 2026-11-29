@@ -60,7 +60,7 @@ import {
 const url = disposableDatabaseUrl();
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const WORKSPACE = resolve(
-  process.env.KS_TEST_AIDB_WORKSPACE ?? resolve(ROOT, "../../aiengineer/ai-engineer-db-contract/workspace"),
+  process.env.KS_TEST_AIDB_WORKSPACE ?? resolve(ROOT, "../../aiengineer/agent-engineer-db-contract/workspace"),
 );
 const TENANT = "00000000-0000-7000-8000-000000000001";
 /** The disposable's component installation id (`knowledge_verification.installation`); override per database. */

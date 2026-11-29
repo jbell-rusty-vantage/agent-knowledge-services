@@ -25,9 +25,9 @@ point at the legacy account; use these homes instead.
 
 | Checkout (BellLabs workspace) | GitHub home |
 | --- | --- |
-| `platform/mission-control` | [`jbell-rusty-vantage/agentic-mission-control`](https://github.com/jbell-rusty-vantage/agentic-mission-control) |
+| `platform/agentic-mission-control` | [`jbell-rusty-vantage/agentic-mission-control`](https://github.com/jbell-rusty-vantage/agentic-mission-control) |
 | `platform/agentic-sdlc` | [`jbell-rusty-vantage/agentic-sdlc`](https://github.com/jbell-rusty-vantage/agentic-sdlc) |
-| `aiengineer/ai-engineer-db-contract` (schema authority this repository pins) | [`jbell-rusty-vantage/agent-engineer-db-contract`](https://github.com/jbell-rusty-vantage/agent-engineer-db-contract) |
+| `aiengineer/agent-engineer-db-contract` (schema authority this repository pins) | [`jbell-rusty-vantage/agent-engineer-db-contract`](https://github.com/jbell-rusty-vantage/agent-engineer-db-contract) |
 | `aiengineer/ai-engineer-service` | [`jbell-rusty-vantage/ai-engineer-services`](https://github.com/jbell-rusty-vantage/ai-engineer-services) |
 | `aiengineer/ai-engineer-industry-cloud-automated-research` (being renamed) | [`jbell-rusty-vantage/ai-engineer-cloud-agent-knowledge-repo`](https://github.com/jbell-rusty-vantage/ai-engineer-cloud-agent-knowledge-repo) |
 | `biotech/biotech-knowledge-services` | [`jbell-rusty-vantage/biotech-knowledge-services`](https://github.com/jbell-rusty-vantage/biotech-knowledge-services) |

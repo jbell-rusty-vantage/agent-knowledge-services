@@ -47,7 +47,7 @@ const url = disposableDatabaseUrl();
 const TENANT = "00000000-0000-7000-8000-000000000001";
 const WORKSPACE_DIR = resolve(
   dirname(fileURLToPath(import.meta.url)),
-  "../../../../../../aiengineer/ai-engineer-db-contract/workspace",
+  "../../../../../../aiengineer/agent-engineer-db-contract/workspace",
 );
 const KINDS = ReportKindCatalog.fromDirectory(
   resolve(dirname(fileURLToPath(import.meta.url)), "../../../../catalog/research/report-kinds"),

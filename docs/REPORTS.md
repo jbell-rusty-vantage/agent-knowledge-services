@@ -1,6 +1,6 @@
 # Research reports v1
 
-Implemented against DB Contract **0.4.0**, migration head `20260913020000`. The canonical [table contract](../../../aiengineer/ai-engineer-db-contract/docs/knowledge-model/REPORTS.md) owns the schema. [Cloud smoke evidence](report-package-smoke.json) records upload/readback, exact span replay, both authoring modes and tenant isolation in a dedicated synthetic test tenant. This does not attest general pre-Mission-Control readiness or production deployment of the executor process.
+Implemented against DB Contract **0.4.0**, migration head `20260913020000`. The canonical [table contract](../../../aiengineer/agent-engineer-db-contract/docs/knowledge-model/REPORTS.md) owns the schema. [Cloud smoke evidence](report-package-smoke.json) records upload/readback, exact span replay, both authoring modes and tenant isolation in a dedicated synthetic test tenant. This does not attest general pre-Mission-Control readiness or production deployment of the executor process.
 
 ## Create and retrieve
 

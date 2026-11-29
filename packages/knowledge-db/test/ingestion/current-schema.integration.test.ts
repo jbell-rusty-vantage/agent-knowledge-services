@@ -14,7 +14,7 @@ import type { IngestionIntentInput } from "../../src/ingestion/intent.js";
 import { prepareCurrentSchemaFixture } from "./preparation-fixture.mjs";
 
 const url = disposableDatabaseUrl();
-const workspacePath = resolve(import.meta.dirname, "../../../../../../aiengineer/ai-engineer-db-contract/workspace");
+const workspacePath = resolve(import.meta.dirname, "../../../../../../aiengineer/agent-engineer-db-contract/workspace");
 
 // Commits its fixture under a tenant of its own through the persistence repositories: only for a database that may
 // keep those rows (KS_TEST_ALLOW_COMMITTED_FIXTURES=1), never for one whose data must be left as found.

@@ -72,7 +72,7 @@ export async function openCapturedSourceFixture(scope: AuthScope, evidenceRoot: 
         storage,
         defaultTenantId: scope.tenant,
         artifactDir: join(directory, "ledger"),
-        workspaceDir: resolve(import.meta.dirname, "../../../../../../../aiengineer/ai-engineer-db-contract/workspace"),
+        workspaceDir: resolve(import.meta.dirname, "../../../../../../../aiengineer/agent-engineer-db-contract/workspace"),
         allowStale: false,
         useClassesFile: defaultUseClassesFile(),
       },
