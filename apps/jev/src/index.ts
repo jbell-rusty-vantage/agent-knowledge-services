@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { createJevService } from "@aiengineer/knowledge-application/jev";
+import { createJevService, decisionArms, evaluatePredicates } from "@aiengineer/knowledge-application/jev";
 import { KnowledgeJevClient } from "@aiengineer/knowledge-client/jev";
 import { JevTaskSchema } from "@aiengineer/knowledge-contracts/jev";
 import { z } from "zod";
@@ -21,6 +21,7 @@ get <id>                  Read a job/result
 cancel <id>               Cancel a queued/running job
 list                      List recent jobs
 workers                   Show live worker PIDs and queue counts
+decide <arm> <file>       Evaluate one bounded set of predicates via jev, openai-decisions or openai-responses
 
 Options: --wait (submit/batch); --out <file>; --timeout <milliseconds>
 Client: JEV_SERVICE_URL (http://127.0.0.1:4318), JEV_SERVICE_TOKEN
@@ -148,11 +149,26 @@ async function main(): Promise<void> {
     await serve(command);
     return;
   }
-  const result = await runClient(command, positionals, values);
+  const result = command === "decide" ? await runDecision(positionals) : await runClient(command, positionals, values);
   if (values.out) {
     await writeFile(resolve(values.out), JSON.stringify(result, null, 2) + "\n");
     process.stdout.write(JSON.stringify({ output: resolve(values.out) }) + "\n");
   } else process.stdout.write(JSON.stringify(result, null, 2) + "\n");
+}
+
+async function runDecision(positionals: string[]) {
+  const arm = decisionArms.find((arm) => arm === positionals[1]);
+  const file = positionals[2];
+  if (!arm || !file) throw Error("Expected decide <jev|openai-decisions|openai-responses> <file>");
+  const input = JSON.parse(await readFile(resolve(file), "utf8"));
+  if (arm !== "jev") return evaluatePredicates(arm, input);
+  const service = createJevService({ ...loadJevConfig().service, workers: 1, maxAttempts: 1, requestTimeoutMs: 60000 });
+  try {
+    await service.start();
+    return await evaluatePredicates(arm, input, service);
+  } finally {
+    await service.close();
+  }
 }
 
 main().catch((error: unknown) => {
