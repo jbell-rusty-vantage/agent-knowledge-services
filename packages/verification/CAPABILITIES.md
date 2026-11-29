@@ -52,7 +52,7 @@ lineage: manufacturing a JSON projection that resolves successfully is not suffi
 evidence. See [`src/evidence-selection/projection-resolver.ts`](src/evidence-selection/projection-resolver.ts),
 [`src/evidence-selection/projections/`](src/evidence-selection/projections/),
 [`src/evidence-selection/core-resolver.ts`](src/evidence-selection/core-resolver.ts) and
-[`projection-resolver.test.ts`](src/evidence-selection/projection-resolver.test.ts).
+`projection-resolver.test.ts`.
 
 ## Deterministic verification diversity
 
@@ -62,11 +62,11 @@ evidence. See [`src/evidence-selection/projection-resolver.ts`](src/evidence-sel
 | Assertion mechanics | Unique IDs, exact evidence resolution, declared atomicity, runtime producer/verifier separation | Caller-supplied atomicity and authority vectors are not independently established facts | [03](examples/03-deterministic-bundle.ts) |
 | Bounded schema | Admitted schema subset; candidate types, required fields, null/absent distinction, collection/string bounds | Not unrestricted JSON Schema and not semantic accuracy | [04](examples/04-extraction-fields.ts) |
 | Field comparisons | 11 kinds below; evidence re-resolved from immutable bytes for every leaf | No judge confidence substitutes for a failed match | [04](examples/04-extraction-fields.ts) |
-| Cross-field arithmetic | Exact rational-decimal identity, sum, difference, product, ratio and percent change; explicit tolerances and rounding | Keys and rules must be supplied | [`extraction.test.ts`](src/extraction/extraction.test.ts) |
-| Duplicate records | Declared array key paths checked for repeated records | Keys must be supplied; not fuzzy entity resolution | [`extraction.test.ts`](src/extraction/extraction.test.ts) |
-| Structured selected values | Explicit table-cell, geometry-token or transcript-text scalar extraction | Must choose a supported source component and joining rule | [`extraction.test.ts`](src/extraction/extraction.test.ts) |
-| Reports | Declared citation completeness/weights, pointer failures, misplaced citations, omitted qualifiers, duplicates/conflicts, consistency groups, high-severity support | Measures producer-declared assertions, not discovery of uncited facts | [`report-wide.test.ts`](src/report/report-wide.test.ts) |
-| Authority | Directness, applicability, freshness, independence and source-family assessment | One qualifying independent family can satisfy corroboration; not a quorum or proof of world correctness | [`assessment.test.ts`](src/authority/assessment.test.ts) |
+| Cross-field arithmetic | Exact rational-decimal identity, sum, difference, product, ratio and percent change; explicit tolerances and rounding | Keys and rules must be supplied | `extraction.test.ts` |
+| Duplicate records | Declared array key paths checked for repeated records | Keys must be supplied; not fuzzy entity resolution | `extraction.test.ts` |
+| Structured selected values | Explicit table-cell, geometry-token or transcript-text scalar extraction | Must choose a supported source component and joining rule | `extraction.test.ts` |
+| Reports | Declared citation completeness/weights, pointer failures, misplaced citations, omitted qualifiers, duplicates/conflicts, consistency groups, high-severity support | Measures producer-declared assertions, not discovery of uncited facts | `report-wide.test.ts` |
+| Authority | Directness, applicability, freshness, independence and source-family assessment | One qualifying independent family can satisfy corroboration; not a quorum or proof of world correctness | `assessment.test.ts` |
 | Audit/replay | Manifest/payload lineage, digest binding, replay drift, optional Ed25519 signatures and DSSE/SLSA attestations | Unsigned integrity differs from signature authority; a valid seal is not admission | [06](examples/06-seal-inspect-replay.ts) |
 
 The **11 field comparisons** are exact, normalized text, decimal, percentage, currency, unit,

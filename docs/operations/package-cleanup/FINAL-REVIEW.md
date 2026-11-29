@@ -64,7 +64,7 @@ Evidence: [operation surface](../../../packages/application/src/operations/surfa
 
 The merged PR's docs check passed, but its Verify run failed five tests because `embedding-bundle-seed-2026-09-01` was unavailable. The pre-PR main run failed earlier during typechecking; it does not prove these exact tests were previously green. A local sibling fixture can hide this checkout-isolation problem.
 
-Evidence: [PR Verify run](https://github.com/Overton77/ai-engineer-knowledge-services/actions/runs/36285046974), [pre-PR main run](https://github.com/Overton77/ai-engineer-knowledge-services/actions/runs/36209322903), [fixture resolver](../../../packages/testkit/src/embedding-bundles.ts).
+Evidence: [PR Verify run](https://github.com/Overton77/ai-engineer-knowledge-services/actions/runs/36285046974), [pre-PR main run](https://github.com/Overton77/ai-engineer-knowledge-services/actions/runs/36209322903), fixture resolver.
 
 **Before unit 1:** complete [unit 0](./UNIT-0-BASELINE.md). Record test identities and pass/fail/skip totals, runtime exports, and compiler-resolved public type exports. Raw textual comparison of `index.d.ts` cannot follow `export *`; raw test counts cannot detect replacing one test with another. Keep evidence tied to the source SHA and runtime. Do not disable the failing tests or silently accept a red baseline. Preserve unavailable integration checks as explicit limitations.
 

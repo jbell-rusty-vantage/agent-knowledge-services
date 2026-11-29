@@ -34,11 +34,11 @@ Start with the [Jev skill](../skills/jev-system-one/SKILL.md), [architecture](..
 3. Submit through the dedicated `jev` CLI, HTTP or MCP, retain job IDs and inspect terminal failures as well as successes.
 4. Evaluate judgments on independently labelled cases before using thresholds. Escalate uncertain cases with their evidence.
 
-[The service](../packages/jev/src/service.ts) uses a persistent SQLite queue and real child processes with bounded concurrency, timeouts and retries. Request identity is idempotent for identical normalized input; conflicting reuse fails. Restart recovers pending work from captured inputs instead of refetching a changed source. A crash after provider acceptance can still cause a second paid request: local job idempotency is not exactly-once provider billing. See [service tests](../packages/jev/src/service.test.ts).
+[The service](../packages/jev/src/service.ts) uses a persistent SQLite queue and real child processes with bounded concurrency, timeouts and retries. Request identity is idempotent for identical normalized input; conflicting reuse fails. Restart recovers pending work from captured inputs instead of refetching a changed source. A crash after provider acceptance can still cause a second paid request: local job idempotency is not exactly-once provider billing. See service tests.
 
 ## Transport and trust
 
-[The dedicated host](../apps/jev/src/index.ts) exposes `serve` and `mcp-stdio`; client commands use `KnowledgeJevClient`. Its [MCP surface](../apps/jev/src/mcp.ts) provides submit, batch, get, list, cancel and workers. [HTTP tests](../apps/jev/src/http.test.ts) anchor the transport behavior.
+[The dedicated host](../apps/jev/src/index.ts) exposes `serve` and `mcp-stdio`; client commands use `KnowledgeJevClient`. Its [MCP surface](../apps/jev/src/mcp.ts) provides submit, batch, get, list, cancel and workers. HTTP tests anchor the transport behavior.
 
 This is a single-host operator trust domain with one supervisor per local database, not distributed tenant admission. Keep the database off network filesystems. Allowed input roots are capabilities to read those files; choose narrow prepared-data directories. Stored snapshots need suitable filesystem protection and retention. Keys remain host configuration, never task contents or returned receipts.
 

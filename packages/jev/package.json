@@ -14,8 +14,7 @@
   },
   "scripts": {
     "build": "tsc --rootDir src --outDir dist",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@aiengineer/knowledge-contracts": "workspace:*",

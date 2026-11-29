@@ -20,12 +20,6 @@ jobs:
       - uses: actions/setup-node@7f84f1d52d0c56afb45c62fee31a93b843cea4d6
         with:
           node-version: '24'
-      - name: Local queue and isolated proposal fixtures
-        run: node --test tools/maintenance/*.test.mjs
-      - name: Remote authorization and publication fixtures
-        run: node --test .github/maintenance/*.test.mjs
-      - name: Portable retrieval fixtures
-        run: node --test .agent-docs/retrieval.test.mjs
       - name: Generated documentation freshness
         run: node .agent-docs/cli.mjs check --repo .
       - name: Retrieval quality report

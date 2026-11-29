@@ -1,5 +1,7 @@
 # Shared Knowledge Services
 
+> The automated test suite (every `*.test.*` file, the `test` scripts, `./dev test` and the testkit package) was removed ahead of the rebuild (FV-D175). Proof commands and test references below describe the removed suite; ignore them until tests are reintroduced.
+
 Canonical checkout: `BellLabs/platform/agent-knowledge-services`. This is the shared modular service foundation; existing `@aiengineer/*` package identities and the pinned AI Engineer database binding remain in place. Biotech's native domain service is a separate repository at [`../../biotech/biotech-knowledge-services`](../../biotech/biotech-knowledge-services). See [service boundaries](knowledge/service-boundaries.md) for the implemented surfaces and the accepted direction for separating platform, domain and product responsibilities.
 
 TypeScript monorepo for **knowledge preparation, retrieval, evidence, evaluation, publication, and verification**. Transports are HTTP, MCP, CLI, and A2A. Durable workers and isolated parsers sit beside them. Cross-repository callers use published contracts — they do not import algorithm packages.

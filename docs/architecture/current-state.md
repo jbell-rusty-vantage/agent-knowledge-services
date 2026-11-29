@@ -27,7 +27,7 @@ The `knowledge_verification` component (2.5.0, migrations 0001..0008; 0008 `effe
 
 ## What 5P changed
 
-The application owns the [operation catalog](../../packages/application/src/operations/catalog.ts). Platform MCP names follow `knowledge_*` and `verify_*`; old dotted and `knowledge_verify_*` names have no compatibility aliases. Transport handlers were structured without claiming the later executor fold had happened. Representative checks are [catalog parity](../../apps/mcp/src/tests/operation-catalog.test.ts), [API/MCP parity](../../apps/mcp/src/tests/api-mcp-parity.test.ts), [API golden errors](../../apps/api/src/tests/golden-errors.test.ts), and [MCP golden errors](../../apps/mcp/src/tests/golden-errors.test.ts).
+The application owns the [operation catalog](../../packages/application/src/operations/catalog.ts). Platform MCP names follow `knowledge_*` and `verify_*`; old dotted and `knowledge_verify_*` names have no compatibility aliases. Transport handlers were structured without claiming the later executor fold had happened. Representative checks are catalog parity, API/MCP parity, API golden errors, and MCP golden errors.
 
 Q0's Biome formatting, lint ratchet and dependency-cruiser boundary baseline are already configured in [quality tooling](../../tools/quality/README.md). A baseline records tolerated existing debt; it does not certify a clean architecture.
 

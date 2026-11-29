@@ -68,9 +68,9 @@ cannot heartbeat, complete, or fail a step.
 This behavior is implemented by
 [`canonical-worker.ts`](../apps/worker/src/canonical-worker.ts) and the
 runtime [ledger](../packages/core/src/runtime/ledger.ts). The focused
-[worker tests](../apps/worker/src/worker.test.ts) cover normal reconciliation,
+worker tests cover normal reconciliation,
 unimplemented terminal activity failure, eligibility scoping, and restart
-lease reclamation; the [runtime tests](../packages/core/src/runtime/runtime.test.ts)
+lease reclamation; the runtime tests
 cover receipt idempotency and stale-lease handling. These retries are
 control-plane attempts of one step, not a re-evaluation of evidence.
 

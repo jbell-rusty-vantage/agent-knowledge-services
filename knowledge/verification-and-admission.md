@@ -126,11 +126,11 @@ while algorithm entry points live in
   duplicate/conflict checks. Each request consumes a fresh credential nonce but
   performs no native write or effect admission
   ([`IngestionExecutor.preview`](../packages/knowledge-db/src/ingestion/executor.ts);
-  [real AIDB preview/apply proof](../apps/verification-executor/src/knowledge-operation/aidb-apply.integration.test.ts)).
+  real AIDB preview/apply proof).
 - `decision.resolve` returns the current stored decision's authoritative `runId`,
   including after review succession. Callers do not parse opaque decision names
   ([resolution](../packages/host/src/knowledge-operation/assessment.ts);
-  [opaque successor test](../packages/host/src/knowledge-operation/assessment-resolution.test.ts)).
+  opaque successor test).
 - Inline claim text, qualifiers and subject bindings must match the bound
   claim, and a planned effect is compared with a canonical encoding, so
   paraphrased evidence cannot authorize a changed SQL effect.
@@ -185,8 +185,8 @@ review and names `judgment_not_entailed:<id>` permanently. Approval satisfies th
 review only: it is never fact entailment. Without an admitting policy the OQ4
 exclusion holds (`non_entailed`); with one but an incomplete basis it holds
 `judgment_basis_incomplete`. Tests:
-[judgment aggregation](../packages/research-core/src/verification/aggregate.test.ts),
-[governed judgments](../packages/application/src/research/judgment.test.ts) and the
+judgment aggregation,
+governed judgments and the
 `trusted_assessment` check of the
 [backend conformance suite](../packages/host/src/tests/conformance/backends/suite.ts)
 on in-memory, aiengineer-postgres and biotech-graph.
@@ -218,15 +218,15 @@ Admission is fail-closed. Typical outcomes are `EVIDENCE_REQUIRED`,
 `PROPOSAL_REVERIFICATION_REQUIRED` and `REVIEW_REQUIRED`. These are planning
 decisions, not a signal to synthesize replacement evidence.
 
-Tests: [exact-use oracle](../packages/knowledge-db/src/ingestion/tests/exact-use-oracle.test.ts),
-[use-class admission](../packages/knowledge-db/src/ingestion/tests/use-class-admission.test.ts),
-[exact-use integration](../packages/knowledge-db/src/ingestion/tests/exact-use.integration.test.ts),
-[evidence admission](../packages/knowledge-db/src/ingestion/tests/evidence-admission.test.ts),
-the [K01 apply port](../apps/verification-executor/src/knowledge-operation/native-ports.test.ts)
-and the [K01 conformance suite](../apps/verification-executor/src/knowledge-operation/conformance.test.ts),
+Tests: exact-use oracle,
+use-class admission,
+exact-use integration,
+evidence admission,
+the K01 apply port
+and the K01 conformance suite,
 which includes an official use without `exactUse` answering `REVIEW_REQUIRED`. The
 [backend conformance suite](../packages/host/src/tests/conformance/backends/suite.ts) runs every registered backend
-([executor composition](../apps/verification-executor/src/knowledge-operation/backend-conformance.test.ts)) on its
+(executor composition) on its
 disposable store: describe honesty, exact register/read, apply with receipt, lost-acknowledgment reconciliation and
 revocation before dispatch.
 The [integration guide](../docs/verification/INTEGRATION-GUIDE.md) defines the
@@ -244,7 +244,7 @@ specification. Read [current acceptance state](../docs/verification/README.md#cu
 before treating a passing service result as proof of those broader claims.
 
 Verification read ports are composed by host for both the API and MCP, and
-the [API/MCP parity test](../apps/mcp/src/tests/api-mcp-parity.test.ts) covers
+the API/MCP parity test covers
 success, tenant, actor, missing-capability and not-found outcomes per tool.
 
 For deployment and operator actions, use the authoritative

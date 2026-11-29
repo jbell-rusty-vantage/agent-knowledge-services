@@ -23,8 +23,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Trace tool tests
-        run: python3 -X utf8 -m unittest discover -s docs/tools -p "test_*.py"
       - name: Check the trailers of the pushed commits
         env:
           SDLC_TRACE: warn

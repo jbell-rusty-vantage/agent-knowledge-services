@@ -37,7 +37,6 @@ Paths below are repository-relative. Use the task routes, then search the module
 | [evaluation](#evaluation) | packages/evaluation | Retrieval evaluations, benchmark statistics/comparisons, and human review structures. | implemented |
 | [persistence](#persistence) | packages/persistence | Postgres, storage, operation ledger, verification records, and runtime wiring adapters. | implemented |
 | [policy](#policy) | packages/policy | Authorization, capability, retrieval, promotion, selection-eligibility, and verification admission decisions. | implemented |
-| [testkit](#testkit) | packages/testkit | Curated evaluation corpora, embedding bundles, retrieval fixtures, and operational test assets. | implemented |
 | [verification](#verification) | packages/verification | Evidence verification algorithms: canonical primitives, staged deterministic bundle engine, selector resolution, extraction, report gates, evidence-closed semantic judging, providers, and provenance seal/replay. | implemented |
 | [verification-canonical](#verification-canonical) | packages/verification/src/canonical | RFC 8785 canonical JSON and prefixed SHA-256 digests shared by every stage. | implemented |
 | [verification-decimal](#verification-decimal) | packages/verification/src/decimal | Exact rational-decimal parsing, replay, tolerance, and rounding. | implemented |
@@ -91,8 +90,7 @@ Fastify HTTP transport. createApiRuntime composes through createHost (role api) 
 **Declared internal package dependencies:** [application](#application), [contracts](#contracts), [core](#core), [host](#host), [persistence](#persistence), [retrieval](#retrieval)
 **Other runtime dependencies:** fastify, zod
 **Reviewed runtime/data relationships:** [host](#host), [persistence](#persistence)
-**Checks:** [`apps/api/src/tests/server.test.ts`](../../apps/api/src/tests/server.test.ts), [`apps/api/src/tests/bootstrap.test.ts`](../../apps/api/src/tests/bootstrap.test.ts), [`apps/api/src/tests/host-lifecycle.test.ts`](../../apps/api/src/tests/host-lifecycle.test.ts), [`apps/api/src/tests/resource-reads.test.ts`](../../apps/api/src/tests/resource-reads.test.ts), [`apps/api/src/tests/a2a-adapter.test.ts`](../../apps/api/src/tests/a2a-adapter.test.ts), [`apps/api/src/tests/golden-errors.test.ts`](../../apps/api/src/tests/golden-errors.test.ts), [`apps/api/src/tests/verification-benchmark-reads.test.ts`](../../apps/api/src/tests/verification-benchmark-reads.test.ts) Package script names: build, dev, start, test, typecheck.
-- The API route is the behavioral reference for MCP parity (apps/mcp/src/tests/api-mcp-parity.test.ts). Public-origin validation, credential resolution, callbacks, listeners, drift consumer routes and the serverless singleton stay in the API; close the server before the host. Unexpected 500 logs carry correlation and a sanitized error name. Persistence integration tests opt in with RUN_LOCAL_PERSISTENCE_TESTS=1 and use only the checked KS_TEST_DATABASE_URL disposable project; storage suites also require its checked storage configuration.
+**Checks:** No specific test anchor registered. Package script names: build, dev, start, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -123,7 +121,7 @@ The ks binary: remote knowledge/verify commands call KnowledgeClient over HTTP; 
 **Declared internal package dependencies:** [application](#application), [client](#client), [contracts](#contracts), [host](#host), [verification](#verification), [verification-executor](#verification-executor)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [host](#host), [verification-executor](#verification-executor)
-**Checks:** [`apps/cli/src/tests/ks.test.ts`](../../apps/cli/src/tests/ks.test.ts), [`apps/cli/src/tests/remote-profile.test.ts`](../../apps/cli/src/tests/remote-profile.test.ts), [`apps/cli/src/tests/commands.test.ts`](../../apps/cli/src/tests/commands.test.ts) Package script names: build, dev, pack:sandbox, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, dev, pack:sandbox, typecheck.
 - --help and remote commands must not load host, the executor seam, persistence or pg (bundle module-graph test). Do not fold local or mixed commands into dispatchCliCommand. The executor seam import (./local-verification) is transitional and goes with 5D3.
 
 **Architecture and detailed docs:**
@@ -152,7 +150,7 @@ In-process Streamable HTTP MCP tools. createMcpRuntime composes through createHo
 **Declared internal package dependencies:** [application](#application), [contracts](#contracts), [host](#host), [persistence](#persistence)
 **Other runtime dependencies:** @modelcontextprotocol/sdk, fastify, zod
 **Reviewed runtime/data relationships:** [application](#application), [host](#host)
-**Checks:** [`apps/mcp/src/tests/api-mcp-parity.test.ts`](../../apps/mcp/src/tests/api-mcp-parity.test.ts), [`apps/mcp/src/tests/no-http-shims.test.ts`](../../apps/mcp/src/tests/no-http-shims.test.ts), [`apps/mcp/src/tests/operation-catalog.test.ts`](../../apps/mcp/src/tests/operation-catalog.test.ts), [`apps/mcp/src/tests/verification-surface-inventory.test.ts`](../../apps/mcp/src/tests/verification-surface-inventory.test.ts) Package script names: build, dev, start, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, dev, start, typecheck.
 - No API client: MCP issues no HTTP request to the API and has no runtime @aiengineer/knowledge-client dependency. New tools call application use cases composed by host; keep tool names, schemas and authority outcomes in parity with the API route. KNOWLEDGE_API_URL only roots accepted-operation poll links. Every operation is classified in application operations/catalog.ts: exposed on API, MCP and CLI or excluded with a reason; no row or tool can only refuse (the declared class was removed).
 
 **Architecture and detailed docs:**
@@ -182,7 +180,7 @@ Sandbox verification executor that also hosts schema, bounded-read, ingestion an
 **Declared internal package dependencies:** [application](#application), [binding-aiengineer-postgres](#binding-aiengineer-postgres), [binding-biotech-graph](#binding-biotech-graph), [contracts](#contracts), [core](#core), [knowledge-db](#knowledge-db), [host](#host), [knowledge-operation-protocol](#knowledge-operation-protocol), [persistence](#persistence), [policy](#policy), [research-core](#research-core), [verification](#verification)
 **Other runtime dependencies:** @aiengineer/database-contract, @modelcontextprotocol/sdk, pg, zod
 **Reviewed runtime/data relationships:** [knowledge-db](#knowledge-db), [application](#application), [host](#host)
-**Checks:** [`apps/verification-executor/src/knowledge/cli.test.ts`](../../apps/verification-executor/src/knowledge/cli.test.ts), [`apps/verification-executor/src/tool-list.test.ts`](../../apps/verification-executor/src/tool-list.test.ts), [`apps/verification-executor/src/locate.test.ts`](../../apps/verification-executor/src/locate.test.ts), [`apps/verification-executor/src/knowledge-operation/conformance.test.ts`](../../apps/verification-executor/src/knowledge-operation/conformance.test.ts), [`apps/verification-executor/src/knowledge-operation/postgres.integration.test.ts`](../../apps/verification-executor/src/knowledge-operation/postgres.integration.test.ts), [`apps/verification-executor/src/knowledge-operation/biotech.integration.test.ts`](../../apps/verification-executor/src/knowledge-operation/biotech.integration.test.ts), [`apps/verification-executor/src/knowledge-operation/aidb-apply.integration.test.ts`](../../apps/verification-executor/src/knowledge-operation/aidb-apply.integration.test.ts), [`apps/verification-executor/src/knowledge-operation/backend-conformance.test.ts`](../../apps/verification-executor/src/knowledge-operation/backend-conformance.test.ts) Package script names: build, dev, dev:knowledge, examples, pack:sandbox, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, dev, dev:knowledge, examples, pack:sandbox, typecheck.
 - Distinct from apps/api's durable service transport; preserve the explicit sandbox capability model. Knowledge services are absent when no database URL is configured.
 - Agent claim/extraction intents select exact text quotes; native projection selector support in the library does not imply executor media admission.
 - The knowledge-operation routes never accept the legacy static bearer; every refusal is protocol-error.v2 with the HTTP status mirrored from its code.
@@ -215,7 +213,7 @@ Durable knowledge-operation execution and activity dispatch over host-composed a
 **Declared internal package dependencies:** [sources](#sources), [application](#application), [contracts](#contracts), [core](#core), [evaluation](#evaluation), [host](#host), [persistence](#persistence), [policy](#policy), [preparation](#preparation), [retrieval](#retrieval), [verification](#verification)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [host](#host)
-**Checks:** [`apps/worker/src/worker.test.ts`](../../apps/worker/src/worker.test.ts), [`apps/worker/src/activity-registry.test.ts`](../../apps/worker/src/activity-registry.test.ts) Package script names: build, dev, start, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, dev, start, typecheck.
 - WorkerHostDependencies.promotionSelection stays fail-closed; memory mode is development/test-only and is not the offline profile.
 
 **Architecture and detailed docs:**
@@ -245,7 +243,7 @@ Source acquisition and inspection (folder renamed from packages/acquisition; npm
 **Declared internal package dependencies:** [core](#core)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/sources/src/http/adapter.test.ts`](../../packages/sources/src/http/adapter.test.ts), [`packages/sources/src/http/deadline.test.ts`](../../packages/sources/src/http/deadline.test.ts), [`packages/sources/src/route.test.ts`](../../packages/sources/src/route.test.ts), [`packages/sources/src/inspect/inspect.test.ts`](../../packages/sources/src/inspect/inspect.test.ts), [`packages/sources/examples/examples.test.ts`](../../packages/sources/examples/examples.test.ts) Package script names: build, examples, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, examples, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -268,7 +266,7 @@ Composes knowledge use cases, capability admission, preparation, retrieval execu
 **Declared internal package dependencies:** [sources](#sources), [contracts](#contracts), [core](#core), [evaluation](#evaluation), [jev](#jev), [knowledge-operation-protocol](#knowledge-operation-protocol), [policy](#policy), [preparation](#preparation), [research-core](#research-core), [retrieval](#retrieval), [verification](#verification)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core)
-**Checks:** [`packages/application/src/operations/capability-admission.test.ts`](../../packages/application/src/operations/capability-admission.test.ts), [`packages/application/src/operations/a2a-callbacks.test.ts`](../../packages/application/src/operations/a2a-callbacks.test.ts), [`packages/application/src/knowledge/retrieval/canonical-retrieval-executor.test.ts`](../../packages/application/src/knowledge/retrieval/canonical-retrieval-executor.test.ts), [`packages/application/src/diagnostics/verification-diagnostics-quarantine.test.ts`](../../packages/application/src/diagnostics/verification-diagnostics-quarantine.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - Transports compose these ports; they are not algorithm authority. Application never imports host or persistence; persistence implements its ports.
 
 **Architecture and detailed docs:**
@@ -303,7 +301,7 @@ Artifact conversion, immutable document nodes, admitted chunk profiles and recon
 **Declared internal package dependencies:** [contracts](#contracts), [core](#core)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/preparation/src/documents/nodes/structural-document.test.ts`](../../packages/preparation/src/documents/nodes/structural-document.test.ts), [`packages/preparation/src/documents/locators/source-locator.test.ts`](../../packages/preparation/src/documents/locators/source-locator.test.ts), [`packages/preparation/src/documents/identity/deterministic-uuid.test.ts`](../../packages/preparation/src/documents/identity/deterministic-uuid.test.ts), [`packages/preparation/examples/documents/01-build-nodes-and-verify-locators.test.ts`](../../packages/preparation/examples/documents/01-build-nodes-and-verify-locators.test.ts), [`packages/preparation/src/chunking/profiles/registry.test.ts`](../../packages/preparation/src/chunking/profiles/registry.test.ts), [`packages/preparation/src/chunking/chunker/chunk-document.test.ts`](../../packages/preparation/src/chunking/chunker/chunk-document.test.ts), [`packages/preparation/src/chunking/qa/validate-chunks.test.ts`](../../packages/preparation/src/chunking/qa/validate-chunks.test.ts), [`packages/preparation/examples/chunking/02-chunk-and-reconstruct.test.ts`](../../packages/preparation/examples/chunking/02-chunk-and-reconstruct.test.ts), [`packages/preparation/examples/chunking/03-qa-failure-next-profile.test.ts`](../../packages/preparation/examples/chunking/03-qa-failure-next-profile.test.ts), [`packages/preparation/src/conversion/conversion.test.ts`](../../packages/preparation/src/conversion/conversion.test.ts), [`packages/preparation/src/conversion/verification-parser.test.ts`](../../packages/preparation/src/conversion/verification-parser.test.ts), [`packages/preparation/examples/conversion/examples.test.ts`](../../packages/preparation/examples/conversion/examples.test.ts) Package script names: build, examples, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, examples, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -326,7 +324,7 @@ Out-of-process typed HTTP SDK (@aiengineer/knowledge-client, folder packages/cli
 **Declared internal package dependencies:** [contracts](#contracts)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** none declared
-**Checks:** No specific test anchor registered. Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - Do not use from in-process KS servers; API, MCP and workers call application.
 
 **Architecture and detailed docs:**
@@ -350,7 +348,7 @@ Composition root: configuration and identity resolution, shared knowledge and ve
 **Declared internal package dependencies:** [sources](#sources), [application](#application), [contracts](#contracts), [core](#core), [knowledge-db](#knowledge-db), [knowledge-operation-protocol](#knowledge-operation-protocol), [persistence](#persistence), [preparation](#preparation), [research-core](#research-core), [retrieval](#retrieval), [verification](#verification)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [application](#application), [persistence](#persistence), [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core), [knowledge-db](#knowledge-db)
-**Checks:** [`packages/host/src/tests/composition.test.ts`](../../packages/host/src/tests/composition.test.ts), [`packages/host/src/tests/lifecycle.test.ts`](../../packages/host/src/tests/lifecycle.test.ts), [`packages/host/src/tests/local-profile.test.ts`](../../packages/host/src/tests/local-profile.test.ts), [`packages/host/src/tests/capability-matrix.test.ts`](../../packages/host/src/tests/capability-matrix.test.ts), [`packages/host/src/tests/conformance/backends/backends.test.ts`](../../packages/host/src/tests/conformance/backends/backends.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - Never import apps; application and persistence never import host. Importing host opens no pool, timer or child process. Do not read or emit environment secrets in docs.
 
 **Architecture and detailed docs:**
@@ -375,7 +373,7 @@ Versioned Zod schemas and types shared by transports, application composition, a
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/contracts/src/contracts.test.ts`](../../packages/contracts/src/contracts.test.ts), [`packages/contracts/src/deployment.test.ts`](../../packages/contracts/src/deployment.test.ts), [`packages/contracts/src/verification-chain.test.ts`](../../packages/contracts/src/verification-chain.test.ts) Package script names: build, generate, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, generate, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -397,7 +395,7 @@ Pinned schema workspace navigation, bounded read snapshots, deterministic ingest
 **Declared internal package dependencies:** [contracts](#contracts), [core](#core), [knowledge-operation-protocol](#knowledge-operation-protocol), [preparation](#preparation)
 **Other runtime dependencies:** @aiengineer/database-contract, zod
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/knowledge-db/src/schema-workspace/schema-workspace.test.ts`](../../packages/knowledge-db/src/schema-workspace/schema-workspace.test.ts), [`packages/knowledge-db/src/db-read/db-read.test.ts`](../../packages/knowledge-db/src/db-read/db-read.test.ts), [`packages/knowledge-db/src/db-read/read-executor.integration.test.ts`](../../packages/knowledge-db/src/db-read/read-executor.integration.test.ts), [`packages/knowledge-db/src/db-read/space-manifest.test.ts`](../../packages/knowledge-db/src/db-read/space-manifest.test.ts), [`packages/knowledge-db/src/ingestion/tests/plan.test.ts`](../../packages/knowledge-db/src/ingestion/tests/plan.test.ts), [`packages/knowledge-db/src/ingestion/tests/duplicate.test.ts`](../../packages/knowledge-db/src/ingestion/tests/duplicate.test.ts), [`packages/knowledge-db/src/ingestion/tests/executor.integration.test.ts`](../../packages/knowledge-db/src/ingestion/tests/executor.integration.test.ts), [`packages/knowledge-db/src/chain/chain.test.ts`](../../packages/knowledge-db/src/chain/chain.test.ts), [`packages/knowledge-db/src/chain/chain.integration.test.ts`](../../packages/knowledge-db/src/chain/chain.integration.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - No production dependency on persistence (R1); persistence remains a devDependency for database integration tests and fixtures.
 - Consumes the committed workspace tree; it does not regenerate IR from the live database at request time.
 - Retrieval operations are skipped (RETRIEVAL_UNAVAILABLE). Named queries and artifact ops run.
@@ -427,7 +425,7 @@ Shared identity, digest, authority and state primitives; artifact custody, opera
 **Declared internal package dependencies:** [contracts](#contracts)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/core/src/domain/domain.test.ts`](../../packages/core/src/domain/domain.test.ts), [`packages/core/src/runtime/runtime.test.ts`](../../packages/core/src/runtime/runtime.test.ts), [`packages/core/src/observability/index.test.ts`](../../packages/core/src/observability/index.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -449,7 +447,7 @@ Policy-scoped search, evidence-bound projections, embedding routes and receipts,
 **Declared internal package dependencies:** [contracts](#contracts), [core](#core), [preparation](#preparation)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/retrieval/src/vector-backends/backends/postgres.test.ts`](../../packages/retrieval/src/vector-backends/backends/postgres.test.ts), [`packages/retrieval/src/vector-backends/publication/coordinator.test.ts`](../../packages/retrieval/src/vector-backends/publication/coordinator.test.ts), [`packages/retrieval/src/vector-backends/publication/verification.test.ts`](../../packages/retrieval/src/vector-backends/publication/verification.test.ts), [`packages/retrieval/src/vector-backends/spaces/link.test.ts`](../../packages/retrieval/src/vector-backends/spaces/link.test.ts), [`packages/retrieval/src/search/retrieve.test.ts`](../../packages/retrieval/src/search/retrieve.test.ts), [`packages/retrieval/src/search/plan/build-plan.test.ts`](../../packages/retrieval/src/search/plan/build-plan.test.ts), [`packages/retrieval/src/search/spaces/admission.test.ts`](../../packages/retrieval/src/search/spaces/admission.test.ts), [`packages/retrieval/src/embeddings/vectors.test.ts`](../../packages/retrieval/src/embeddings/vectors.test.ts), [`packages/retrieval/src/embeddings/gateway.test.ts`](../../packages/retrieval/src/embeddings/gateway.test.ts), [`packages/retrieval/src/projections/validation/evidence-support.test.ts`](../../packages/retrieval/src/projections/validation/evidence-support.test.ts), [`packages/retrieval/src/projections/projection/create-projection.test.ts`](../../packages/retrieval/src/projections/projection/create-projection.test.ts), [`packages/retrieval/src/projections/classification/disposition-spaces.test.ts`](../../packages/retrieval/src/projections/classification/disposition-spaces.test.ts) Package script names: build, examples, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, examples, typecheck.
 - src/vector-backends/spaces/link.ts is a shape only: no relational row binds a vector item to its projection target and admission in database contract 0.4.16. It has no caller until the S2 publication host.
 - Not on the canonical HTTP retrieval path: apps/api serves retrieval through packages/persistence. The search submodule backs the in-memory exploratory index and evaluation corpora.
 
@@ -478,7 +476,7 @@ Retrieval evaluations, benchmark statistics/comparisons, and human review struct
 **Declared internal package dependencies:** [contracts](#contracts), [core](#core), [verification](#verification)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/evaluation/src/index.test.ts`](../../packages/evaluation/src/index.test.ts), [`packages/evaluation/src/verification-benchmark-run-comparison.test.ts`](../../packages/evaluation/src/verification-benchmark-run-comparison.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -498,7 +496,7 @@ Postgres, storage, operation ledger, verification records, and runtime wiring ad
 **Declared internal package dependencies:** [application](#application), [contracts](#contracts), [core](#core), [verification](#verification)
 **Other runtime dependencies:** @aiengineer/database-contract, pg, zod
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/persistence/src/operation-service.test.ts`](../../packages/persistence/src/operation-service.test.ts), [`packages/persistence/src/role-transaction.test.ts`](../../packages/persistence/src/role-transaction.test.ts), [`packages/persistence/src/database-release.test.ts`](../../packages/persistence/src/database-release.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -527,7 +525,7 @@ Authorization, capability, retrieval, promotion, selection-eligibility, and veri
 **Declared internal package dependencies:** [contracts](#contracts), [core](#core), [verification](#verification)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/policy/src/policy.test.ts`](../../packages/policy/src/policy.test.ts), [`packages/policy/src/verification-policy.test.ts`](../../packages/policy/src/verification-policy.test.ts), [`packages/policy/src/selection-eligibility.test.ts`](../../packages/policy/src/selection-eligibility.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - Selection eligibility has no caller until S2; membership, budget and authority enforcement stays in packages/persistence/src/promotion-selection.ts.
 
 **Architecture and detailed docs:**
@@ -540,25 +538,6 @@ Authorization, capability, retrieval, promotion, selection-eligibility, and veri
 - [reference] [`docs/verification/README.md`](../../docs/verification/README.md) — Verification behavior and invariants
 - [reference] [`docs/security.md`](../../docs/security.md) — Authentication, capability admission, parser isolation
 - [reference] [`knowledge/evaluation-and-publication-gates.md`](../../knowledge/evaluation-and-publication-gates.md) — Evaluate, admit publication and verify rollback
-
-## testkit
-
-**packages/testkit** · package · implemented
-
-Curated evaluation corpora, embedding bundles, retrieval fixtures, and operational test assets.
-
-**Enter:** [`packages/testkit/src/index.ts`](../../packages/testkit/src/index.ts)
-**Interface:** Fixture loaders and test helpers; some bundle sources are sibling-repository inputs.
-**Package:** @aiengineer/knowledge-testkit ([`packages/testkit/package.json`](../../packages/testkit/package.json))
-**Export subpaths:** .. Declared metadata; build outputs are not read.
-**Declared internal package dependencies:** [core](#core), [evaluation](#evaluation), [retrieval](#retrieval)
-**Other runtime dependencies:** none declared
-**Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/testkit/src/broad-evaluation-corpus.test.ts`](../../packages/testkit/src/broad-evaluation-corpus.test.ts), [`packages/testkit/src/embedding-bundles.test.ts`](../../packages/testkit/src/embedding-bundles.test.ts) Package script names: build, test, typecheck.
-
-**Architecture and detailed docs:**
-
-- [accepted] [`docs/architecture/0003-embedding-retrieval-evaluation.md`](../../docs/architecture/0003-embedding-retrieval-evaluation.md) — Embedding, retrieval, evaluation
 
 ## verification
 
@@ -573,7 +552,7 @@ Evidence verification algorithms: canonical primitives, staged deterministic bun
 **Declared internal package dependencies:** [contracts](#contracts)
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/verification/src/prototype-compat/prototype-compat.test.ts`](../../packages/verification/src/prototype-compat/prototype-compat.test.ts), [`packages/verification/examples/02-resolve-selectors.test.ts`](../../packages/verification/examples/02-resolve-selectors.test.ts), [`packages/verification/examples/03-deterministic-bundle.test.ts`](../../packages/verification/examples/03-deterministic-bundle.test.ts), [`packages/verification/examples/06-seal-inspect-replay.test.ts`](../../packages/verification/examples/06-seal-inspect-replay.test.ts) Package script names: build, examples, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, examples, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -595,7 +574,7 @@ RFC 8785 canonical JSON and prefixed SHA-256 digests shared by every stage.
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/verification/src/deterministic/deterministic.test.ts`](../../packages/verification/src/deterministic/deterministic.test.ts), [`packages/verification/examples/01-canonical-digest.test.ts`](../../packages/verification/examples/01-canonical-digest.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 - Output participates in digests and signatures; never vary by deployment.
 
@@ -616,7 +595,7 @@ Exact rational-decimal parsing, replay, tolerance, and rounding.
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/verification/src/deterministic/deterministic.test.ts`](../../packages/verification/src/deterministic/deterministic.test.ts), [`packages/verification/src/extraction/extraction.test.ts`](../../packages/verification/src/extraction/extraction.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -636,7 +615,7 @@ Staged mechanical bundle engine: index → capture integrity → runtime separat
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-canonical](#verification-canonical), [verification-decimal](#verification-decimal), [verification-evidence-selection](#verification-evidence-selection)
-**Checks:** [`packages/verification/src/deterministic/deterministic.test.ts`](../../packages/verification/src/deterministic/deterministic.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -657,7 +636,7 @@ Locates the evidence a VerificationSelector points at inside captured bytes: cor
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-canonical](#verification-canonical)
-**Checks:** [`packages/verification/src/evidence-selection/resolve-evidence-selector.test.ts`](../../packages/verification/src/evidence-selection/resolve-evidence-selector.test.ts), [`packages/verification/src/evidence-selection/core-resolver.test.ts`](../../packages/verification/src/evidence-selection/core-resolver.test.ts), [`packages/verification/src/evidence-selection/projection-resolver.test.ts`](../../packages/verification/src/evidence-selection/projection-resolver.test.ts), [`packages/verification/src/evidence-selection/html-fallback-normalization.test.ts`](../../packages/verification/src/evidence-selection/html-fallback-normalization.test.ts), [`packages/verification/src/evidence-selection/text-offsets.test.ts`](../../packages/verification/src/evidence-selection/text-offsets.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 - Canonical projections require admitted acquisition/parser lineage; geometry and transcript selectors do not perform OCR or transcription.
 
@@ -679,7 +658,7 @@ Bounded schema admission and staged field, cross-field, and duplicate verificati
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-canonical](#verification-canonical), [verification-decimal](#verification-decimal), [verification-evidence-selection](#verification-evidence-selection)
-**Checks:** [`packages/verification/src/extraction/extraction.test.ts`](../../packages/verification/src/extraction/extraction.test.ts), [`packages/verification/src/extraction/candidate-preflight.test.ts`](../../packages/verification/src/extraction/candidate-preflight.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -700,7 +679,7 @@ Audit-bundle seal/inspect/replay, recorded policy inputs, detached-seal benchmar
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-deterministic](#verification-deterministic), [verification-report](#verification-report), [verification-semantic](#verification-semantic)
-**Checks:** [`packages/verification/src/provenance/provenance.test.ts`](../../packages/verification/src/provenance/provenance.test.ts), [`packages/verification/src/provenance/attestation.test.ts`](../../packages/verification/src/provenance/attestation.test.ts), [`packages/verification/src/provenance/benchmark-publication.test.ts`](../../packages/verification/src/provenance/benchmark-publication.test.ts), [`packages/verification/src/provenance/benchmark-comparison-publication.test.ts`](../../packages/verification/src/provenance/benchmark-comparison-publication.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -720,7 +699,7 @@ Claim decomposition acceptance and report-wide mechanical gates.
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/verification/src/report/decomposition.test.ts`](../../packages/verification/src/report/decomposition.test.ts), [`packages/verification/src/report/report-wide.test.ts`](../../packages/verification/src/report/report-wide.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -740,7 +719,7 @@ Source authority and corroboration assessments.
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/verification/src/authority/assessment.test.ts`](../../packages/verification/src/authority/assessment.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -760,7 +739,7 @@ Evidence-closed semantic verification: closure, authorization, judge ports, outp
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-deterministic](#verification-deterministic), [verification-canonical](#verification-canonical)
-**Checks:** [`packages/verification/src/semantic/authorize.test.ts`](../../packages/verification/src/semantic/authorize.test.ts), [`packages/verification/src/semantic/verification.test.ts`](../../packages/verification/src/semantic/verification.test.ts), [`packages/verification/src/semantic/judge-output.test.ts`](../../packages/verification/src/semantic/judge-output.test.ts), [`packages/verification/src/semantic/diagnostics.test.ts`](../../packages/verification/src/semantic/diagnostics.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -780,7 +759,7 @@ Provider port, HTTP bounds, one bounded dispatch procedure, Gateway/Interfaze ad
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-semantic](#verification-semantic), [verification-extraction](#verification-extraction)
-**Checks:** [`packages/verification/src/providers/providers.test.ts`](../../packages/verification/src/providers/providers.test.ts), [`packages/verification/src/providers/gateway-semantic-observation.test.ts`](../../packages/verification/src/providers/gateway-semantic-observation.test.ts), [`packages/verification/src/providers/semantic-judge.test.ts`](../../packages/verification/src/providers/semantic-judge.test.ts), [`packages/verification/src/providers/preflight-json.test.ts`](../../packages/verification/src/providers/preflight-json.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -889,7 +868,7 @@ trace.py: the provenance chain (answers, decisions, specs, OVE issues, commits) 
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`docs/tools/test_trace.py`](../../docs/tools/test_trace.py)
+**Checks:** No specific test anchor registered.
 - Warn-only until SDLC_TRACE=block; .sdlc/trace/ is git-ignored; LINEAR_API_KEY from the environment only.
 
 **Architecture and detailed docs:**
@@ -909,7 +888,7 @@ Research method and verification procedure: orient in the knowledge base, frame 
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [contracts](#contracts), [verification-executor](#verification-executor), [mcp](#mcp)
-**Checks:** [`packages/contracts/src/operations/guide.test.ts`](../../packages/contracts/src/operations/guide.test.ts), [`apps/verification-executor/src/guide.test.ts`](../../apps/verification-executor/src/guide.test.ts)
+**Checks:** No specific test anchor registered.
 - Names tools and says when to use them; arguments come from knowledge_describe and each tool's description. Names no database schema or table. Every Availability section states what this repository serves on the checked date.
 
 **Architecture and detailed docs:**
@@ -1129,7 +1108,7 @@ Package-private helpers: deep freeze, plain-record guards, and the allocation-bo
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/verification/src/extraction/candidate-preflight.test.ts`](../../packages/verification/src/extraction/candidate-preflight.test.ts), [`packages/verification/src/semantic/judge-output.test.ts`](../../packages/verification/src/semantic/judge-output.test.ts), [`packages/verification/src/providers/preflight-json.test.ts`](../../packages/verification/src/providers/preflight-json.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 
 **Architecture and detailed docs:**
@@ -1149,7 +1128,7 @@ Frozen legacy prototype locator, hash, JSON-pointer, arithmetic, and bundle tran
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** [verification-canonical](#verification-canonical), [verification-evidence-selection](#verification-evidence-selection)
-**Checks:** [`packages/verification/src/prototype-compat/prototype-compat.test.ts`](../../packages/verification/src/prototype-compat/prototype-compat.test.ts)
+**Checks:** No specific test anchor registered.
 - Internal verification seam; do not expose it as a cross-repository import contract.
 - Legacy behavior is frozen: no algorithm changes, no new callers.
 
@@ -1170,7 +1149,7 @@ Jev decision provider adapters, captured input snapshots, local SQLite queue and
 **Declared internal package dependencies:** [contracts](#contracts)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [contracts](#contracts)
-**Checks:** [`packages/jev/src/service.test.ts`](../../packages/jev/src/service.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - Single-host operator trust domain; no shared Supabase changes or distributed tenant guarantees.
 
 **Architecture and detailed docs:**
@@ -1191,7 +1170,7 @@ Dedicated Jev HTTP/Streamable HTTP MCP and stdio host, plus HTTP CLI through the
 **Declared internal package dependencies:** [application](#application), [client](#client), [contracts](#contracts)
 **Other runtime dependencies:** @modelcontextprotocol/sdk, zod
 **Reviewed runtime/data relationships:** [application](#application), [client](#client), [contracts](#contracts), [jev](#jev)
-**Checks:** [`apps/jev/src/http.test.ts`](../../apps/jev/src/http.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 - HTTP/MCP call application /jev; CLI uses KnowledgeJevClient. Dedicated service is user-authorized; broader ks CLI consolidation remains separate.
 
 **Architecture and detailed docs:**
@@ -1233,7 +1212,7 @@ Git and Cursor hook-driven review queue with Grok 4.7, bounded context and isola
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`tools/maintenance/maintenance.test.mjs`](../../tools/maintenance/maintenance.test.mjs), [`tools/maintenance/watcher.test.mjs`](../../tools/maintenance/watcher.test.mjs), [`.github/maintenance/dispatch.test.mjs`](../../.github/maintenance/dispatch.test.mjs), [`.github/maintenance/proposal.test.mjs`](../../.github/maintenance/proposal.test.mjs), [`.github/maintenance/cursor-run.test.mjs`](../../.github/maintenance/cursor-run.test.mjs), [`.github/maintenance/workflow.test.mjs`](../../.github/maintenance/workflow.test.mjs), [`tools/maintenance/cursor-hooks.test.mjs`](../../tools/maintenance/cursor-hooks.test.mjs), [`tools/maintenance/context.test.mjs`](../../tools/maintenance/context.test.mjs)
+**Checks:** No specific test anchor registered.
 - A proposal is not merge approval. Remote activation needs published workflows and provider credentials. Full application verification retains its documented missing historical receipt.
 
 **Architecture and detailed docs:**
@@ -1253,7 +1232,7 @@ K01 Knowledge Operation Protocol ks.knowledge_operation.v2: origin, effect ident
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/knowledge-operation-protocol/src/golden.test.ts`](../../packages/knowledge-operation-protocol/src/golden.test.ts), [`packages/knowledge-operation-protocol/src/selected-read.test.ts`](../../packages/knowledge-operation-protocol/src/selected-read.test.ts) Package script names: build, generate, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, generate, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -1272,7 +1251,7 @@ K02/K03 pure research domain: content-addressed records, qualifier profiles, sup
 **Declared internal package dependencies:** [knowledge-operation-protocol](#knowledge-operation-protocol)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [knowledge-operation-protocol](#knowledge-operation-protocol)
-**Checks:** [`packages/research-core/src/support/support-sets.test.ts`](../../packages/research-core/src/support/support-sets.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -1291,7 +1270,7 @@ K09 common verification SQL component knowledge_verification 2.5.0 (migrations 0
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** pg
 **Reviewed runtime/data relationships:** none declared
-**Checks:** [`packages/knowledge-db-contract/src/installer.integration.test.ts`](../../packages/knowledge-db-contract/src/installer.integration.test.ts) Package script names: build, manifest, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, manifest, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -1310,7 +1289,7 @@ K05 AI Engineer PostgreSQL binding over the component: tenant-scoped role-bounde
 **Declared internal package dependencies:** [application](#application), [knowledge-db](#knowledge-db), [host](#host), [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core)
 **Other runtime dependencies:** pg, zod
 **Reviewed runtime/data relationships:** [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core), [knowledge-db-contract](#knowledge-db-contract), [application](#application), [host](#host)
-**Checks:** [`packages/bindings/aiengineer-postgres/src/research.integration.test.ts`](../../packages/bindings/aiengineer-postgres/src/research.integration.test.ts), [`packages/bindings/aiengineer-postgres/src/backend.test.ts`](../../packages/bindings/aiengineer-postgres/src/backend.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -1329,7 +1308,7 @@ K06 Biotech graph binding: K02 records in the knowledge_verification component (
 **Declared internal package dependencies:** [application](#application), [binding-aiengineer-postgres](#binding-aiengineer-postgres), [knowledge-db](#knowledge-db), [host](#host), [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core)
 **Other runtime dependencies:** zod
 **Reviewed runtime/data relationships:** [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core), [application](#application), [binding-aiengineer-postgres](#binding-aiengineer-postgres), [host](#host)
-**Checks:** [`packages/bindings/biotech-graph/src/biotech-graph.test.ts`](../../packages/bindings/biotech-graph/src/biotech-graph.test.ts), [`packages/bindings/biotech-graph/src/biotech-graph.integration.test.ts`](../../packages/bindings/biotech-graph/src/biotech-graph.integration.test.ts) Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 
@@ -1348,7 +1327,7 @@ Store bindings that implement the research-core ports: aiengineer-postgres (K05)
 **Declared internal package dependencies:** [application](#application), [knowledge-db](#knowledge-db), [host](#host), [knowledge-operation-protocol](#knowledge-operation-protocol), [research-core](#research-core)
 **Other runtime dependencies:** pg, zod
 **Reviewed runtime/data relationships:** [binding-aiengineer-postgres](#binding-aiengineer-postgres), [binding-biotech-graph](#binding-biotech-graph)
-**Checks:** No specific test anchor registered. Package script names: build, test, typecheck.
+**Checks:** No specific test anchor registered. Package script names: build, typecheck.
 
 **Architecture and detailed docs:**
 

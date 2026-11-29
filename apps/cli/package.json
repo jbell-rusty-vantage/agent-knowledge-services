@@ -10,7 +10,6 @@
     "build": "tsup && node scripts/copy-demo-assets.mjs",
     "dev": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "pack:sandbox": "node scripts/pack-sandbox.mjs"
   },
   "dependencies": {

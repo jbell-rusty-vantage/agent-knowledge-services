@@ -39,7 +39,7 @@ relation or function page. Search normalizes terms and ranks exact aliases,
 names, terminology, partial aliases, then token overlap; it is a navigator,
 not a database query. See
 [`search.ts`](../packages/knowledge-db/src/schema-workspace/search.ts) and its tests in
-[`schema-workspace.test.ts`](../packages/knowledge-db/src/schema-workspace/schema-workspace.test.ts).
+`schema-workspace.test.ts`.
 
 Read the relevant rule and vocabulary files before composing an intent.
 `schema_materialize` can use the db-contract CLI, a prebuilt bundle, or an
@@ -73,7 +73,7 @@ uses a repeatable-read transaction, caps rows with one extra row to detect
 truncation, and returns a per-operation digest. Read the implementation in
 [`read-executor.ts`](../packages/knowledge-db/src/db-read/read-executor.ts) and the
 database proof in
-[`read-executor.integration.test.ts`](../packages/knowledge-db/src/db-read/read-executor.integration.test.ts).
+`read-executor.integration.test.ts`.
 
 | Need | Use | Result to retain |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ database proof in
 Raw SQL is limited to one guarded read statement and runs as `pipeline_agent`.
 It is not a mutation route. `SELECT` syntax alone is insufficient proof of
 safety: database read-only enforcement is also tested in
-[`read-executor.integration.test.ts`](../packages/knowledge-db/src/db-read/read-executor.integration.test.ts).
+`read-executor.integration.test.ts`.
 
 ## Knowledge-read operation execution and retrieval availability
 
@@ -119,7 +119,7 @@ The K01 path is the AI Engineer binding's read port
 ([`read-intent-port.ts`](../packages/bindings/aiengineer-postgres/src/read-intent-port.ts)), dispatched by the
 [operation service](../packages/host/src/knowledge-operation/service.ts); without an injected port the operation answers
 `SCHEMA_UNSUPPORTED`. The Biotech binding has no read-intent port yet. Proof: the protocol and port unit tests, the
-executor's [`read-intent.integration.test.ts`](../apps/verification-executor/src/knowledge-operation/read-intent.integration.test.ts)
+executor's `read-intent.integration.test.ts`
 on a disposable AI Engineer database, and the backend conformance check `read_intent_recorded`. As of 2026-11-01 no
 Mission Control mission has called it (integrated on the KS side only).
 
@@ -169,7 +169,7 @@ intent and receipt (the `research.report_v2_*` projection was retired with that 
 [`receipt-targets.ts`](../packages/knowledge-db/src/ingestion/receipt-targets.ts). See
 [`apply.ts`](../packages/knowledge-db/src/ingestion/apply.ts),
 [`executor.ts`](../packages/knowledge-db/src/ingestion/executor.ts), and
-[`executor.integration.test.ts`](../packages/knowledge-db/src/ingestion/tests/executor.integration.test.ts).
+`executor.integration.test.ts`.
 
 | Situation | Correct action | Do not |
 | --- | --- | --- |

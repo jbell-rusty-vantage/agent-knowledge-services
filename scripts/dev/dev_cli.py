@@ -13,9 +13,7 @@ library only, so ``./dev status`` and ``./dev doctor`` work before ``pnpm instal
                                         sets, hooks, which local services answer
   ./dev doctor                          read-only readiness (JSON); each failure prints its fix
   ./dev check [--full]                  the fast gate (each step named below), or --full: what CI
-                                        runs (pnpm verify + maintenance tests + the fast gate)
-  ./dev test TARGET [FILE..]            one package's vitest files (TARGET = package directory
-                                        name or @aiengineer/* name), or maintenance | context | trace
+                                        runs (pnpm verify + the fast gate)
   ./dev trace show|build|check|linear|sources   the provenance chain (docs/tools/trace.py)
   ./dev planes list|show P|check        the data-plane registry config/planes.toml (no network)
   ./dev db status|schema|query --plane P   read-only database sessions (scripts/dev/planes.py,
@@ -23,12 +21,12 @@ library only, so ``./dev status`` and ``./dev doctor`` work before ``pnpm instal
 
 Fast gate (``./dev check``), in order: format (biome format ., EOL-only differences re-checked
 the way the pre-commit hook does), lint (tools/quality/lint-ratchet.mjs), boundaries
-(dependency-cruiser), docs (.agent-docs check), retrieval (.agent-docs/retrieval.test.mjs plus
-the retrieval benchmark on the live knowledge bundle), trace (docs/tools tests and a warn-only
-trace check). Not in the fast gate: typecheck, the vitest suites, build, the verification
-examples and the maintenance tests (minutes, not seconds); ``--full`` runs them.
+(dependency-cruiser), docs (.agent-docs check), retrieval (the retrieval benchmark on the live
+knowledge bundle), trace (a warn-only trace check). Not in the fast gate: typecheck, build and the
+verification examples (minutes, not seconds); ``--full`` runs them. The automated test suite was
+removed ahead of the rebuild.
 
-Exit codes: 0 ok, 1 a check or test failed, 2 usage error, 3 the environment is not ready.
+Exit codes: 0 ok, 1 a check failed, 2 usage error, 3 the environment is not ready.
 """
 
 from __future__ import annotations
@@ -68,16 +66,6 @@ SERVICES = [
 ]
 DB_VARIABLE = re.compile(r"^KS_(AIENG|BIOTECH)_DB_(URL|ADMIN_DSN|RUNTIME_DSN|COMPONENT_DSN)$")
 LOOPBACK = re.compile(r"^(?:|localhost|.+\.localhost|::1|127(?:\.\d{1,3}){3})$")
-SPECIAL_TESTS = {
-    "maintenance": [
-        ["node", "--test", "tools/maintenance/*.test.mjs", ".github/maintenance/*.test.mjs"]
-    ],
-    "context": [["node", "--test", ".agent-docs/retrieval.test.mjs"]],
-    "trace": [
-        [sys.executable, "-X", "utf8", "-m", "unittest", "discover", "-s", "docs/tools", "-p",
-         "test_*.py"]
-    ],
-}  # fmt: skip
 
 
 def git(*args: str) -> str:
@@ -413,7 +401,7 @@ def format_step(manager: list[str]) -> int:
 
 
 def retrieval_step() -> int:
-    code = run(["node", "--test", ".agent-docs/retrieval.test.mjs"], "retrieval ranking tests")
+    code = 0
     done = subprocess.run(
         ["node", ".agent-docs/retrieval-benchmark.mjs", "--repo", "."],
         cwd=ROOT,
@@ -457,16 +445,14 @@ def fast_gate() -> int:
     results["docs"] = run(["node", str(DOCS_CLI.relative_to(ROOT)), "check", "--repo", "."], "docs")
     results["retrieval"] = retrieval_step()
     results["planes"] = run([sys.executable, "-X", "utf8", str(PLANES), "planes", "check"], "data-plane registry")
-    results["trace"] = run(SPECIAL_TESTS["trace"][0], "trace tests") or run(
-        [sys.executable, "-X", "utf8", str(TRACE), "check"], "provenance, warn-only"
-    )
+    results["trace"] = run([sys.executable, "-X", "utf8", str(TRACE), "check"], "provenance, warn-only")
     print(
         json.dumps(
             {
                 "gate": "fast",
                 "seconds": round(time.monotonic() - started, 1),
                 "steps": {k: "passed" if v == 0 else "failed" for k, v in results.items()},
-                "not_run": ["typecheck", "vitest suites", "build", "examples:verification", "maintenance tests"],
+                "not_run": ["typecheck", "build", "examples:verification"],
             }
         )
     )
@@ -478,52 +464,13 @@ def check(full: bool) -> int:
     if not full or code == 3:
         return code
     manager = pnpm() or ["pnpm"]
-    full_code = run([*manager, "verify"], "pnpm verify (format, lint, typecheck, test, build, boundaries, examples)")
-    maintenance = run(SPECIAL_TESTS["maintenance"][0], "maintenance tests")
+    full_code = run([*manager, "verify"], "pnpm verify (format, lint, typecheck, build, boundaries, examples)")
     upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     trace_code = run(
         [sys.executable, "-X", "utf8", str(TRACE), "check", "--range", f"{upstream}..HEAD" if upstream else "HEAD~1..HEAD"],
         "provenance of unpushed commits, warn-only",
     )
-    return 1 if (code or full_code or maintenance or trace_code) else 0
-
-
-def packages() -> dict[str, str]:
-    found: dict[str, str] = {}
-    for manifest in sorted(ROOT.glob("apps/*/package.json")) + sorted(ROOT.glob("packages/**/package.json")):
-        if "node_modules" in manifest.parts or "dist" in manifest.parts:
-            continue
-        try:
-            name = json.loads(manifest.read_text(encoding="utf-8")).get("name")
-        except (OSError, json.JSONDecodeError):
-            continue
-        if name:
-            found[name] = manifest.parent.relative_to(ROOT).as_posix()
-    return found
-
-
-def test(target: str, files: list[str]) -> int:
-    if target in SPECIAL_TESTS:
-        return 1 if any(run(command, target) for command in SPECIAL_TESTS[target]) else 0
-    manager = pnpm()
-    if manager is None:
-        return fail("pnpm is not on PATH", "run `./dev doctor`", 3)
-    known = packages()
-    matches = [n for n, d in known.items() if target in (n, d, d.rsplit("/", 1)[-1])]
-    if len(matches) != 1:
-        choices = ", ".join(sorted({d.rsplit("/", 1)[-1] for d in known.values()}))
-        return fail(
-            f"{target!r} names {'no' if not matches else 'more than one'} package",
-            f"use a package directory name ({choices}), a path when two share a name "
-            "(apps/jev, packages/jev), an @aiengineer/* name, or maintenance | context | trace",
-        )
-    name = matches[0]
-    command = [*manager, "--filter", name, "exec", "vitest", "run", *files]
-    print(
-        f"dev: package files are relative to {known[name]}; tests import built dist (`corepack pnpm build` first)",
-        file=sys.stderr,
-    )
-    return 1 if run(command, name) else 0
+    return 1 if (code or full_code or trace_code) else 0
 
 
 def trace(args: list[str]) -> int:
@@ -575,14 +522,7 @@ def main() -> int:
         help="the fast gate, or --full for what CI runs",
         description="Examples: ./dev check   ./dev check --full",
     )
-    p_check.add_argument("--full", action="store_true", help="pnpm verify + maintenance tests + trace range")
-    p_test = sub.add_parser(
-        "test",
-        help="one package's vitest files, or maintenance | context | trace",
-        description="Examples: ./dev test host src/config/database.test.ts   ./dev test trace",
-    )
-    p_test.add_argument("target", help="package directory name, @aiengineer/* name, maintenance, context or trace")
-    p_test.add_argument("files", nargs="*", help="test files relative to the package")
+    p_check.add_argument("--full", action="store_true", help="pnpm verify + trace range")
     sub.add_parser(
         "trace",
         help="the provenance chain: show ID | build | check | linear pull | sources",
@@ -606,7 +546,7 @@ def main() -> int:
         return doctor()
     if args.command == "check":
         return check(args.full)
-    return test(args.target, args.files)
+    return 2
 
 
 if __name__ == "__main__":

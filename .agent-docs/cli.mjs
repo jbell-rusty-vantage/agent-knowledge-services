@@ -27,7 +27,6 @@ const supportFiles = [
   "vendor/js-yaml.mjs",
   "vendor/js-yaml.LICENSE",
   "vendor/README.md",
-  "retrieval.test.mjs",
   "retrieval-benchmark.mjs",
   "fixtures/ks-context-v1/manifest.json",
   "fixtures/ks-context-v1/queries.json",

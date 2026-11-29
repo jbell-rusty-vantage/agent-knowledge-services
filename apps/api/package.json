@@ -4,11 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsup src/index.ts --format esm --sourcemap --external @aiengineer/knowledge-testkit",
+    "build": "tsup src/index.ts --format esm --sourcemap",
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@aiengineer/knowledge-application": "workspace:*",
@@ -23,7 +22,6 @@
   "devDependencies": {
     "@aiengineer/knowledge-client": "workspace:*",
     "@aiengineer/knowledge-db": "workspace:*",
-    "@aiengineer/knowledge-testkit": "workspace:*",
     "tsup": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

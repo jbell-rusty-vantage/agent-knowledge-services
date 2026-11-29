@@ -50,7 +50,7 @@ Three clocks are deliberately separate:
 
 For example, a caller can ask what a tenant knew at sequence 42 about a feature that was true in March. A document captured in April may support that answer only if its own canonical temporal and evidence bindings do so; freshness alone cannot prove March availability.
 
-The contract enforces distinct bounded entity anchors, unique vector spaces and subquery identifiers, `finalK <= candidateK`, nonempty world intervals, and microsecond-valid timestamps. These are covered by [`packages/contracts/src/retrieval.test.ts`](../packages/contracts/src/retrieval.test.ts).
+The contract enforces distinct bounded entity anchors, unique vector spaces and subquery identifiers, `finalK <= candidateK`, nonempty world intervals, and microsecond-valid timestamps. These are covered by `packages/contracts/src/retrieval.test.ts`.
 
 ## Required capability must be real
 
@@ -67,13 +67,13 @@ its results are not evidence packets and carry no knowledge admission.
 
 Some plan features may be expressed as optional, but that declaration is explicit. When a requested feature is absent, the service returns a typed `RETRIEVAL_CAPABILITY_UNSUPPORTED` response before calling a provider. If the caller marks that same capability optional, the omission is recorded in the packet instead of silently changing the query.
 
-The canonical executor, shared by `POST /v1/retrieval-runs` and the MCP `knowledge_retrieve_search` tool, supports the tested world/K/entity scope and rejects required graph expansion, freshness upper bounds, observed-time upper bounds, soft boosts, context, concept anchors, and use-case anchors when they are not implemented. See capability preflight in [`canonical-retrieval-executor.ts`](../packages/application/src/knowledge/retrieval/canonical-retrieval-executor.ts) and tests in [`canonical-retrieval-executor.test.ts`](../packages/application/src/knowledge/retrieval/canonical-retrieval-executor.test.ts). This is a local-working-copy observation; configured providers and live endpoint behavior need separate operational proof.
+The canonical executor, shared by `POST /v1/retrieval-runs` and the MCP `knowledge_retrieve_search` tool, supports the tested world/K/entity scope and rejects required graph expansion, freshness upper bounds, observed-time upper bounds, soft boosts, context, concept anchors, and use-case anchors when they are not implemented. See capability preflight in [`canonical-retrieval-executor.ts`](../packages/application/src/knowledge/retrieval/canonical-retrieval-executor.ts) and tests in `canonical-retrieval-executor.test.ts`. This is a local-working-copy observation; configured providers and live endpoint behavior need separate operational proof.
 
 ## From candidate to packet member
 
 The executor searches admitted publication versions through exact, full-text, trigram, and ANN channels, fuses bounded candidates, optionally validates a reranker’s finite subset, and resolves support before putting a member in the packet. A packet member records its canonical record or faithful representation, locator, per-channel scores and explanation, support paths, authority/assurance, freshness, contradictions, supersession, covered subqueries, artifacts, and the abstention decision.
 
-Canonical support requires a typed target plus admitted claims, assessments, locators, source families, and capture artifacts. A path carries the claim status, verification run, admission digest, assessment verdict, selector digest, selected-content digest, and exact capture identity. Candidates without admitted support are omitted; large closures are marked truncated rather than presented as complete. The resolver and its bounded behavior are in [`packages/persistence/src/retrieval-evidence.ts`](../packages/persistence/src/retrieval-evidence.ts), with tests in [`packages/persistence/src/retrieval-evidence.test.ts`](../packages/persistence/src/retrieval-evidence.test.ts).
+Canonical support requires a typed target plus admitted claims, assessments, locators, source families, and capture artifacts. A path carries the claim status, verification run, admission digest, assessment verdict, selector digest, selected-content digest, and exact capture identity. Candidates without admitted support are omitted; large closures are marked truncated rather than presented as complete. The resolver and its bounded behavior are in [`packages/persistence/src/retrieval-evidence.ts`](../packages/persistence/src/retrieval-evidence.ts), with tests in `packages/persistence/src/retrieval-evidence.test.ts`.
 
 Temporal state metadata also comes from canonical writes. An accepted segment that explicitly replaces an overlapping segment in the same stream can identify the earlier claim in `supersedesIds`. An admitted `segment_support` relation with role `challenges` identifies the opposing claim in `contradictionIds`. Both sides retain their admitted evidence; the temporal relation and its target must be valid at the requested knowledge sequence. Different text alone does not establish a contradiction. These fields qualify the returned evidence rather than automatically changing the packet's coverage-based abstention policy. A challenge's captured quote supports the challenge assertion itself; its separate canonical support relation challenges the target fact.
 
@@ -87,7 +87,7 @@ For “Which supported approach works for a versioned deployment?” the caller 
 
 An evidence packet is not a license to quote its stored text forever. Citation replay reads the retained capture object, resolves the original selector again, and verifies tenant, availability, size, media type, representation digest, capture digest, selector digest, selected-content digest, occurrence count, normalization, and resolver version. It returns selected text only after those checks pass.
 
-Replay is bounded: citation operations, capture bytes, and support paths have limits. It rejects unavailable artifacts, object drift, ambiguous/changed selectors, altered locator bindings, and missing remote objects. It does not substitute database metadata for missing bytes. The replay tests exercise Unicode selectors, byte/media drift, cache behavior, and limits in [`packages/persistence/src/retrieval-evidence.test.ts`](../packages/persistence/src/retrieval-evidence.test.ts).
+Replay is bounded: citation operations, capture bytes, and support paths have limits. It rejects unavailable artifacts, object drift, ambiguous/changed selectors, altered locator bindings, and missing remote objects. It does not substitute database metadata for missing bytes. The replay tests exercise Unicode selectors, byte/media drift, cache behavior, and limits in `packages/persistence/src/retrieval-evidence.test.ts`.
 
 ## Boundaries
 

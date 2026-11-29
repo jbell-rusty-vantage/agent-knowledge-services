@@ -1,5 +1,7 @@
 # Knowledge Services feature map
 
+> The automated test suite (every `*.test.*` file, the `test` scripts, `./dev test` and the testkit package) was removed ahead of the rebuild (FV-D175). Proof commands and test references below describe the removed suite; ignore them until tests are reintroduced.
+
 One file per user-visible feature (SPEC-03 K5): what it does, where its code and tests are, how a user or agent reaches
 it, one command that proves it, and its gotchas. Facts come from live source on 2026-11-18. Every proof command runs
 offline: no database, no network, no model call. Run it from the repository root after `corepack pnpm build`, because

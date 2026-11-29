@@ -35,7 +35,7 @@ The complete example calls a direct OpenAI child from a direct Anthropic parent.
 
 Direct routes require `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` on the server. Admission returns HTTP 503 with the missing variable names if a selected credential is absent. A provider refusal fails that call. Gateway continues to use project OIDC or `AI_GATEWAY_API_KEY`. A mission that mixes direct and Gateway routes uses the token-based budget estimate because direct charges are billed by the provider.
 
-The loopback fixture used scripted provider HTTP responses and synthetic keys. Eve called the Anthropic parent, delegated to the OpenAI child, and delivered the child’s marker back to the parent. The transport tests exercise both providers at both levels and a 401 response. Native provider web search on direct children remains unqualified; Eve can offer a Gateway-specific search tool when a child uses a durable string model ID. [Loopback observations](results/direct-model-routing/loopback.json) · [Transport tests](test/model-routing.test.ts)
+The loopback fixture used scripted provider HTTP responses and synthetic keys. Eve called the Anthropic parent, delegated to the OpenAI child, and delivered the child’s marker back to the parent. The transport tests exercise both providers at both levels and a 401 response. Native provider web search on direct children remains unqualified; Eve can offer a Gateway-specific search tool when a child uses a durable string model ID. [Loopback observations](results/direct-model-routing/loopback.json) · Transport tests
 
 ### Secrets
 

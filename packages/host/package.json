@@ -27,8 +27,7 @@
   },
   "scripts": {
     "build": "tsup --entry.index=src/index.ts --entry.config=src/config/index.ts --entry.local=src/local/index.ts --entry.knowledge-operation=src/knowledge-operation/index.ts --entry.knowledge-operation-conformance=src/tests/conformance/backends/suite.ts --format esm && tsc --emitDeclarationOnly --rootDir src --outDir dist",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@aiengineer/knowledge-acquisition": "workspace:*",

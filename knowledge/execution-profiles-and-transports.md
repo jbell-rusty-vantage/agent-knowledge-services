@@ -33,7 +33,7 @@ The operation catalog answers two different questions: whether a capability is i
 | Transitional executor | Separate CLI/HTTP/MCP host for schema/read/ingest, custody and recovery. | These groups have not all moved to the platform hosts. |
 | Jev | Dedicated `jev` service and client. | `ks` has no `jev` group; use the `jev` binary. See [Jev](jev-decisions-and-workers.md). |
 
-Read the [capability matrix](../packages/host/src/local/capabilities.ts), [host entry](../packages/host/src/create-host.ts), and [CLI bindings](../apps/cli/src/ks-commands.ts). The [profile tests](../packages/host/src/tests/local-profile.test.ts) and [matrix tests](../packages/host/src/tests/capability-matrix.test.ts) exercise composition and rejection boundaries.
+Read the [capability matrix](../packages/host/src/local/capabilities.ts), [host entry](../packages/host/src/create-host.ts), and [CLI bindings](../apps/cli/src/ks-commands.ts). The profile tests and matrix tests exercise composition and rejection boundaries.
 
 ## Trace a tool before using it
 
@@ -44,7 +44,7 @@ Read the [capability matrix](../packages/host/src/local/capabilities.ts), [host 
 
 The 5P MCP names use `knowledge_*` and `verify_*`; old dotted names and `knowledge_verify_*` aliases are absent. The [MCP catalog](../apps/mcp/src/catalog.ts) forbids raw SQL, secret reads, storage listing, publication approval/publication and capability admission. HTTP operator capabilities therefore do not imply equivalent agent tools.
 
-API and MCP call application in process. Protocol error mappings differ intentionally, but authority and business behavior must agree: [catalog parity](../apps/mcp/src/tests/operation-catalog.test.ts), [API/MCP parity](../apps/mcp/src/tests/api-mcp-parity.test.ts), [no HTTP shims](../apps/mcp/src/tests/no-http-shims.test.ts), and [MCP error cases](../apps/mcp/src/tests/golden-errors.test.ts).
+API and MCP call application in process. Protocol error mappings differ intentionally, but authority and business behavior must agree: catalog parity, API/MCP parity, no HTTP shims, and MCP error cases.
 
 ## Current and target
 

@@ -36,7 +36,7 @@ The [evaluation contract and implementation](../packages/evaluation/src/index.ts
 | Does an adapter still obey its provider contract? | Explicitly configured live conformance test. | One successful call does not establish calibration. |
 | Should a candidate publication replace the active version? | Bound evaluation, policy, authorization, manifest and index checks. | A benchmark score alone grants no pointer-change authority. |
 
-[Evaluation tests](../packages/evaluation/src/index.test.ts), [verification statistics tests](../packages/evaluation/src/verification-statistics.test.ts), and [human-review tests](../packages/evaluation/src/verification-human-review.test.ts) are starting points for the corresponding implementation contracts. Use reviewed negatives to test when retrieval should abstain, not only whether it finds a desirable result.
+Evaluation tests, verification statistics tests, and human-review tests are starting points for the corresponding implementation contracts. Use reviewed negatives to test when retrieval should abstain, not only whether it finds a desirable result.
 
 ## Publish an immutable version
 

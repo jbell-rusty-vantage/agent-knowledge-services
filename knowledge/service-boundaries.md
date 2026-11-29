@@ -124,7 +124,7 @@ they must not import these internal algorithm packages.
    the exact intent is idempotent; changing its contents under the same
    identity is a conflict. The integration test covers committed-response loss
    and concurrent duplicate submission in
-   [`executor.integration.test.ts`](../packages/knowledge-db/src/ingestion/tests/executor.integration.test.ts).
+   `executor.integration.test.ts`.
 
 # Transport route
 
@@ -141,7 +141,7 @@ knowledge services only when configuration supplies a database URL; see
 [`context.ts`](../apps/verification-executor/src/knowledge/context.ts).
 The catalog names operations once, so CLI, POST `/knowledge/<name>`, and MCP
 share input schemas and gates. The CLI behaviour is covered by
-[`cli.test.ts`](../apps/verification-executor/src/knowledge/cli.test.ts).
+`cli.test.ts`.
 
 The main API and MCP servers compose the same services.
 [`createApiRuntime`](../apps/api/src/index.ts) and
@@ -159,7 +159,7 @@ service-only drift queue).
 
 Every MCP tool runs in process; MCP has no API client and issues no HTTP
 request to the API
-([fetch-trap test](../apps/mcp/src/tests/no-http-shims.test.ts)). Knowledge and
+(fetch-trap test). Knowledge and
 verification reads call the shared
 [`createKnowledgeResourceReads`](../packages/application/src/knowledge/reads/knowledge-resource-reads.ts)
 and
@@ -172,7 +172,7 @@ and the shared admission gates. `verify_status` and `knowledge_promotion_status`
 `operationService.get`; `knowledge_operation_result` reads the receipts of that operation;
 `knowledge_retrieve_plan` is `RetrievalPlanSchema.parse`; pipeline catalog
 writes use `operationService.submit`. The API route is the behavioral
-reference: a [parity test](../apps/mcp/src/tests/api-mcp-parity.test.ts) runs
+reference: a parity test runs
 both transports over identical fixtures for every former shim row. This
 follows accepted [ADR 0004](../docs/architecture/0004-transport-call-graph.md).
 
@@ -183,7 +183,7 @@ and hard policy filters before ranking lexical, semantic, graph, rerank, and
 diversity channels. It records omissions, degraded reranking, coverage, and an
 abstention recommendation in an immutable packet. See
 [`retrieve.ts`](../packages/retrieval/src/search/retrieve.ts) and
-[`retrieve.test.ts`](../packages/retrieval/src/search/retrieve.test.ts).
+`retrieve.test.ts`.
 
 Do not request retrieval through `knowledge-read-intent.v1` today: its
 `retrieval` operation is deliberately skipped with `RETRIEVAL_UNAVAILABLE` in

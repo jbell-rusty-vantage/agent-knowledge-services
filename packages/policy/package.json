@@ -11,8 +11,7 @@
   },
   "scripts": {
     "build": "tsup src/index.ts --format esm && tsc --emitDeclarationOnly --rootDir src --outDir dist",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@aiengineer/knowledge-contracts": "workspace:*",

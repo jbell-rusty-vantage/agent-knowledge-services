@@ -148,9 +148,8 @@ Read `docs/agents/CODE-MAP.md` for source entrypoints, interfaces, dependencies,
 Run from this repository root; choose checks relevant to the change. Commands are documented here, never executed by the documentation updater.
 
 - `./dev check (fast gate) and ./dev check --full (what CI runs)`
-- `corepack pnpm verify`
+- `corepack pnpm verify (format, lint, typecheck, build, boundaries, examples; the test suite was removed ahead of the rebuild)`
 - `Gates: tools/quality/README.md`
-- `corepack pnpm test:maintenance && corepack pnpm test:context`
 
 Documentation: `node .agent-docs/cli.mjs check --repo .`; refresh with `node .agent-docs/cli.mjs build --repo .`. Edit `.agent-docs/config.json` to change this guide.
 

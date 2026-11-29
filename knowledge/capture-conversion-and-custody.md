@@ -25,7 +25,7 @@ sources:
 
 Acquisition obtains bytes; conversion produces a useful representation; parsing produces structured projections for selectors. Custody binds each result to its source and procedure. None of these operations alone admits a claim or publishes knowledge.
 
-The [preparation repository](../packages/persistence/src/preparation.ts) retains capture, representation and chunk identities with lineage, rejecting conflicting replay metadata. Its [tests](../packages/persistence/src/preparation.test.ts) cover immutable persistence. Continue to [preparation and publication](preparation-and-publication.md) for nodes, chunks and canonical effects.
+The [preparation repository](../packages/persistence/src/preparation.ts) retains capture, representation and chunk identities with lineage, rejecting conflicting replay metadata. Its tests cover immutable persistence. Continue to [preparation and publication](preparation-and-publication.md) for nodes, chunks and canonical effects.
 
 ## Select the right boundary
 
@@ -37,7 +37,7 @@ The [preparation repository](../packages/persistence/src/preparation.ts) retains
 | Resolve native HTML DOM or PDF text/geometry | Isolated parser invoked by preparation | Parent digest, parser version, bounded projections and residuals. |
 | Admit claims or canonical changes | Verification and policy, then ingestion | Sealed evidence and independently admitted use, not a conversion success. |
 
-The [conversion barrel](../packages/preparation/src/conversion/index.ts) exposes media classification, deterministic conversion, providers, HTTP clients and the verification parser. Routing uses deterministic text handling, Docling and gated Unstructured; the [conversion tests](../packages/preparation/src/conversion/conversion.test.ts) exercise text-only handling, HTML routing and PDF conversion without an Unstructured key. Do not silently replace a failed route with an unrecorded local splitter or provider.
+The [conversion barrel](../packages/preparation/src/conversion/index.ts) exposes media classification, deterministic conversion, providers, HTTP clients and the verification parser. Routing uses deterministic text handling, Docling and gated Unstructured; the conversion tests exercise text-only handling, HTML routing and PDF conversion without an Unstructured key. Do not silently replace a failed route with an unrecorded local splitter or provider.
 
 ## Docling is not the native parser
 
@@ -45,7 +45,7 @@ The [conversion barrel](../packages/preparation/src/conversion/index.ts) exposes
 
 The [native parser](../services/parser/parser.py) is a separate stdin/stdout Python process: html5lib produces DOM projections; pdfplumber produces PDF text and geometry. The [container](../services/parser/Dockerfile) runs as an unprivileged user. The [TypeScript adapter](../packages/preparation/src/conversion/verification-parser.ts) checks the parent-byte digest, allowed kinds and parser output, and imposes byte, page, process and execution bounds. Current limits include 8 MB input, 4 MB output, 40 pages and 45 seconds. Inspect constants before changing callers rather than copying those values into new policy.
 
-[Parser tests](../packages/preparation/src/conversion/verification-parser.test.ts) anchor rejection and isolation behavior. A projection is evidence about the captured document, not a fresh URL fetch. Preserve residuals and unsupported-format failures so callers can distinguish absent evidence from successful empty extraction.
+Parser tests anchor rejection and isolation behavior. A projection is evidence about the captured document, not a fresh URL fetch. Preserve residuals and unsupported-format failures so callers can distinguish absent evidence from successful empty extraction.
 
 ## Handoff and failure
 

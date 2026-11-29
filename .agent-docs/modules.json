@@ -129,18 +129,8 @@
       "interface": [
         "Versioned HTTP endpoints over application use cases. Host composes persistence, operation ports, knowledge services and the shared verify group; composition.ts only maps host services onto buildServer options. server.ts composes route registrars; http/context.ts assembles shared services; routes/{system,operationReads,verification,operationMutations,retrieval,knowledge}.ts own handlers; plugins/{correlation,auth,problem}.ts and http/{route,admission,problem-map,read-map}.ts share transport policy. Routes keep their historical problem titles over shared application reads, submitCanonicalRetrievalRun and bindResolvedVerificationContext. A2A retrieval uses the canonical submission path. The A2A task binding (a2a-adapter.ts) lives here; callback signing and replay protection stay in application. Every registered route is bound by an operation-catalog row: there is no fail-closed (declared) route and no demo route."
       ],
-      "tests": [
-        "apps/api/src/tests/server.test.ts",
-        "apps/api/src/tests/bootstrap.test.ts",
-        "apps/api/src/tests/host-lifecycle.test.ts",
-        "apps/api/src/tests/resource-reads.test.ts",
-        "apps/api/src/tests/a2a-adapter.test.ts",
-        "apps/api/src/tests/golden-errors.test.ts",
-        "apps/api/src/tests/verification-benchmark-reads.test.ts"
-      ],
-      "constraints": [
-        "The API route is the behavioral reference for MCP parity (apps/mcp/src/tests/api-mcp-parity.test.ts). Public-origin validation, credential resolution, callbacks, listeners, drift consumer routes and the serverless singleton stay in the API; close the server before the host. Unexpected 500 logs carry correlation and a sanitized error name. Persistence integration tests opt in with RUN_LOCAL_PERSISTENCE_TESTS=1 and use only the checked KS_TEST_DATABASE_URL disposable project; storage suites also require its checked storage configuration."
-      ],
+      "tests": [],
+      "constraints": [],
       "uses": [
         "host",
         "persistence"
@@ -163,11 +153,7 @@
       "interface": [
         "ks <group> <command…>: KS_COMMANDS names every command and its one profile (remote, local, offline utility). Remote commands need an API URL and bearer and dispatch through KnowledgeClient (dispatchCliCommand); local commands map flags and KNOWLEDGE_LOCAL_* variables onto the local host's explicit identity and providers (no VERIFY_* names). Exit 0 success, 1 gate failed, 2 usage/auth/network/executor error, never a fallback. The groups are knowledge and verify; there is no db or jev group, and every bound command runs."
       ],
-      "tests": [
-        "apps/cli/src/tests/ks.test.ts",
-        "apps/cli/src/tests/remote-profile.test.ts",
-        "apps/cli/src/tests/commands.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "--help and remote commands must not load host, the executor seam, persistence or pg (bundle module-graph test). Do not fold local or mixed commands into dispatchCliCommand. The executor seam import (./local-verification) is transitional and goes with 5D3."
       ],
@@ -196,12 +182,7 @@
       "interface": [
         "MCP tool definitions are grouped under tools/ and checked against the application catalog at registration. Public names use the knowledge_* and verify_* command-group prefixes with no old aliases. index.ts composes the entrypoint; server/http.ts hosts Streamable HTTP and server/vercel.ts adapts the serverless request. Retrieval, evidence packet, citation replay, evaluation, vector-store status and every verification read/reconciliation tool call shared application reads; knowledge_retrieve_search calls submitCanonicalRetrievalRun. Verification mutations call VerificationOperationApplicationService.submit* after bindResolvedVerificationContext and the shared admission gates. Failures carry the API problem code; an absent capability is CAPABILITY_NOT_ADMITTED."
       ],
-      "tests": [
-        "apps/mcp/src/tests/api-mcp-parity.test.ts",
-        "apps/mcp/src/tests/no-http-shims.test.ts",
-        "apps/mcp/src/tests/operation-catalog.test.ts",
-        "apps/mcp/src/tests/verification-surface-inventory.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "No API client: MCP issues no HTTP request to the API and has no runtime @aiengineer/knowledge-client dependency. New tools call application use cases composed by host; keep tool names, schemas and authority outcomes in parity with the API route. KNOWLEDGE_API_URL only roots accepted-operation poll links. Every operation is classified in application operations/catalog.ts: exposed on API, MCP and CLI or excluded with a reason; no row or tool can only refuse (the declared class was removed)."
       ],
@@ -234,16 +215,7 @@
         "tools/list publishes a short form of every large input (tool-catalog.ts); the server validates with the full schema, and knowledge_describe returns it for tool:<name> and, for chain_write, each operation under operation:<name>.",
         "/knowledge-operation/v2/{invoke,operations/:id,operations/:id/cancel,receipts/:key,describe,artifacts/:id} HTTP and MCP knowledge_operation_* adapters over @aiengineer/knowledge-host/knowledge-operation (service, K07 credentials); serve.ts composes KNOWLEDGE_BACKENDS from the binding packages' BACKEND registrations and the host in-memory one."
       ],
-      "tests": [
-        "apps/verification-executor/src/knowledge/cli.test.ts",
-        "apps/verification-executor/src/tool-list.test.ts",
-        "apps/verification-executor/src/locate.test.ts",
-        "apps/verification-executor/src/knowledge-operation/conformance.test.ts",
-        "apps/verification-executor/src/knowledge-operation/postgres.integration.test.ts",
-        "apps/verification-executor/src/knowledge-operation/biotech.integration.test.ts",
-        "apps/verification-executor/src/knowledge-operation/aidb-apply.integration.test.ts",
-        "apps/verification-executor/src/knowledge-operation/backend-conformance.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Distinct from apps/api's durable service transport; preserve the explicit sandbox capability model. Knowledge services are absent when no database URL is configured.",
         "Agent claim/extraction intents select exact text quotes; native projection selector support in the library does not imply executor media admission.",
@@ -270,10 +242,7 @@
       "interface": [
         "startWorker composes through createHost (role worker): host builds adapters, reconciles before scheduling and owns release; the worker supplies activity execution, leases and receipts. Preserve lease ownership and idempotent terminal receipts."
       ],
-      "tests": [
-        "apps/worker/src/worker.test.ts",
-        "apps/worker/src/activity-registry.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "WorkerHostDependencies.promotionSelection stays fail-closed; memory mode is development/test-only and is not the offline profile."
       ],
@@ -294,13 +263,7 @@
       "interface": [
         "Acquisition request/result types, routed HTTP/upload adapters, and sealed-byte inspection."
       ],
-      "tests": [
-        "packages/sources/src/http/adapter.test.ts",
-        "packages/sources/src/http/deadline.test.ts",
-        "packages/sources/src/route.test.ts",
-        "packages/sources/src/inspect/inspect.test.ts",
-        "packages/sources/examples/examples.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/sources/package.json"
@@ -323,12 +286,7 @@
       "interface": [
         "Application service facades and use-case functions grouped by tool group: operations/ (durable operation surface, transport catalog, admission, A2A callback signing and replay protection), knowledge/ (preparation, source discovery, checkpoints, promotion selection, canonical retrieval, knowledge resource reads), verification/ (admission, operations, benchmark, recovery, source acquisition, verification resource reads) and quarantined diagnostics/ re-exported only by the barrel. access/api-access.ts owns isAuthorized/actorsMatch; reads/resource-read-result.ts is the shared read result; verification-context-binding.ts binds a resolved context to the authenticated submission."
       ],
-      "tests": [
-        "packages/application/src/operations/capability-admission.test.ts",
-        "packages/application/src/operations/a2a-callbacks.test.ts",
-        "packages/application/src/knowledge/retrieval/canonical-retrieval-executor.test.ts",
-        "packages/application/src/diagnostics/verification-diagnostics-quarantine.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Transports compose these ports; they are not algorithm authority. Application never imports host or persistence; persistence implements its ports."
       ],
@@ -361,20 +319,7 @@
         "ChunkProfileRegistry over CHUNK_PROFILE_TABLE (forSpace, forSpaceAndNodeKinds), chunkDocument, tokenize, reconstructChunk, validateChunks; ChunkProfile comes from contracts.",
         "ConversionRouter (text → Docling → gated Unstructured), providers, HTTP clients, and SandboxedVerificationParser."
       ],
-      "tests": [
-        "packages/preparation/src/documents/nodes/structural-document.test.ts",
-        "packages/preparation/src/documents/locators/source-locator.test.ts",
-        "packages/preparation/src/documents/identity/deterministic-uuid.test.ts",
-        "packages/preparation/examples/documents/01-build-nodes-and-verify-locators.test.ts",
-        "packages/preparation/src/chunking/profiles/registry.test.ts",
-        "packages/preparation/src/chunking/chunker/chunk-document.test.ts",
-        "packages/preparation/src/chunking/qa/validate-chunks.test.ts",
-        "packages/preparation/examples/chunking/02-chunk-and-reconstruct.test.ts",
-        "packages/preparation/examples/chunking/03-qa-failure-next-profile.test.ts",
-        "packages/preparation/src/conversion/conversion.test.ts",
-        "packages/preparation/src/conversion/verification-parser.test.ts",
-        "packages/preparation/examples/conversion/examples.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/preparation/package.json"
@@ -418,13 +363,7 @@
       "interface": [
         "createHost({ profile: \"server\", role: api, mcp or worker }) returns role-typed services grouped as knowledge, verify and operations plus close(); createHost({ profile: \"local\", storeDir, providers?, verification }) composes the verification intent pipeline lazily over a file store: offline operations need no network, database or credentials; online capture, document conversion and semantic judging need explicit providers, else CAPABILITY_NOT_ADMITTED; other operations are server-only (profileAvailability). The verification seam is supplied by the executor until 5D3. composeKnowledgeServices and composeVerificationServices are shared by the API and MCP roles; verification/api/ holds read, reconciliation, decision, capture-profile and drift construction. @aiengineer/knowledge-host/config exposes configuration and identity; @aiengineer/knowledge-host/local exposes the local profile and capability matrix without the server composition (what ks loads); access rules are re-exported from application."
       ],
-      "tests": [
-        "packages/host/src/tests/composition.test.ts",
-        "packages/host/src/tests/lifecycle.test.ts",
-        "packages/host/src/tests/local-profile.test.ts",
-        "packages/host/src/tests/capability-matrix.test.ts",
-        "packages/host/src/tests/conformance/backends/backends.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Never import apps; application and persistence never import host. Importing host opens no pool, timer or child process. Do not read or emit environment secrets in docs."
       ],
@@ -450,11 +389,7 @@
         "Public request/result and verification contract schemas.",
         "verification-chain.ts: the one definition of the nine governed verification-chain writes (input schemas, bounded role, notes, example), the governed-write error table (code, class, what to do next) and parseChainWrite, which every transport runs before submitting."
       ],
-      "tests": [
-        "packages/contracts/src/contracts.test.ts",
-        "packages/contracts/src/deployment.test.ts",
-        "packages/contracts/src/verification-chain.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/contracts/package.json"
@@ -487,17 +422,7 @@
         "IngestionExecutor.plan/apply/receipt; buildPlan; applyPlan inside temporal.begin_batch/assert_*/commit_batch; same idempotency key returns duplicateOf.",
         "GovernedChainExecutor.write: one api.<function> call per governed write, as the bounded role of its contract (pipeline_agent for claims and sweeps, verifier_agent for probes, runs, verdicts, triage and assessments), validated in full before submitting and refused with the database's stable code; evidenceUnits maps a content unit to its capture as executor_service."
       ],
-      "tests": [
-        "packages/knowledge-db/src/schema-workspace/schema-workspace.test.ts",
-        "packages/knowledge-db/src/db-read/db-read.test.ts",
-        "packages/knowledge-db/src/db-read/read-executor.integration.test.ts",
-        "packages/knowledge-db/src/db-read/space-manifest.test.ts",
-        "packages/knowledge-db/src/ingestion/tests/plan.test.ts",
-        "packages/knowledge-db/src/ingestion/tests/duplicate.test.ts",
-        "packages/knowledge-db/src/ingestion/tests/executor.integration.test.ts",
-        "packages/knowledge-db/src/chain/chain.test.ts",
-        "packages/knowledge-db/src/chain/chain.integration.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "No production dependency on persistence (R1); persistence remains a devDependency for database integration tests and fixtures.",
         "Consumes the committed workspace tree; it does not regenerate IR from the live database at request time.",
@@ -526,11 +451,7 @@
         "Artifact stores and ledger interfaces; in-memory implementations are not deployment authority.",
         "InMemoryTelemetry and reconcileManifests; not a full external telemetry deployment."
       ],
-      "tests": [
-        "packages/core/src/domain/domain.test.ts",
-        "packages/core/src/runtime/runtime.test.ts",
-        "packages/core/src/observability/index.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/core/package.json"
@@ -561,20 +482,7 @@
         "EmbeddingAdapter with discoverModel, embedOne, and embedMany; VercelAiGatewayEmbeddingAdapter and DeterministicFakeEmbeddingAdapter implement it; validateVector and vectorDigest bound output.",
         "validateEvidenceSupport over EvidenceSupport, createProjection into the contract DomainProjection union, and classifyProjectionSpaces mapping dispositions to spaces."
       ],
-      "tests": [
-        "packages/retrieval/src/vector-backends/backends/postgres.test.ts",
-        "packages/retrieval/src/vector-backends/publication/coordinator.test.ts",
-        "packages/retrieval/src/vector-backends/publication/verification.test.ts",
-        "packages/retrieval/src/vector-backends/spaces/link.test.ts",
-        "packages/retrieval/src/search/retrieve.test.ts",
-        "packages/retrieval/src/search/plan/build-plan.test.ts",
-        "packages/retrieval/src/search/spaces/admission.test.ts",
-        "packages/retrieval/src/embeddings/vectors.test.ts",
-        "packages/retrieval/src/embeddings/gateway.test.ts",
-        "packages/retrieval/src/projections/validation/evidence-support.test.ts",
-        "packages/retrieval/src/projections/projection/create-projection.test.ts",
-        "packages/retrieval/src/projections/classification/disposition-spaces.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "src/vector-backends/spaces/link.ts is a shape only: no relational row binds a vector item to its projection target and admission in database contract 0.4.16. It has no caller until the S2 publication host.",
         "Not on the canonical HTTP retrieval path: apps/api serves retrieval through packages/persistence. The search submodule backs the in-memory exploratory index and evaluation corpora."
@@ -594,10 +502,7 @@
       "interface": [
         "Evaluation cases and benchmark/review functions."
       ],
-      "tests": [
-        "packages/evaluation/src/index.test.ts",
-        "packages/evaluation/src/verification-benchmark-run-comparison.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/evaluation/package.json"
@@ -617,11 +522,7 @@
         "Persistence implementations; schema migrations remain in the database-contract repository. Host composition (packages/host) constructs these adapters; persistence never imports host.",
         "database-release.ts is the AI Engineer database release check (VER-S1): inRange, releaseVerdict, checkMode and readDatabaseRelease port the contract's scripts/database-release.mjs; serviceReleaseRange() is the version in contract.version.json of the vendored @aiengineer/database-contract; checkDatabaseRelease(read, { mode }) refuses with DatabaseReleaseRefused in enforce mode. observeDatabaseRelease first asks whether the api schema exists: a database without it holds no AI Engineer contract, the verdict is not_applicable and the process starts (the consumer pre-check Mission Control also makes; outside the shared cases). PostgresCanonicalRepository.databaseRelease() and TenantPostgres.databaseRelease() return that observation without a tenant."
       ],
-      "tests": [
-        "packages/persistence/src/operation-service.test.ts",
-        "packages/persistence/src/role-transaction.test.ts",
-        "packages/persistence/src/database-release.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/persistence/package.json"
@@ -641,36 +542,12 @@
         "Policy functions; successful execution alone does not authorize publication.",
         "evaluateSelectionEligibility is a pure representation-eligibility read returning reasons, diversity group and per-space budget effect; it never enforces membership or budget."
       ],
-      "tests": [
-        "packages/policy/src/policy.test.ts",
-        "packages/policy/src/verification-policy.test.ts",
-        "packages/policy/src/selection-eligibility.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Selection eligibility has no caller until S2; membership, budget and authority enforcement stays in packages/persistence/src/promotion-selection.ts."
       ],
       "uses": [],
       "packageJson": "packages/policy/package.json"
-    },
-    {
-      "id": "testkit",
-      "path": "packages/testkit",
-      "kind": "package",
-      "state": "implemented",
-      "summary": "Curated evaluation corpora, embedding bundles, retrieval fixtures, and operational test assets.",
-      "entrypoints": [
-        "packages/testkit/src/index.ts"
-      ],
-      "interface": [
-        "Fixture loaders and test helpers; some bundle sources are sibling-repository inputs."
-      ],
-      "tests": [
-        "packages/testkit/src/broad-evaluation-corpus.test.ts",
-        "packages/testkit/src/embedding-bundles.test.ts"
-      ],
-      "constraints": [],
-      "uses": [],
-      "packageJson": "packages/testkit/package.json"
     },
     {
       "id": "verification",
@@ -685,12 +562,7 @@
       "interface": [
         "Explicit named exports from src/index.ts consumed inside Knowledge Services; legacy prototype shapes via the ./prototype-compat subpath export; external callers use public service surfaces."
       ],
-      "tests": [
-        "packages/verification/src/prototype-compat/prototype-compat.test.ts",
-        "packages/verification/examples/02-resolve-selectors.test.ts",
-        "packages/verification/examples/03-deterministic-bundle.test.ts",
-        "packages/verification/examples/06-seal-inspect-replay.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/verification/package.json"
@@ -707,10 +579,7 @@
       "interface": [
         "canonicalizeJson, digestCanonicalJson, sha256Digest, isSha256Digest, ZERO_SHA256_DIGEST, prototype digest conversions."
       ],
-      "tests": [
-        "packages/verification/src/deterministic/deterministic.test.ts",
-        "packages/verification/examples/01-canonical-digest.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract.",
         "Output participates in digests and signatures; never vary by deployment."
@@ -729,10 +598,7 @@
       "interface": [
         "parseDecimal, replayDecimalOperation, compareFractions, withinTolerance, formatRoundedDecimal."
       ],
-      "tests": [
-        "packages/verification/src/deterministic/deterministic.test.ts",
-        "packages/verification/src/extraction/extraction.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -750,9 +616,7 @@
       "interface": [
         "verifyDeterministicBundle(input, options) returns checks and semanticEligibility; check codes are registered in deterministic/checks.ts. Canonical JSON and decimal helpers moved to verification-canonical and verification-decimal."
       ],
-      "tests": [
-        "packages/verification/src/deterministic/deterministic.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -775,13 +639,7 @@
         "resolveEvidenceSelector(request, resolvers?) is the single entry; undefined means no resolver owns the selector kind, a non-resolved status means the locate failed.",
         "EvidenceSelectorResolver is the port for non-core kinds; projectionSelectorResolver dispatches to one parser+resolver per media kind under projections/."
       ],
-      "tests": [
-        "packages/verification/src/evidence-selection/resolve-evidence-selector.test.ts",
-        "packages/verification/src/evidence-selection/core-resolver.test.ts",
-        "packages/verification/src/evidence-selection/projection-resolver.test.ts",
-        "packages/verification/src/evidence-selection/html-fallback-normalization.test.ts",
-        "packages/verification/src/evidence-selection/text-offsets.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract.",
         "Canonical projections require admitted acquisition/parser lineage; geometry and transcript selectors do not perform OCR or transcription."
@@ -803,10 +661,7 @@
       "interface": [
         "admitExtractionSchema, validateExtractionCandidate, verifyExtractionFields, verifyExtractionFieldsWithEvidence; comparators per FieldComparison kind in field-comparators.ts."
       ],
-      "tests": [
-        "packages/verification/src/extraction/extraction.test.ts",
-        "packages/verification/src/extraction/candidate-preflight.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -829,12 +684,7 @@
       "interface": [
         "sealAuditBundle → inspectAuditBundle → replayAuditBundle over immutable lineage; replay.ts is the top of the package dependency graph."
       ],
-      "tests": [
-        "packages/verification/src/provenance/provenance.test.ts",
-        "packages/verification/src/provenance/attestation.test.ts",
-        "packages/verification/src/provenance/benchmark-publication.test.ts",
-        "packages/verification/src/provenance/benchmark-comparison-publication.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -857,10 +707,7 @@
       "interface": [
         "acceptClaimDecomposition, evaluateDecompositionProposal; verifyReportWide, verifyReportWideFromLedger, applyReportWideMechanicalGates (may only add failures)."
       ],
-      "tests": [
-        "packages/verification/src/report/decomposition.test.ts",
-        "packages/verification/src/report/report-wide.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -878,9 +725,7 @@
       "interface": [
         "assessSourceAuthority(assessments) returns an AuthorityDecision."
       ],
-      "tests": [
-        "packages/verification/src/authority/assessment.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -900,12 +745,7 @@
       "interface": [
         "verifyAssertionSemantics = mechanicalSemanticClosure → authorizeSemanticCase({ bundle, deterministicResult, assertionId, selectedFragments }) → verifySemanticCase; no reversal of deterministic failure."
       ],
-      "tests": [
-        "packages/verification/src/semantic/authorize.test.ts",
-        "packages/verification/src/semantic/verification.test.ts",
-        "packages/verification/src/semantic/judge-output.test.ts",
-        "packages/verification/src/semantic/diagnostics.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -928,12 +768,7 @@
       "interface": [
         "dispatchBoundedCompletion enforces admission → persist request → fetch → persist response → interpret; adapters raise ProviderFailure with code and retryable flag and never retry."
       ],
-      "tests": [
-        "packages/verification/src/providers/providers.test.ts",
-        "packages/verification/src/providers/gateway-semantic-observation.test.ts",
-        "packages/verification/src/providers/semantic-judge.test.ts",
-        "packages/verification/src/providers/preflight-json.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -1034,9 +869,7 @@
       "interface": [
         "python -X utf8 docs/tools/trace.py show, build, check, linear pull, sources; ./dev trace ..."
       ],
-      "tests": [
-        "docs/tools/test_trace.py"
-      ],
+      "tests": [],
       "constraints": [
         "Warn-only until SDLC_TRACE=block; .sdlc/trace/ is git-ignored; LINEAR_API_KEY from the environment only."
       ],
@@ -1054,10 +887,7 @@
       "interface": [
         "knowledge-research skill 1.0.0: references method, sources, verification, handback and tools/{routing,tavily,firecrawl,context7,github,arxiv,browser}; read with knowledge_guide, GET /v1/guide/knowledge-research or ks guide knowledge-research."
       ],
-      "tests": [
-        "packages/contracts/src/operations/guide.test.ts",
-        "apps/verification-executor/src/guide.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Names tools and says when to use them; arguments come from knowledge_describe and each tool's description. Names no database schema or table. Every Availability section states what this repository serves on the checked date."
       ],
@@ -1307,11 +1137,7 @@
       "interface": [
         "Not exported from the package facade; callers keep their own error codes and byte-versus-character accounting."
       ],
-      "tests": [
-        "packages/verification/src/extraction/candidate-preflight.test.ts",
-        "packages/verification/src/semantic/judge-output.test.ts",
-        "packages/verification/src/providers/preflight-json.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract."
       ],
@@ -1329,9 +1155,7 @@
       "interface": [
         "Subpath export @aiengineer/knowledge-verification/prototype-compat; not on the root facade."
       ],
-      "tests": [
-        "packages/verification/src/prototype-compat/prototype-compat.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Internal verification seam; do not expose it as a cross-repository import contract.",
         "Legacy behavior is frozen: no algorithm changes, no new callers."
@@ -1355,9 +1179,7 @@
       "interface": [
         "Private application implementation; public contracts are packages/contracts /jev. One supervisor per local database; at-least-once provider execution."
       ],
-      "tests": [
-        "packages/jev/src/service.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "Single-host operator trust domain; no shared Supabase changes or distributed tenant guarantees."
       ],
@@ -1380,9 +1202,7 @@
       "interface": [
         "jev serve/mcp-stdio; /v1/jev/jobs, batches, health and /mcp; jev_submit/batch/get/list/cancel/workers."
       ],
-      "tests": [
-        "apps/jev/src/http.test.ts"
-      ],
+      "tests": [],
       "constraints": [
         "HTTP/MCP call application /jev; CLI uses KnowledgeJevClient. Dedicated service is user-authorized; broader ks CLI consolidation remains separate."
       ],
@@ -1433,16 +1253,7 @@
       "interface": [
         "Node CLI enqueue/reconcile/run/watch/status/pause/resume/check-message; Git hooks (pre-commit format check, commit-msg warn-only provenance check via docs/tools/trace.py); Cursor prompt/edit/shell/stop hooks; explicit /agent provider task commands."
       ],
-      "tests": [
-        "tools/maintenance/maintenance.test.mjs",
-        "tools/maintenance/watcher.test.mjs",
-        ".github/maintenance/dispatch.test.mjs",
-        ".github/maintenance/proposal.test.mjs",
-        ".github/maintenance/cursor-run.test.mjs",
-        ".github/maintenance/workflow.test.mjs",
-        "tools/maintenance/cursor-hooks.test.mjs",
-        "tools/maintenance/context.test.mjs"
-      ],
+      "tests": [],
       "constraints": [
         "A proposal is not merge approval. Remote activation needs published workflows and provider credentials. Full application verification retains its documented missing historical receipt."
       ],
@@ -1458,10 +1269,7 @@
         "packages/knowledge-operation-protocol/src/index.ts"
       ],
       "interface": [],
-      "tests": [
-        "packages/knowledge-operation-protocol/src/golden.test.ts",
-        "packages/knowledge-operation-protocol/src/selected-read.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/knowledge-operation-protocol/package.json"
@@ -1476,9 +1284,7 @@
         "packages/research-core/src/index.ts"
       ],
       "interface": [],
-      "tests": [
-        "packages/research-core/src/support/support-sets.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [
         "knowledge-operation-protocol"
@@ -1495,9 +1301,7 @@
         "packages/knowledge-db-contract/src/installer.ts"
       ],
       "interface": [],
-      "tests": [
-        "packages/knowledge-db-contract/src/installer.integration.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [],
       "packageJson": "packages/knowledge-db-contract/package.json"
@@ -1513,10 +1317,7 @@
         "packages/bindings/aiengineer-postgres/src/backend.ts"
       ],
       "interface": [],
-      "tests": [
-        "packages/bindings/aiengineer-postgres/src/research.integration.test.ts",
-        "packages/bindings/aiengineer-postgres/src/backend.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [
         "knowledge-operation-protocol",
@@ -1538,10 +1339,7 @@
         "packages/bindings/biotech-graph/src/backend.ts"
       ],
       "interface": [],
-      "tests": [
-        "packages/bindings/biotech-graph/src/biotech-graph.test.ts",
-        "packages/bindings/biotech-graph/src/biotech-graph.integration.test.ts"
-      ],
+      "tests": [],
       "constraints": [],
       "uses": [
         "knowledge-operation-protocol",

@@ -7,8 +7,7 @@
     "build": "tsup src/index.ts --format esm --sourcemap",
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@aiengineer/knowledge-application": "workspace:*",
