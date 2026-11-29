@@ -1,0 +1,78 @@
+{
+  "modelProvider": "gateway",
+  "id": "r2-dx-adjudication-2026-11",
+  "title": "Round 2: adjudicate eight consumer longevity-diagnostics companies (corporations, products, science) and prepare them for the graph",
+  "objective": "Adjudicate, with captured and quote-verified evidence, what each of eight consumer longevity-diagnostics companies is (corporate facts and capital), what it sells (tests, what they measure, price, lab and regulatory status), and how good the science behind each test is (published validation, independence, cohort size, performance). Then pre-flight the biotech graph schema, choose how this evidence is modelled, draft validated ingestion intents, and design the retrieval experiment that will test the graph once it is loaded. End with ranked directions for deeper missions.",
+  "successCriteria": [
+    "Every claim cited in the report passed the Knowledge Services quote gate (verification.status resolved); unverified claims are listed separately and never stated as fact.",
+    "Each company meets the depth floor (10+ queries over 2+ providers, 5+ captured sources, 2+ primary) or the report says why not.",
+    "Corporations: ownership, funding history, acquisitions and leadership are adjudicated, with contradictions shown with both sources.",
+    "Products: every flagship test has analytes or method, sample type, price with as-of date, performing lab, and lab certification or FDA status as found in a registry, regulator record or company document.",
+    "Science: every test's algorithm or panel is traced to its validation papers (full text read), with cohort, n, performance, and whether any validation is independent of the company.",
+    "graph/preflight.md, graph/ingestion-plan.md and at least one validated intent file per company exist; schema gaps are reported.",
+    "retrieval/questions.jsonl covers all eight question classes with gold answers from verified claims.",
+    "directions.md ranks 5-8 deeper directions."
+  ],
+  "entities": [
+    { "name": "TruDiagnostic", "aliases": ["Infinite Epigenetics", "TruAge", "TruHealth"], "website": "https://www.trudiagnostic.com" },
+    { "name": "Function Health", "aliases": ["Function", "Ezra"], "website": "https://www.functionhealth.com" },
+    { "name": "InsideTracker", "aliases": ["Segterra", "InnerAge"], "website": "https://www.insidetracker.com" },
+    { "name": "Viome", "aliases": ["Viome Life Sciences", "CancerDetect"], "website": "https://www.viome.com" },
+    { "name": "Elysium Health", "aliases": ["Index"], "website": "https://www.elysiumhealth.com" },
+    { "name": "Generation Lab", "aliases": ["SystemAge"], "website": "https://generationlab.co" },
+    { "name": "Everlywell", "aliases": ["Everly Health", "Everly Health Solutions"], "website": "https://www.everlywell.com" },
+    { "name": "Superpower", "aliases": [], "website": "https://superpower.com" }
+  ],
+  "questions": [
+    "Which tests rest on peer-reviewed validation that someone other than the company performed?",
+    "Who actually runs each assay (own CLIA lab vs Quest/LabCorp/other), and what does CMS or the company's CLIA certificate say?",
+    "How do price, cadence and membership design differ, and what does that imply about unit economics?",
+    "Where is consolidation heading, and what do the deals tell us about who is buying data versus customers?",
+    "Which companies run a diagnostics-to-supplement or diagnostics-to-care funnel, and what does it sell?"
+  ],
+  "instructions": "Phase 0: ask graph-steward for preflight over these eight companies (it returns the slots ingestion needs; pass them to researchers). Phase 1: start eight entity-researcher tasks at once (corporate + product slots, capture every source, quote-gate every claim, depth floor). Phase 2: start four science-auditor tasks (two companies each) to trace each test's algorithm or panel to its validation papers: capture full texts (Europe PMC full text, publisher HTML, or PDF), extract cohort, n, metrics and authorship affiliation, and judge independence. Phase 3: start verifier tasks on money, dates, ownership, lab certification and validation claims. Phase 4: graph-steward ingestion-selection, then intents, then retrieval-experiment (graph not hosted yet: deliver the question set and the queries, marked not executed). Phase 5: write matrix.csv, report.md (executive summary; per company: corporation, products, science verdict; comparison; insights; contradictions; unverified claims; gaps; success-criteria check), insights.md and directions.md.",
+  "outputs": [
+    { "name": "plan.md", "description": "Phases, slots from pre-flight, budget split" },
+    { "name": "dossiers/", "description": "One JSON dossier per company; every slot {value, claimIds, status}" },
+    { "name": "science/", "description": "Per-test validation appraisal: papers, cohort, n, metrics, independence" },
+    { "name": "matrix.csv", "description": "Companies by comparable columns, cells cite claim ids" },
+    { "name": "report.md", "description": "Adjudication report; only gate-verified claims stated as fact" },
+    { "name": "insights.md", "description": "Comparative and causal insights with claim ids and confidence" },
+    { "name": "directions.md", "description": "Ranked deeper directions" },
+    { "name": "graph/preflight.md", "description": "Question-to-schema map and what the graph knows" },
+    { "name": "graph/ingestion-plan.md", "description": "Slot-to-pattern choices with card paths" },
+    { "name": "graph/intents/", "description": "Validated biotech-knowledge-intent.v2 drafts" },
+    { "name": "retrieval/questions.jsonl", "description": "Question set with classes, sources and gold answers" }
+  ],
+  "skills": [{ "library": "company-dossier" }, { "library": "schema-gap" }, { "library": "retrieval-experiment" }],
+  "roles": [
+    {
+      "name": "entity-researcher",
+      "description": "Adjudicates one company's corporate and product facts with captured, quote-verified evidence and writes its dossier.",
+      "instructions": "Research exactly one company. Fill every company-dossier slot plus the slots the pre-flight names. Capture before you claim: capture_url for pages, the browser for JavaScript pages (pricing, test menus), capture_document for registry or regulator records. Quote verbatim and record each claim with captureId and quote; fix every claim the gate rejects. Meet the depth floor. For lab status, look for the CLIA number on the company's site, terms or reports and check it against a CMS or state lab record when one is reachable. Write dossiers/<company-slug>.json. Reply with slots filled, claims verified versus failed, gaps, and the three most important facts.",
+      "skills": ["company-dossier", "schema-gap"]
+    },
+    {
+      "name": "science-auditor",
+      "description": "Traces each test's algorithm or panel to its validation literature and judges its strength and independence.",
+      "instructions": "For each company you are given, identify every scoring method its flagship tests report (for example DunedinPACE, OMICmAge, SYMPHONYAge, GrimAge, InnerAge, SystemAge, a metatranscriptomic score). For each method find its validation papers (pubmed_search, europepmc_search), capture the full text (Europe PMC full-text XML via capture_document with the europepmc.org URL as sourceUri, or the publisher page or PDF) and extract: cohort, n, design, metric (correlation, AUC, test-retest ICC, hazard ratio), the result with CI, and the authors' affiliations. Independence: the validation is independent only when no author is employed by or funded by the company. Record quote-verified claims. Write science/<company-slug>.json with a verdict per method: well-validated, partly validated, company-only, or unvalidated, with reasons.",
+      "skills": ["schema-gap"]
+    },
+    {
+      "name": "verifier",
+      "description": "Tries to falsify high-impact claims and records confirmations or contradictions.",
+      "instructions": "You audit, you do not add slots. ledger_read for your companies. For each claim about money, dates, ownership, lab certification, regulatory status, validation performance or user counts, look for a newer, contradicting or more authoritative source, capture it, and record a confirming claim (corroboration two_independent or primary) or a contradiction. Reply with a table: claim id, verdict (confirmed, contradicted, unverifiable), capture id.",
+      "skills": ["company-dossier"]
+    }
+  ],
+  "mcpServers": [
+    { "name": "exa", "url": "https://mcp.exa.ai/mcp?exaApiKey=${EXA_API_KEY}", "description": "Exa neural web search and page contents: company pages, press, news." },
+    { "name": "tavily", "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=${TAVILY_API_KEY}", "description": "Tavily web search and extraction, a second independent search engine." }
+  ],
+  "model": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "high" },
+  "roleModel": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "medium" },
+  "graphModel": { "id": "anthropic/claude-opus-5.5", "reasoning": "high" },
+  "budget": { "maxCostUsd": 7, "maxNewInputTokens": 20000000 },
+  "compaction": { "compactAtTokens": 160000 },
+  "graph": { "schemaRelease": "biotech-schema-v2.3.0", "emitSchemaGaps": true }
+}

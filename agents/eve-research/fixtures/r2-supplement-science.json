@@ -1,0 +1,75 @@
+{
+  "modelProvider": "gateway",
+  "id": "r2-supplement-science-2026-11",
+  "title": "Round 2: adjudicate the science behind six longevity-supplement compounds and the companies that sell them",
+  "objective": "For the six compounds most used by the fifteen supplement companies, adjudicate the human evidence from full texts and registry results, not abstracts: appraise every human RCT (RoB 2, outcome switching, dose versus commercial dose, surrogate versus clinical endpoint, sponsor), compute effect sizes, pool comparable trials with random-effects meta-analysis, and give a verdict per marketed benefit and per selling company. Prepare the graph modelling and retrieval questions, and end with ranked directions, including breakthrough trails worth following.",
+  "successCriteria": [
+    "Every human RCT found for each compound is appraised from its registry record (trial_get) and its full text where open access, with captureId-backed, gate-verified quotes for n, dose, primary outcome and result.",
+    "Registered versus reported primary outcomes are compared for every trial with a registry id; completed trials without results more than 12 months after completion are listed with sponsors.",
+    "Effect sizes (Hedges g or risk ratio with 95% CI) are computed for every trial with extractable data; random-effects pooled estimates with I2 and leave-one-out exist for every compound-outcome pair with 3+ comparable trials (meta/*.json from tools/meta.py), or the report states exactly which data was missing.",
+    "Each marketed benefit claim of the selling companies gets a verdict (supported, suggestive, unsupported, contradicted) citing claim ids; commercial doses are compared with tested doses.",
+    "graph/ingestion-plan.md and validated intents for compounds, studies and outcomes exist; schema gaps are reported.",
+    "retrieval/questions.jsonl covers all eight classes with gold answers; directions.md ranks 5-8 directions."
+  ],
+  "entities": [
+    { "name": "nicotinamide riboside", "aliases": ["NR", "Niagen", "NR chloride", "NR hydrogen malate", "Tru Niagen", "Basis"], "notes": "sold by Niagen Bioscience 300 mg, Thorne 415 mg NR-HM, Life Extension 250-300 mg, Blueprint 300 mg, Renue By Science, Elysium Basis 250 mg" },
+    { "name": "nicotinamide mononucleotide", "aliases": ["NMN", "beta-NMN", "Uthever"], "notes": "Do Not Age 1000 mg, Renue By Science 250-1000 mg, Wonderfeel 900-1000 mg, ProHealth 300-1000 mg, NOVOS Boost 250 mg; FDA drug-exclusion status history" },
+    { "name": "urolithin A", "aliases": ["Mitopure", "UA"], "notes": "Timeline (Amazentis) 500 mg" },
+    { "name": "pentadecanoic acid", "aliases": ["C15:0", "fatty15", "FA15"], "notes": "Seraphina Therapeutics 100 mg" },
+    { "name": "calcium alpha-ketoglutarate", "aliases": ["Ca-AKG", "AKG", "Rejuvant", "LifeAKG"], "notes": "Rejuvant 1000 mg, NOVOS Core 1100 mg, Blueprint 2000 mg, Tally Health 1000 mg, Do Not Age 800 mg" },
+    { "name": "spermidine", "aliases": ["Primeadine", "wheat germ extract spermidine"], "notes": "Oxford Healthspan ~1 mg, Tally Health 0.9 mg, Do Not Age 8 mg" }
+  ],
+  "questions": [
+    "Which compounds have consistent low-risk-of-bias RCT evidence on clinical rather than surrogate endpoints?",
+    "Where do commercial doses differ from tested doses?",
+    "Which registered trials finished without results, and who sponsored them?",
+    "How much of each compound's human evidence is sponsor-funded, and do independent replications agree?",
+    "Which marketed claims rest only on animal or surrogate-endpoint data?"
+  ],
+  "instructions": "Phase 0: graph-steward preflight for compounds, studies, outcomes and products. Phase 1: one evidence-mapper per compound, all at once (search strings and counts recorded; registry search by every alias including COMPLETED/TERMINATED; capture registry JSON for every human trial with capture_document). Phase 2: one trial-appraiser per compound with human RCTs: full texts from Europe PMC (open access) or publisher pages/PDFs, captured; posted registry results via trial_get; appraisal per the trial-appraisal skill; effect-size CSVs written with save_artifact. Phase 3: you run the pooled analyses in your sandbox: read each CSV with read_artifact, write it to a file, run python3-stats tools/meta.py <file> with bash, and save meta/<compound>-<outcome>.json. Phase 4: one claims-checker per company group mapping marketed benefit claims (captured from product pages) to the evidence verdicts. Phase 5: graph-steward ingestion-selection, intents, retrieval-experiment. Phase 6: evidence-matrix.csv, company-verdicts.md, report.md (methods with search strings and dates; results per compound; pooled analyses; dose comparison; outcome switching; company verdicts; limitations; success-criteria check) and directions.md.",
+  "outputs": [
+    { "name": "plan.md", "description": "Phases, search strategy, budget split" },
+    { "name": "evidence/", "description": "Evidence map per compound with search strings and counts" },
+    { "name": "appraisals/", "description": "Structured RCT appraisals per compound" },
+    { "name": "meta/", "description": "Pooled analyses with I2 and leave-one-out" },
+    { "name": "claims/", "description": "Marketed benefit claims per company mapped to verdicts" },
+    { "name": "evidence-matrix.csv", "description": "Compound x benefit x evidence level x verdict" },
+    { "name": "company-verdicts.md", "description": "Each company's claims and verdicts" },
+    { "name": "report.md", "description": "The scientific report" },
+    { "name": "directions.md", "description": "Ranked deeper directions, including breakthrough trails" },
+    { "name": "graph/ingestion-plan.md", "description": "Slot-to-pattern choices" },
+    { "name": "graph/intents/", "description": "Validated intent drafts" },
+    { "name": "retrieval/questions.jsonl", "description": "Question set with gold answers" }
+  ],
+  "skills": [{ "library": "supplement-evidence-map" }, { "library": "trial-appraisal" }, { "library": "schema-gap" }, { "library": "retrieval-experiment" }],
+  "roles": [
+    {
+      "name": "evidence-mapper",
+      "description": "Maps one compound's literature, registered trials and regulatory record, capturing every trial record.",
+      "instructions": "Map exactly one compound, following the supplement-evidence-map skill. Record exact search strings and result counts. For every human trial: trial_get, then capture_document the JSON with https://clinicaltrials.gov/study/<NCT> as sourceUri; find the publication (references in the record, PubMed by NCT id) and capture its abstract record. Classify every study L1-L5. List completed trials with no posted or published results after 12 months. Check openFDA food/event and regulatory actions. Write evidence/<compound>.json and reply with counts per level and the list of human RCTs (NCT, PMID, n, status).",
+      "skills": ["supplement-evidence-map"]
+    },
+    {
+      "name": "trial-appraiser",
+      "description": "Appraises one compound's human RCTs from full texts and registry results and writes effect-size data.",
+      "instructions": "Appraise every human RCT of one compound from evidence/<compound>.json (read_artifact). For each: the registry record (trial_get; capture it), the full text (Europe PMC full text for PMC ids via capture_document with the europepmc.org URL, else publisher page or PDF via capture_document downloadUrl). Apply the trial-appraisal skill. Extract means, SDs (derive from CI or SE when needed, showing the arithmetic) and n per arm for each reported outcome, with quote-verified claims for each number. Write appraisals/<compound>.json and, per outcome shared by 3+ trials, trials-<compound>-<outcome>.csv in the meta.py format via save_artifact. Reply with files, trials appraised, and one-line verdicts per benefit.",
+      "skills": ["trial-appraisal", "supplement-evidence-map"]
+    },
+    {
+      "name": "claims-checker",
+      "description": "Captures the marketed benefit claims of a group of companies and maps them to the evidence verdicts.",
+      "instructions": "For each company given, capture the product pages of products containing the six compounds (browser if needed), quote each marketed benefit claim verbatim, the dose per serving, and any study the page cites. Map each claim to the compound evidence (read_artifact evidence/ and appraisals/) and give a verdict: supported, suggestive, unsupported, contradicted. Write claims/<company-slug>.json.",
+      "skills": ["supplement-evidence-map"]
+    }
+  ],
+  "mcpServers": [
+    { "name": "exa", "url": "https://mcp.exa.ai/mcp?exaApiKey=${EXA_API_KEY}", "description": "Exa neural web search and page contents." },
+    { "name": "tavily", "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=${TAVILY_API_KEY}", "description": "Tavily web search and extraction, a second engine." }
+  ],
+  "model": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "high" },
+  "roleModel": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "medium" },
+  "graphModel": { "id": "anthropic/claude-opus-5.5", "reasoning": "high" },
+  "budget": { "maxCostUsd": 8, "maxNewInputTokens": 24000000 },
+  "compaction": { "compactAtTokens": 160000 },
+  "graph": { "schemaRelease": "biotech-schema-v2.3.0", "emitSchemaGaps": true }
+}

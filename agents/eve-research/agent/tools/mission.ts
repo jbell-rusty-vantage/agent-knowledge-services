@@ -1,0 +1,22 @@
+import { scopedTools } from "../lib/contract-runtime";
+export default scopedTools("lead", [
+  "capture_document",
+  "capture_record",
+  "capture_url",
+  "europepmc_search",
+  "ledger_read",
+  "ledger_record",
+  "list_artifacts",
+  "locate_quote",
+  "openfda_query",
+  "pubmed_abstracts",
+  "pubmed_search",
+  "read_artifact",
+  "read_capture",
+  "report_schema_gap",
+  "save_artifact",
+  "search_capture",
+  "sec_fulltext_search",
+  "trial_get",
+  "trials_search",
+]);

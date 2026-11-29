@@ -1,0 +1,80 @@
+{
+  "modelProvider": "gateway",
+  "id": "supplements-15-2026-11",
+  "title": "Fifteen longevity-supplement companies: products, compounds, literature, trials and appraisal",
+  "objective": "For fifteen consumer longevity-supplement companies, map every longevity-positioned product to its compounds (exact form and dose), map each unique compound to its human and preclinical evidence (literature and registered trials), and scientifically appraise the human trials: risk of bias, outcome switching, effect sizes, and pooled estimates where at least three comparable trials exist. Deliver a verdict per claimed benefit and per company.",
+  "successCriteria": [
+    "Every company has a product-to-compound map with forms and doses, or recorded gaps.",
+    "Every unique compound has an evidence map: best evidence level reached, human RCTs with registry ids and PMIDs, registered-but-unpublished trials, and regulatory items (GRAS, NDI, warning letters, CAERS reports).",
+    "Every human RCT found for the top compounds has a structured appraisal (PICO, n, dose vs commercial dose, endpoint class, RoB 2, registered vs reported primary outcome, sponsor, effect size with CI).",
+    "Pooled random-effects estimates are reported for every compound and outcome with at least three comparable trials, with I^2 and leave-one-out, computed in the sandbox with tools/meta.py.",
+    "Each company's marketed benefit claims get a verdict: supported, suggestive, unsupported or contradicted, citing claim ids.",
+    "Schema gaps for compounds, doses, trials and evidence grading are reported with report_schema_gap."
+  ],
+  "entities": [
+    { "name": "Niagen Bioscience", "aliases": ["ChromaDex", "Tru Niagen", "Niagen"], "notes": "NASDAQ: NAGE; nicotinamide riboside" },
+    { "name": "Elysium Health", "aliases": ["Basis"], "notes": "NR + pterostilbene" },
+    { "name": "Timeline", "aliases": ["Amazentis", "Mitopure"], "notes": "urolithin A" },
+    { "name": "Seraphina Therapeutics", "aliases": ["fatty15", "Fatty15"], "notes": "C15:0 pentadecanoic acid" },
+    { "name": "Rejuvant", "aliases": ["Ponce de Leon Health"], "notes": "calcium alpha-ketoglutarate" },
+    { "name": "NOVOS", "aliases": ["NOVOS Core", "NOVOS Boost"] },
+    { "name": "Life Extension", "aliases": ["LifeExtension"] },
+    { "name": "Thorne", "aliases": ["Thorne HealthTech"] },
+    { "name": "Blueprint", "aliases": ["Bryan Johnson Blueprint", "Longevity Mix"] },
+    { "name": "Tally Health", "aliases": ["Vitality"], "notes": "now part of Infinite Epigenetics" },
+    { "name": "Do Not Age", "aliases": ["DoNotAge"], "notes": "NMN" },
+    { "name": "Renue By Science", "aliases": ["RBS"], "notes": "NMN, NAD+" },
+    { "name": "Wonderfeel", "aliases": ["Youngr"], "notes": "NMN blend" },
+    { "name": "Oxford Healthspan", "aliases": ["Primeadine"], "notes": "spermidine" },
+    { "name": "ProHealth Longevity", "aliases": ["ProHealth"] }
+  ],
+  "questions": [
+    "Which compounds have consistent, low-risk-of-bias human RCT evidence on clinical (not surrogate) endpoints?",
+    "Where do commercial doses differ from the doses that were tested?",
+    "Which registered trials finished without published or posted results, and who sponsored them?",
+    "How much of each compound's human evidence is sponsor-funded, and do independent replications agree?",
+    "Which marketed claims rest only on animal or surrogate-endpoint data?"
+  ],
+  "instructions": "Work in three phases, breadth before depth. Phase A, products to compounds: start fifteen product-mapper tasks at once, one per company; each writes maps/<company-slug>.json (products, ingredients with exact form, dose per serving, branded ingredient, marketed benefit claims verbatim with source). Then deduplicate compounds to canonical names and write compounds.json (canonical name, forms, which companies use it, at what doses). Phase B, compound evidence: start one evidence-mapper task per unique compound, highest-use compounds first (NR, NMN, urolithin A, C15:0, Ca-AKG, spermidine, fisetin, resveratrol, pterostilbene, taurine, glycine/NAC, quercetin, CoQ10); each writes evidence/<compound>.json following the supplement-evidence-map skill. Phase C, appraisal: start trial-appraiser tasks per compound that has human RCTs; each writes appraisals/<compound>.json and trials-<compound>.csv. Run the pooled analyses yourself in the sandbox (bash: python3-stats tools/meta.py <csv>, or python3) on the CSVs the appraisers write with read_artifact, and save meta/<compound>-<outcome>.json. Finally write evidence-matrix.csv (compound x benefit x evidence level x verdict), company-verdicts.md, and report.md (executive summary, methods with search strings and dates, results per compound, pooled analyses, company verdicts, limitations, success-criteria check). If the budget is near its cap after Phase B, appraise only the five compounds used by the most companies and say so in the report.",
+  "outputs": [
+    { "name": "plan.md", "description": "Phases, search strategy, budget split" },
+    { "name": "maps/", "description": "Product-to-compound map per company" },
+    { "name": "compounds.json", "description": "Canonical compound list with forms, users and doses" },
+    { "name": "evidence/", "description": "Evidence map per compound" },
+    { "name": "appraisals/", "description": "Structured trial appraisals per compound" },
+    { "name": "meta/", "description": "Pooled analyses with heterogeneity and leave-one-out" },
+    { "name": "evidence-matrix.csv", "description": "Compound by benefit by evidence level and verdict" },
+    { "name": "company-verdicts.md", "description": "Each company's claims and the verdicts" },
+    { "name": "report.md", "description": "The full scientific report" }
+  ],
+  "skills": [{ "library": "supplement-evidence-map" }, { "library": "trial-appraisal" }, { "library": "schema-gap" }],
+  "roles": [
+    {
+      "name": "product-mapper",
+      "description": "Maps one company's longevity products to ingredients, forms, doses and marketed claims.",
+      "instructions": "Map exactly one company. Read its product pages and supplement-facts panels (firecrawl or web search; product label images often state the facts panel in text). For each longevity-positioned product record every active ingredient with exact chemical form, dose per serving, servings per day, branded ingredient name, and each marketed benefit claim verbatim with its URL. Record sources and claims with ledger_record. Write maps/<company-slug>.json. Reply with the file, product count, compound list, and gaps.",
+      "skills": ["supplement-evidence-map", "schema-gap"]
+    },
+    {
+      "name": "evidence-mapper",
+      "description": "Maps one compound's literature, registered trials and regulatory record.",
+      "instructions": "Map exactly one compound. Search PubMed with MeSH and text terms plus all forms and branded names, combined with randomized controlled trial[pt] OR clinical trial[pt]; then search ClinicalTrials.gov by intervention and every alias, including COMPLETED and TERMINATED trials; then Europe PMC for preprints. Record the exact search strings and result counts in your file (they become the report's methods). Classify each study by evidence level L1-L5. For each human trial capture registry id, PMID, n, duration, dose, comparator, primary endpoint and whether it was met. List completed trials with no results posted or published more than 12 months after completion. Check openFDA food/event for adverse event reports and FDA/FTC actions. Write evidence/<compound>.json. Reply with the file, counts per level, and the list of human RCTs.",
+      "skills": ["supplement-evidence-map"]
+    },
+    {
+      "name": "trial-appraiser",
+      "description": "Appraises the human RCTs of one compound and prepares effect-size data for pooling.",
+      "instructions": "Appraise the human RCTs of exactly one compound, from evidence/<compound>.json (read_artifact). For each trial use trial_get for the registry record and pubmed_abstracts for the paper. Apply the trial-appraisal skill: PICO, RoB 2 per domain with reasons, registered vs reported primary outcome, endpoint class, sponsor and conflicts, and effect sizes (means, SDs, n per arm or a reported effect with CI). Write appraisals/<compound>.json, and for each outcome shared by three or more trials a CSV trials-<compound>-<outcome>.csv in the meta.py format (study,m1,sd1,n1,m2,sd2,n2 or study,yi,vi). Reply with the files and a one-line verdict per claimed benefit.",
+      "skills": ["trial-appraisal", "supplement-evidence-map"]
+    }
+  ],
+  "mcpServers": [
+    { "name": "exa", "url": "https://mcp.exa.ai/mcp?exaApiKey=${EXA_API_KEY}", "description": "Exa neural web search and page contents: product pages, press, news." },
+    { "name": "firecrawl", "url": "https://mcp.firecrawl.dev/${FIRECRAWL_API_KEY}/v2/mcp", "description": "Firecrawl scrape: product pages, supplement-facts panels, PDFs." }
+  ],
+  "model": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "medium" },
+  "roleModel": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "low" },
+  "budget": { "maxCostUsd": 9, "maxNewInputTokens": 14000000 },
+  "compaction": { "compactAtTokens": 140000 },
+  "graph": { "schemaRelease": "biotech-schema-v2.3.0", "emitSchemaGaps": true }
+}
