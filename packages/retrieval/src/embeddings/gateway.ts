@@ -40,7 +40,8 @@ export function createGatewayEmbeddingAdapterFromEnvironment(
   return new VercelAiGatewayEmbeddingAdapter({ ...options, apiKey: key });
 }
 
-export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
+class HttpEmbeddingAdapter implements EmbeddingAdapter {
+  readonly #direct: boolean;
   readonly #key: string;
   readonly #baseUrl: string;
   readonly #fetch: typeof globalThis.fetch;
@@ -48,12 +49,16 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
   readonly #now: () => number;
   readonly #cache: EmbeddingCache;
 
-  constructor(options: GatewayAdapterOptions) {
+  constructor(options: GatewayAdapterOptions, direct: boolean) {
+    this.#direct = direct;
     if (!options.apiKey) {
-      throw new Error("AI_GATEWAY_CREDENTIAL_MISSING");
+      throw new Error(direct ? "OPENAI_CREDENTIAL_MISSING" : "AI_GATEWAY_CREDENTIAL_MISSING");
     }
     this.#key = options.apiKey;
-    this.#baseUrl = (options.baseUrl ?? AI_GATEWAY_BASE_URL).replace(/\/$/, "");
+    this.#baseUrl = (direct ? "https://api.openai.com/v1" : (options.baseUrl ?? AI_GATEWAY_BASE_URL)).replace(
+      /\/$/,
+      "",
+    );
     this.#fetch = options.fetch ?? globalThis.fetch;
     this.#sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.#now = options.now ?? Date.now;
@@ -65,7 +70,7 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
       headers: { authorization: `Bearer ${this.#key}` },
     });
     if (!response.ok) {
-      throw gatewayError(response.status, `AI_GATEWAY_DISCOVERY_${response.status}`);
+      throw gatewayError(response.status, `${this.#direct ? "OPENAI" : "AI_GATEWAY"}_DISCOVERY_${response.status}`);
     }
     const value: unknown = await response.json();
     const records = Array.isArray(value)
@@ -73,11 +78,12 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
       : typeof value === "object" && value !== null && Array.isArray((value as { data?: unknown }).data)
         ? (value as { data: unknown[] }).data
         : [];
+    const requestedId = this.#direct ? modelSlug.replace(/^openai\//, "") : modelSlug;
     const available = records.some(
       (record) =>
         typeof record === "object" &&
         record !== null &&
-        ((record as { id?: unknown }).id === modelSlug || (record as { modelId?: unknown }).modelId === modelSlug),
+        ((record as { id?: unknown }).id === requestedId || (record as { modelId?: unknown }).modelId === requestedId),
     );
     return deepFreeze({
       modelSlug,
@@ -98,6 +104,14 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
     const modelSlug = request.modelSlug ?? DEFAULT_EMBEDDING_MODEL;
     const dimensions = request.expectedDimensions ?? DEFAULT_EMBEDDING_DIMENSIONS;
     const route = [...(request.providerRoute ?? ["openai"])];
+    const wireModel = this.#direct ? modelSlug.replace(/^openai\//, "") : modelSlug;
+    if (
+      this.#direct &&
+      (wireModel !== "text-embedding-3-small" || dimensions < 1 || dimensions > 1536 || !Number.isInteger(dimensions))
+    )
+      throw new Error("OPENAI_EMBEDDING_SPACE_UNSUPPORTED");
+    if (this.#direct && (route.length !== 1 || route[0] !== "openai"))
+      throw new Error("OPENAI_EMBEDDING_ROUTE_MISMATCH");
     const digests = request.inputs.map((input) => {
       const actual = sha256Digest(input.text);
       if (input.textDigest !== undefined && input.textDigest !== actual) {
@@ -125,10 +139,10 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
     const started = this.#now();
     if (missingIndexes.length) {
       const body = {
-        model: modelSlug,
+        model: wireModel,
         input: missingIndexes.map((index) => request.inputs[index]!.text),
         dimensions,
-        provider_options: { gateway: { only: route } },
+        ...(this.#direct ? {} : { provider_options: { gateway: { only: route } } }),
       };
       response = await this.#postWithRetry(
         body,
@@ -137,6 +151,13 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
         request.maxRetries ?? 2,
         retryHistory,
       );
+      if (
+        this.#direct &&
+        (response.model !== wireModel ||
+          !Number.isSafeInteger(response.usage?.total_tokens) ||
+          Number(response.usage?.total_tokens) <= 0)
+      )
+        throw new Error("OPENAI_EMBEDDING_RECEIPT_INVALID");
       const ordered = validateGatewayData(response.data, missingIndexes.length, dimensions);
       for (let outputIndex = 0; outputIndex < ordered.length; outputIndex++) {
         const originalIndex = missingIndexes[outputIndex]!;
@@ -170,7 +191,7 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
     );
     const metadata = response.providerMetadata?.gateway ?? response.provider_metadata?.gateway;
     const tokens = response.usage?.total_tokens ?? response.usage?.prompt_tokens ?? 0;
-    const cost = Number(metadata?.cost ?? 0);
+    const cost = this.#direct ? (tokens * 0.02) / 1_000_000 : Number(metadata?.cost ?? 0);
     return deepFreeze({
       requestId: response.id ?? `local-${randomUUID()}`,
       idempotencyKey: request.idempotencyKey,
@@ -179,7 +200,10 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
       expectedDimensions: dimensions,
       requestedProviderRoute: route,
       observedProviderRoute:
-        metadata?.provider ?? response.model ?? (missingIndexes.length ? "gateway:unreported" : "cache"),
+        this.#direct && missingIndexes.length
+          ? "direct-openai"
+          : (metadata?.provider ?? response.model ?? (missingIndexes.length ? "gateway:unreported" : "cache")),
+      ...(this.#direct ? { costBasis: missingIndexes.length ? ("estimated" as const) : ("cache" as const) } : {}),
       inputManifestDigest,
       outputManifestDigest,
       routeDigest,
@@ -212,11 +236,14 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
           signal: AbortSignal.timeout(timeoutMs),
         });
         if (response.ok) {
-          return (await response.json()) as GatewayResponse;
+          const result = (await response.json()) as GatewayResponse;
+          const requestId = response.headers.get("x-request-id");
+          if (!result.id && requestId) result.id = requestId;
+          return result;
         }
         const retryable = [408, 409, 425, 429, 500, 502, 503, 504].includes(response.status);
         if (!retryable || attempt >= maxRetries) {
-          throw gatewayError(response.status, `AI_GATEWAY_EMBED_${response.status}`);
+          throw gatewayError(response.status, `${this.#direct ? "OPENAI" : "AI_GATEWAY"}_EMBED_${response.status}`);
         }
         const delay = retryDelay(attempt, response.headers.get("retry-after"));
         history.push({
@@ -246,6 +273,27 @@ export class VercelAiGatewayEmbeddingAdapter implements EmbeddingAdapter {
       }
     }
   }
+}
+
+export class VercelAiGatewayEmbeddingAdapter extends HttpEmbeddingAdapter {
+  constructor(options: GatewayAdapterOptions) {
+    super(options, false);
+  }
+}
+
+/** Direct transport uses the OpenAI origin and the published small-model input rate. */
+export class DirectOpenAIEmbeddingAdapter extends HttpEmbeddingAdapter {
+  constructor(options: Omit<GatewayAdapterOptions, "baseUrl">) {
+    super(options, true);
+  }
+}
+
+export function createEmbeddingAdapterFromEnvironment(environment: NodeJS.ProcessEnv = process.env): EmbeddingAdapter {
+  const provider = environment.KS_EMBEDDING_PROVIDER ?? "gateway";
+  if (provider === "direct-openai")
+    return new DirectOpenAIEmbeddingAdapter({ apiKey: environment.OPENAI_API_KEY ?? "" });
+  if (provider !== "gateway") throw new Error("EMBEDDING_PROVIDER_UNSUPPORTED");
+  return createGatewayEmbeddingAdapterFromEnvironment(environment);
 }
 
 export function validateGatewayData(data: GatewayResponse["data"], count: number, dimensions: number): number[][] {

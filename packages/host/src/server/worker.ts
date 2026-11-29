@@ -23,7 +23,7 @@ import {
   UnstructuredTransformProvider,
   type DocumentConversionProvider,
 } from "@aiengineer/knowledge-preparation";
-import { createGatewayEmbeddingAdapterFromEnvironment, type EmbeddingAdapter } from "@aiengineer/knowledge-retrieval";
+import { createEmbeddingAdapterFromEnvironment, type EmbeddingAdapter } from "@aiengineer/knowledge-retrieval";
 import { constructWithResources, type HostResources } from "../lifecycle/resources.js";
 import { positiveIntegerSetting, type HostEnvironment } from "./shared.js";
 
@@ -62,7 +62,7 @@ export interface PostgresWorkerAdapters {
   readonly derivativeArtifacts: SupabaseArtifactStore;
   readonly acquisition: RoutedAcquisitionAdapter;
   readonly conversionProviders: readonly DocumentConversionProvider[];
-  /** Resolves gateway credentials on each call, as the worker always has. */
+  /** Resolves credentials for the selected embedding transport per operation. */
   readonly embeddings: EmbeddingAdapter;
 }
 
@@ -206,10 +206,11 @@ function composePostgresAdapters(
         preparationArtifacts,
       ),
     );
+  const getAdapter = () => createEmbeddingAdapterFromEnvironment(environment);
   const embeddings: EmbeddingAdapter = {
-    discoverModel: (modelSlug) => createGatewayEmbeddingAdapterFromEnvironment(environment).discoverModel(modelSlug),
-    embedOne: (request) => createGatewayEmbeddingAdapterFromEnvironment(environment).embedOne(request),
-    embedMany: (request) => createGatewayEmbeddingAdapterFromEnvironment(environment).embedMany(request),
+    discoverModel: (modelSlug) => getAdapter().discoverModel(modelSlug),
+    embedOne: (request) => getAdapter().embedOne(request),
+    embedMany: (request) => getAdapter().embedMany(request),
   };
   return {
     mode: "postgres",

@@ -54,7 +54,7 @@ ENTRYPOINTS = [
     "AGENTS.md",
     "features/README.md",
     "docs/ENVIRONMENT.md",
-    "../mission-control/docs/specs/agentic-sdlc-2026-11/SPEC-03-REPO-KIT.md",
+    "../agentic-mission-control/docs/specs/agentic-sdlc-2026-11/SPEC-03-REPO-KIT.md",
 ]
 # Local services an agent might expect (name, port). Probed on 127.0.0.1 only, never a remote host.
 SERVICES = [

@@ -389,7 +389,10 @@ function createWorkerExecution(
         governedIndex: {
           repository: new PostgresGovernedIndexRepository(persistence.database, promotionSelection),
           embeddingAdapter: embeddings,
-          embeddingAdapterVersion: "vercel-ai-gateway/v1",
+          embeddingAdapterVersion:
+            environment.KS_EMBEDDING_PROVIDER === "direct-openai"
+              ? "direct-openai/v1-list-price-estimate"
+              : "vercel-ai-gateway/v1",
         },
         ...(verificationHandlers ? { verificationHandlers } : {}),
       });

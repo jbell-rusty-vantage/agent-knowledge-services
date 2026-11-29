@@ -46,7 +46,7 @@ import { createCheckpointOwnerReconciler } from "./checkpoints-owners.js";
 export const KNOWLEDGE_EXECUTOR_VERSION = "knowledge-executor/0.1.0";
 const LEDGER_BUCKET = "research-ingestion-intents";
 const DEFAULT_ARTIFACT_DIR = ".knowledge-artifacts";
-const FALLBACK_WORKSPACE = "../../../../aiengineer/ai-engineer-db-contract/workspace";
+const FALLBACK_WORKSPACE = "../../../../aiengineer/agent-engineer-db-contract/workspace";
 
 /**
  * SV-17 retired the executor-hosted evidence oracle (sealed file-store runs), the legacy report package service and

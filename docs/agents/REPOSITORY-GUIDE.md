@@ -11,7 +11,7 @@ unless they are links.
 - Owner reporting: follow the [BellLabs owner goal and reporting directive](../../../../AGENTS.md#owner-goal-and-reporting-directive-2026-10-29).
   Explain changes through the workflow and agent-configuration gap they close for the Deep Agents-focused Mission
   Control path, keep shared contracts provider-neutral, and keep implementation, test and qualification distinct.
-- Canonical checkout: `BellLabs/platform/knowledge-services`; the `@aiengineer/*` package names and the pinned schema
+- Canonical checkout: `BellLabs/platform/agent-knowledge-services`; the `@aiengineer/*` package names and the pinned schema
   binding remain. Ownership against platform and domain neighbours: [service boundaries](../../knowledge/service-boundaries.md#purpose)
   and [neighbor systems](../../README.md#neighbor-systems). The retired `ai-engineer-mission-control` and
   `research_ingestion_systems_agent` are not entrypoints; do not recreate or repoint them.

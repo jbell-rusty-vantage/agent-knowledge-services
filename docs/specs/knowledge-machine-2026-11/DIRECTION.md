@@ -53,13 +53,13 @@ records it as a decision to confirm.
 
 | Service | Becomes | Owner | Must never own |
 | --- | --- | --- | --- |
-| **Knowledge Services** (`platform/knowledge-services`) | **The Knowledge Machine**: turns any source into exact captures, faithful representations, verified assertions, admitted domain knowledge and replayable retrieval, and measures itself with frozen experiments. | this repository | domain meaning, schema authority, product state, mission scheduling |
-| **Domain knowledge services** (`aiengineer/ai-engineer-db-contract` + the `aiengineer-postgres` binding; `biotech/biotech-knowledge-services`) | The two **world models**: entity meaning, identity, schema, native writers and the **product knowledge API** of each application. | domain repositories | shared algorithms, mission state |
+| **Knowledge Services** (`platform/agent-knowledge-services`) | **The Knowledge Machine**: turns any source into exact captures, faithful representations, verified assertions, admitted domain knowledge and replayable retrieval, and measures itself with frozen experiments. | this repository | domain meaning, schema authority, product state, mission scheduling |
+| **Domain knowledge services** (`aiengineer/agent-engineer-db-contract` + the `aiengineer-postgres` binding; `biotech/biotech-knowledge-services`) | The two **world models**: entity meaning, identity, schema, native writers and the **product knowledge API** of each application. | domain repositories | shared algorithms, mission state |
 | **Report and evidence services** | Not a separate service. Reports are the **first content kind**, produced by missions, registered and assessed through `research-core` and the bindings' `report_v2` / `Report` projections. | Knowledge Services (mechanics), domains (storage) | publication authority (that is review) |
 | **Content services** | **The Content Machine**: domain-owned content catalogs (courses, challenges, projects, guides, protocols, articles, timelines, datasets, media and 3D scenes) with shared mechanics (version, lineage, evidence binding, draft → review → publish) and mission-produced assets. | catalogs: domains; mechanics: Knowledge Services; production: Mission Control; rendering: product apps | knowledge truth (content cites it, never defines it) |
 | **User services** | One **product service per application**: identity, entitlements, preferences, progress, saved work, notes, conversation state and the personal graph (Biotech). | domain product apps (`biotech/biotech-knowledge-services/apps/product-bff` exists; AI Engineer absent) | evidence, canonical knowledge |
 | **User-facing agent** | Not a service. A **Deep Agents configuration** (Mission Control lane, lightweight state) that uses the same retrieval everyone uses, with the user's context injected as declared data and actor-scoped authorization. | Mission Control (configuration), product service (context) | a second retrieval stack |
-| **Mission Control** | The scheduler and controller of every mission, including content production missions. Unchanged. | `platform/mission-control` | knowledge or content truth |
+| **Mission Control** | The scheduler and controller of every mission, including content production missions. Unchanged. | `platform/agentic-mission-control` | knowledge or content truth |
 
 The map below is the one picture to keep. Arrows are contracts that exist or are proposed; the labels say which.
 
@@ -67,7 +67,7 @@ The map below is the one picture to keep. Arrows are contracts that exist or are
                  world (web, papers, repos, video, labels, filings, user uploads)
                                    │  providers: Tavily, Firecrawl, Exa, Apify, PubMed, arXiv, GitHub, Context7
                                    ▼
-   ┌───────────────────────── KNOWLEDGE MACHINE (platform/knowledge-services) ─────────────────────────┐
+   ┌───────────────────────── KNOWLEDGE MACHINE (platform/agent-knowledge-services) ─────────────────────────┐
    │ source intelligence ─► acquisition ─► preparation ─► verification ─► ingestion intent/plan/apply   │
    │ (proposed)             (built)        (built)        (integrated)    (integrated, both bindings)    │
    │ decisions: Jev + Decisions API (built / proposed)     experiments: evaluation + eval ops (built)    │
@@ -106,7 +106,7 @@ is undeployed. **Built, tested, deployed at an old pin; not qualified.**
 **AI Engineer.** There is no knowledge API. What exists is the SQL `api` schema in the database contract: eight views
 (`entities`, `current_facts`, `current_relationships`, `events_current` and more) and RPCs (`resolve_entity`, `entity_card`,
 `entity_at`, `entity_timeline`, `what_changed`, `summary_evidence`, `evidence_packet`, `hybrid_knowledge_search_1536`)
-([schema summary](../../../../../aiengineer/ai-engineer-db-contract/docs/knowledge-model/SCHEMA-SUMMARY.md)). The
+([schema summary](../../../../../aiengineer/agent-engineer-db-contract/docs/knowledge-model/SCHEMA-SUMMARY.md)). The
 [service inventory](../../../../../docs/navigation/SERVICE-INVENTORY.md) is explicit that the `api` schema is a database
 contract, not an HTTP service. **Built as SQL; absent as an API.**
 
@@ -288,7 +288,7 @@ reuses these edges; it does not invent a second provenance model.
 ### 4.11 Guidance: the differentiating asset (E8)
 
 Ten root skills plus the executor skill ship here (`skills/`); the Jev skill, the knowledge charters and the
-`mc-cognition-*` skills ship in Mission Control (`platform/mission-control/skills/`). The accepted direction is eight
+`mc-cognition-*` skills ship in Mission Control (`platform/agentic-mission-control/skills/`). The accepted direction is eight
 canonical Deep Agents-ready skills (Unit 6, not delivered). The owner's words: "extremely high quality guidance" and the
 specification's: "a generic search endpoint plus cosmetic domain prompts does not meet this requirement"
 ([domain surfaces §1](../belllabs-knowledge-platform/DOMAIN-SURFACES.md)). The truth pass is where this guidance becomes
@@ -340,7 +340,7 @@ Five responsibilities, four owners:
 
 **Recommendation (KM-D8).** Where things go:
 
-- `platform/knowledge-services/packages/content` (new): the ADR 0011 mechanics as a provider-neutral module with two
+- `platform/agent-knowledge-services/packages/content` (new): the ADR 0011 mechanics as a provider-neutral module with two
   ports (`aiengineer-postgres`, `biotech-graph`), the same shape as `research-core` and its bindings.
 - AI Engineer: a `content_catalog` migration in the database contract (publication, review, audience, pins on
   `curriculum.*`), then the learner application. Biotech: `biotech-schema-v2.3.0` adds `Article`, `Timeline`, `Guide` and

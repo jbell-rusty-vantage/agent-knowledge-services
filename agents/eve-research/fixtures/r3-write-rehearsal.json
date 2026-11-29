@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "eve-agent-contract.v1",
+  "id": "r3-write-rehearsal-20261123",
+  "title": "Direct Cypher write rehearsal",
+  "objective": "Prepare the isolated W2 operation corresponding to the three W1 Higgins-Chen publication identifier attachments, with a provenance and identity audit.",
+  "instructions": "Call graph-steward once with the full assigned phase. Its own instructions and skill files contain the evidence, the exact work, and the outputs. Wait for completion. Review the resulting artifacts and report the actual coverage. Do not spawn duplicate workers or spend on web searches.",
+  "successCriteria": [
+    "Write safely reproducible query and checks for an isolated W2 rehearsal."
+  ],
+  "readMissions": [],
+  "modelProvider": "gateway",
+  "model": {
+    "id": "openai/gpt-6.2-sol",
+    "reasoning": "low"
+  },
+  "subagents": [
+    {
+      "kind": "local-slot",
+      "name": "steward",
+      "description": "Executes the supplied fixture against the pinned graph workspace.",
+      "profile": "graph-workspace",
+      "instructions": "Author the paired direct Cypher W2 mutation as data. Do not submit a write or delete. Inspect the pinned workspace and actual example graph shape with bounded read-only Cypher. Include the same source snapshots, quote locators, three identifiers, publication, evidence-backed Assertions/authored links and Activity custody; stable identifiers on replay. Produce a single transaction query (single statement no trailing semicolon) and parameters as w2.json {cypher,parameters}. Design for the handoff's tagged same-graph option: read existing subjects but never overwrite properties on pre-existing records; tag every newly created node AND relationship cypherArmRun on CREATE, including provenance. Use the parameter runId. No DELETEs. Correctly avoid duplicate idempotent replay. Explicitly flag any unresolved identity/schema ambiguities. Also save checks.json containing bounded read-only Cypher structural checks for schema, evidence, identity, tag and idempotence; use JSON array of {name,cypher,parameters}. No private data. Write report.md about expressiveness and limitations; W1 has not been approved/applied. Checkpoint files, and perform ONLY read or EXPLAIN. A local coordinator will exercise exactly your query on a disposable Neo4j. Do not spend on web searches.",
+      "model": {
+        "id": "anthropic/claude-sonnet-5.5",
+        "reasoning": "low"
+      },
+      "tools": [
+        "graph_cypher_read",
+        "save_artifact",
+        "read_artifact",
+        "list_artifacts"
+      ],
+      "skills": [
+        {
+          "name": "paired-write-input",
+          "description": "Planner-accepted W1 source declarations, exact selectors and three identifier.attach proposals.",
+          "content": "Use the sibling w1.json as the fixed comparison input. Plan W2 for exactly those three proposals. All three identifiers refer to the same publication (Higgins-Chen et al., Nature Aging 2022).",
+          "files": {
+            "w1.json": "{\"schemaVersion\":\"biotech-knowledge-intent.v2\",\"intentId\":\"r3dx-identifiers-higgins-chen\",\"pins\":{\"schemaReleaseDigest\":\"sha256:c8e243f2d0345510db7cacc20b938923d6125d02f2956d10e4513accea04bff1\",\"policyVersion\":\"bks-admission-policy/v1\"},\"context\":{\"actor\":{\"kind\":\"agent\",\"id\":\"graph-steward\"},\"run\":{\"system\":\"mission-control\",\"runId\":\"r3-ingestion-dx-20261123\",\"missionId\":\"r3-ingestion-dx-20261123\",\"operationId\":\"r3dx-identifiers-higgins-chen\"},\"activityKind\":\"INGESTION\",\"operationKind\":\"knowledge.ingestion_apply\"},\"basis\":{\"creationOnly\":{\"reason\":\"Plan only; no read snapshot taken; all subjects new with onMatch.\"}},\"sources\":[{\"ref\":\"src-ely-science\",\"source\":{\"canonicalUri\":\"https://www.elysiumhealth.com/pages/science-behind-index\",\"title\":\"The Science Behind Index | Elysium Health\",\"sourceKind\":\"WEB_PAGE\",\"genre\":\"MARKETING_PAGE\"},\"snapshot\":{\"retrievedAt\":\"2026-11-23T08:28:02.942Z\",\"observedAt\":\"2026-11-23T08:28:02.942Z\",\"contentHash\":\"sha256:e67114296f994151e18b7a4074deba05803ecda97bf033238be0aeb530cc6485\",\"contentHashBasis\":\"RAW_BYTES\",\"captureMethod\":\"http-capture/1\",\"captureMethodDescription\":\"Mission capture elysium-science-index (method https_get); contentHash = capture contentArtifact.digest over raw bytes\",\"captureCompleteness\":\"UNKNOWN\",\"mimeType\":\"text/html\"},\"locators\":[{\"ref\":\"loc-doi\",\"selectorKind\":\"TEXT_QUOTE\",\"selector\":{\"basis\":\"raw-capture/v1\",\"type\":\"TextQuoteSelector\",\"exact\":\"doi: 10.1038/s43587-022-00248-2\"},\"exact\":\"doi: 10.1038/s43587-022-00248-2\"}]},{\"ref\":\"src-epmc\",\"source\":{\"canonicalUri\":\"https://europepmc.org/article/MED/36277076\",\"title\":\"Europe PMC record 36277076 (stored API text)\",\"sourceKind\":\"WEB_PAGE\",\"genre\":\"DATABASE_RECORD\"},\"snapshot\":{\"retrievedAt\":\"2026-11-23T08:27:47.338Z\",\"observedAt\":\"2026-11-23T08:27:47.338Z\",\"contentHash\":\"sha256:ea863e4fedf51d3aaecc2c43b419c7b3ade75e2deb24aaeb51c9c3fd42ec88f9\",\"contentHashBasis\":\"STORED_EXCERPT_TEXT\",\"captureMethod\":\"mission-control/1\",\"captureMethodDescription\":\"Mission capture elysium-epmc-pcclocks (method file_text: stored API text, not page bytes); contentHash = capture contentArtifact.digest over the stored text\",\"captureCompleteness\":\"UNKNOWN\",\"mimeType\":\"text/plain\"},\"locators\":[{\"ref\":\"loc-pmid\",\"selectorKind\":\"TEXT_QUOTE\",\"selector\":{\"basis\":\"raw-capture/v1\",\"type\":\"TextQuoteSelector\",\"exact\":\"\\\"pmid\\\":\\\"36277076\\\",\\\"pmcid\\\":\\\"PMC9586209\\\"\"},\"exact\":\"\\\"pmid\\\":\\\"36277076\\\",\\\"pmcid\\\":\\\"PMC9586209\\\"\"}]}],\"subjects\":[{\"ref\":\"sub-pub\",\"mode\":\"new\",\"nodeType\":\"Publication\",\"name\":\"Higgins-Chen et al. 2022, Nature Aging (PC-clocks)\",\"properties\":{\"publicationKind\":\"ARTICLE\"},\"identifiers\":[],\"onMatch\":\"review\"}],\"proposals\":[{\"proposalId\":\"p1-doi\",\"kind\":\"identifier.attach\",\"subjectRef\":\"sub-pub\",\"evidence\":[\"loc-doi\"],\"identifier\":{\"scheme\":\"DOI\",\"issuer\":\"Crossref\",\"value\":\"10.1038/s43587-022-00248-2\"}},{\"proposalId\":\"p2-pmid\",\"kind\":\"identifier.attach\",\"subjectRef\":\"sub-pub\",\"evidence\":[\"loc-pmid\"],\"identifier\":{\"scheme\":\"PMID\",\"issuer\":\"NLM\",\"value\":\"36277076\"}},{\"proposalId\":\"p3-pmcid\",\"kind\":\"identifier.attach\",\"subjectRef\":\"sub-pub\",\"evidence\":[\"loc-pmid\"],\"identifier\":{\"scheme\":\"PMCID\",\"issuer\":\"NLM\",\"value\":\"PMC9586209\"}}],\"notes\":\"Quotes state identifiers only; quote does not itself state that the DOI and PMID denote the same paper (both claim statements say so). Publication title/venue not quoted, so name is the claim statement's citation. DOI issuer Crossref assumed from registry text (agency list).\"}"
+          }
+        }
+      ]
+    }
+  ],
+  "tools": [
+    "read_artifact",
+    "list_artifacts",
+    "save_artifact"
+  ],
+  "outputs": [
+    {
+      "name": "w2.json",
+      "description": "Matched identifier write rehearsal w2.json"
+    },
+    {
+      "name": "checks.json",
+      "description": "Matched identifier write rehearsal checks.json"
+    },
+    {
+      "name": "report.md",
+      "description": "Matched identifier write rehearsal report.md"
+    }
+  ],
+  "budget": {
+    "maxCostUsd": 1.5,
+    "maxNewInputTokens": 220000
+  },
+  "compaction": {
+    "compactAtTokens": 80000
+  }
+}

@@ -38,10 +38,10 @@ a retrieval result as a second authority for canonical knowledge.
 
 ## Canonical workspace ownership
 
-The primary repository is `BellLabs/platform/knowledge-services`, the shared modular
+The primary repository is `BellLabs/platform/agent-knowledge-services`, the shared modular
 foundation. Its `@aiengineer/*` package names and AI Engineer schema binding are
 preserved implementation facts, not a second current checkout. General Mission
-Control is `BellLabs/platform/mission-control`; Biotech's separate native graph,
+Control is `BellLabs/platform/agentic-mission-control`; Biotech's separate native graph,
 ingestion and API service is `BellLabs/biotech/biotech-knowledge-services`.
 AI Engineer applications, course/product/user APIs and domain architecture belong
 under `BellLabs/aiengineer`; Biotech application/product APIs belong under

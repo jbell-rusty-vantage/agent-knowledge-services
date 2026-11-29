@@ -5,7 +5,7 @@ assertion version, occurrence, evidence fragment, support set, observation, repo
 decision), strict qualifier profiles, the support algebra, deterministic report rendering and final census, report
 derivation, run sealing, post-observation aggregation, exact-use admission and invalidation closure.
 
-Accepted contract: `platform/mission-control/docs/specs/provider-consolidation-2026-10/SPRINT-V-DESIGN.md` §2-§9.
+Accepted contract: `platform/agentic-mission-control/docs/specs/provider-consolidation-2026-10/SPRINT-V-DESIGN.md` §2-§9.
 
 ## Boundaries
 

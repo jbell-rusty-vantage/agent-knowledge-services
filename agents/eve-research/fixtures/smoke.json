@@ -1,0 +1,15 @@
+{
+  "modelProvider": "gateway",
+  "id": "smoke-2026-11-23",
+  "title": "Smoke test: one company, one specialist",
+  "objective": "Prove the mission wiring end to end: brief, skills, a specialist task, ledger writes and an artifact, on one small question.",
+  "successCriteria": ["report.md exists and states TruDiagnostic's flagship test name and one cited source", "the ledger has at least one source and one claim"],
+  "entities": [{ "name": "TruDiagnostic", "aliases": ["TruAge"] }],
+  "instructions": "Start exactly one specialist task (role entity-researcher) asking only for the flagship test name, its price with an as-of date, and one primary source. Do at most 4 searches yourself. Then write report.md in under 150 words. Keep it cheap.",
+  "outputs": [{ "name": "report.md", "description": "Short answer with claim ids" }],
+  "roles": [{ "name": "entity-researcher", "description": "Answers a narrow question about one company.", "instructions": "Answer only what the task asks, with at most 4 searches. Record the source and claim with ledger_record, write dossiers/trudiagnostic.json, and reply briefly." }],
+  "mcpServers": [{ "name": "exa", "url": "https://mcp.exa.ai/mcp?exaApiKey=${EXA_API_KEY}", "description": "Exa web search." }],
+  "model": { "id": "anthropic/claude-haiku-5.5", "reasoning": "low" },
+  "budget": { "maxCostUsd": 0.4, "maxNewInputTokens": 1500000 },
+  "compaction": { "compactAtTokens": 60000 }
+}

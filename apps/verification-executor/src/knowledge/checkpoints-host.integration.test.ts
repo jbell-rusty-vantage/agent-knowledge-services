@@ -35,7 +35,10 @@ describe.skipIf(!databaseUrl || !storage)("native checkpoint integration with ca
         {
           databaseUrl: databaseUrl!,
           storage: storage!,
-          workspaceDir: resolve(import.meta.dirname, "../../../../../../aiengineer/ai-engineer-db-contract/workspace"),
+          workspaceDir: resolve(
+            import.meta.dirname,
+            "../../../../../../aiengineer/agent-engineer-db-contract/workspace",
+          ),
           artifactDir: join(directory, "ledger"),
           defaultTenantId: tenantId,
           allowStale: false,

@@ -1,6 +1,6 @@
 # Shared Knowledge Services
 
-Canonical checkout: `BellLabs/platform/knowledge-services`. This is the shared modular service foundation; existing `@aiengineer/*` package identities and the pinned AI Engineer database binding remain in place. Biotech's native domain service is a separate repository at [`../../biotech/biotech-knowledge-services`](../../biotech/biotech-knowledge-services). See [service boundaries](knowledge/service-boundaries.md) for the implemented surfaces and the accepted direction for separating platform, domain and product responsibilities.
+Canonical checkout: `BellLabs/platform/agent-knowledge-services`. This is the shared modular service foundation; existing `@aiengineer/*` package identities and the pinned AI Engineer database binding remain in place. Biotech's native domain service is a separate repository at [`../../biotech/biotech-knowledge-services`](../../biotech/biotech-knowledge-services). See [service boundaries](knowledge/service-boundaries.md) for the implemented surfaces and the accepted direction for separating platform, domain and product responsibilities.
 
 TypeScript monorepo for **knowledge preparation, retrieval, evidence, evaluation, publication, and verification**. Transports are HTTP, MCP, CLI, and A2A. Durable workers and isolated parsers sit beside them. Cross-repository callers use published contracts — they do not import algorithm packages.
 
@@ -54,7 +54,7 @@ Business rules live in `packages/application` and the algorithm packages. `apps/
 
 - A research agent. Research agents (Eve, Cursor Cloud, Claude Code, Codex) **call** these services. They capture quotes and write intent files; they do not compile bundles or mint verdicts.
 - Mission Control. Mission Control **dispatches** verification, classifies retry and cancellation, and owns mission/work-item/attempt rows. Knowledge Services owns algorithms, policy admission, and durable knowledge execution.
-- A second schema authority. Canonical migrations, Supabase config, and generated types live in [`ai-engineer-db-contract`](../../aiengineer/ai-engineer-db-contract). This repo consumes a pin.
+- A second schema authority. Canonical migrations, Supabase config, and generated types live in [`ai-engineer-db-contract`](../../aiengineer/agent-engineer-db-contract). This repo consumes a pin.
 - A finished flywheel-to-KB product. Schema/read/ingest paths are real and agent-facing; some modules are still **partial**. Verification is engineering-ready for integration; quality promotion remains gated. Preparation preview stops before embed, publish, or canonical writes.
 
 ## Two distributions
@@ -138,7 +138,7 @@ Honest status from the code map and accepted docs. “Implemented” means the m
 | Node.js **≥ 24** | `package.json` `engines` |
 | pnpm **10.34.5** | Corepack (`packageManager`) |
 | Postgres / Supabase | Durable API, MCP, worker, and executor knowledge tools. `KS_AIENG_DB_RUNTIME_DSN` |
-| [`ai-engineer-db-contract`](../../aiengineer/ai-engineer-db-contract) | Canonical migrations and generated types. Schema workspace fails closed on migration-head mismatch unless an experiment-only stale flag is set. |
+| [`ai-engineer-db-contract`](../../aiengineer/agent-engineer-db-contract) | Canonical migrations and generated types. Schema workspace fails closed on migration-head mismatch unless an experiment-only stale flag is set. |
 | Identity | `KNOWLEDGE_API_IDENTITIES` (token → actor + tenant grants) for the platform API |
 | Optional conversion | Docker Docling on port 5001; Unstructured keys if that adapter is admitted |
 | Optional verification parser | Built image + `VERIFICATION_PARSER_IMAGE_DIGEST` |
@@ -449,7 +449,7 @@ Guide: [docs/verification/README.md](docs/verification/README.md). Recovery: [do
 
 | System | Relationship |
 |---|---|
-| [`ai-engineer-db-contract`](../../aiengineer/ai-engineer-db-contract) | Canonical shared schema. KS consumes the pin. Do not add app-local migrations or generated `Database` types. |
+| [`ai-engineer-db-contract`](../../aiengineer/agent-engineer-db-contract) | Canonical shared schema. KS consumes the pin. Do not add app-local migrations or generated `Database` types. |
 | [`mission-control`](../mission-control) | General mission runtime, scheduling and dispatch. KS owns its algorithms, admission and durable knowledge execution; this relationship does not certify every proposed integration. |
 | [`research_starter_pre_research_agent`](../../aiengineer/research_starter_pre_research_agent) | Transcript-grounded pre-research packets and deterministic apply to `research_*` tables. Supplies embedding-bundle fixtures to this repo's testkit. Not the same path as canonical KB ingestion. |
 | [`biotech-knowledge-services`](../../biotech/biotech-knowledge-services) | Separate Biotech domain ingestion, graph and API contracts. A similarly named service does not share the AI Engineer schema authority. |

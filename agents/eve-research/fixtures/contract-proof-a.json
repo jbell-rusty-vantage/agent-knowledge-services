@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "eve-agent-contract.v1",
+  "id": "contract-proof-a-20261123",
+  "title": "Contract isolation proof A",
+  "objective": "Prove that the lead and its one visible local child receive different runtime capabilities.",
+  "instructions": "Use eve__search to look for docs__microsoft_docs_search and the private-method skill in your own scope. Call agent_1 exactly once and ask it to load its private method, discover its docs connection, and return the marker and discovered tool name. Write a short proof.json with your own and the child's observations and the instruction word APRICOT. Do no web searches.",
+  "successCriteria": [
+    "The child reports its private marker and discovered docs tool.",
+    "The lead records the requested instruction word."
+  ],
+  "modelProvider": "gateway",
+  "model": {
+    "id": "anthropic/claude-sonnet-5.5",
+    "reasoning": "low"
+  },
+  "tools": [
+    "save_artifact"
+  ],
+  "outputs": [
+    {
+      "name": "proof.json",
+      "description": "Per-scope capability observations and instruction word"
+    }
+  ],
+  "subagents": [
+    {
+      "name": "catalog-reader",
+      "kind": "local-slot",
+      "description": "Inspects its own private skill and public docs connection.",
+      "instructions": "Load private-method using eve__skill. Discover docs__microsoft_docs_search via eve__search, without invoking it. Return the exact marker and the tool name you observed.",
+      "model": {
+        "id": "openai/gpt-6.2-sol",
+        "reasoning": "low"
+      },
+      "skills": [
+        {
+          "name": "private-method",
+          "description": "Marker for the capability isolation proof.",
+          "content": "The private marker is LAPIS-742. Report this value to the lead."
+        }
+      ],
+      "mcpServers": [
+        {
+          "name": "docs",
+          "description": "Microsoft Learn public documentation.",
+          "url": "https://learn.microsoft.com/api/mcp",
+          "allowTools": [
+            "microsoft_docs_search"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invisible-reviewer",
+      "kind": "local-slot",
+      "exposed": false,
+      "description": "Hidden capability proof slot.",
+      "instructions": "This slot is hidden.",
+      "model": {
+        "id": "openai/gpt-6.2-sol",
+        "reasoning": "low"
+      }
+    }
+  ],
+  "budget": {
+    "maxCostUsd": 1,
+    "maxNewInputTokens": 95000
+  }
+}

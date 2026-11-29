@@ -210,7 +210,7 @@ Apply never authorizes redispatch. Reconciliation exists for extraction attempts
 
 ## Recovery
 
-- Historical local DB wipe: `docs/workspaces/verification-module/LOCAL-RESET-RECOVERY.md`. Do not run `db:reset` against a shared populated project. Incremental migrate; disposable reset is `../../aiengineer/ai-engineer-db-contract/scripts/reset-disposable-local.mjs`.
+- Historical local DB wipe: `docs/workspaces/verification-module/LOCAL-RESET-RECOVERY.md`. Do not run `db:reset` against a shared populated project. Incremental migrate; disposable reset is `../../aiengineer/agent-engineer-db-contract/scripts/reset-disposable-local.mjs`.
 - Retry / reconcile (generic operation control):
 
 ```bash

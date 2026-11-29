@@ -1,0 +1,15 @@
+{
+  "modelProvider": "gateway",
+  "id": "smoke-r2-2026-11-23",
+  "title": "Smoke test round 2: capture, quote gate, graph pre-flight",
+  "objective": "Prove the round-2 wiring: a captured source, a gate-verified claim, and a graph-steward preflight using the bundled schema workspace.",
+  "successCriteria": ["ledger has one claim with verification.status resolved", "graph/preflight.md exists and cites schema card paths"],
+  "entities": [{ "name": "TruDiagnostic", "aliases": ["TruAge"], "website": "https://www.trudiagnostic.com" }],
+  "instructions": "Do this yourself, no specialist: capture_url https://www.trudiagnostic.com/ , search_capture for 'TruAge', record one claim about the product name with captureId and an exact unique quote (fix it if the gate rejects it). Then delegate one graph-steward task: preflight for TruDiagnostic, questions 'what tests does it sell' and 'what does a test cost', using bks-schema search and get; write graph/preflight.md. Then write report.md in under 120 words with the gate result and the steward's chosen node types. Keep it cheap.",
+  "outputs": [{ "name": "report.md", "description": "Short result" }, { "name": "graph/preflight.md", "description": "Pre-flight" }],
+  "mcpServers": [],
+  "model": { "id": "anthropic/claude-haiku-5.5", "reasoning": "low" },
+  "graphModel": { "id": "anthropic/claude-haiku-5.5", "reasoning": "medium" },
+  "budget": { "maxCostUsd": 0.6, "maxNewInputTokens": 3000000 },
+  "compaction": { "compactAtTokens": 60000 }
+}

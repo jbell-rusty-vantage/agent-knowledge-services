@@ -1,0 +1,63 @@
+{
+  "modelProvider": "gateway",
+  "id": "consumer-dx-8-2026-11",
+  "title": "Eight consumer longevity-diagnostics companies: dossiers, comparison and insights",
+  "objective": "Build a sourced, comparable dossier for each of eight consumer-facing longevity diagnostics companies (what they test, how, on what scientific validation, under what regulatory and quality status, with what business traction), then compare them and derive the insights an investor, a product strategist and a scientific reviewer would each need.",
+  "successCriteria": [
+    "Every company has a dossier with all core slots filled or explicitly recorded as a gap with the queries tried.",
+    "Every money, date, regulatory and validation claim in the report cites ledger claim ids, and each is primary-sourced or corroborated by two independent sources, or is labelled company-only.",
+    "The comparison matrix covers all eight companies on the same columns.",
+    "The report states at least eight comparative or causal insights, each traceable to claims, plus the contradictions found and the open questions worth a follow-up mission.",
+    "Schema gaps found while modelling these companies are reported with report_schema_gap."
+  ],
+  "entities": [
+    { "name": "TruDiagnostic", "aliases": ["Infinite Epigenetics", "TruAge"], "website": "https://www.trudiagnostic.com", "notes": "epigenetic clocks; parent acquired Tally Health" },
+    { "name": "Function Health", "aliases": ["Function"], "website": "https://www.functionhealth.com", "notes": "multi-panel blood testing membership; acquired Ezra" },
+    { "name": "InsideTracker", "aliases": ["Segterra"], "website": "https://www.insidetracker.com" },
+    { "name": "Viome", "aliases": ["Viome Life Sciences"], "website": "https://www.viome.com", "notes": "metatranscriptomics" },
+    { "name": "Elysium Health", "aliases": ["Index"], "website": "https://www.elysiumhealth.com", "notes": "Index epigenetic age test; also a supplement company" },
+    { "name": "Generation Lab", "aliases": ["SystemAge"], "website": "https://generationlab.co" },
+    { "name": "Everlywell", "aliases": ["Everly Health"], "website": "https://www.everlywell.com" },
+    { "name": "Superpower", "aliases": [], "website": "https://superpower.com" }
+  ],
+  "questions": [
+    "Which tests rest on peer-reviewed, externally validated methods and which on proprietary, unpublished ones?",
+    "Who runs the lab work (own CLIA lab vs partner labs such as Quest or LabCorp), and what is each company's FDA posture?",
+    "How do price, cadence and subscription design differ, and what does that imply about unit economics and retention?",
+    "Where is consolidation heading (Infinite Epigenetics/Tally Health, Function/Ezra) and who is a likely acquirer or target?",
+    "Which companies run a diagnostics-to-supplement or diagnostics-to-care funnel, and how is it monetized?"
+  ],
+  "instructions": "Phase 1 (fan-out): start eight entity-researcher tasks at once, one per company, each told to fill the company-dossier slots and write dossiers/<company-slug>.json with every slot as {value, claimIds, status: filled|gap|company_only}. Phase 2 (verify): when dossiers arrive, start one verifier task per two companies on the claims that carry money, dates, regulatory status, lab certification and validation performance. Phase 3 (synthesize): rebuild from ledger_read, write matrix.csv, then report.md (executive summary, per-company one-paragraph profile, the comparison, insights, contradictions, gaps, open questions, success-criteria check) and insights.md (the insights alone, each with claim ids and a confidence). Use the exa, tavily and firecrawl MCP servers (find their tools with eve__search) for company facts; use pubmed_search and europepmc_search for validation papers; trials_search for sponsored studies; sec_fulltext_search for filings by public parents or Form D raises. Prices need an as-of date.",
+  "outputs": [
+    { "name": "plan.md", "description": "Questions, slots, source plan, budget split" },
+    { "name": "dossiers/", "description": "One JSON dossier per company" },
+    { "name": "matrix.csv", "description": "Companies by comparable columns" },
+    { "name": "report.md", "description": "The full report with citations to claim ids" },
+    { "name": "insights.md", "description": "Comparative and causal insights with claim ids and confidence" }
+  ],
+  "skills": [{ "library": "company-dossier" }, { "library": "schema-gap" }],
+  "roles": [
+    {
+      "name": "entity-researcher",
+      "description": "Fills the company-dossier slots for one company and writes its dossier file.",
+      "instructions": "Research exactly one company, the one named in your task. Fill every company-dossier slot. Work slot by slot with the saturation rule: vary queries over the company name, aliases, product names and executives, use at least two search providers, prefer primary sources (company press room, filings, regulator and registry records, peer-reviewed papers). For each test product capture analytes, method/platform, sample type, price with as-of date, turnaround and lab. For validation, find the papers behind the algorithms or panels and record cohort, n and performance. Record each source and claim with ledger_record as you go. Write dossiers/<company-slug>.json. Reply with the file name, slots filled, gaps, and the three most surprising facts.",
+      "skills": ["company-dossier", "schema-gap"]
+    },
+    {
+      "name": "verifier",
+      "description": "Tries to falsify high-impact claims for the companies it is given and records contradictions.",
+      "instructions": "You audit claims, you do not add new slots. Read the ledger for your companies (ledger_read with entity). For each claim about money, dates, regulatory status, lab certification, validation performance or user counts: search for a newer, contradicting or more authoritative source. Check regulator records directly (CLIA lookups, FDA databases via openfda_query, SEC). Record a confirming source as a new claim with corroboration two_independent or primary, or record a contradiction. Reply with a table: claim id, verdict (confirmed, contradicted, unverifiable), source.",
+      "skills": ["company-dossier"]
+    }
+  ],
+  "mcpServers": [
+    { "name": "exa", "url": "https://mcp.exa.ai/mcp?exaApiKey=${EXA_API_KEY}", "description": "Exa neural web search and page contents: company pages, press, news." },
+    { "name": "tavily", "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=${TAVILY_API_KEY}", "description": "Tavily web search and extraction, a second independent search engine." },
+    { "name": "firecrawl", "url": "https://mcp.firecrawl.dev/${FIRECRAWL_API_KEY}/v2/mcp", "description": "Firecrawl scrape and map: read company sites, pricing pages and PDFs." }
+  ],
+  "model": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "medium" },
+  "roleModel": { "id": "anthropic/claude-sonnet-5.5", "reasoning": "low" },
+  "budget": { "maxCostUsd": 6, "maxNewInputTokens": 9000000 },
+  "compaction": { "compactAtTokens": 140000 },
+  "graph": { "schemaRelease": "biotech-schema-v2.3.0", "emitSchemaGaps": true }
+}

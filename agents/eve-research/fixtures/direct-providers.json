@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "eve-agent-contract.v1",
+  "id": "direct-providers-example",
+  "title": "Two direct providers",
+  "objective": "Return the marker produced by the contract-defined reviewer.",
+  "successCriteria": ["The lead reports the reviewer's marker."],
+  "instructions": "Delegate to agent_1, wait for its reply, and report the marker.",
+  "model": { "id": "anthropic/claude-sonnet-5.5", "route": "direct-anthropic", "reasoning": "low" },
+  "subagents": [{
+    "kind": "local-slot",
+    "name": "reviewer",
+    "description": "Returns the requested review marker.",
+    "instructions": "Reply with the marker DIRECT-REVIEW.",
+    "model": { "id": "openai/gpt-6.2-sol", "route": "direct-openai", "reasoning": "low" }
+  }]
+}

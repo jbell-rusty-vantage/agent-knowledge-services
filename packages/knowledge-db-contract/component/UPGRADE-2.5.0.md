@@ -1,6 +1,6 @@
 # knowledge_verification 2.5.0 (migration 0008): consumer notes
 
-For application bindings (AI Engineer `aiengineer/ai-engineer-db-contract`, Biotech) and the Knowledge Services
+For application bindings (AI Engineer `aiengineer/agent-engineer-db-contract`, Biotech) and the Knowledge Services
 executor. 2.4.0 installs upgrade by applying `0008_effect_dispatch_journal` only; 2.4.0 rows are kept. This release
 delivers Sprint OC WI-05 (OVE-167, RV-06): native commits recover across a lost K01 protocol receipt without a second
 native write.

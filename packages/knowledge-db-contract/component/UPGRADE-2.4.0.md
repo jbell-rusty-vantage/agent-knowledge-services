@@ -1,6 +1,6 @@
 # knowledge_verification 2.4.0 (migration 0007): consumer notes
 
-For application bindings (AI Engineer `aiengineer/ai-engineer-db-contract`, Biotech) and the Knowledge Services
+For application bindings (AI Engineer `aiengineer/agent-engineer-db-contract`, Biotech) and the Knowledge Services
 executor. 2.3.0 installs upgrade by applying `0007_server_clock_and_required_values_digest` only; 2.3.0 rows are kept.
 This release closes R1 review findings F2 (normalized values failed open) and F15 (caller-supplied clocks).
 

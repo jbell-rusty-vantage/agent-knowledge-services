@@ -190,7 +190,7 @@ Superseded by [DeepAgents readiness](./DEEPAGENTS-READINESS.md). Eve stays in it
 
 Paste this into the next session, replacing `<slice>` with the next slice from the map (next: **5D1**; 5A–5C, Q0 and 5P are delivered and 5E1/5E2 are superseded; 5F now depends only on delivered 5C; run beside 5D3 only with disjoint files, merging 5D3 first):
 
-> Continue the Knowledge Services package cleanup, Unit 5 slice `<slice>`, from local main in `C:/Users/Pinda/Proyectos/BellLabs/platform/knowledge-services`.
+> Continue the Knowledge Services package cleanup, Unit 5 slice `<slice>`, from local main in `C:/Users/Pinda/Proyectos/BellLabs/platform/agent-knowledge-services`.
 >
 > Read repository AGENTS.md, then these files in `docs/operations/package-cleanup/`: `workspace/PROGRESS.md` (latest entries), `NEXT-PACKAGE-CLEANUP.md`, `UNIT-5-EXECUTOR-FOLD-CLI-AND-EVE.md` and `UNIT-5-SLICES.md`.
 >

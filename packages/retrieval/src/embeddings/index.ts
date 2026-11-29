@@ -22,7 +22,12 @@ export { validateVector, vectorDigest } from "./vectors.js";
 export { MemoryEmbeddingCache } from "./cache.js";
 
 // Gateway adapter (wired) — Vercel AI Gateway embedding adapter with retry and caching.
-export { createGatewayEmbeddingAdapterFromEnvironment, VercelAiGatewayEmbeddingAdapter } from "./gateway.js";
+export {
+  DirectOpenAIEmbeddingAdapter,
+  createEmbeddingAdapterFromEnvironment,
+  createGatewayEmbeddingAdapterFromEnvironment,
+  VercelAiGatewayEmbeddingAdapter,
+} from "./gateway.js";
 
 // Deterministic fake — no network, stable output for tests and examples.
 export { DeterministicFakeEmbeddingAdapter } from "./fake.js";
