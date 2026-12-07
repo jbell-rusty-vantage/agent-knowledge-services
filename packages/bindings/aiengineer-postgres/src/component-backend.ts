@@ -33,6 +33,7 @@ import {
   envelopeDigest,
 } from "@aiengineer/knowledge-operation-protocol";
 import type { AuthScope, CustodyStore } from "@aiengineer/knowledge-research-core";
+import { candidateStore } from "./output-candidate.js";
 import { ComponentDatabase, type SqlClient } from "./client.js";
 import type { PostgresResearchBinding } from "./research-binding.js";
 import {
@@ -428,6 +429,12 @@ export async function createComponentBackend(
       delivery: shape.delivery(db),
       readIntent: shape.readIntent?.(db) ?? null,
     };
+    const candidates =
+      options.application === "ai-engineer" &&
+      options.binding === "aiengineer-postgres" &&
+      compareSemver(component.componentVersion, "2.6.0") >= 0
+        ? candidateStore(db)
+        : null;
     return composeBackend(
       {
         application: options.application,
@@ -438,7 +445,8 @@ export async function createComponentBackend(
           version: "knowledge-verification.v2",
           digest: component.releaseDigest,
         },
-        coreSchemas: CORE_SCHEMAS,
+        ...(candidates ? { candidates } : {}),
+        coreSchemas: candidates ? [...CORE_SCHEMAS, "evidence-report-candidate.v1"] : CORE_SCHEMAS,
         writeAtomicity: shape.writeAtomicity,
         nativeCancellation: shape.nativeCancellation,
         credentials: new PostgresCredentialUseStore(db),

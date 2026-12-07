@@ -15,9 +15,15 @@ export {
   createInMemoryBackend,
 } from "./in-memory.js";
 export * from "./payloads.js";
+export * from "./output-candidate.js";
 export * from "./registry.js";
 export type * from "./ports.js";
 export * from "./service.js";
 // The protocol and application values the transport adapters need, re-exported so apps never import them directly.
-export { isTerminal, type ProtocolError } from "@aiengineer/knowledge-operation-protocol";
+export {
+  IdSchema,
+  isTerminal,
+  type ProtocolError,
+  ReceiptLookupSchema,
+} from "@aiengineer/knowledge-operation-protocol";
 export type { AuditorDiscovery } from "@aiengineer/knowledge-application";

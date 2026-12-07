@@ -1,0 +1,37 @@
+[
+  {
+    "key": "ai-engineer:evidence_report@1",
+    "title": "Evidence report",
+    "purpose": "A short report whose every finding cites an assertion the domain holds.",
+    "aliases": {
+      "workKind": "report",
+      "reportKind": "evidence_report"
+    },
+    "contractProfiles": [
+      "contract_profile:report@1",
+      "contract_profile:typed-report@1"
+    ],
+    "submission": {
+      "landsAs": [
+        "authoring.work_revision",
+        "evidence.assertion_use"
+      ],
+      "slicer": "ingestion",
+      "usesRelation": "evidence.assertion_use",
+      "postconditions": [
+        {
+          "name": "uses_cite_assertions",
+          "what": "Every use names an assertion the domain holds.",
+          "query": "postcondition.uses_cite_assertions"
+        }
+      ]
+    },
+    "facets": [
+      {
+        "name": "subject_entity",
+        "required": true
+      }
+    ],
+    "proofState": "implemented"
+  }
+]

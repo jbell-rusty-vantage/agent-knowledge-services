@@ -88,6 +88,7 @@ import type {
   ResearchServices,
 } from "./ports.js";
 import type { BackendCapability } from "./registry.js";
+import { CANDIDATE_CONTRACT, CANDIDATE_VERSION, CandidateInput } from "./output-candidate.js";
 import { RegistrationPayloadSchema, assertRecordsInScope } from "./payloads.js";
 
 /**
@@ -320,6 +321,9 @@ export class KnowledgeOperationService {
       this.checkEnvelope(backend, envelope, correlation);
       switch (envelope.operation) {
         case "report.register":
+          if (envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name) {
+            return await this.registerCandidate(scope, backend, envelope, correlation);
+          }
           return await this.registerReport(scope, backend, envelope, correlation);
         case "report.assess":
           return await this.startAssessment(scope, backend, envelope, correlation);
@@ -388,7 +392,11 @@ export class KnowledgeOperationService {
           : envelope.operation === "knowledge.read" &&
               envelope.input?.nativeContract.name === EVALUATION_CONTEXT_CONTRACT.name
             ? EVALUATION_CONTEXT_CONTRACT
-            : NATIVE_CONTRACTS[envelope.operation];
+            : envelope.operation === "report.register" &&
+                backend.candidates &&
+                envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name
+              ? CANDIDATE_CONTRACT
+              : NATIVE_CONTRACTS[envelope.operation];
     const input = envelope.input;
     if (expected !== undefined) {
       if (input === null)
@@ -502,6 +510,51 @@ export class KnowledgeOperationService {
     const receipt = OperationReceiptSchema.parse({ ...body, digest: digestCanonical(body as unknown as JsonValue) });
     if (persist === false || effects === null) return receipt;
     return effects.record(scope, receipt, { native: persist === "native" });
+  }
+
+  private async registerCandidate(
+    scope: AuthScope,
+    backend: KnowledgeOperationBackend,
+    envelope: OperationEnvelope,
+    correlation: Correlation,
+  ): Promise<OperationReceipt> {
+    const effect = envelope.effect;
+    if (!backend.candidates || !effect || effect.originatingOrigin.kind !== "mission_invocation") {
+      throw refusal(
+        "SCOPE_DENIED",
+        "candidate registration requires a workflow origin and an installed candidate binding",
+        correlation,
+      );
+    }
+    const input = CandidateInput.parse(envelope.input?.inlinePayload);
+    if (Buffer.byteLength(input.body, "utf8") > 32768 || input.assertions.length > envelope.governors.maxItems) {
+      throw refusal("BUDGET_EXHAUSTED", "candidate exceeds its UTF-8 byte or assertion limit", correlation);
+    }
+    const existing = await this.bindEffect(scope, backend, envelope, correlation);
+    if (existing) return existing;
+    const candidate = await backend.candidates.register(scope, effect.originatingOrigin, effect.effectKey, input);
+    const ref = {
+      kind: "artifact" as const,
+      id: candidate.id,
+      version: CANDIDATE_VERSION,
+      digest: candidate.digest,
+      tenant: scope.tenant,
+      binding: scope.binding,
+    };
+    return this.buildReceipt(scope, backend, envelope, {
+      outcome: "applied",
+      nativeReceiptRef: ref,
+      affectedRefs: [ref],
+      concurrencyToken: { before: null, after: input.outputRevision },
+      details: {
+        state: "restricted_candidate",
+        contentType: input.contentType,
+        servedRevision: input.outputRevision,
+        subjectEntity: input.facets.subject_entity,
+        changeDigest: effect.semanticPayloadDigest,
+        postconditions: candidate.postconditions,
+      },
+    });
   }
 
   private async registerReport(
@@ -1489,6 +1542,12 @@ export class KnowledgeOperationService {
           return ReceiptLookupSchema.parse({ disposition: "unresolved", error: toProtocolError(error, correlation) });
         }
       }
+      if (found.receipt.nativeReceiptRef.version === CANDIDATE_VERSION) {
+        const grant = claims.effect ?? claims.recovery;
+        if (grant?.effectKey !== effectKey || grant.boundEffectDigest !== found.receipt.effect.boundEffectDigest) {
+          throw refusal("SCOPE_DENIED", "candidate receipt requires its exact registration grant", correlation);
+        }
+      }
       // A `pending_dispatch` receipt is immutable; its delivery state is composed now from the outbox acknowledgment.
       // The host settles the effect only on delivery `applied` (verified acknowledgment) or `revoked`.
       if (found.receipt.outcome === "pending_dispatch" && backend.capabilities.has("delivery")) {
@@ -1537,6 +1596,17 @@ export class KnowledgeOperationService {
       const scope = await this.admit(claims, { operation: "knowledge.read", envelope: null });
       const backend = this.backendFor(scope, correlation);
       const research = this.research(backend, correlation);
+      if (/^candidate-[a-f0-9-]{36}$/i.test(artifactId) && backend.candidates) {
+        const grant = claims.evaluation;
+        if (!grant || grant.role !== "judge") {
+          throw refusal("SCOPE_DENIED", "candidate requires a named judge grant", correlation);
+        }
+        const bytes = await backend.candidates.open(scope, artifactId, grant.credentialRef);
+        if (bytes === null) throw refusal("SCOPE_DENIED", "candidate unavailable under this grant", correlation);
+        if (digestBytes(bytes) !== digest)
+          throw refusal("EXACT_REVISION_UNAVAILABLE", "candidate digest mismatch", correlation);
+        return { bytes, digest };
+      }
       const ref = RefSchema.parse({
         kind: "artifact",
         id: artifactId,

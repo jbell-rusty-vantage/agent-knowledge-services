@@ -3,6 +3,7 @@ import { realpathSync } from "node:fs";
 import { basename, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { IdSchema, ReceiptLookupSchema } from "@aiengineer/knowledge-host/knowledge-operation";
 import { mediaTypeForFilename } from "./capture.js";
 import { loadExecutorConfig, VerificationExecutor } from "./executor.js";
 import { createVerificationMcpServer } from "./mcp.js";
@@ -57,6 +58,8 @@ Inspect / locate (read-only)
   fragment <captureId> <quote> --id <id> --binding <binding> --digest <sha256:...> --rights <public|licensed|restricted|private>
 
 Artifacts
+  receipt-get <effectKey>                     K01 receipt.get on --remote, with a fresh scoped
+                                             KS_KNOWLEDGE_OPERATION_CREDENTIAL in the environment
   register <file> --label <label> --run <runId> [--media-type <type>]
   artifact <artifactId|sha256:...> [--as text|json|handle]
 
@@ -263,6 +266,28 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
     } else process.stdout.write(`${text}\n`);
   };
 
+  if (command === "receipt-get") {
+    const effectKey = IdSchema.parse(positionals[0]);
+    const credential = process.env.KS_KNOWLEDGE_OPERATION_CREDENTIAL;
+    if (!remoteUrl || !credential)
+      throw new Error("A remote URL and scoped KS_KNOWLEDGE_OPERATION_CREDENTIAL are required");
+    const endpoint = new URL(remoteUrl);
+    if (
+      endpoint.protocol !== "https:" &&
+      !(endpoint.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname))
+    ) {
+      throw new Error("The remote URL must use HTTPS or loopback HTTP");
+    }
+    endpoint.pathname = `${endpoint.pathname.replace(/\/$/, "")}/knowledge-operation/v2/receipts/${encodeURIComponent(effectKey)}`;
+    const response = await fetch(endpoint, {
+      headers: { authorization: `Bearer ${credential}` },
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`receipt.get refused with HTTP ${response.status}`);
+    await emit(ReceiptLookupSchema.parse(await response.json()));
+    return;
+  }
   if (command === "grant-reviewer") {
     await emit(await provisionReviewerGrant(parseReviewerGrant(flags), process.env));
     return;

@@ -233,6 +233,7 @@ export interface KnowledgeOperationBackend {
   readonly writeAtomicity: "single_transaction" | "marker_plus_outbox";
   readonly nativeCancellation: "native" | "stop_dispatch_and_reconcile";
   readonly credentials: CredentialUseStore;
+  readonly candidates?: import("./output-candidate.js").CandidateStore;
   /** `research`: register/assess/read/derive/status/cancel. */
   research(): ResearchServices;
   /** `native_receipt_lookup`: the effect ledger (`receipt.get`, receipt-first deduplication). */
