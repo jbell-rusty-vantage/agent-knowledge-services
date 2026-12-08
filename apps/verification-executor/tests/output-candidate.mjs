@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { Client as McpClient } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Client } from "pg";
-import { reportKindCases } from "@aiengineer/knowledge-application/testing";
+import { reportKindCases, fixtureSupportSet, fixtureBody } from "@aiengineer/knowledge-application/testing";
 import { bindEffect, canonicalJson, digestBytes } from "@aiengineer/knowledge-operation-protocol";
 import { disposableAdminDsn, install, loadComponent } from "@aiengineer/knowledge-db-contract";
 import { startExecutorServer } from "../dist/index.js";
@@ -30,7 +30,7 @@ const grantedSubject = "s1-independent-judge";
 const keyPath = join(runtime, "issuer.jwk");
 const publicPath = join(runtime, "jwks.json");
 const command = process.argv[2];
-const proofPort = 56972;
+const proofPort = Number(process.env.KS_PROOF_PORT ?? 56972);
 const base = `http://127.0.0.1:${proofPort}/knowledge-operation/v2`;
 
 function makeOrigin(subject, coords) {
@@ -324,6 +324,61 @@ async function confirm(source, admin) {
   if (ok) save(latest, confirmed);
   console.log(JSON.stringify(confirmed, null, 2));
 }
+async function seedEvidence() {
+  const seedPath = join(runtime, "rs1-evidence-requests-v3.json");
+  let requests;
+  if (existsSync(seedPath)) requests = json(seedPath);
+  else {
+    const origin = makeOrigin("rs1-domain-seeder", { run: "rs1-domain-fixture", address: "seed", attempt: 1 });
+    const fixture = reportKindCases(tenant, binding, origin)[0];
+    requests = ["X supported by a", "X supported independently", "X disputed by b"].map((sentence, index) => {
+      const n = index + 1,
+        digest = digestBytes(Buffer.from(sentence));
+      const assertion = {
+        ...fixture.assertions[0],
+        id: "E" + n,
+        logicalId: "rs1-claim-" + n,
+        proposition: sentence,
+        value: { type: "text", value: sentence },
+        subject: "sdk",
+      };
+      const prior = fixture.fragments[0];
+      const fragment = {
+        ...prior,
+        id: "S" + n,
+        sourceVersion: "rs1-source-" + n,
+        representation: { ...prior.representation, id: "rs1-representation-" + n, digest },
+        capture: { ...prior.capture, id: "rs1-source-" + n, digest },
+        selector: { ...prior.selector, value: sentence },
+        selectedDigest: digest,
+        selectedSize: Buffer.byteLength(sentence),
+      };
+      const payload = {
+        task: fixture.task,
+        assertions: [assertion],
+        fragments: [fragment],
+        supportSets: [{ ...fixtureSupportSet(tenant, binding, assertion, fragment), id: "rs1-support-" + n }],
+        report: {
+          reportId: "rs1-evidence-" + n,
+          revision: 1,
+          kind: "evidence_report",
+          structuredBody: fixtureBody(assertion, fragment),
+        },
+      };
+      return {
+        origin,
+        request: envelope(origin, "rs1-native-evidence-v3-" + n, payload, { name: "research-report", version: "v2" }),
+      };
+    });
+    save(seedPath, requests);
+  }
+  const receipts = [];
+  for (const { origin, request } of requests) {
+    const fresh = envelope(origin, request.effect.effectKey, request.input.inlinePayload, request.input.nativeContract);
+    receipts.push(await submit(origin, fresh));
+  }
+  save(join(runtime, "rs1-evidence-receipts.json"), receipts);
+}
 async function main() {
   if (command === "open") {
     const chunks = [];
@@ -449,6 +504,104 @@ async function main() {
     save(keyPath, { ...pair.privateKey.export({ format: "jwk" }), kid, alg: "EdDSA" });
     save(publicPath, { keys: [{ ...pair.publicKey.export({ format: "jwk" }), kid, alg: "EdDSA", use: "sig" }] });
   }
+  if (command === "check-rs1") {
+    const dest = process.argv[3];
+    mkdirSync(dest, { recursive: true });
+    const origin = makeOrigin("rs1-deliverer", { run: randomUUID(), address: "admit", attempt: 1 });
+    const claims = [
+      { claim: "X", position: "disputes", support: 1, evidence_ids: ["E3"] },
+      { claim: "X", position: "supports", support: 2, evidence_ids: ["E1", "E2"] },
+    ];
+    const evidence = ["1", "2", "3"].map((n) => ({ assertion: "E" + n, span: "S" + n }));
+    const input = {
+      outputRevision: randomUUID(),
+      contentType: "ai-engineer:evidence_report@2",
+      body: "RS1 independent " + randomUUID(),
+      facets: { topic: "sdk" },
+      assertions: evidence.map((x) => x.assertion),
+      evidence,
+    };
+    const reg = envelope(origin, randomUUID(), input, { name: "evidence-report-candidate", version: "v1" });
+    save(join(dest, "candidate.json"), await submit(origin, reg));
+    const admission = {
+      candidateRevision: input.outputRevision,
+      outputRevision: randomUUID(),
+      bodyDigest: digestBytes(Buffer.from(input.body)),
+      claimsRevision: randomUUID(),
+      claims,
+      evidence,
+    };
+    const apply = {
+      ...envelope(origin, randomUUID(), admission, { name: "evidence-report-admission", version: "v1" }),
+      operation: "knowledge.apply",
+    };
+    const receipt = await submit(origin, apply);
+    assert.equal(receipt.nativeReceiptRef.digest, admission.bodyDigest);
+    save(join(dest, "admission.json"), receipt);
+    const get = expect(
+      await api(
+        "/receipts/" + apply.effect.effectKey,
+        issue(origin, "receipt.get", randomUUID(), { effect: apply.effect }),
+      ),
+    );
+    assert.deepEqual(get.receipt, receipt);
+    assert.deepEqual(await submit(origin, { ...apply, dispatchId: randomUUID() }), receipt);
+    const bad = {
+      ...admission,
+      outputRevision: randomUUID(),
+      evidence: [...evidence.slice(0, 2), { assertion: "E3", span: "absent" }],
+    };
+    const badCandidate = { ...input, evidence: bad.evidence, outputRevision: randomUUID() };
+    const registeredBad = await submit(origin, envelope(origin, randomUUID(), badCandidate, reg.input.nativeContract));
+    save(join(dest, "candidate-with-missing-span.json"), registeredBad);
+    bad.candidateRevision = badCandidate.outputRevision;
+    const invalid = {
+      ...envelope(origin, randomUUID(), bad, apply.input.nativeContract),
+      operation: "knowledge.apply",
+    };
+    const refusal = await api(
+      "/invoke",
+      issue(origin, "knowledge.apply", invalid.dispatchId, { effect: invalid.effect }),
+      invalid,
+    );
+    assert.equal(refusal.value.code, "EXACT_REVISION_UNAVAILABLE");
+    save(join(dest, "refusal.json"), refusal.value);
+    const unpromoted = await api(
+      `/artifacts/capture-${bad.outputRevision}?digest=${encodeURIComponent(bad.bodyDigest)}`,
+      issue(origin, "knowledge.read", randomUUID()),
+    );
+    assert.equal(unpromoted.value.code, "EXACT_REVISION_UNAVAILABLE");
+    save(join(dest, "no-capture.json"), unpromoted.value);
+    save(join(dest, "oracle.json"), {
+      source: input.body,
+      claims,
+      originalEvidence: evidence,
+      probe: get,
+      replay: receipt.digest,
+    });
+    return;
+  }
+  if (command === "seed-rs1") {
+    await seedEvidence();
+    return;
+  }
+  if (command === "read-capture") {
+    const receipt = json(process.argv[3]),
+      origin = makeOrigin("rs1-domain-reader", { run: "independent-read", address: "read", attempt: 1 });
+    const observations = [];
+    for (const ref of receipt.affectedRefs) {
+      const opened = await api(
+        `/artifacts/${encodeURIComponent(ref.id)}?digest=${encodeURIComponent(ref.digest)}`,
+        issue(origin, "knowledge.read", randomUUID()),
+      );
+      assert.equal(opened.status, 200);
+      const bytes = Buffer.isBuffer(opened.value) ? opened.value : Buffer.from(canonicalJson(opened.value));
+      assert.equal(digestBytes(bytes), ref.digest);
+      observations.push({ id: ref.id, digest: ref.digest, body: bytes.toString("utf8") });
+    }
+    console.log(JSON.stringify(observations, null, 2));
+    return;
+  }
   const serving = command === "serve" || command === "serve-loss";
   const conn = serving ? null : disposableAdminDsn();
   if (!process.env.KS_AIENG_DB_COMPONENT_DSN || (!serving && !conn))
@@ -472,7 +625,7 @@ async function main() {
           ),
         ),
       ).pinnedSchema;
-      if (pin.name !== "knowledge-verification-2.6.0") throw Error("Install the candidate migration before serving");
+      if (pin.name !== "knowledge-verification-2.7.0") throw Error("Install the candidate migration before serving");
       save(join(runtime, "worker-binding.json"), {
         url: base.replace("/knowledge-operation/v2", ""),
         mc_tenant: process.env.KS_PROOF_MC_TENANT,
@@ -487,11 +640,19 @@ async function main() {
         issuer_key_file: keyPath,
         target: "effect:rs1-candidate@1",
         content_type: "ai-engineer:evidence_report@1",
+        content_types: ["ai-engineer:evidence_report@1", "ai-engineer:evidence_report@2"],
         max_bytes: 32768,
         pinned_schema: pin,
         native_contract: { name: "evidence-report-candidate", version: "v1" },
       });
-      console.log("KS candidate host listening on loopback");
+      save(join(runtime, "admission-binding.json"), {
+        ...json(join(runtime, "worker-binding.json")),
+        subject: "rs1-deliverer",
+        content_type: "ai-engineer:evidence_report@2",
+        target: "effect:rs1-claims@1",
+        native_contract: { name: "evidence-report-admission", version: "v1" },
+      });
+      console.log("KS candidate and admission host listening on loopback");
       await new Promise((done) => {
         process.once("SIGTERM", done);
         process.once("SIGINT", done);

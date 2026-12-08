@@ -433,7 +433,7 @@ export async function createComponentBackend(
       options.application === "ai-engineer" &&
       options.binding === "aiengineer-postgres" &&
       compareSemver(component.componentVersion, "2.6.0") >= 0
-        ? candidateStore(db)
+        ? candidateStore(db, compareSemver(component.componentVersion, "2.7.0") >= 0)
         : null;
     return composeBackend(
       {
@@ -446,7 +446,13 @@ export async function createComponentBackend(
           digest: component.releaseDigest,
         },
         ...(candidates ? { candidates } : {}),
-        coreSchemas: candidates ? [...CORE_SCHEMAS, "evidence-report-candidate.v1"] : CORE_SCHEMAS,
+        coreSchemas: candidates
+          ? [
+              ...CORE_SCHEMAS,
+              "evidence-report-candidate.v1",
+              ...(candidates.admit ? ["evidence-report-admission.v1"] : []),
+            ]
+          : CORE_SCHEMAS,
         writeAtomicity: shape.writeAtomicity,
         nativeCancellation: shape.nativeCancellation,
         credentials: new PostgresCredentialUseStore(db),

@@ -88,7 +88,14 @@ import type {
   ResearchServices,
 } from "./ports.js";
 import type { BackendCapability } from "./registry.js";
-import { CANDIDATE_CONTRACT, CANDIDATE_VERSION, CandidateInput } from "./output-candidate.js";
+import {
+  ADMISSION_CONTRACT,
+  ADMISSION_VERSION,
+  AdmissionInput,
+  CANDIDATE_CONTRACT,
+  CANDIDATE_VERSION,
+  CandidateInput,
+} from "./output-candidate.js";
 import { RegistrationPayloadSchema, assertRecordsInScope } from "./payloads.js";
 
 /**
@@ -334,6 +341,8 @@ export class KnowledgeOperationService {
           }
           return await this.read(scope, backend, envelope, correlation);
         case "knowledge.apply":
+          if (envelope.input?.nativeContract.name === ADMISSION_CONTRACT.name)
+            return await this.admitCandidate(scope, backend, envelope, correlation);
           return await this.apply(scope, backend, envelope, correlation);
         case "knowledge.plan_preview":
           return await this.planPreview(scope, backend, envelope, correlation);
@@ -385,18 +394,22 @@ export class KnowledgeOperationService {
     }
     // `knowledge.apply` is listed only when the backend declares `apply`; its contract is the port's own.
     const expected =
-      envelope.operation === "knowledge.apply" || envelope.operation === "knowledge.plan_preview"
-        ? backend.apply().nativeContract
-        : envelope.operation === "knowledge.read_intent"
-          ? backend.readIntent().nativeContract
-          : envelope.operation === "knowledge.read" &&
-              envelope.input?.nativeContract.name === EVALUATION_CONTEXT_CONTRACT.name
-            ? EVALUATION_CONTEXT_CONTRACT
-            : envelope.operation === "report.register" &&
-                backend.candidates &&
-                envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name
-              ? CANDIDATE_CONTRACT
-              : NATIVE_CONTRACTS[envelope.operation];
+      envelope.operation === "knowledge.apply" &&
+      backend.candidates?.admit &&
+      envelope.input?.nativeContract.name === ADMISSION_CONTRACT.name
+        ? ADMISSION_CONTRACT
+        : envelope.operation === "knowledge.apply" || envelope.operation === "knowledge.plan_preview"
+          ? backend.apply().nativeContract
+          : envelope.operation === "knowledge.read_intent"
+            ? backend.readIntent().nativeContract
+            : envelope.operation === "knowledge.read" &&
+                envelope.input?.nativeContract.name === EVALUATION_CONTEXT_CONTRACT.name
+              ? EVALUATION_CONTEXT_CONTRACT
+              : envelope.operation === "report.register" &&
+                  backend.candidates &&
+                  envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name
+                ? CANDIDATE_CONTRACT
+                : NATIVE_CONTRACTS[envelope.operation];
     const input = envelope.input;
     if (expected !== undefined) {
       if (input === null)
@@ -418,7 +431,7 @@ export class KnowledgeOperationService {
     }
     if (
       envelope.pinnedSchema !== null &&
-      envelope.operation !== "knowledge.apply" &&
+      (envelope.operation !== "knowledge.apply" || expected === ADMISSION_CONTRACT) &&
       envelope.operation !== "knowledge.plan_preview" &&
       (envelope.pinnedSchema.name !== descriptor.pinnedSchema.name ||
         envelope.pinnedSchema.version !== descriptor.pinnedSchema.version ||
@@ -550,9 +563,51 @@ export class KnowledgeOperationService {
         state: "restricted_candidate",
         contentType: input.contentType,
         servedRevision: input.outputRevision,
-        subjectEntity: input.facets.subject_entity,
+        ...(input.contentType === "ai-engineer:evidence_report@1"
+          ? { subjectEntity: input.facets.subject_entity }
+          : { topic: input.facets.topic, evidence: input.evidence }),
         changeDigest: effect.semanticPayloadDigest,
         postconditions: candidate.postconditions,
+      },
+    });
+  }
+
+  private async admitCandidate(
+    scope: AuthScope,
+    backend: KnowledgeOperationBackend,
+    envelope: OperationEnvelope,
+    correlation: Correlation,
+  ): Promise<OperationReceipt> {
+    const effect = envelope.effect;
+    if (!effect || effect.originatingOrigin.kind !== "mission_invocation" || !backend.candidates?.admit)
+      throw refusal("SCOPE_DENIED", "admission requires bound mission authority", correlation);
+    const input = AdmissionInput.parse(envelope.input?.inlinePayload);
+    if (input.claims.length > envelope.governors.maxItems || input.evidence.length > envelope.governors.maxItems)
+      throw refusal("BUDGET_EXHAUSTED", "admission exceeds item limit", correlation);
+    const existing = await this.bindEffect(scope, backend, envelope, correlation);
+    if (existing) return existing;
+    await backend.candidates.admit(scope, effect.effectKey, input);
+    const ref = {
+      kind: "artifact" as const,
+      id: `capture-${input.outputRevision}`,
+      version: ADMISSION_VERSION,
+      digest: input.bodyDigest,
+      tenant: scope.tenant,
+      binding: scope.binding,
+    };
+    const claimsRef = { ...ref, id: `claims-${input.outputRevision}`, digest: digestCanonical(input.claims) };
+    return this.buildReceipt(scope, backend, envelope, {
+      outcome: "applied",
+      nativeReceiptRef: ref,
+      affectedRefs: [ref, claimsRef],
+      concurrencyToken: { before: null, after: input.outputRevision },
+      details: {
+        servedRevision: input.outputRevision,
+        candidateRevision: input.candidateRevision,
+        bodyDigest: input.bodyDigest,
+        claimsRevision: input.claimsRevision,
+        claimsDigest: claimsRef.digest,
+        captureId: ref.id,
       },
     });
   }
@@ -1596,6 +1651,13 @@ export class KnowledgeOperationService {
       const scope = await this.admit(claims, { operation: "knowledge.read", envelope: null });
       const backend = this.backendFor(scope, correlation);
       const research = this.research(backend, correlation);
+      const capture = /^(capture|claims)-([a-f0-9-]{36})$/i.exec(artifactId);
+      if (capture && backend.candidates?.readCapture) {
+        const bytes = await backend.candidates.readCapture(scope, capture[2]!, capture[1] === "claims");
+        if (!bytes || digestBytes(bytes) !== digest)
+          throw refusal("EXACT_REVISION_UNAVAILABLE", "capture or requested digest unavailable", correlation);
+        return { bytes, digest };
+      }
       if (/^candidate-[a-f0-9-]{36}$/i.test(artifactId) && backend.candidates) {
         const grant = claims.evaluation;
         if (!grant || grant.role !== "judge") {
@@ -1642,7 +1704,7 @@ export class KnowledgeOperationService {
       operations.push("report.derive", "report.observe", "report.seal", "report.decide", "report.review");
       operations.push("decision.resolve");
     }
-    if (has("apply")) operations.push("knowledge.apply");
+    if (has("apply") || backend.candidates?.admit) operations.push("knowledge.apply");
     if (has("apply") && backend.apply().preview !== undefined) operations.push("knowledge.plan_preview");
     // `knowledge.read_intent` records each read in the research operation store.
     if (has("read_intent") && research !== null) operations.push("knowledge.read_intent");
