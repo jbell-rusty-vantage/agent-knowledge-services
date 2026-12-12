@@ -1,0 +1,2337 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KS · Catalog and database handoff</title><style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f5f2;color:#142f36;font:16px/1.56 system-ui,sans-serif;max-width:1120px;padding:32px 5vw 72px}
+header{border-top:5px solid #0b6860;padding:22px 0}h1{font:normal clamp(32px,5vw,56px)/1.06 Georgia,serif;letter-spacing:-1px;margin:18px 0}h2{font:normal 29px Georgia,serif;margin:0 0 18px}h3{font-size:17px;line-height:1.45}p{max-width:82ch}small{color:#08635e;font:bold 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}
+section{border-top:1px solid #abbdba;padding:25px 0}article{background:white;border:1px solid #dae4df;padding:18px;border-radius:8px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}
+aside{background:#123b43;color:#fff;padding:16px 22px;border-radius:7px}summary{cursor:pointer;color:#005d5a;font-weight:600;padding:10px 0;overflow-wrap:anywhere}details{border-top:1px solid #d5dfda}details[open]{padding-bottom:12px}pre,code{font:13px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#e7eeea;padding:12px;max-height:490px;overflow:auto}a{color:#065e5a}b{color:#974515}aside b{color:#fed299}details details{margin-left:10px}li{margin:7px 0}
+</style><header><small>BellLabs &nbsp; / &nbsp; Knowledge Services &nbsp; / &nbsp; 00 &nbsp; · &nbsp; Pending John’s review</small>
+<h1>What can this agent do?</h1>
+<p>The same SDK note reaches three jobs. Open the context each starts with, follow the two lookups and inspect the underlying contracts. All examples are synthetic and offline.</p>
+<aside><b>Decision for John</b> &nbsp; Should a reusable job save the selected references and show the resolved tools, exclusions and outputs before launch? I recommend a preset in chat and workflow composition. Recheck grants every time.</aside></header>
+<section><h2>01 &nbsp; Three jobs on one harness</h2><div class="grid"><article><small>ingestion / 218 tokens at start</small><h3>Prepare a candidate for the SDK rate limit. Preserve both clocks and preview the change. Stop for independent review.</h3><p>dated change → resolve SDK identity → cite release and conflicting evidence → propose fact.assert_state → dry run only</p><details><summary>Exact starting context</summary><pre>{
+  "role": "ingestion",
+  "standing": "Keep source IDs exact and explain disagreements.",
+  "instruction": "Prepare a candidate for the SDK rate limit. Preserve both clocks and preview the change. Stop for independent review.",
+  "tools": [
+    {
+      "id": "schema.search",
+      "host": "executor",
+      "tool": "schema_search",
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "id": "schema.get",
+      "host": "executor",
+      "tool": "schema_get",
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "id": "ingest.plan",
+      "host": "executor",
+      "tool": "ingest_plan",
+      "required": [
+        "intent"
+      ]
+    },
+    {
+      "id": "retrieve.evidence_units",
+      "host": "executor",
+      "tool": "evidence_units",
+      "required": []
+    }
+  ],
+  "deny": [
+    "self-approval",
+    "apply",
+    "publication"
+  ],
+  "outputs": [
+    "candidate",
+    "placement plan",
+    "expected questions",
+    "proposed change",
+    "preview digest"
+  ],
+  "skill": "knowledge-ingest@1.3.0",
+  "route": "dated change → resolve SDK identity → cite release and conflicting evidence → propose fact.assert_state → dry run only"
+}</pre></details><details><summary>1 · Method  /  +159</summary><pre>## The proposal rule (overrides every shortcut)
+
+1. **Cite or stage.** Every fact/relationship/event proposal cites ≥ 1 `{ runId, claimId }` from a sealed run.
+   Anything you cannot cite becomes `candidate.stage` with a `reason`, or is left out.
+2. **Declare time twice.** Every fact has a `worldInterval` (`from` required) and a `temporalBasis`
+   (`explicit` with an `extent` quoting the date; `observation_bounded` when the source only proves "true when captured").
+   Knowledge time is handled by the executor.</pre><pre>The selected tool list is exhaustive. Skip any other skill steps.</pre></details><details><summary>2 · Domain slice  /  +78</summary><pre>{
+  "lookup": "synthetic domain slice",
+  "entity": "sdk",
+  "feature": "dated limit",
+  "locator": "source digest and exact UTF-8 span",
+  "authority": "Prefer the dated release note. Retain conflicting summaries.",
+  "intent": "fact.assert_state",
+  "required": [
+    "worldInterval",
+    "temporalBasis",
+    "claimId"
+  ],
+  "fallback": "candidate.stage"
+}</pre></details><details><summary>Tool inputs and exclusions</summary><details><summary>schema_search  ·  schema.search</summary><pre>{
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domain": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    }
+  },
+  "required": [
+    "query"
+  ]
+}</pre></details><details><summary>schema_get  ·  schema.get</summary><pre>{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "maxBytes": {
+      "type": "integer",
+      "minimum": 256,
+      "maximum": 256000
+    }
+  },
+  "required": [
+    "id"
+  ]
+}</pre></details><details><summary>ingest_plan  ·  ingest.plan</summary><pre>{
+  "type": "object",
+  "properties": {
+    "intent": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "expectedHead": {
+      "description": "Overrides intent.expectedKnowledgeHead.",
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "intent"
+  ]
+}</pre></details><details><summary>evidence_units  ·  retrieve.evidence_units</summary><pre>{
+  "type": "object",
+  "properties": {
+    "captureId": {
+      "description": "An evidence.source_capture id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "documentId": {
+      "description": "A content.document id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "nodeId": {
+      "description": "One content unit.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "url": {
+      "description": "The capture's request URL, exact.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "text": {
+      "description": "Words the unit text must contain.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 400
+    },
+    "limit": {
+      "description": "Default 20.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxTextChars": {
+      "description": "Unit text returned per row; default 600.",
+      "type": "integer",
+      "minimum": 80,
+      "maximum": 4000
+    }
+  },
+  "additionalProperties": false
+}</pre></details><pre>[]</pre></details><details><summary>Source pins and context cost</summary><pre>{
+  "active": [
+    {
+      "ref": "knowledge-ingest@1.3.0",
+      "path": "knowledge-ingest/SKILL.md",
+      "digest": "sha256:cee013f1a35aee4eef47d16e584a24ffe22d8561b16f08c54a1ea47835712649",
+      "heading": "## The proposal rule"
+    },
+    "sdk-notes@1",
+    "synthetic-memory@1",
+    "sdk-schema@1"
+  ],
+  "sources": [
+    {
+      "id": "schema.search",
+      "digest": "sha256:2246606f970b1e0baa10f9b3a2f88948c854f96cbd4080a6dd6a247017a0ddce"
+    },
+    {
+      "id": "schema.get",
+      "digest": "sha256:f6953ac9cdfb57a5057a53ed2b2d0f2cd7eb8ac25e67784afedf4a489941ae1b"
+    },
+    {
+      "id": "ingest.plan",
+      "digest": "sha256:2524fd672e40ed6d7d9aecd3aebbbcc4acc8e27bebbd24d44fa4a82dbe539c33"
+    },
+    {
+      "id": "retrieve.evidence_units",
+      "digest": "sha256:cab47ccbdd53b7df11e79d79bff7fc56e1bc48f251bcfe666b5082d162af4600"
+    }
+  ],
+  "context": {
+    "units": "estimated tokens, UTF-8 bytes / 4 rounded up",
+    "initial": 218,
+    "parts": {
+      "role": 3,
+      "standing": 12,
+      "instruction": 30,
+      "tools": 84,
+      "deny": 10,
+      "outputs": 22,
+      "skill": 6,
+      "route": 32
+    },
+    "lookups": 2,
+    "additional": [
+      159,
+      78
+    ]
+  }
+}</pre></details></article><article><small>retrieval / 221 tokens at start</small><h3>Answer from a fresh reader. Use the supplied tenant and knowledge cutoff. Abstain when the passage is unavailable.</h3><p>Use only scoped history and retained evidence. Filter both clocks before ranking. Citation replay needs custody and is unavailable here. Abstain if a passage cannot be opened.</p><details><summary>Exact starting context</summary><pre>{
+  "role": "retrieval",
+  "standing": "Keep source IDs exact and explain disagreements.",
+  "instruction": "Answer from a fresh reader. Use the supplied tenant and knowledge cutoff. Abstain when the passage is unavailable.",
+  "tools": [
+    {
+      "id": "retrieve.query",
+      "host": "executor",
+      "tool": "db_read_intent",
+      "required": [
+        "intent"
+      ]
+    },
+    {
+      "id": "retrieve.evidence_units",
+      "host": "executor",
+      "tool": "evidence_units",
+      "required": []
+    },
+    {
+      "id": "inspect.read",
+      "host": "executor",
+      "tool": "verify_read_capture",
+      "required": [
+        "captureId"
+      ]
+    }
+  ],
+  "deny": [
+    "producer transcript",
+    "answer key",
+    "write tools",
+    "publication"
+  ],
+  "outputs": [
+    "frozen packet",
+    "ranked references",
+    "exact passage",
+    "gaps and reasons"
+  ],
+  "skill": "knowledge-retrieval-and-evidence@1.3.0",
+  "route": "Use only scoped history and retained evidence. Filter both clocks before ranking. Citation replay needs custody and is unavailable here. Abstain if a passage cannot be opened."
+}</pre></details><details><summary>1 · Method  /  +98</summary><pre># Knowledge retrieval and evidence
+
+Declare the tenant, purpose, admitted vector-store/version, domains, hard filters, query classes, candidate bounds, and required evidence before searching. Validate the retrieval plan, then search through the public client or bounded MCP tool.</pre><pre>The selected tool list is exhaustive. Skip any other skill steps.</pre></details><details><summary>2 · Domain slice  /  +68</summary><pre>{
+  "lookup": "synthetic domain slice",
+  "entity": "sdk",
+  "feature": "dated limit",
+  "locator": "source digest and exact UTF-8 span",
+  "authority": "Prefer the dated release note. Retain conflicting summaries.",
+  "query": "sdk.limit.history@1",
+  "filters": [
+    "tenant",
+    "effectiveAt",
+    "knownAt"
+  ]
+}</pre></details><details><summary>Tool inputs and exclusions</summary><details><summary>db_read_intent  ·  retrieve.query</summary><pre>{
+  "type": "object",
+  "properties": {
+    "intent": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "persist": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "intent"
+  ]
+}</pre></details><details><summary>evidence_units  ·  retrieve.evidence_units</summary><pre>{
+  "type": "object",
+  "properties": {
+    "captureId": {
+      "description": "An evidence.source_capture id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "documentId": {
+      "description": "A content.document id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "nodeId": {
+      "description": "One content unit.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "url": {
+      "description": "The capture's request URL, exact.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "text": {
+      "description": "Words the unit text must contain.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 400
+    },
+    "limit": {
+      "description": "Default 20.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxTextChars": {
+      "description": "Unit text returned per row; default 600.",
+      "type": "integer",
+      "minimum": 80,
+      "maximum": 4000
+    }
+  },
+  "additionalProperties": false
+}</pre></details><details><summary>verify_read_capture  ·  inspect.read</summary><pre>{
+  "type": "object",
+  "properties": {
+    "captureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "length": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 20000
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Agent-chosen run id; capture steps are logged as non-authoritative step receipts under it."
+    }
+  },
+  "required": [
+    "captureId"
+  ]
+}</pre></details><pre>[
+  {
+    "id": "retrieve.replay",
+    "reason": "Supabase Storage for citation custody"
+  }
+]</pre></details><details><summary>Source pins and context cost</summary><pre>{
+  "active": [
+    {
+      "ref": "knowledge-retrieval-and-evidence@1.3.0",
+      "path": "knowledge-retrieval-and-evidence/SKILL.md",
+      "digest": "sha256:0571ff8ef1407b32a465cc5879d82bb8eeac92d064f64113564a86887d9e28d9",
+      "heading": "# Knowledge retrieval and evidence"
+    },
+    "sdk-notes@1",
+    "synthetic-memory@1",
+    "sdk-schema@1"
+  ],
+  "sources": [
+    {
+      "id": "retrieve.query",
+      "digest": "sha256:1b3b70e45c6db86cf748acbf0744553dfb9744047b689fce0a6906fa313aa529"
+    },
+    {
+      "id": "retrieve.evidence_units",
+      "digest": "sha256:cab47ccbdd53b7df11e79d79bff7fc56e1bc48f251bcfe666b5082d162af4600"
+    },
+    {
+      "id": "inspect.read",
+      "digest": "sha256:22035e4338e580cef5254215b57cbcfc8b61d436f8349aba5be16825268a22be"
+    }
+  ],
+  "context": {
+    "units": "estimated tokens, UTF-8 bytes / 4 rounded up",
+    "initial": 221,
+    "parts": {
+      "role": 3,
+      "standing": 12,
+      "instruction": 29,
+      "tools": 68,
+      "deny": 16,
+      "outputs": 18,
+      "skill": 10,
+      "route": 44
+    },
+    "lookups": 2,
+    "additional": [
+      98,
+      68
+    ]
+  }
+}</pre></details></article><article><small>review / 201 tokens at start</small><h3>Independently compare each assertion with supporting and contrary premises. Report any uncovered finding.</h3><p>assertion → inspect independent observations → check premise and contrary passages → recommend or hold</p><details><summary>Exact starting context</summary><pre>{
+  "role": "review",
+  "standing": "Keep source IDs exact and explain disagreements.",
+  "instruction": "Independently compare each assertion with supporting and contrary premises. Report any uncovered finding.",
+  "tools": [
+    {
+      "id": "inspect.read",
+      "host": "executor",
+      "tool": "verify_read_capture",
+      "required": [
+        "captureId"
+      ]
+    },
+    {
+      "id": "retrieve.evidence_units",
+      "host": "executor",
+      "tool": "evidence_units",
+      "required": []
+    },
+    {
+      "id": "retrieve.explain",
+      "host": "platform",
+      "tool": "knowledge_retrieve_explain",
+      "required": [
+        "runId"
+      ]
+    }
+  ],
+  "deny": [
+    "producer privileges",
+    "approval",
+    "admission",
+    "publication"
+  ],
+  "outputs": [
+    "assessment by dimension",
+    "uncovered claims",
+    "review recommendation"
+  ],
+  "skill": "knowledge-verification@1.5.0",
+  "route": "assertion → inspect independent observations → check premise and contrary passages → recommend or hold"
+}</pre></details><details><summary>1 · Method  /  +104</summary><pre>## Non-negotiable rules
+
+- Never treat display excerpts as selectors.
+- Never retry with the producer deployment.
+- Never call provider SDKs directly for admitted verification.
+- Never fabricate artifact IDs, receipts, or human labels.
+- `completed` + `review_required` is a held result, not a failure.</pre><pre>The selected tool list is exhaustive. Skip any other skill steps.</pre></details><details><summary>2 · Domain slice  /  +68</summary><pre>{
+  "lookup": "synthetic domain slice",
+  "entity": "sdk",
+  "feature": "dated limit",
+  "locator": "source digest and exact UTF-8 span",
+  "authority": "Prefer the dated release note. Retain conflicting summaries.",
+  "query": "sdk.limit.history@1",
+  "filters": [
+    "tenant",
+    "effectiveAt",
+    "knownAt"
+  ]
+}</pre></details><details><summary>Tool inputs and exclusions</summary><details><summary>verify_read_capture  ·  inspect.read</summary><pre>{
+  "type": "object",
+  "properties": {
+    "captureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "length": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 20000
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Agent-chosen run id; capture steps are logged as non-authoritative step receipts under it."
+    }
+  },
+  "required": [
+    "captureId"
+  ]
+}</pre></details><details><summary>evidence_units  ·  retrieve.evidence_units</summary><pre>{
+  "type": "object",
+  "properties": {
+    "captureId": {
+      "description": "An evidence.source_capture id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "documentId": {
+      "description": "A content.document id.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "nodeId": {
+      "description": "One content unit.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "url": {
+      "description": "The capture's request URL, exact.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "text": {
+      "description": "Words the unit text must contain.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 400
+    },
+    "limit": {
+      "description": "Default 20.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxTextChars": {
+      "description": "Unit text returned per row; default 600.",
+      "type": "integer",
+      "minimum": 80,
+      "maximum": 4000
+    }
+  },
+  "additionalProperties": false
+}</pre></details><details><summary>knowledge_retrieve_explain  ·  retrieve.explain</summary><pre>{
+  "type": "object",
+  "properties": {
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "runId"
+  ],
+  "additionalProperties": false
+}</pre></details><pre>[]</pre></details><details><summary>Source pins and context cost</summary><pre>{
+  "active": [
+    {
+      "ref": "knowledge-verification@1.5.0",
+      "path": "knowledge-verification/SKILL.md",
+      "digest": "sha256:1b45218b48187a9f34cd0127ed735545bae54b3a7a0581861c2cf28bef2dc93c",
+      "heading": "## Non-negotiable rules"
+    },
+    "sdk-notes@1",
+    "synthetic-memory@1",
+    "sdk-schema@1"
+  ],
+  "sources": [
+    {
+      "id": "inspect.read",
+      "digest": "sha256:22035e4338e580cef5254215b57cbcfc8b61d436f8349aba5be16825268a22be"
+    },
+    {
+      "id": "retrieve.evidence_units",
+      "digest": "sha256:cab47ccbdd53b7df11e79d79bff7fc56e1bc48f251bcfe666b5082d162af4600"
+    },
+    {
+      "id": "retrieve.explain",
+      "digest": "sha256:feda80d0d5f98d95e1c9ca07834651e3a3dad060736c82994a26851bceaadd96"
+    }
+  ],
+  "context": {
+    "units": "estimated tokens, UTF-8 bytes / 4 rounded up",
+    "initial": 201,
+    "parts": {
+      "role": 2,
+      "standing": 12,
+      "instruction": 27,
+      "tools": 72,
+      "deny": 15,
+      "outputs": 18,
+      "skill": 7,
+      "route": 27
+    },
+    "lookups": 2,
+    "additional": [
+      104,
+      68
+    ]
+  }
+}</pre></details></article></div><p>These are fixture contexts. Each token count estimates UTF-8 bytes divided by four, rounded up. Full transport wrappers and provider overhead are outside these counts.</p><details><summary>Inherited defaults, overrides and scoped grants</summary><pre>{
+  "refs": [
+    {
+      "ref": "instruction_part:source-evidence@1",
+      "hash": "sha256:0a6bf299f8a292992076b57ce8edcfba02992412558bbde19d21c48862036e92"
+    },
+    {
+      "ref": "agent_profile:release-research@1",
+      "hash": "sha256:f2ff8516dd6cc5c6d5cdfb3260a685c7a8e2e5b9974ca753ae38b7767ce82799"
+    },
+    {
+      "ref": "harness_profile:release-worker@1",
+      "hash": "sha256:4bf6f3de1c09a5aee49d2334ec2da95605e1052083910936b5fa2272e3ce7232"
+    },
+    {
+      "ref": "workflow_profile:release-workflow@1",
+      "hash": "sha256:99dbe3177a529008c95e2bba0ed91cccd98f7a8c11bdc71d3004d67d0050cd79"
+    },
+    {
+      "ref": "transfer_profile:release-transfer@1",
+      "hash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734"
+    }
+  ],
+  "inherited": {
+    "workflow": {
+      "transfer.profile": "transfer_profile:release-transfer@1"
+    },
+    "model": "model:release-worker@1",
+    "hooks": [
+      {
+        "use": "hook:protect-releases@1",
+        "on": "before_file_edit",
+        "match": "/sources/*"
+      }
+    ],
+    "harness": {
+      "settings": {
+        "provider": "provider:deep_agents@0.7.43"
+      },
+      "features": [
+        {
+          "key": "todo_list"
+        },
+        {
+          "key": "model_call_limit",
+          "params": {
+            "run_limit": 12
+          }
+        }
+      ]
+    }
+  },
+  "overrides": {
+    "model": "scripted only",
+    "provider": "in-process deterministic fixture",
+    "harness": {
+      "tools": true,
+      "skills": true,
+      "network": false,
+      "sandbox": "read-only",
+      "location": "in-process"
+    },
+    "standing": "adapted to one SDK from source-evidence@1",
+    "capabilitiesReplaced": [
+      "skill:conflict-report@1",
+      "mcp_server:release-reader@1",
+      "mcp_server:release-corrections@1"
+    ],
+    "toolSelection": "U18 pending. Intersect requested IDs with fixture scoped grants and KS actions.",
+    "cliConnection": "none"
+  },
+  "grants": [
+    "schema.search",
+    "schema.get",
+    "ingest.plan",
+    "retrieve.evidence_units",
+    "retrieve.query",
+    "inspect.read",
+    "retrieve.explain",
+    "retrieve.replay"
+  ]
+}</pre></details><details><summary>Remove one read grant, disable tools or change the schema head</summary><pre>{
+  "readerChange": {
+    "removed": [
+      "inspect.read"
+    ],
+    "before": 221,
+    "after": 198,
+    "reason": [
+      {
+        "id": "inspect.read",
+        "reason": "no scoped grant"
+      },
+      {
+        "id": "retrieve.replay",
+        "reason": "Supabase Storage for citation custody"
+      }
+    ]
+  },
+  "toolsDisabled": [
+    {
+      "status": "refused",
+      "missing": [
+        {
+          "id": "schema.search",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "schema.get",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "ingest.plan",
+          "reason": "tool calling unavailable"
+        }
+      ],
+      "reason": "required tool unavailable",
+      "active": [],
+      "tools": []
+    },
+    {
+      "status": "refused",
+      "missing": [
+        {
+          "id": "retrieve.query",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "reason": "tool calling unavailable"
+        }
+      ],
+      "reason": "required tool unavailable",
+      "active": [],
+      "tools": []
+    },
+    {
+      "status": "refused",
+      "missing": [
+        {
+          "id": "inspect.read",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "reason": "tool calling unavailable"
+        }
+      ],
+      "reason": "required tool unavailable",
+      "active": [],
+      "tools": []
+    }
+  ],
+  "stale": {
+    "status": "refused",
+    "missing": [],
+    "reason": "stale guidance",
+    "active": [],
+    "tools": []
+  }
+}</pre></details></section>
+<section><h2>02 &nbsp; What the reader can see</h2><div class="grid"><article><small>Tenant A · May 2</small><p>The SDK allows 20 requests per minute.</p></article><article><small>Tenant A · May 4</small><p>Effective May 1, the SDK limit increases from 20 to 40 requests per minute.</p>Learned May 3. The conflicting summary and prior note remain available.</article><article><small>Tenant B · May 4</small><p>No authorized results.</p></article></div><p>The scripted route selects a dated fact with guidance and abstains without it. Both versions apply the same access filter. This does not measure model quality.</p><details><summary>Compare guidance on and off, source passages and digests</summary><pre>{
+  "on": {
+    "route": "fact.assert_state",
+    "may2": [
+      {
+        "id": "prior",
+        "text": "The SDK allows 20 requests per minute.",
+        "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+        "effective": "2026-04-01",
+        "learned": "2026-04-01"
+      }
+    ],
+    "may4": [
+      {
+        "id": "release",
+        "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+        "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+        "effective": "2026-05-01",
+        "learned": "2026-05-03"
+      },
+      {
+        "id": "summary",
+        "text": "The SDK limit remains 20 requests per minute.",
+        "digest": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2",
+        "effective": "2026-05-01",
+        "learned": "2026-05-03"
+      },
+      {
+        "id": "prior",
+        "text": "The SDK allows 20 requests per minute.",
+        "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+        "effective": "2026-04-01",
+        "learned": "2026-04-01"
+      }
+    ],
+    "otherTenant": [],
+    "holdPublication": true
+  },
+  "off": {
+    "route": "abstain",
+    "may2": [
+      {
+        "id": "prior",
+        "text": "The SDK allows 20 requests per minute.",
+        "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+        "effective": "2026-04-01",
+        "learned": "2026-04-01"
+      }
+    ],
+    "may4": [
+      {
+        "id": "release",
+        "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+        "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+        "effective": "2026-05-01",
+        "learned": "2026-05-03"
+      },
+      {
+        "id": "summary",
+        "text": "The SDK limit remains 20 requests per minute.",
+        "digest": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2",
+        "effective": "2026-05-01",
+        "learned": "2026-05-03"
+      },
+      {
+        "id": "prior",
+        "text": "The SDK allows 20 requests per minute.",
+        "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+        "effective": "2026-04-01",
+        "learned": "2026-04-01"
+      }
+    ],
+    "otherTenant": [],
+    "holdPublication": true
+  }
+}</pre></details></section>
+<section><h2>03 &nbsp; Poll an operation</h2><p>On the platform today an agent sees <code>knowledge_promotion_status</code>. Its name obscures that it can poll other authorized operations. The candidate groups <code>operation.status</code> under <code>knowledge_operation</code>. U32 owns gateway wiring.</p><p><strong>Known reference</strong> &nbsp; HTTP 200 · MCP success · CLI 0<br><b>Unknown reference</b> &nbsp; HTTP 404 · MCP error · CLI 2</p><details><summary>Retained lookup and refusal on all three surfaces</summary><pre>[
+  {
+    "fixture": "system.describe/http/0",
+    "key": "system.describe",
+    "transport": "http",
+    "caller": "reader",
+    "request": "GET /v1/describe?ref=operation%3Aoperation_status",
+    "status": 200,
+    "disposition": "success",
+    "response": {
+      "ref": "operation:operation_status",
+      "type": "operation",
+      "name": "operation_status",
+      "effect": "read",
+      "description": "Read the state of one knowledge operation by its operationId.\nUse to poll any knowledge_* submission, not only promotion proposals; verify_* submissions are polled with verify_status.\nReturns the operation status: kind, state, receiptIds and, after a failure, a failure summary. Poll while state is queued or running, then read knowledge_operation_result.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "operationId"
+        ],
+        "additionalProperties": false
+      },
+      "notes": [
+        "state is one of queued, running, needs_review, quarantined, succeeded, failed, cancelled.",
+        "The status lists the receipts of finished steps (receiptIds) but not their output. knowledge_operation_result returns the identifiers and digests each step recorded; a whole receipt, with its body, is read over HTTP with GET /v1/receipts/{receiptId}.",
+        "On MCP an input without a valid operationId is refused with RESOURCE_ID_REQUIRED and an unknown operation is answered with the text NOT_FOUND."
+      ],
+      "example": {
+        "operationId": "00000000-0000-4000-8000-000000000002"
+      },
+      "result": {
+        "name": "OperationStatus",
+        "shape": {
+          "type": "object",
+          "required": [
+            "operationId",
+            "kind",
+            "state",
+            "context",
+            "inputDigest",
+            "rowVersion",
+            "createdAt",
+            "updatedAt",
+            "receiptIds"
+          ],
+          "properties": {
+            "operationId": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "source_discovery",
+                "source_resolution",
+                "capture",
+                "source_vetting",
+                "vector_store_create",
+                "vector_store_documents",
+                "vector_store_ingestion",
+                "vector_store_evaluation",
+                "transformation",
+                "representation_comparison",
+                "representation_decision",
+                "chunk_preview",
+                "chunk_comparison",
+                "chunk_set",
+                "promotion_proposal",
+                "promotion_decision",
+                "embedding_run",
+                "space_publication",
+                "publication_verification",
+                "publication_rollback",
+                "retrieval_run",
+                "evidence_packet",
+                "evaluation_dataset",
+                "experiment",
+                "evaluation_run",
+                "review_decision",
+                "verification_capture",
+                "verification_extraction",
+                "verification_replay",
+                "verification_parse_artifact",
+                "verification_benchmark",
+                "verification_benchmark_compare",
+                "verification_structured_extraction"
+              ]
+            },
+            "state": {
+              "enum": [
+                "queued",
+                "running",
+                "needs_review",
+                "quarantined",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            },
+            "context": {
+              "type": "object",
+              "required": [
+                "tenantId",
+                "operationId",
+                "attemptId",
+                "correlationId",
+                "actor",
+                "capabilityVersion",
+                "idempotencyKey",
+                "reason",
+                "contractVersion"
+              ],
+              "properties": {
+                "tenantId": {
+                  "type": "string"
+                },
+                "operationId": {
+                  "type": "string"
+                },
+                "attemptId": {
+                  "type": "string"
+                },
+                "correlationId": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "object"
+                },
+                "capabilityVersion": {
+                  "type": "string"
+                },
+                "idempotencyKey": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "contractVersion": {
+                  "const": "v1"
+                }
+              }
+            },
+            "inputDigest": {
+              "type": "string"
+            },
+            "rowVersion": {
+              "type": "integer"
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "updatedAt": {
+              "type": "string"
+            },
+            "receiptIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "outcome": "failure, when present, carries the receipt id, a category, an error class and whether a retry can help."
+      },
+      "related": [
+        "tool:knowledge_operation_result",
+        "tool:knowledge_store_status",
+        "tool:verify_status"
+      ],
+      "surfaces": {
+        "mcp": [
+          "knowledge_promotion_status"
+        ],
+        "cli": [
+          "ks knowledge operation status",
+          "ks knowledge promotion status"
+        ],
+        "http": [
+          "GET /v1/operations/{operationId}"
+        ]
+      }
+    }
+  },
+  {
+    "fixture": "system.describe/platform.mcp/1",
+    "key": "system.describe",
+    "transport": "platform.mcp",
+    "caller": "reader",
+    "request": {
+      "name": "knowledge_describe",
+      "args": {
+        "ref": "operation:operation_status"
+      }
+    },
+    "status": "ok",
+    "disposition": "success",
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ref\":\"operation:operation_status\",\"type\":\"operation\",\"name\":\"operation_status\",\"effect\":\"read\",\"description\":\"Read the state of one knowledge operation by its operationId.\\nUse to poll any knowledge_* submission, not only promotion proposals; verify_* submissions are polled with verify_status.\\nReturns the operation status: kind, state, receiptIds and, after a failure, a failure summary. Poll while state is queued or running, then read knowledge_operation_result.\",\"input\":{\"type\":\"object\",\"properties\":{\"operationId\":{\"type\":\"string\",\"format\":\"uuid\"}},\"required\":[\"operationId\"],\"additionalProperties\":false},\"notes\":[\"state is one of queued, running, needs_review, quarantined, succeeded, failed, cancelled.\",\"The status lists the receipts of finished steps (receiptIds) but not their output. knowledge_operation_result returns the identifiers and digests each step recorded; a whole receipt, with its body, is read over HTTP with GET /v1/receipts/{receiptId}.\",\"On MCP an input without a valid operationId is refused with RESOURCE_ID_REQUIRED and an unknown operation is answered with the text NOT_FOUND.\"],\"example\":{\"operationId\":\"00000000-0000-4000-8000-000000000002\"},\"result\":{\"name\":\"OperationStatus\",\"shape\":{\"type\":\"object\",\"required\":[\"operationId\",\"kind\",\"state\",\"context\",\"inputDigest\",\"rowVersion\",\"createdAt\",\"updatedAt\",\"receiptIds\"],\"properties\":{\"operationId\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"source_discovery\",\"source_resolution\",\"capture\",\"source_vetting\",\"vector_store_create\",\"vector_store_documents\",\"vector_store_ingestion\",\"vector_store_evaluation\",\"transformation\",\"representation_comparison\",\"representation_decision\",\"chunk_preview\",\"chunk_comparison\",\"chunk_set\",\"promotion_proposal\",\"promotion_decision\",\"embedding_run\",\"space_publication\",\"publication_verification\",\"publication_rollback\",\"retrieval_run\",\"evidence_packet\",\"evaluation_dataset\",\"experiment\",\"evaluation_run\",\"review_decision\",\"verification_capture\",\"verification_extraction\",\"verification_replay\",\"verification_parse_artifact\",\"verification_benchmark\",\"verification_benchmark_compare\",\"verification_structured_extraction\"]},\"state\":{\"enum\":[\"queued\",\"running\",\"needs_review\",\"quarantined\",\"succeeded\",\"failed\",\"cancelled\"]},\"context\":{\"type\":\"object\",\"required\":[\"tenantId\",\"operationId\",\"attemptId\",\"correlationId\",\"actor\",\"capabilityVersion\",\"idempotencyKey\",\"reason\",\"contractVersion\"],\"properties\":{\"tenantId\":{\"type\":\"string\"},\"operationId\":{\"type\":\"string\"},\"attemptId\":{\"type\":\"string\"},\"correlationId\":{\"type\":\"string\"},\"actor\":{\"type\":\"object\"},\"capabilityVersion\":{\"type\":\"string\"},\"idempotencyKey\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"},\"contractVersion\":{\"const\":\"v1\"}}},\"inputDigest\":{\"type\":\"string\"},\"rowVersion\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"string\"},\"receiptIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}},\"outcome\":\"failure, when present, carries the receipt id, a category, an error class and whether a retry can help.\"},\"related\":[\"tool:knowledge_operation_result\",\"tool:knowledge_store_status\",\"tool:verify_status\"],\"surfaces\":{\"mcp\":[\"knowledge_promotion_status\"],\"cli\":[\"ks knowledge operation status\",\"ks knowledge promotion status\"],\"http\":[\"GET /v1/operations/{operationId}\"]}}"
+        }
+      ],
+      "structuredContent": {
+        "ref": "operation:operation_status",
+        "type": "operation",
+        "name": "operation_status",
+        "effect": "read",
+        "description": "Read the state of one knowledge operation by its operationId.\nUse to poll any knowledge_* submission, not only promotion proposals; verify_* submissions are polled with verify_status.\nReturns the operation status: kind, state, receiptIds and, after a failure, a failure summary. Poll while state is queued or running, then read knowledge_operation_result.",
+        "input": {
+          "type": "object",
+          "properties": {
+            "operationId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "operationId"
+          ],
+          "additionalProperties": false
+        },
+        "notes": [
+          "state is one of queued, running, needs_review, quarantined, succeeded, failed, cancelled.",
+          "The status lists the receipts of finished steps (receiptIds) but not their output. knowledge_operation_result returns the identifiers and digests each step recorded; a whole receipt, with its body, is read over HTTP with GET /v1/receipts/{receiptId}.",
+          "On MCP an input without a valid operationId is refused with RESOURCE_ID_REQUIRED and an unknown operation is answered with the text NOT_FOUND."
+        ],
+        "example": {
+          "operationId": "00000000-0000-4000-8000-000000000002"
+        },
+        "result": {
+          "name": "OperationStatus",
+          "shape": {
+            "type": "object",
+            "required": [
+              "operationId",
+              "kind",
+              "state",
+              "context",
+              "inputDigest",
+              "rowVersion",
+              "createdAt",
+              "updatedAt",
+              "receiptIds"
+            ],
+            "properties": {
+              "operationId": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "source_discovery",
+                  "source_resolution",
+                  "capture",
+                  "source_vetting",
+                  "vector_store_create",
+                  "vector_store_documents",
+                  "vector_store_ingestion",
+                  "vector_store_evaluation",
+                  "transformation",
+                  "representation_comparison",
+                  "representation_decision",
+                  "chunk_preview",
+                  "chunk_comparison",
+                  "chunk_set",
+                  "promotion_proposal",
+                  "promotion_decision",
+                  "embedding_run",
+                  "space_publication",
+                  "publication_verification",
+                  "publication_rollback",
+                  "retrieval_run",
+                  "evidence_packet",
+                  "evaluation_dataset",
+                  "experiment",
+                  "evaluation_run",
+                  "review_decision",
+                  "verification_capture",
+                  "verification_extraction",
+                  "verification_replay",
+                  "verification_parse_artifact",
+                  "verification_benchmark",
+                  "verification_benchmark_compare",
+                  "verification_structured_extraction"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "queued",
+                  "running",
+                  "needs_review",
+                  "quarantined",
+                  "succeeded",
+                  "failed",
+                  "cancelled"
+                ]
+              },
+              "context": {
+                "type": "object",
+                "required": [
+                  "tenantId",
+                  "operationId",
+                  "attemptId",
+                  "correlationId",
+                  "actor",
+                  "capabilityVersion",
+                  "idempotencyKey",
+                  "reason",
+                  "contractVersion"
+                ],
+                "properties": {
+                  "tenantId": {
+                    "type": "string"
+                  },
+                  "operationId": {
+                    "type": "string"
+                  },
+                  "attemptId": {
+                    "type": "string"
+                  },
+                  "correlationId": {
+                    "type": "string"
+                  },
+                  "actor": {
+                    "type": "object"
+                  },
+                  "capabilityVersion": {
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "contractVersion": {
+                    "const": "v1"
+                  }
+                }
+              },
+              "inputDigest": {
+                "type": "string"
+              },
+              "rowVersion": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "updatedAt": {
+                "type": "string"
+              },
+              "receiptIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "outcome": "failure, when present, carries the receipt id, a category, an error class and whether a retry can help."
+        },
+        "related": [
+          "tool:knowledge_operation_result",
+          "tool:knowledge_store_status",
+          "tool:verify_status"
+        ],
+        "surfaces": {
+          "mcp": [
+            "knowledge_promotion_status"
+          ],
+          "cli": [
+            "ks knowledge operation status",
+            "ks knowledge promotion status"
+          ],
+          "http": [
+            "GET /v1/operations/{operationId}"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "fixture": "system.describe/ks/2",
+    "key": "system.describe",
+    "transport": "ks",
+    "caller": "offline",
+    "request": [
+      "describe",
+      "operation:operation_status"
+    ],
+    "status": 0,
+    "disposition": "success",
+    "response": {
+      "out": "{\"ref\":\"operation:operation_status\",\"type\":\"operation\",\"name\":\"operation_status\",\"effect\":\"read\",\"description\":\"Read the state of one knowledge operation by its operationId.\\nUse to poll any knowledge_* submission, not only promotion proposals; verify_* submissions are polled with verify_status.\\nReturns the operation status: kind, state, receiptIds and, after a failure, a failure summary. Poll while state is queued or running, then read knowledge_operation_result.\",\"input\":{\"type\":\"object\",\"properties\":{\"operationId\":{\"type\":\"string\",\"format\":\"uuid\"}},\"required\":[\"operationId\"],\"additionalProperties\":false},\"notes\":[\"state is one of queued, running, needs_review, quarantined, succeeded, failed, cancelled.\",\"The status lists the receipts of finished steps (receiptIds) but not their output. knowledge_operation_result returns the identifiers and digests each step recorded; a whole receipt, with its body, is read over HTTP with GET /v1/receipts/{receiptId}.\",\"On MCP an input without a valid operationId is refused with RESOURCE_ID_REQUIRED and an unknown operation is answered with the text NOT_FOUND.\"],\"example\":{\"operationId\":\"00000000-0000-4000-8000-000000000002\"},\"result\":{\"name\":\"OperationStatus\",\"shape\":{\"type\":\"object\",\"required\":[\"operationId\",\"kind\",\"state\",\"context\",\"inputDigest\",\"rowVersion\",\"createdAt\",\"updatedAt\",\"receiptIds\"],\"properties\":{\"operationId\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"source_discovery\",\"source_resolution\",\"capture\",\"source_vetting\",\"vector_store_create\",\"vector_store_documents\",\"vector_store_ingestion\",\"vector_store_evaluation\",\"transformation\",\"representation_comparison\",\"representation_decision\",\"chunk_preview\",\"chunk_comparison\",\"chunk_set\",\"promotion_proposal\",\"promotion_decision\",\"embedding_run\",\"space_publication\",\"publication_verification\",\"publication_rollback\",\"retrieval_run\",\"evidence_packet\",\"evaluation_dataset\",\"experiment\",\"evaluation_run\",\"review_decision\",\"verification_capture\",\"verification_extraction\",\"verification_replay\",\"verification_parse_artifact\",\"verification_benchmark\",\"verification_benchmark_compare\",\"verification_structured_extraction\"]},\"state\":{\"enum\":[\"queued\",\"running\",\"needs_review\",\"quarantined\",\"succeeded\",\"failed\",\"cancelled\"]},\"context\":{\"type\":\"object\",\"required\":[\"tenantId\",\"operationId\",\"attemptId\",\"correlationId\",\"actor\",\"capabilityVersion\",\"idempotencyKey\",\"reason\",\"contractVersion\"],\"properties\":{\"tenantId\":{\"type\":\"string\"},\"operationId\":{\"type\":\"string\"},\"attemptId\":{\"type\":\"string\"},\"correlationId\":{\"type\":\"string\"},\"actor\":{\"type\":\"object\"},\"capabilityVersion\":{\"type\":\"string\"},\"idempotencyKey\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"},\"contractVersion\":{\"const\":\"v1\"}}},\"inputDigest\":{\"type\":\"string\"},\"rowVersion\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"string\"},\"receiptIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}},\"outcome\":\"failure, when present, carries the receipt id, a category, an error class and whether a retry can help.\"},\"related\":[\"tool:knowledge_operation_result\",\"tool:knowledge_store_status\",\"tool:verify_status\"],\"surfaces\":{\"mcp\":[\"knowledge_promotion_status\"],\"cli\":[\"ks knowledge operation status\",\"ks knowledge promotion status\"],\"http\":[\"GET /v1/operations/{operationId}\"]}}\n",
+      "err": ""
+    }
+  },
+  {
+    "fixture": "system.describe/http/3",
+    "key": "system.describe",
+    "transport": "http",
+    "caller": "reader",
+    "request": "GET /v1/describe?ref=operation%3Amissing",
+    "status": 404,
+    "disposition": "refusal",
+    "response": {
+      "type": "https://knowledge.aiengineer.dev/problems/not-found",
+      "title": "Reference not found",
+      "status": 404,
+      "code": "NOT_FOUND",
+      "correlationId": "offline",
+      "detail": "No operation is named \"missing\". Valid prefixes: tool:, operation:, skill:",
+      "issues": [
+        {
+          "path": "ref",
+          "message": "Valid names: guide, describe, source_discovery, source_resolution, capture, source_vetting, transformation, representation_comparison, representation_decision, chunk_preview, chunk_comparison, chunk_set, chunking_procedures, promotion_proposal, promotion_decision, review_decision, operation_status, operation_result, vector_store_create, vector_store_documents, vector_store_ingestion, vector_store_evaluation, vector_store_operation, vector_store, embedding_run, space_publication, publication_verification, publication_rollback, retrieval_run, retrieval_plan_validation, retrieval_run_read, retrieval_explanation, evidence_packet_read, citation_replay, evidence_packet, evaluation_dataset, evaluation_run, experiment, evaluation_failures, verification_capture, verification_parse_artifact, verification_structured_extraction, verification_extraction, verification_replay, verification_benchmark, verification_benchmark_compare, verification_operation, structured_extraction_read, benchmark_run_read, benchmark_manifest_read, benchmark_comparison_read, provider_reconciliation_read, provider_reconciliation_apply"
+        }
+      ]
+    }
+  },
+  {
+    "fixture": "system.describe/platform.mcp/4",
+    "key": "system.describe",
+    "transport": "platform.mcp",
+    "caller": "reader",
+    "request": {
+      "name": "knowledge_describe",
+      "args": {
+        "ref": "operation:missing"
+      }
+    },
+    "status": "error",
+    "disposition": "refusal",
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"code\":\"NOT_FOUND\",\"ref\":\"operation:missing\",\"message\":\"No operation is named \\\"missing\\\".\",\"validPrefixes\":[\"tool:\",\"operation:\",\"skill:\"],\"valid\":[\"guide\",\"describe\",\"source_discovery\",\"source_resolution\",\"capture\",\"source_vetting\",\"transformation\",\"representation_comparison\",\"representation_decision\",\"chunk_preview\",\"chunk_comparison\",\"chunk_set\",\"chunking_procedures\",\"promotion_proposal\",\"promotion_decision\",\"review_decision\",\"operation_status\",\"operation_result\",\"vector_store_create\",\"vector_store_documents\",\"vector_store_ingestion\",\"vector_store_evaluation\",\"vector_store_operation\",\"vector_store\",\"embedding_run\",\"space_publication\",\"publication_verification\",\"publication_rollback\",\"retrieval_run\",\"retrieval_plan_validation\",\"retrieval_run_read\",\"retrieval_explanation\",\"evidence_packet_read\",\"citation_replay\",\"evidence_packet\",\"evaluation_dataset\",\"evaluation_run\",\"experiment\",\"evaluation_failures\",\"verification_capture\",\"verification_parse_artifact\",\"verification_structured_extraction\",\"verification_extraction\",\"verification_replay\",\"verification_benchmark\",\"verification_benchmark_compare\",\"verification_operation\",\"structured_extraction_read\",\"benchmark_run_read\",\"benchmark_manifest_read\",\"benchmark_comparison_read\",\"provider_reconciliation_read\",\"provider_reconciliation_apply\"]}"
+        }
+      ],
+      "structuredContent": {
+        "code": "NOT_FOUND",
+        "ref": "operation:missing",
+        "message": "No operation is named \"missing\".",
+        "validPrefixes": [
+          "tool:",
+          "operation:",
+          "skill:"
+        ],
+        "valid": [
+          "guide",
+          "describe",
+          "source_discovery",
+          "source_resolution",
+          "capture",
+          "source_vetting",
+          "transformation",
+          "representation_comparison",
+          "representation_decision",
+          "chunk_preview",
+          "chunk_comparison",
+          "chunk_set",
+          "chunking_procedures",
+          "promotion_proposal",
+          "promotion_decision",
+          "review_decision",
+          "operation_status",
+          "operation_result",
+          "vector_store_create",
+          "vector_store_documents",
+          "vector_store_ingestion",
+          "vector_store_evaluation",
+          "vector_store_operation",
+          "vector_store",
+          "embedding_run",
+          "space_publication",
+          "publication_verification",
+          "publication_rollback",
+          "retrieval_run",
+          "retrieval_plan_validation",
+          "retrieval_run_read",
+          "retrieval_explanation",
+          "evidence_packet_read",
+          "citation_replay",
+          "evidence_packet",
+          "evaluation_dataset",
+          "evaluation_run",
+          "experiment",
+          "evaluation_failures",
+          "verification_capture",
+          "verification_parse_artifact",
+          "verification_structured_extraction",
+          "verification_extraction",
+          "verification_replay",
+          "verification_benchmark",
+          "verification_benchmark_compare",
+          "verification_operation",
+          "structured_extraction_read",
+          "benchmark_run_read",
+          "benchmark_manifest_read",
+          "benchmark_comparison_read",
+          "provider_reconciliation_read",
+          "provider_reconciliation_apply"
+        ]
+      },
+      "isError": true
+    }
+  },
+  {
+    "fixture": "system.describe/ks/5",
+    "key": "system.describe",
+    "transport": "ks",
+    "caller": "offline",
+    "request": [
+      "describe",
+      "operation:missing"
+    ],
+    "status": 2,
+    "disposition": "refusal",
+    "response": {
+      "out": "",
+      "err": "{\"code\":\"NOT_FOUND\",\"ref\":\"operation:missing\",\"message\":\"No operation is named \\\"missing\\\".\",\"validPrefixes\":[\"tool:\",\"operation:\",\"skill:\"],\"valid\":[\"guide\",\"describe\",\"source_discovery\",\"source_resolution\",\"capture\",\"source_vetting\",\"transformation\",\"representation_comparison\",\"representation_decision\",\"chunk_preview\",\"chunk_comparison\",\"chunk_set\",\"chunking_procedures\",\"promotion_proposal\",\"promotion_decision\",\"review_decision\",\"operation_status\",\"operation_result\",\"vector_store_create\",\"vector_store_documents\",\"vector_store_ingestion\",\"vector_store_evaluation\",\"vector_store_operation\",\"vector_store\",\"embedding_run\",\"space_publication\",\"publication_verification\",\"publication_rollback\",\"retrieval_run\",\"retrieval_plan_validation\",\"retrieval_run_read\",\"retrieval_explanation\",\"evidence_packet_read\",\"citation_replay\",\"evidence_packet\",\"evaluation_dataset\",\"evaluation_run\",\"experiment\",\"evaluation_failures\",\"verification_capture\",\"verification_parse_artifact\",\"verification_structured_extraction\",\"verification_extraction\",\"verification_replay\",\"verification_benchmark\",\"verification_benchmark_compare\",\"verification_operation\",\"structured_extraction_read\",\"benchmark_run_read\",\"benchmark_manifest_read\",\"benchmark_comparison_read\",\"provider_reconciliation_read\",\"provider_reconciliation_apply\"]}\n"
+    }
+  }
+]</pre></details><details><summary>Class, action, bounds, handler, schema and entry digest</summary><pre>{
+  "id": "operation.status",
+  "legacyId": "operations.status",
+  "verb": "operation",
+  "class": "read",
+  "kind": null,
+  "durable": false,
+  "auth": "caller",
+  "action": "knowledge.read",
+  "principals": [
+    "person",
+    "agent",
+    "service"
+  ],
+  "admission": "admitted",
+  "requires": null,
+  "bindings": [
+    {
+      "host": "platform",
+      "api": [
+        "GET /v1/operations/:id"
+      ],
+      "mcp": [
+        "knowledge_promotion_status"
+      ],
+      "cli": [
+        "ks knowledge operation status",
+        "ks knowledge promotion status"
+      ]
+    }
+  ],
+  "mcp": "knowledge_operation",
+  "exclusion": null,
+  "contract": "operation_status",
+  "handler": "operations.status",
+  "bounds": "legacy",
+  "since": "1.0.0",
+  "wire": [
+    {
+      "http": "GET /v1/operations/{operationId}",
+      "operationId": "getOperation",
+      "hash": "sha256:3136b2e877a75880cded0081345254b40760d70ead2b0ca1149ccd48b13356d9"
+    }
+  ],
+  "shape": "envelope",
+  "input": {
+    "type": "object",
+    "properties": {
+      "operationId": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "required": [
+      "operationId"
+    ],
+    "additionalProperties": false
+  },
+  "result": {
+    "type": "object",
+    "properties": {
+      "operationId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "source_discovery",
+          "source_resolution",
+          "capture",
+          "source_vetting",
+          "vector_store_create",
+          "vector_store_documents",
+          "vector_store_ingestion",
+          "vector_store_evaluation",
+          "transformation",
+          "representation_comparison",
+          "representation_decision",
+          "chunk_preview",
+          "chunk_comparison",
+          "chunk_set",
+          "promotion_proposal",
+          "promotion_decision",
+          "embedding_run",
+          "space_publication",
+          "publication_verification",
+          "publication_rollback",
+          "retrieval_run",
+          "evidence_packet",
+          "evaluation_dataset",
+          "experiment",
+          "evaluation_run",
+          "review_decision",
+          "verification_capture",
+          "verification_extraction",
+          "verification_replay",
+          "verification_parse_artifact",
+          "verification_benchmark",
+          "verification_benchmark_compare",
+          "verification_structured_extraction"
+        ]
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "needs_review",
+          "quarantined",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ]
+      },
+      "context": {
+        "type": "object",
+        "properties": {
+          "tenantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attemptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workItemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "missionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "causationId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "human"
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "service"
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "serviceIdentity": {
+                    "type": "string",
+                    "enum": [
+                      "knowledge_api",
+                      "knowledge_worker",
+                      "acquisition_executor",
+                      "conversion_executor",
+                      "inspection_agent",
+                      "content_curator_agent",
+                      "embedding_executor",
+                      "retrieval_executor",
+                      "evaluation_executor",
+                      "human_reviewer",
+                      "mission_control_client",
+                      "retention_worker",
+                      "control_plane"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "serviceIdentity"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "model"
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "serviceIdentity": {
+                    "type": "string",
+                    "enum": [
+                      "inspection_agent",
+                      "content_curator_agent"
+                    ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "providerRunId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "serviceIdentity",
+                  "model",
+                  "providerRunId"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "capabilityVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 255
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contractVersion": {
+            "type": "string",
+            "const": "v1"
+          },
+          "externalExecution": {
+            "type": "object",
+            "properties": {
+              "runtime": {
+                "type": "string",
+                "enum": [
+                  "eve",
+                  "vercel_workflow",
+                  "mission_control",
+                  "other"
+                ]
+              },
+              "runId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rootRunId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "turnId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "toolCallId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "runtime",
+              "runId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "tenantId",
+          "operationId",
+          "attemptId",
+          "correlationId",
+          "actor",
+          "capabilityVersion",
+          "idempotencyKey",
+          "reason",
+          "contractVersion"
+        ],
+        "additionalProperties": false
+      },
+      "inputDigest": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "rowVersion": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "updatedAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "receiptIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "failure": {
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "producer_contract_failure",
+              "capture_unavailable",
+              "capture_forbidden",
+              "capture_oversized",
+              "capture_drifted",
+              "locator_missing",
+              "locator_ambiguous",
+              "locator_invalid",
+              "parser_failure",
+              "conversion_failure",
+              "ocr_failure",
+              "extraction_schema_failure",
+              "extraction_value_failure",
+              "identity_missing",
+              "identity_ambiguous",
+              "identity_conflicted",
+              "metric_semantics_failure",
+              "unit_failure",
+              "period_failure",
+              "comparability_failure",
+              "computation_replay_failure",
+              "semantic_quality_failure",
+              "claim_decomposition_failure",
+              "judge_output_failure",
+              "provider_authentication_failure",
+              "provider_rate_limit",
+              "provider_timeout",
+              "provider_upstream_failure",
+              "harness_failure",
+              "persistence_failure",
+              "artifact_registration_failure",
+              "policy_rejection",
+              "human_review_timeout",
+              "cancelled"
+            ]
+          },
+          "errorClass": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,79}$"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "qualityFailure": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "receiptId",
+          "category",
+          "errorClass",
+          "retryable",
+          "qualityFailure"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "operationId",
+      "kind",
+      "state",
+      "context",
+      "inputDigest",
+      "rowVersion",
+      "createdAt",
+      "updatedAt",
+      "receiptIds"
+    ],
+    "additionalProperties": false
+  },
+  "idempotency": null,
+  "resultName": "OperationStatus",
+  "entryHash": "sha256:f2e1ec5fefcdfaea867179adcf8a7843d1718e8bc2da7a57776e1c7a880a33b6"
+}</pre></details></section>
+<section><h2>04 &nbsp; From report to restricted candidate</h2><p>The seed resolves to Markdown text with <code>subject_entity</code>. It provides no registration authority. The separate signed replay uses a disposable store. One effect produces one receipt, even on retry. A public audience is refused before custody. Only the named judge can read the matching bytes.</p><details><summary>Seed · report@1</summary><pre>{
+  "projection": {
+    "version": "ks.report-projection.v1",
+    "application": "ai-engineer",
+    "binding": "aiengineer-postgres",
+    "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+    "transferHash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734",
+    "source": "seed",
+    "key": "ai-engineer:evidence_report@1",
+    "title": "Evidence report",
+    "purpose": "A short report whose every finding cites an assertion the domain holds.",
+    "aliases": {
+      "workKind": "report",
+      "reportKind": "evidence_report"
+    },
+    "proofState": "implemented",
+    "cardHash": "sha256:d410da8e896ac1e7549868d7355ed09406969bdc7a7274f21b82a6656b5c1516",
+    "profile": "contract_profile:report@1",
+    "profileHash": "sha256:0ad069339dd663b80246f1fb28b6a5a40d17dbd68bb2856025d69414ece86581",
+    "contractHash": "sha256:25e799733897bc315cb23fc86676f671c7d9850273ed43ea76a2886d137068b9",
+    "effective": {
+      "stage": "investigate",
+      "name": "report",
+      "profile": "contract_profile:report@1",
+      "form": "text",
+      "schema": null,
+      "media_type": "text/markdown",
+      "required": true,
+      "max_bytes": 32768,
+      "checks": [],
+      "digest": {},
+      "facts": [],
+      "requires": [],
+      "set_by": {
+        "profile": "stage",
+        "form": "contract_profile",
+        "media_type": "contract_profile",
+        "max_bytes": "stage",
+        "required": "built_in",
+        "checks": "built_in",
+        "facts": "built_in",
+        "requires": "built_in"
+      },
+      "standard": false,
+      "content_type": "ai-engineer:evidence_report@1"
+    },
+    "requiredFacets": [
+      "subject_entity"
+    ],
+    "registration": null,
+    "evidence": {
+      "coverage": "every finding",
+      "assertions": {
+        "min": 1,
+        "max": 128
+      },
+      "spansRequired": false,
+      "use": "restricted_candidate",
+      "audience": "named_judges",
+      "admission": "separate",
+      "exceptions": []
+    },
+    "target": {
+      "landsAs": [
+        "authoring.work_revision",
+        "evidence.assertion_use"
+      ],
+      "slicer": "ingestion",
+      "usesRelation": "evidence.assertion_use",
+      "postconditions": [
+        {
+          "name": "uses_cite_assertions",
+          "what": "Every use names an assertion the domain holds.",
+          "query": "postcondition.uses_cite_assertions"
+        }
+      ]
+    }
+  },
+  "digest": "sha256:88713bd566d749cbcded5ed9d043029fac53567ca569788540d34bc586a41e8f"
+}</pre></details><details><summary>Fixture · typed-report@1</summary><pre>{
+  "projection": {
+    "version": "ks.report-projection.v1",
+    "application": "ai-engineer",
+    "binding": "aiengineer-postgres",
+    "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+    "transferHash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734",
+    "source": "typed_candidate",
+    "key": "ai-engineer:evidence_report@1",
+    "title": "Evidence report",
+    "purpose": "A short report whose every finding cites an assertion the domain holds.",
+    "aliases": {
+      "workKind": "report",
+      "reportKind": "evidence_report"
+    },
+    "proofState": "implemented",
+    "cardHash": "sha256:d410da8e896ac1e7549868d7355ed09406969bdc7a7274f21b82a6656b5c1516",
+    "profile": "contract_profile:typed-report@1",
+    "profileHash": "sha256:202526c1d7aea3dc4bf5de365b339f6a0cb841a646df694919caf3ece5b539f9",
+    "contractHash": "sha256:458db0758e960c468c2c4a0a5e82046bffa0672ed4eab4e7cee69370888548d8",
+    "effective": {
+      "stage": "investigate",
+      "name": "report",
+      "profile": "contract_profile:typed-report@1",
+      "form": "file",
+      "schema": null,
+      "media_type": "text/markdown",
+      "required": true,
+      "max_bytes": 32768,
+      "checks": [],
+      "digest": {},
+      "facts": [],
+      "requires": [],
+      "set_by": {
+        "profile": "stage",
+        "form": "contract_profile",
+        "media_type": "contract_profile",
+        "max_bytes": "stage",
+        "required": "built_in",
+        "checks": "built_in",
+        "facts": "built_in",
+        "requires": "built_in"
+      },
+      "standard": false,
+      "content_type": "ai-engineer:evidence_report@1"
+    },
+    "requiredFacets": [
+      "subject_entity"
+    ],
+    "registration": {
+      "target": "effect:rs1-candidate@1",
+      "audience": "named_judges"
+    },
+    "evidence": {
+      "coverage": "every finding",
+      "assertions": {
+        "min": 1,
+        "max": 128
+      },
+      "spansRequired": false,
+      "use": "restricted_candidate",
+      "audience": "named_judges",
+      "admission": "separate",
+      "exceptions": []
+    },
+    "target": {
+      "landsAs": [
+        "authoring.work_revision",
+        "evidence.assertion_use"
+      ],
+      "slicer": "ingestion",
+      "usesRelation": "evidence.assertion_use",
+      "postconditions": [
+        {
+          "name": "uses_cite_assertions",
+          "what": "Every use names an assertion the domain holds.",
+          "query": "postcondition.uses_cite_assertions"
+        }
+      ]
+    }
+  },
+  "digest": "sha256:c9800a43b4c80adc7e68036d8924a79ac3826c313b9d855862652c6cf54e5dc6"
+}</pre></details><details><summary>Fixture · evidence_report@2 and topic</summary><pre>{
+  "projection": {
+    "version": "ks.report-projection.v1",
+    "application": "ai-engineer",
+    "binding": "aiengineer-postgres",
+    "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+    "transferHash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734",
+    "source": "rs1",
+    "key": "ai-engineer:evidence_report@2",
+    "title": "Evidence report",
+    "purpose": "A short report whose every finding cites an assertion the domain holds.",
+    "aliases": {
+      "workKind": "report",
+      "reportKind": "evidence_report"
+    },
+    "proofState": "implemented",
+    "cardHash": "sha256:5d198e56ef5fc5a1de434dcad38b051f6548c2acfeb6fbe78d79fbf16c76403f",
+    "profile": "contract_profile:fixture-report@1",
+    "profileHash": "sha256:349855ee84f1a150487f7bb5b34e6e3958ba8e540a919bfa97aa4488c6a618c4",
+    "contractHash": "sha256:c8b2805a633ebe55567eafab4808913ffb81978d9b777b19b65312828b517f4b",
+    "effective": {
+      "stage": "investigate",
+      "name": "report",
+      "profile": "contract_profile:fixture-report@1",
+      "form": "file",
+      "schema": null,
+      "media_type": "text/markdown",
+      "required": true,
+      "max_bytes": 32768,
+      "checks": [],
+      "digest": {},
+      "facts": [],
+      "requires": [
+        {
+          "judged_under": "rubric:report@1"
+        },
+        {
+          "reviewed_by_person": true
+        }
+      ],
+      "set_by": {
+        "profile": "stage",
+        "form": "contract_profile",
+        "media_type": "contract_profile",
+        "max_bytes": "stage",
+        "requires": "contract_profile",
+        "required": "built_in",
+        "checks": "built_in",
+        "facts": "built_in"
+      },
+      "standard": false,
+      "content_type": "ai-engineer:evidence_report@2"
+    },
+    "requiredFacets": [
+      "topic"
+    ],
+    "registration": {
+      "target": "effect:rs1-candidate@1",
+      "audience": "named_judges"
+    },
+    "evidence": {
+      "coverage": "every finding",
+      "assertions": {
+        "min": 1,
+        "max": 128
+      },
+      "spansRequired": true,
+      "use": "restricted_candidate",
+      "audience": "named_judges",
+      "admission": "separate",
+      "exceptions": []
+    },
+    "target": {
+      "landsAs": [
+        "authoring.work_revision",
+        "evidence.assertion_use"
+      ],
+      "slicer": "ingestion",
+      "usesRelation": "evidence.assertion_use",
+      "postconditions": [
+        {
+          "name": "uses_cite_assertions",
+          "what": "Every use names an assertion the domain holds.",
+          "query": "postcondition.uses_cite_assertions"
+        }
+      ]
+    }
+  },
+  "digest": "sha256:1efb196b6df7ba42e2b2e36943055651f4edd38d9e62661d9f75095c6810166b"
+}</pre></details><details><summary>Compatibility vectors and refusal reasons</summary><pre>{
+  "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+  "examples": [
+    {
+      "name": "report",
+      "request": {
+        "tenant": "A",
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "key": "ai-engineer:evidence_report@1",
+        "profile": "contract_profile:report@1",
+        "facets": {
+          "subject_entity": "sdk"
+        }
+      },
+      "digest": "sha256:88713bd566d749cbcded5ed9d043029fac53567ca569788540d34bc586a41e8f"
+    },
+    {
+      "name": "typed_candidate",
+      "request": {
+        "tenant": "A",
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "key": "ai-engineer:evidence_report@1",
+        "profile": "contract_profile:typed-report@1",
+        "facets": {
+          "subject_entity": "sdk"
+        }
+      },
+      "digest": "sha256:c9800a43b4c80adc7e68036d8924a79ac3826c313b9d855862652c6cf54e5dc6"
+    },
+    {
+      "name": "rs1",
+      "request": {
+        "tenant": "A",
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "key": "ai-engineer:evidence_report@2",
+        "profile": "contract_profile:fixture-report@1",
+        "facets": {
+          "topic": "sdk"
+        }
+      },
+      "digest": "sha256:1efb196b6df7ba42e2b2e36943055651f4edd38d9e62661d9f75095c6810166b"
+    }
+  ],
+  "failures": [
+    {
+      "name": "missing subject",
+      "expected": "MISSING_FACET"
+    },
+    {
+      "name": "wrong facet",
+      "expected": "MISSING_FACET"
+    },
+    {
+      "name": "extra facet",
+      "expected": "UNKNOWN_FACET"
+    },
+    {
+      "name": "different tenant",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "different application",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "different store",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "unlisted profile",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "fixture escape",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "no grant",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "declared profile not installed",
+      "expected": "UNKNOWN_PROFILE"
+    },
+    {
+      "name": "missing fixture-export-local",
+      "expected": "UNKNOWN_PROFILE"
+    },
+    {
+      "name": "v2 substitution with v1 profile",
+      "expected": "INCOMPATIBLE_PROFILE"
+    },
+    {
+      "name": "v1 payload against v2",
+      "expected": "INCOMPATIBLE_PROFILE"
+    },
+    {
+      "name": "changed profile",
+      "expected": "STALE_CONTRACT"
+    },
+    {
+      "name": "changed effective",
+      "expected": "STALE_CONTRACT"
+    },
+    {
+      "name": "changed card",
+      "expected": "STALE_CARD"
+    },
+    {
+      "name": "fixture as seed",
+      "expected": "FIXTURE_MISMATCH"
+    },
+    {
+      "name": "looser ceiling",
+      "expected": "INCOMPATIBLE_CONTRACT"
+    },
+    {
+      "name": "tampered projection",
+      "expected": "STALE_PROJECTION"
+    },
+    {
+      "name": "32769 bytes",
+      "expected": "BUDGET_EXHAUSTED"
+    },
+    {
+      "name": "129 assertions",
+      "expected": "ZodError"
+    },
+    {
+      "name": "zero assertions",
+      "expected": "ZodError"
+    },
+    {
+      "name": "missing v2 pair",
+      "expected": "INCOMPLETE_EVIDENCE"
+    }
+  ],
+  "acceptedBoundary": {
+    "utf8Bytes": 32768,
+    "assertions": 128
+  }
+}</pre></details><details><summary>Signed-service result, receipt and denials</summary><pre>{
+  "sourceDigests": [
+    "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+    "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+    "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+  ],
+  "request": {
+    "contentType": "ai-engineer:evidence_report@1",
+    "outputRevision": "00000000-0000-4000-8000-000000000004",
+    "body": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+    "assertions": [
+      "sdk-limit"
+    ],
+    "facets": {
+      "subject_entity": "sdk"
+    }
+  },
+  "receipt": {
+    "handle": {
+      "protocolVersion": "ks.knowledge_operation.v2",
+      "tenant": "00000000-0000-4000-8000-000000000001",
+      "application": "ai-engineer",
+      "binding": "in-memory",
+      "operationId": "op-effect-fd4313b93c5e24954c12c5a28142b804"
+    },
+    "effect": {
+      "effectKey": "effect-replay",
+      "semanticPayloadDigest": "sha256:a2abf2bbf5b288e0f4d7f5c4d2f01a0e03aff03487b6dd4daf2da2358fb59353",
+      "originatingOrigin": {
+        "kind": "mission_invocation",
+        "installationId": "sdk-test",
+        "applicationId": "ai-engineer",
+        "tenantId": "00000000-0000-4000-8000-000000000001",
+        "issuer": "conformance-issuer",
+        "subject": "conformance-runtime",
+        "mission": {
+          "missionId": "mission-conformance",
+          "runId": "run-conformance",
+          "activationId": null,
+          "operationId": "op-conformance",
+          "operationAttempt": 1,
+          "executionGeneration": 1,
+          "lane": "deep_agents"
+        },
+        "recoveryAuthorityRef": null,
+        "invocationId": "inv-replay",
+        "authenticatedAt": "2026-10-27T10:00:00Z"
+      },
+      "boundEffectDigest": "sha256:edc94a75d0b3b51836cb667542a834de6c1568866cd9295cd2519f44e2e62a7d",
+      "canonicalization": "kop-canonical-json.v1",
+      "currentCallerOrigin": {
+        "kind": "mission_invocation",
+        "installationId": "sdk-test",
+        "applicationId": "ai-engineer",
+        "tenantId": "00000000-0000-4000-8000-000000000001",
+        "issuer": "conformance-issuer",
+        "subject": "conformance-runtime",
+        "mission": {
+          "missionId": "mission-conformance",
+          "runId": "run-conformance",
+          "activationId": null,
+          "operationId": "op-conformance",
+          "operationAttempt": 1,
+          "executionGeneration": 1,
+          "lane": "deep_agents"
+        },
+        "recoveryAuthorityRef": null,
+        "invocationId": "inv-replay",
+        "authenticatedAt": "2026-10-27T10:00:00Z"
+      },
+      "dispatchId": "dispatch-replay",
+      "envelopeDigest": "sha256:99aa034ccb0188cac78dd3493a47850249c3b1c1fec19376aa80ec83c23bd2ff",
+      "dispatchSequence": 1
+    },
+    "outcome": "applied",
+    "nativeReceiptRef": {
+      "kind": "artifact",
+      "id": "candidate-00000000-0000-4000-8000-000000000004",
+      "version": "evidence-report-candidate.v1",
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "tenant": "00000000-0000-4000-8000-000000000001",
+      "binding": "in-memory"
+    },
+    "affectedRefs": [
+      {
+        "kind": "artifact",
+        "id": "candidate-00000000-0000-4000-8000-000000000004",
+        "version": "evidence-report-candidate.v1",
+        "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+        "tenant": "00000000-0000-4000-8000-000000000001",
+        "binding": "in-memory"
+      }
+    ],
+    "concurrencyToken": {
+      "before": null,
+      "after": "00000000-0000-4000-8000-000000000004"
+    },
+    "processedRevocationEpoch": 0,
+    "itemOutcomes": [],
+    "appliedAt": "2026-05-04T00:00:00Z",
+    "details": {
+      "state": "restricted_candidate",
+      "contentType": "ai-engineer:evidence_report@1",
+      "servedRevision": "00000000-0000-4000-8000-000000000004",
+      "subjectEntity": "sdk",
+      "changeDigest": "sha256:a2abf2bbf5b288e0f4d7f5c4d2f01a0e03aff03487b6dd4daf2da2358fb59353",
+      "postconditions": []
+    },
+    "digest": "sha256:b3a4030d91dbd907115556d02c0f2b815da78761dd802fe6200b8bc6f241ef08"
+  },
+  "writes": 1,
+  "judge": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+  "denied": [
+    {
+      "grant": null,
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "code": "SCOPE_DENIED",
+      "message": "candidate requires a named judge grant"
+    },
+    {
+      "grant": "judge.other",
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "code": "SCOPE_DENIED",
+      "message": "candidate unavailable under this grant"
+    },
+    {
+      "grant": "judge.sdk",
+      "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+      "code": "EXACT_REVISION_UNAVAILABLE",
+      "message": "candidate digest mismatch"
+    }
+  ]
+}</pre></details></section>
+<footer><a href="checkpoint-0.md">Database handoff and engineering notes</a> &nbsp; / &nbsp; <code>node scripts/checkpoint-0.mjs</code><p>Paired installation, durable readback, live providers and release approval remain open.</p></footer></html>

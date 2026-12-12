@@ -10,3 +10,4 @@ export * from "./component-backend.js";
 export * from "./ingestion-apply.js";
 export * from "./read-intent-port.js";
 export * from "./backend.js";
+export * from "./report-projection.js";

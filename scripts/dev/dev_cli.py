@@ -472,7 +472,9 @@ def check(full: bool) -> int:
     )
     registry = run(["node", "--import", "tsx", "scripts/check-operation-registry.mjs"], "registry")
     replay = run(["node", "--import", "tsx", "scripts/replay-operation-baseline.mjs"], "retained replies")
-    return 1 if (code or full_code or trace_code or registry or replay) else 0
+    profiles = run(["node", "--import", "tsx", "scripts/check-report-projection.mjs"], "report contracts")
+    preview = run(["node", "--import", "tsx", "scripts/preview-sdk-jobs.mjs"], "SDK jobs")
+    return 1 if (code or full_code or trace_code or registry or replay or profiles or preview) else 0
 
 
 def trace(args: list[str]) -> int:

@@ -1,0 +1,232 @@
+{
+  "transfer": {
+    "ref": "transfer_profile:standard@1",
+    "body": {
+      "inline_limit_bytes": 65536,
+      "largest_digest_bytes": 4096,
+      "largest_index_line_bytes": 512
+    },
+    "hash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734"
+  },
+  "inputs": [
+    {
+      "source": "seed",
+      "profile": {
+        "ref": "contract_profile:report@1",
+        "body": {
+          "fields": {
+            "form": "text",
+            "media_type": "text/markdown"
+          }
+        },
+        "hash": "sha256:0ad069339dd663b80246f1fb28b6a5a40d17dbd68bb2856025d69414ece86581"
+      },
+      "contentType": "ai-engineer:evidence_report@1",
+      "effective": {
+        "stage": "investigate",
+        "name": "report",
+        "profile": "contract_profile:report@1",
+        "form": "text",
+        "schema": null,
+        "media_type": "text/markdown",
+        "required": true,
+        "max_bytes": 32768,
+        "checks": [],
+        "digest": {},
+        "facts": [],
+        "requires": [],
+        "set_by": {
+          "profile": "stage",
+          "form": "contract_profile",
+          "media_type": "contract_profile",
+          "max_bytes": "stage",
+          "required": "built_in",
+          "checks": "built_in",
+          "facts": "built_in",
+          "requires": "built_in"
+        },
+        "standard": false,
+        "content_type": "ai-engineer:evidence_report@1"
+      },
+      "contractHash": "sha256:25e799733897bc315cb23fc86676f671c7d9850273ed43ea76a2886d137068b9"
+    },
+    {
+      "source": "typed_candidate",
+      "profile": {
+        "ref": "contract_profile:typed-report@1",
+        "body": {
+          "fields": {
+            "form": "file",
+            "media_type": "text/markdown",
+            "max_bytes": 32768
+          },
+          "candidate_registration": {
+            "target": "effect:rs1-candidate@1",
+            "audience": "named_judges"
+          }
+        },
+        "hash": "sha256:202526c1d7aea3dc4bf5de365b339f6a0cb841a646df694919caf3ece5b539f9"
+      },
+      "contentType": "ai-engineer:evidence_report@1",
+      "effective": {
+        "stage": "investigate",
+        "name": "report",
+        "profile": "contract_profile:typed-report@1",
+        "form": "file",
+        "schema": null,
+        "media_type": "text/markdown",
+        "required": true,
+        "max_bytes": 32768,
+        "checks": [],
+        "digest": {},
+        "facts": [],
+        "requires": [],
+        "set_by": {
+          "profile": "stage",
+          "form": "contract_profile",
+          "media_type": "contract_profile",
+          "max_bytes": "stage",
+          "required": "built_in",
+          "checks": "built_in",
+          "facts": "built_in",
+          "requires": "built_in"
+        },
+        "standard": false,
+        "content_type": "ai-engineer:evidence_report@1"
+      },
+      "contractHash": "sha256:458db0758e960c468c2c4a0a5e82046bffa0672ed4eab4e7cee69370888548d8"
+    },
+    {
+      "source": "rs1",
+      "profile": {
+        "ref": "contract_profile:fixture-report@1",
+        "body": {
+          "fields": {
+            "form": "file",
+            "media_type": "text/markdown",
+            "max_bytes": 131072,
+            "requires": [
+              {
+                "judged_under": "rubric:report@1"
+              },
+              {
+                "reviewed_by_person": true
+              }
+            ]
+          },
+          "candidate_registration": {
+            "target": "effect:rs1-candidate@1",
+            "audience": "named_judges"
+          }
+        },
+        "hash": "sha256:349855ee84f1a150487f7bb5b34e6e3958ba8e540a919bfa97aa4488c6a618c4"
+      },
+      "contentType": "ai-engineer:evidence_report@2",
+      "effective": {
+        "stage": "investigate",
+        "name": "report",
+        "profile": "contract_profile:fixture-report@1",
+        "form": "file",
+        "schema": null,
+        "media_type": "text/markdown",
+        "required": true,
+        "max_bytes": 32768,
+        "checks": [],
+        "digest": {},
+        "facts": [],
+        "requires": [
+          {
+            "judged_under": "rubric:report@1"
+          },
+          {
+            "reviewed_by_person": true
+          }
+        ],
+        "set_by": {
+          "profile": "stage",
+          "form": "contract_profile",
+          "media_type": "contract_profile",
+          "max_bytes": "stage",
+          "requires": "contract_profile",
+          "required": "built_in",
+          "checks": "built_in",
+          "facts": "built_in"
+        },
+        "standard": false,
+        "content_type": "ai-engineer:evidence_report@2"
+      },
+      "contractHash": "sha256:c8b2805a633ebe55567eafab4808913ffb81978d9b777b19b65312828b517f4b"
+    }
+  ],
+  "parts": [
+    {
+      "ref": "instruction_part:source-evidence@1",
+      "body": {
+        "text": "Research the three SDKs in the release collection. Load the conflict report skill. Read the selected evidence and keep each source ID exactly. Explain where the documents disagree."
+      },
+      "hash": "sha256:0a6bf299f8a292992076b57ce8edcfba02992412558bbde19d21c48862036e92"
+    },
+    {
+      "ref": "agent_profile:release-research@1",
+      "body": {
+        "instructions": [
+          "instruction_part:source-evidence@1"
+        ],
+        "settings": {
+          "model": "model:release-worker@1",
+          "capabilities": [
+            "skill:conflict-report@1",
+            "mcp_server:release-reader@1",
+            "mcp_server:release-corrections@1"
+          ],
+          "hooks": [
+            {
+              "use": "hook:protect-releases@1",
+              "on": "before_file_edit",
+              "match": "/sources/*"
+            }
+          ]
+        }
+      },
+      "hash": "sha256:f2ff8516dd6cc5c6d5cdfb3260a685c7a8e2e5b9974ca753ae38b7767ce82799"
+    },
+    {
+      "ref": "harness_profile:release-worker@1",
+      "body": {
+        "settings": {
+          "provider": "provider:deep_agents@0.7.43"
+        },
+        "features": [
+          {
+            "key": "todo_list"
+          },
+          {
+            "key": "model_call_limit",
+            "params": {
+              "run_limit": 12
+            }
+          }
+        ]
+      },
+      "hash": "sha256:4bf6f3de1c09a5aee49d2334ec2da95605e1052083910936b5fa2272e3ce7232"
+    },
+    {
+      "ref": "workflow_profile:release-workflow@1",
+      "body": {
+        "settings": {
+          "transfer.profile": "transfer_profile:release-transfer@1"
+        }
+      },
+      "hash": "sha256:99dbe3177a529008c95e2bba0ed91cccd98f7a8c11bdc71d3004d67d0050cd79"
+    },
+    {
+      "ref": "transfer_profile:release-transfer@1",
+      "body": {
+        "inline_limit_bytes": 65536,
+        "largest_digest_bytes": 4096,
+        "largest_index_line_bytes": 512
+      },
+      "hash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734"
+    }
+  ]
+}

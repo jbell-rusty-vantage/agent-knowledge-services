@@ -1,0 +1,608 @@
+{
+  "version": "sdk-jobs@1",
+  "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+  "provenance": [
+    {
+      "ref": "instruction_part:source-evidence@1",
+      "hash": "sha256:0a6bf299f8a292992076b57ce8edcfba02992412558bbde19d21c48862036e92"
+    },
+    {
+      "ref": "agent_profile:release-research@1",
+      "hash": "sha256:f2ff8516dd6cc5c6d5cdfb3260a685c7a8e2e5b9974ca753ae38b7767ce82799"
+    },
+    {
+      "ref": "harness_profile:release-worker@1",
+      "hash": "sha256:4bf6f3de1c09a5aee49d2334ec2da95605e1052083910936b5fa2272e3ce7232"
+    },
+    {
+      "ref": "workflow_profile:release-workflow@1",
+      "hash": "sha256:99dbe3177a529008c95e2bba0ed91cccd98f7a8c11bdc71d3004d67d0050cd79"
+    },
+    {
+      "ref": "transfer_profile:release-transfer@1",
+      "hash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734"
+    }
+  ],
+  "inherited": {
+    "workflow": {
+      "transfer.profile": "transfer_profile:release-transfer@1"
+    },
+    "model": "model:release-worker@1",
+    "hooks": [
+      {
+        "use": "hook:protect-releases@1",
+        "on": "before_file_edit",
+        "match": "/sources/*"
+      }
+    ],
+    "harness": {
+      "settings": {
+        "provider": "provider:deep_agents@0.7.43"
+      },
+      "features": [
+        {
+          "key": "todo_list"
+        },
+        {
+          "key": "model_call_limit",
+          "params": {
+            "run_limit": 12
+          }
+        }
+      ]
+    }
+  },
+  "overrides": {
+    "model": "scripted only",
+    "provider": "in-process deterministic fixture",
+    "harness": {
+      "tools": true,
+      "skills": true,
+      "network": false,
+      "sandbox": "read-only",
+      "location": "in-process"
+    },
+    "standing": "adapted to one SDK from source-evidence@1",
+    "capabilitiesReplaced": [
+      "skill:conflict-report@1",
+      "mcp_server:release-reader@1",
+      "mcp_server:release-corrections@1"
+    ],
+    "toolSelection": "U18 pending. Intersect requested IDs with fixture scoped grants and KS actions.",
+    "cliConnection": "none"
+  },
+  "domain": {
+    "ref": "sdk-notes@1",
+    "binding": "synthetic-memory@1",
+    "head": "sdk-schema@1",
+    "entity": "sdk",
+    "feature": "dated limit",
+    "locator": "source digest and exact UTF-8 span",
+    "authority": "Prefer the dated release note. Retain conflicting summaries.",
+    "read": "sdk.limit.history@1",
+    "write": "fact.assert_state"
+  },
+  "caller": {
+    "principal": "agent",
+    "actions": [
+      "knowledge.read"
+    ],
+    "admitted": []
+  },
+  "scopedOperations": [
+    "schema.search",
+    "schema.get",
+    "ingest.plan",
+    "retrieve.evidence_units",
+    "retrieve.query",
+    "inspect.read",
+    "retrieve.explain",
+    "retrieve.replay"
+  ],
+  "previews": [
+    {
+      "status": "preview",
+      "initial": {
+        "role": "ingestion",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Prepare a candidate for the SDK rate limit. Preserve both clocks and preview the change. Stop for independent review.",
+        "tools": [
+          {
+            "id": "schema.search",
+            "host": "executor",
+            "tool": "schema_search",
+            "required": [
+              "query"
+            ]
+          },
+          {
+            "id": "schema.get",
+            "host": "executor",
+            "tool": "schema_get",
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "id": "ingest.plan",
+            "host": "executor",
+            "tool": "ingest_plan",
+            "required": [
+              "intent"
+            ]
+          },
+          {
+            "id": "retrieve.evidence_units",
+            "host": "executor",
+            "tool": "evidence_units",
+            "required": []
+          }
+        ],
+        "deny": [
+          "self-approval",
+          "apply",
+          "publication"
+        ],
+        "outputs": [
+          "candidate",
+          "placement plan",
+          "expected questions",
+          "proposed change",
+          "preview digest"
+        ],
+        "skill": "knowledge-ingest@1.3.0",
+        "route": "dated change → resolve SDK identity → cite release and conflicting evidence → propose fact.assert_state → dry run only"
+      },
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "## The proposal rule (overrides every shortcut)\n\n1. **Cite or stage.** Every fact/relationship/event proposal cites ≥ 1 `{ runId, claimId }` from a sealed run.\n   Anything you cannot cite becomes `candidate.stage` with a `reason`, or is left out.\n2. **Declare time twice.** Every fact has a `worldInterval` (`from` required) and a `temporalBasis`\n   (`explicit` with an `extent` quoting the date; `observation_bounded` when the source only proves \"true when captured\").\n   Knowledge time is handled by the executor.",
+          "scope": "The selected tool list is exhaustive. Skip any other skill steps."
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "intent": "fact.assert_state",
+          "required": [
+            "worldInterval",
+            "temporalBasis",
+            "claimId"
+          ],
+          "fallback": "candidate.stage"
+        }
+      ],
+      "excluded": [],
+      "context": {
+        "units": "estimated tokens, UTF-8 bytes / 4 rounded up",
+        "initial": 218,
+        "parts": {
+          "role": 3,
+          "standing": 12,
+          "instruction": 30,
+          "tools": 84,
+          "deny": 10,
+          "outputs": 22,
+          "skill": 6,
+          "route": 32
+        },
+        "lookups": 2,
+        "additional": [
+          159,
+          78
+        ]
+      },
+      "active": [
+        {
+          "ref": "knowledge-ingest@1.3.0",
+          "path": "knowledge-ingest/SKILL.md",
+          "digest": "sha256:cee013f1a35aee4eef47d16e584a24ffe22d8561b16f08c54a1ea47835712649",
+          "heading": "## The proposal rule"
+        },
+        "sdk-notes@1",
+        "synthetic-memory@1",
+        "sdk-schema@1"
+      ],
+      "sources": [
+        {
+          "id": "schema.search",
+          "digest": "sha256:2246606f970b1e0baa10f9b3a2f88948c854f96cbd4080a6dd6a247017a0ddce"
+        },
+        {
+          "id": "schema.get",
+          "digest": "sha256:f6953ac9cdfb57a5057a53ed2b2d0f2cd7eb8ac25e67784afedf4a489941ae1b"
+        },
+        {
+          "id": "ingest.plan",
+          "digest": "sha256:2524fd672e40ed6d7d9aecd3aebbbcc4acc8e27bebbd24d44fa4a82dbe539c33"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "digest": "sha256:cab47ccbdd53b7df11e79d79bff7fc56e1bc48f251bcfe666b5082d162af4600"
+        }
+      ]
+    },
+    {
+      "status": "preview",
+      "initial": {
+        "role": "retrieval",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Answer from a fresh reader. Use the supplied tenant and knowledge cutoff. Abstain when the passage is unavailable.",
+        "tools": [
+          {
+            "id": "retrieve.query",
+            "host": "executor",
+            "tool": "db_read_intent",
+            "required": [
+              "intent"
+            ]
+          },
+          {
+            "id": "retrieve.evidence_units",
+            "host": "executor",
+            "tool": "evidence_units",
+            "required": []
+          },
+          {
+            "id": "inspect.read",
+            "host": "executor",
+            "tool": "verify_read_capture",
+            "required": [
+              "captureId"
+            ]
+          }
+        ],
+        "deny": [
+          "producer transcript",
+          "answer key",
+          "write tools",
+          "publication"
+        ],
+        "outputs": [
+          "frozen packet",
+          "ranked references",
+          "exact passage",
+          "gaps and reasons"
+        ],
+        "skill": "knowledge-retrieval-and-evidence@1.3.0",
+        "route": "Use only scoped history and retained evidence. Filter both clocks before ranking. Citation replay needs custody and is unavailable here. Abstain if a passage cannot be opened."
+      },
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "# Knowledge retrieval and evidence\n\nDeclare the tenant, purpose, admitted vector-store/version, domains, hard filters, query classes, candidate bounds, and required evidence before searching. Validate the retrieval plan, then search through the public client or bounded MCP tool.",
+          "scope": "The selected tool list is exhaustive. Skip any other skill steps."
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "query": "sdk.limit.history@1",
+          "filters": [
+            "tenant",
+            "effectiveAt",
+            "knownAt"
+          ]
+        }
+      ],
+      "excluded": [
+        {
+          "id": "retrieve.replay",
+          "reason": "Supabase Storage for citation custody"
+        }
+      ],
+      "context": {
+        "units": "estimated tokens, UTF-8 bytes / 4 rounded up",
+        "initial": 221,
+        "parts": {
+          "role": 3,
+          "standing": 12,
+          "instruction": 29,
+          "tools": 68,
+          "deny": 16,
+          "outputs": 18,
+          "skill": 10,
+          "route": 44
+        },
+        "lookups": 2,
+        "additional": [
+          98,
+          68
+        ]
+      },
+      "active": [
+        {
+          "ref": "knowledge-retrieval-and-evidence@1.3.0",
+          "path": "knowledge-retrieval-and-evidence/SKILL.md",
+          "digest": "sha256:0571ff8ef1407b32a465cc5879d82bb8eeac92d064f64113564a86887d9e28d9",
+          "heading": "# Knowledge retrieval and evidence"
+        },
+        "sdk-notes@1",
+        "synthetic-memory@1",
+        "sdk-schema@1"
+      ],
+      "sources": [
+        {
+          "id": "retrieve.query",
+          "digest": "sha256:1b3b70e45c6db86cf748acbf0744553dfb9744047b689fce0a6906fa313aa529"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "digest": "sha256:cab47ccbdd53b7df11e79d79bff7fc56e1bc48f251bcfe666b5082d162af4600"
+        },
+        {
+          "id": "inspect.read",
+          "digest": "sha256:22035e4338e580cef5254215b57cbcfc8b61d436f8349aba5be16825268a22be"
+        }
+      ]
+    },
+    {
+      "status": "preview",
+      "initial": {
+        "role": "review",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Independently compare each assertion with supporting and contrary premises. Report any uncovered finding.",
+        "tools": [
+          {
+            "id": "inspect.read",
+            "host": "executor",
+            "tool": "verify_read_capture",
+            "required": [
+              "captureId"
+            ]
+          },
+          {
+            "id": "retrieve.evidence_units",
+            "host": "executor",
+            "tool": "evidence_units",
+            "required": []
+          },
+          {
+            "id": "retrieve.explain",
+            "host": "platform",
+            "tool": "knowledge_retrieve_explain",
+            "required": [
+              "runId"
+            ]
+          }
+        ],
+        "deny": [
+          "producer privileges",
+          "approval",
+          "admission",
+          "publication"
+        ],
+        "outputs": [
+          "assessment by dimension",
+          "uncovered claims",
+          "review recommendation"
+        ],
+        "skill": "knowledge-verification@1.5.0",
+        "route": "assertion → inspect independent observations → check premise and contrary passages → recommend or hold"
+      },
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "## Non-negotiable rules\n\n- Never treat display excerpts as selectors.\n- Never retry with the producer deployment.\n- Never call provider SDKs directly for admitted verification.\n- Never fabricate artifact IDs, receipts, or human labels.\n- `completed` + `review_required` is a held result, not a failure.",
+          "scope": "The selected tool list is exhaustive. Skip any other skill steps."
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "query": "sdk.limit.history@1",
+          "filters": [
+            "tenant",
+            "effectiveAt",
+            "knownAt"
+          ]
+        }
+      ],
+      "excluded": [],
+      "context": {
+        "units": "estimated tokens, UTF-8 bytes / 4 rounded up",
+        "initial": 201,
+        "parts": {
+          "role": 2,
+          "standing": 12,
+          "instruction": 27,
+          "tools": 72,
+          "deny": 15,
+          "outputs": 18,
+          "skill": 7,
+          "route": 27
+        },
+        "lookups": 2,
+        "additional": [
+          104,
+          68
+        ]
+      },
+      "active": [
+        {
+          "ref": "knowledge-verification@1.5.0",
+          "path": "knowledge-verification/SKILL.md",
+          "digest": "sha256:1b45218b48187a9f34cd0127ed735545bae54b3a7a0581861c2cf28bef2dc93c",
+          "heading": "## Non-negotiable rules"
+        },
+        "sdk-notes@1",
+        "synthetic-memory@1",
+        "sdk-schema@1"
+      ],
+      "sources": [
+        {
+          "id": "inspect.read",
+          "digest": "sha256:22035e4338e580cef5254215b57cbcfc8b61d436f8349aba5be16825268a22be"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "digest": "sha256:cab47ccbdd53b7df11e79d79bff7fc56e1bc48f251bcfe666b5082d162af4600"
+        },
+        {
+          "id": "retrieve.explain",
+          "digest": "sha256:feda80d0d5f98d95e1c9ca07834651e3a3dad060736c82994a26851bceaadd96"
+        }
+      ]
+    }
+  ],
+  "diff": {
+    "removed": [
+      "inspect.read"
+    ],
+    "before": 221,
+    "after": 198,
+    "reason": [
+      {
+        "id": "inspect.read",
+        "reason": "no scoped grant"
+      },
+      {
+        "id": "retrieve.replay",
+        "reason": "Supabase Storage for citation custody"
+      }
+    ]
+  },
+  "disabledTools": [
+    {
+      "status": "refused",
+      "missing": [
+        {
+          "id": "schema.search",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "schema.get",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "ingest.plan",
+          "reason": "tool calling unavailable"
+        }
+      ],
+      "reason": "required tool unavailable",
+      "active": [],
+      "tools": []
+    },
+    {
+      "status": "refused",
+      "missing": [
+        {
+          "id": "retrieve.query",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "reason": "tool calling unavailable"
+        }
+      ],
+      "reason": "required tool unavailable",
+      "active": [],
+      "tools": []
+    },
+    {
+      "status": "refused",
+      "missing": [
+        {
+          "id": "inspect.read",
+          "reason": "tool calling unavailable"
+        },
+        {
+          "id": "retrieve.evidence_units",
+          "reason": "tool calling unavailable"
+        }
+      ],
+      "reason": "required tool unavailable",
+      "active": [],
+      "tools": []
+    }
+  ],
+  "stale": {
+    "status": "refused",
+    "missing": [],
+    "reason": "stale guidance",
+    "active": [],
+    "tools": []
+  },
+  "scripted": {
+    "on": {
+      "route": "fact.assert_state",
+      "may2": [
+        {
+          "id": "prior",
+          "text": "The SDK allows 20 requests per minute.",
+          "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+          "effective": "2026-04-01",
+          "learned": "2026-04-01"
+        }
+      ],
+      "may4": [
+        {
+          "id": "release",
+          "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+          "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+          "effective": "2026-05-01",
+          "learned": "2026-05-03"
+        },
+        {
+          "id": "summary",
+          "text": "The SDK limit remains 20 requests per minute.",
+          "digest": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2",
+          "effective": "2026-05-01",
+          "learned": "2026-05-03"
+        },
+        {
+          "id": "prior",
+          "text": "The SDK allows 20 requests per minute.",
+          "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+          "effective": "2026-04-01",
+          "learned": "2026-04-01"
+        }
+      ],
+      "otherTenant": [],
+      "holdPublication": true
+    },
+    "off": {
+      "route": "abstain",
+      "may2": [
+        {
+          "id": "prior",
+          "text": "The SDK allows 20 requests per minute.",
+          "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+          "effective": "2026-04-01",
+          "learned": "2026-04-01"
+        }
+      ],
+      "may4": [
+        {
+          "id": "release",
+          "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+          "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+          "effective": "2026-05-01",
+          "learned": "2026-05-03"
+        },
+        {
+          "id": "summary",
+          "text": "The SDK limit remains 20 requests per minute.",
+          "digest": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2",
+          "effective": "2026-05-01",
+          "learned": "2026-05-03"
+        },
+        {
+          "id": "prior",
+          "text": "The SDK allows 20 requests per minute.",
+          "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+          "effective": "2026-04-01",
+          "learned": "2026-04-01"
+        }
+      ],
+      "otherTenant": [],
+      "holdPublication": true
+    }
+  }
+}

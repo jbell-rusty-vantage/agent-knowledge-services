@@ -1,0 +1,83 @@
+{
+  "projection": {
+    "version": "ks.report-projection.v1",
+    "application": "ai-engineer",
+    "binding": "aiengineer-postgres",
+    "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+    "transferHash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734",
+    "source": "typed_candidate",
+    "key": "ai-engineer:evidence_report@1",
+    "title": "Evidence report",
+    "purpose": "A short report whose every finding cites an assertion the domain holds.",
+    "aliases": {
+      "workKind": "report",
+      "reportKind": "evidence_report"
+    },
+    "proofState": "implemented",
+    "cardHash": "sha256:d410da8e896ac1e7549868d7355ed09406969bdc7a7274f21b82a6656b5c1516",
+    "profile": "contract_profile:typed-report@1",
+    "profileHash": "sha256:202526c1d7aea3dc4bf5de365b339f6a0cb841a646df694919caf3ece5b539f9",
+    "contractHash": "sha256:458db0758e960c468c2c4a0a5e82046bffa0672ed4eab4e7cee69370888548d8",
+    "effective": {
+      "stage": "investigate",
+      "name": "report",
+      "profile": "contract_profile:typed-report@1",
+      "form": "file",
+      "schema": null,
+      "media_type": "text/markdown",
+      "required": true,
+      "max_bytes": 32768,
+      "checks": [],
+      "digest": {},
+      "facts": [],
+      "requires": [],
+      "set_by": {
+        "profile": "stage",
+        "form": "contract_profile",
+        "media_type": "contract_profile",
+        "max_bytes": "stage",
+        "required": "built_in",
+        "checks": "built_in",
+        "facts": "built_in",
+        "requires": "built_in"
+      },
+      "standard": false,
+      "content_type": "ai-engineer:evidence_report@1"
+    },
+    "requiredFacets": [
+      "subject_entity"
+    ],
+    "registration": {
+      "target": "effect:rs1-candidate@1",
+      "audience": "named_judges"
+    },
+    "evidence": {
+      "coverage": "every finding",
+      "assertions": {
+        "min": 1,
+        "max": 128
+      },
+      "spansRequired": false,
+      "use": "restricted_candidate",
+      "audience": "named_judges",
+      "admission": "separate",
+      "exceptions": []
+    },
+    "target": {
+      "landsAs": [
+        "authoring.work_revision",
+        "evidence.assertion_use"
+      ],
+      "slicer": "ingestion",
+      "usesRelation": "evidence.assertion_use",
+      "postconditions": [
+        {
+          "name": "uses_cite_assertions",
+          "what": "Every use names an assertion the domain holds.",
+          "query": "postcondition.uses_cite_assertions"
+        }
+      ]
+    }
+  },
+  "digest": "sha256:c9800a43b4c80adc7e68036d8924a79ac3826c313b9d855862652c6cf54e5dc6"
+}

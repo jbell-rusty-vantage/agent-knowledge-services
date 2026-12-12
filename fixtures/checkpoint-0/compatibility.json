@@ -1,0 +1,145 @@
+{
+  "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+  "examples": [
+    {
+      "name": "report",
+      "request": {
+        "tenant": "A",
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "key": "ai-engineer:evidence_report@1",
+        "profile": "contract_profile:report@1",
+        "facets": {
+          "subject_entity": "sdk"
+        }
+      },
+      "digest": "sha256:88713bd566d749cbcded5ed9d043029fac53567ca569788540d34bc586a41e8f"
+    },
+    {
+      "name": "typed_candidate",
+      "request": {
+        "tenant": "A",
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "key": "ai-engineer:evidence_report@1",
+        "profile": "contract_profile:typed-report@1",
+        "facets": {
+          "subject_entity": "sdk"
+        }
+      },
+      "digest": "sha256:c9800a43b4c80adc7e68036d8924a79ac3826c313b9d855862652c6cf54e5dc6"
+    },
+    {
+      "name": "rs1",
+      "request": {
+        "tenant": "A",
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "key": "ai-engineer:evidence_report@2",
+        "profile": "contract_profile:fixture-report@1",
+        "facets": {
+          "topic": "sdk"
+        }
+      },
+      "digest": "sha256:1efb196b6df7ba42e2b2e36943055651f4edd38d9e62661d9f75095c6810166b"
+    }
+  ],
+  "failures": [
+    {
+      "name": "missing subject",
+      "expected": "MISSING_FACET"
+    },
+    {
+      "name": "wrong facet",
+      "expected": "MISSING_FACET"
+    },
+    {
+      "name": "extra facet",
+      "expected": "UNKNOWN_FACET"
+    },
+    {
+      "name": "different tenant",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "different application",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "different store",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "unlisted profile",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "fixture escape",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "no grant",
+      "expected": "SCOPE_DENIED"
+    },
+    {
+      "name": "declared profile not installed",
+      "expected": "UNKNOWN_PROFILE"
+    },
+    {
+      "name": "missing fixture-export-local",
+      "expected": "UNKNOWN_PROFILE"
+    },
+    {
+      "name": "v2 substitution with v1 profile",
+      "expected": "INCOMPATIBLE_PROFILE"
+    },
+    {
+      "name": "v1 payload against v2",
+      "expected": "INCOMPATIBLE_PROFILE"
+    },
+    {
+      "name": "changed profile",
+      "expected": "STALE_CONTRACT"
+    },
+    {
+      "name": "changed effective",
+      "expected": "STALE_CONTRACT"
+    },
+    {
+      "name": "changed card",
+      "expected": "STALE_CARD"
+    },
+    {
+      "name": "fixture as seed",
+      "expected": "FIXTURE_MISMATCH"
+    },
+    {
+      "name": "looser ceiling",
+      "expected": "INCOMPATIBLE_CONTRACT"
+    },
+    {
+      "name": "tampered projection",
+      "expected": "STALE_PROJECTION"
+    },
+    {
+      "name": "32769 bytes",
+      "expected": "BUDGET_EXHAUSTED"
+    },
+    {
+      "name": "129 assertions",
+      "expected": "ZodError"
+    },
+    {
+      "name": "zero assertions",
+      "expected": "ZodError"
+    },
+    {
+      "name": "missing v2 pair",
+      "expected": "INCOMPLETE_EVIDENCE"
+    }
+  ],
+  "acceptedBoundary": {
+    "utf8Bytes": 32768,
+    "assertions": 128
+  }
+}

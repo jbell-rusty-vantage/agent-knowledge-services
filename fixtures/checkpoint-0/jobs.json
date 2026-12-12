@@ -1,0 +1,50 @@
+{
+  "version": "sdk-jobs@1",
+  "domain": {
+    "ref": "sdk-notes@1",
+    "binding": "synthetic-memory@1",
+    "head": "sdk-schema@1",
+    "entity": "sdk",
+    "feature": "dated limit",
+    "locator": "source digest and exact UTF-8 span",
+    "authority": "Prefer the dated release note. Retain conflicting summaries.",
+    "read": "sdk.limit.history@1",
+    "write": "fact.assert_state"
+  },
+  "harness": {"tools": true, "skills": true, "network": false, "sandbox": "read-only", "location": "in-process"},
+  "jobs": [
+    {
+      "role": "ingestion",
+      "instruction": "Prepare a candidate for the SDK rate limit. Preserve both clocks and preview the change. Stop for independent review.",
+      "skill": "knowledge-ingest",
+      "method": "## The proposal rule",
+      "route": "dated change → resolve SDK identity → cite release and conflicting evidence → propose fact.assert_state → dry run only",
+      "required": ["schema.search", "schema.get", "ingest.plan"],
+      "optional": ["retrieve.evidence_units"],
+      "deny": ["self-approval", "apply", "publication"],
+      "outputs": ["candidate", "placement plan", "expected questions", "proposed change", "preview digest"]
+    },
+    {
+      "role": "retrieval",
+      "instruction": "Answer from a fresh reader. Use the supplied tenant and knowledge cutoff. Abstain when the passage is unavailable.",
+      "skill": "knowledge-retrieval-and-evidence",
+      "method": "# Knowledge retrieval and evidence",
+      "route": "Use only scoped history and retained evidence. Filter both clocks before ranking. Citation replay needs custody and is unavailable here. Abstain if a passage cannot be opened.",
+      "required": ["retrieve.query", "retrieve.evidence_units"],
+      "optional": ["inspect.read", "retrieve.replay"],
+      "deny": ["producer transcript", "answer key", "write tools", "publication"],
+      "outputs": ["frozen packet", "ranked references", "exact passage", "gaps and reasons"]
+    },
+    {
+      "role": "review",
+      "instruction": "Independently compare each assertion with supporting and contrary premises. Report any uncovered finding.",
+      "skill": "knowledge-verification",
+      "method": "## Non-negotiable rules",
+      "route": "assertion → inspect independent observations → check premise and contrary passages → recommend or hold",
+      "required": ["inspect.read", "retrieve.evidence_units"],
+      "optional": ["retrieve.explain"],
+      "deny": ["producer privileges", "approval", "admission", "publication"],
+      "outputs": ["assessment by dimension", "uncovered claims", "review recommendation"]
+    }
+  ]
+}

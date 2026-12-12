@@ -1,0 +1,80 @@
+{
+  "projection": {
+    "version": "ks.report-projection.v1",
+    "application": "ai-engineer",
+    "binding": "aiengineer-postgres",
+    "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+    "transferHash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734",
+    "source": "seed",
+    "key": "ai-engineer:evidence_report@1",
+    "title": "Evidence report",
+    "purpose": "A short report whose every finding cites an assertion the domain holds.",
+    "aliases": {
+      "workKind": "report",
+      "reportKind": "evidence_report"
+    },
+    "proofState": "implemented",
+    "cardHash": "sha256:d410da8e896ac1e7549868d7355ed09406969bdc7a7274f21b82a6656b5c1516",
+    "profile": "contract_profile:report@1",
+    "profileHash": "sha256:0ad069339dd663b80246f1fb28b6a5a40d17dbd68bb2856025d69414ece86581",
+    "contractHash": "sha256:25e799733897bc315cb23fc86676f671c7d9850273ed43ea76a2886d137068b9",
+    "effective": {
+      "stage": "investigate",
+      "name": "report",
+      "profile": "contract_profile:report@1",
+      "form": "text",
+      "schema": null,
+      "media_type": "text/markdown",
+      "required": true,
+      "max_bytes": 32768,
+      "checks": [],
+      "digest": {},
+      "facts": [],
+      "requires": [],
+      "set_by": {
+        "profile": "stage",
+        "form": "contract_profile",
+        "media_type": "contract_profile",
+        "max_bytes": "stage",
+        "required": "built_in",
+        "checks": "built_in",
+        "facts": "built_in",
+        "requires": "built_in"
+      },
+      "standard": false,
+      "content_type": "ai-engineer:evidence_report@1"
+    },
+    "requiredFacets": [
+      "subject_entity"
+    ],
+    "registration": null,
+    "evidence": {
+      "coverage": "every finding",
+      "assertions": {
+        "min": 1,
+        "max": 128
+      },
+      "spansRequired": false,
+      "use": "restricted_candidate",
+      "audience": "named_judges",
+      "admission": "separate",
+      "exceptions": []
+    },
+    "target": {
+      "landsAs": [
+        "authoring.work_revision",
+        "evidence.assertion_use"
+      ],
+      "slicer": "ingestion",
+      "usesRelation": "evidence.assertion_use",
+      "postconditions": [
+        {
+          "name": "uses_cite_assertions",
+          "what": "Every use names an assertion the domain holds.",
+          "query": "postcondition.uses_cite_assertions"
+        }
+      ]
+    }
+  },
+  "digest": "sha256:88713bd566d749cbcded5ed9d043029fac53567ca569788540d34bc586a41e8f"
+}
