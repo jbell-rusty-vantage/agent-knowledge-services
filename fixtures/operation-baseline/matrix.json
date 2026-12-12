@@ -1,0 +1,2210 @@
+{
+  "version": "f0bed40",
+  "excludedVolatile": [
+    "executor.http.response.occurredAt"
+  ],
+  "receipt": "candidate.json",
+  "pending": "P03 for DB-backed successes and durable custody. No live providers.",
+  "rows": [
+    {
+      "id": "operations.submit",
+      "host": "platform",
+      "api": [
+        "POST /v1/operations"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "MCP exposes one tool per operation, not a generic submit",
+        "cli": "the CLI binds one command per operation, not a generic submit"
+      },
+      "fixtures": [
+        "operations.submit/http/6"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.a2a_task",
+      "host": "platform",
+      "api": [
+        "POST /v1/a2a/tasks"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "A2A is an HTTP binding for Mission Control",
+        "cli": "A2A is an HTTP binding for Mission Control"
+      },
+      "fixtures": [
+        "operations.a2a_task/http/7"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.a2a_callback",
+      "host": "platform",
+      "api": [
+        "POST /v1/a2a/callbacks"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "signed callback receipt from Mission Control; HTTP only",
+        "cli": "signed callback receipt from Mission Control; HTTP only"
+      },
+      "fixtures": [
+        "operations.a2a_callback/http/8"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.list",
+      "host": "platform",
+      "api": [
+        "GET /v1/operations"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "agents read resources by id; tenant-wide listings are an HTTP operator surface",
+        "cli": "agents read resources by id; tenant-wide listings are an HTTP operator surface"
+      },
+      "fixtures": [
+        "operations.list/http/9"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.status",
+      "host": "platform",
+      "api": [
+        "GET /v1/operations/:id"
+      ],
+      "mcp": [
+        "knowledge_promotion_status"
+      ],
+      "cli": [
+        "knowledge operation status",
+        "knowledge promotion status"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "operations.status/http/10"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.result",
+      "host": "platform",
+      "api": [
+        "GET /v1/operations/:id/result"
+      ],
+      "mcp": [
+        "knowledge_operation_result"
+      ],
+      "cli": [
+        "knowledge operation result"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "operations.result/http/11"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.events",
+      "host": "platform",
+      "api": [
+        "GET /v1/operations/:id/events"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge operation events"
+      ],
+      "excluded": {
+        "mcp": "event pages are an HTTP polling surface; MCP polls status"
+      },
+      "fixtures": [
+        "operations.events/http/12"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.control",
+      "host": "platform",
+      "api": [
+        "POST /v1/operations/:target"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge operation retry",
+        "knowledge operation reconcile"
+      ],
+      "excluded": {
+        "mcp": "operation cancel/retry/reconcile belong to Mission Control and operators, not agents"
+      },
+      "fixtures": [
+        "operations.control/http/13"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.receipt",
+      "host": "platform",
+      "api": [
+        "GET /v1/receipts/:id"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "no MCP tool yet; recorded for the Unit 5 MCP tool groups",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "operations.receipt/http/14"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "operations.artifact",
+      "host": "platform",
+      "api": [
+        "GET /v1/artifacts/:id"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "no MCP tool yet; recorded for the Unit 5 MCP tool groups",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "operations.artifact/http/15"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.source_discovery",
+      "host": "platform",
+      "api": [
+        "POST /v1/:sourceAction"
+      ],
+      "mcp": [
+        "knowledge_source_discover"
+      ],
+      "cli": [
+        "knowledge source discover"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.source_discovery/http/16"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.source_resolution",
+      "host": "platform",
+      "api": [
+        "POST /v1/:sourceAction"
+      ],
+      "mcp": [
+        "knowledge_source_resolve"
+      ],
+      "cli": [],
+      "excluded": {
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.source_resolution/http/17"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.capture",
+      "host": "platform",
+      "api": [
+        "POST /v1/captures"
+      ],
+      "mcp": [
+        "knowledge_source_fetch"
+      ],
+      "cli": [
+        "knowledge source fetch"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.capture/http/18"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.source_vetting",
+      "host": "platform",
+      "api": [
+        "POST /v1/captures/:target"
+      ],
+      "mcp": [
+        "knowledge_source_vet"
+      ],
+      "cli": [
+        "knowledge source vet"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.source_vetting/http/19"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.vector_store_create",
+      "host": "platform",
+      "api": [
+        "POST /v1/vector-stores"
+      ],
+      "mcp": [
+        "knowledge_store_create"
+      ],
+      "cli": [
+        "knowledge store create"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.vector_store_create/http/20"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.vector_store_documents",
+      "host": "platform",
+      "api": [
+        "POST /v1/vector-stores/:id/documents"
+      ],
+      "mcp": [
+        "knowledge_store_add_documents"
+      ],
+      "cli": [
+        "knowledge store add-documents"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.vector_store_documents/http/21"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.vector_store_ingestion",
+      "host": "platform",
+      "api": [
+        "POST /v1/vector-stores/:id/ingestion-jobs",
+        "POST /v1/a2a/tasks"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "ingestion jobs start over HTTP or A2A; MCP reads their status (knowledge_store_status)",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.vector_store_ingestion/http/22",
+        "knowledge.vector_store_ingestion/http/23"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.vector_store_evaluation",
+      "host": "platform",
+      "api": [
+        "POST /v1/vector-stores/:target"
+      ],
+      "mcp": [
+        "knowledge_store_evaluate"
+      ],
+      "cli": [
+        "knowledge store evaluate"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.vector_store_evaluation/http/24"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.transformation",
+      "host": "platform",
+      "api": [
+        "POST /v1/transformations",
+        "POST /v1/a2a/tasks"
+      ],
+      "mcp": [
+        "knowledge_document_convert"
+      ],
+      "cli": [
+        "knowledge document convert"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.transformation/http/25",
+        "knowledge.transformation/http/26"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.representation_comparison",
+      "host": "platform",
+      "api": [
+        "POST /v1/representations/:target"
+      ],
+      "mcp": [
+        "knowledge_document_compare"
+      ],
+      "cli": [
+        "knowledge document compare"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.representation_comparison/http/27"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.representation_decision",
+      "host": "platform",
+      "api": [
+        "POST /v1/representations/:target"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "reviewer decision; agents propose and reviewers decide over HTTP or the CLI",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.representation_decision/http/28"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.chunk_preview",
+      "host": "platform",
+      "api": [
+        "POST /v1/chunk-previews"
+      ],
+      "mcp": [
+        "knowledge_chunk_preview"
+      ],
+      "cli": [
+        "knowledge chunk preview"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.chunk_preview/http/29"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.chunk_comparison",
+      "host": "platform",
+      "api": [
+        "POST /v1/chunk-comparisons"
+      ],
+      "mcp": [
+        "knowledge_chunk_compare"
+      ],
+      "cli": [],
+      "excluded": {
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.chunk_comparison/http/30"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.chunk_set",
+      "host": "platform",
+      "api": [
+        "POST /v1/chunk-sets"
+      ],
+      "mcp": [
+        "knowledge_chunk_build"
+      ],
+      "cli": [
+        "knowledge chunk build"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.chunk_set/http/31"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.promotion_proposal",
+      "host": "platform",
+      "api": [
+        "POST /v1/promotion-proposals"
+      ],
+      "mcp": [
+        "knowledge_promotion_propose"
+      ],
+      "cli": [
+        "knowledge promotion propose"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.promotion_proposal/http/32"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.promotion_decision",
+      "host": "platform",
+      "api": [
+        "POST /v1/promotion-decisions"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge promotion review"
+      ],
+      "excluded": {
+        "mcp": "reviewer decision; agents propose and reviewers decide over HTTP or the CLI"
+      },
+      "fixtures": [
+        "knowledge.promotion_decision/http/33"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.embedding_run",
+      "host": "platform",
+      "api": [
+        "POST /v1/embedding-runs"
+      ],
+      "mcp": [
+        "knowledge_embed_run"
+      ],
+      "cli": [
+        "knowledge embed run"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.embedding_run/http/34"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.space_publication",
+      "host": "platform",
+      "api": [
+        "POST /v1/space-publications"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge space publish"
+      ],
+      "excluded": {
+        "mcp": "publication changes are operator actions; FORBIDDEN_MCP_CAPABILITIES excludes publication.publish and publication.approve"
+      },
+      "fixtures": [
+        "knowledge.space_publication/http/35"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.publication_verification",
+      "host": "platform",
+      "api": [
+        "POST /v1/space-publications/:target"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge embed verify"
+      ],
+      "excluded": {
+        "mcp": "publication changes are operator actions; FORBIDDEN_MCP_CAPABILITIES excludes publication.publish and publication.approve"
+      },
+      "fixtures": [
+        "knowledge.publication_verification/http/36"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.publication_rollback",
+      "host": "platform",
+      "api": [
+        "POST /v1/space-publications/:target"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge space rollback"
+      ],
+      "excluded": {
+        "mcp": "publication changes are operator actions; FORBIDDEN_MCP_CAPABILITIES excludes publication.publish and publication.approve"
+      },
+      "fixtures": [
+        "knowledge.publication_rollback/http/37"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.retrieval_run",
+      "host": "platform",
+      "api": [
+        "POST /v1/retrieval-runs",
+        "POST /v1/a2a/tasks"
+      ],
+      "mcp": [
+        "knowledge_retrieve_search"
+      ],
+      "cli": [
+        "knowledge retrieve search"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.retrieval_run/http/38",
+        "knowledge.retrieval_run/http/39"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.evidence_packet",
+      "host": "platform",
+      "api": [
+        "POST /v1/a2a/tasks"
+      ],
+      "mcp": [
+        "knowledge_retrieve_build_packet"
+      ],
+      "cli": [],
+      "excluded": {
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.evidence_packet/http/40"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.evaluation_dataset",
+      "host": "platform",
+      "api": [
+        "POST /v1/eval-datasets"
+      ],
+      "mcp": [
+        "knowledge_eval_generate"
+      ],
+      "cli": [
+        "knowledge eval generate"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.evaluation_dataset/http/41"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.experiment",
+      "host": "platform",
+      "api": [
+        "POST /v1/experiments"
+      ],
+      "mcp": [
+        "knowledge_eval_compare"
+      ],
+      "cli": [
+        "knowledge eval compare"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.experiment/http/42"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.evaluation_run",
+      "host": "platform",
+      "api": [
+        "POST /v1/eval-runs"
+      ],
+      "mcp": [
+        "knowledge_eval_run"
+      ],
+      "cli": [
+        "knowledge eval run"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.evaluation_run/http/43"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.review_decision",
+      "host": "platform",
+      "api": [
+        "POST /v1/review-decisions"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "reviewer decision; agents propose and reviewers decide over HTTP or the CLI",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.review_decision/http/44"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.list_by_collection",
+      "host": "platform",
+      "api": [
+        "GET /v1/vector-stores",
+        "GET /v1/captures",
+        "GET /v1/promotion-proposals",
+        "GET /v1/promotion-decisions",
+        "GET /v1/embedding-runs",
+        "GET /v1/space-publications",
+        "GET /v1/eval-datasets",
+        "GET /v1/experiments",
+        "GET /v1/eval-runs",
+        "GET /v1/review-decisions",
+        "GET /v1/retrieval-runs"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "agents read resources by id; tenant-wide listings are an HTTP operator surface",
+        "cli": "agents read resources by id; tenant-wide listings are an HTTP operator surface"
+      },
+      "fixtures": [
+        "knowledge.list_by_collection/http/45",
+        "knowledge.list_by_collection/http/46",
+        "knowledge.list_by_collection/http/47",
+        "knowledge.list_by_collection/http/48",
+        "knowledge.list_by_collection/http/49",
+        "knowledge.list_by_collection/http/50",
+        "knowledge.list_by_collection/http/51",
+        "knowledge.list_by_collection/http/52",
+        "knowledge.list_by_collection/http/53",
+        "knowledge.list_by_collection/http/54",
+        "knowledge.list_by_collection/http/55"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.vector_store",
+      "host": "platform",
+      "api": [
+        "GET /v1/vector-stores/:id"
+      ],
+      "mcp": [],
+      "cli": [
+        "knowledge store show"
+      ],
+      "excluded": {
+        "mcp": "no MCP tool yet; recorded for the Unit 5 MCP tool groups"
+      },
+      "fixtures": [
+        "knowledge.vector_store/http/56"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.vector_store_operation",
+      "host": "platform",
+      "api": [
+        "GET /v1/vector-stores/:id/operations/:operationId"
+      ],
+      "mcp": [
+        "knowledge_store_status"
+      ],
+      "cli": [
+        "knowledge store status"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.vector_store_operation/http/57"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.retrieval_plan_validation",
+      "host": "platform",
+      "api": [
+        "POST /v1/retrieval-plans:validate"
+      ],
+      "mcp": [
+        "knowledge_retrieve_plan"
+      ],
+      "cli": [
+        "knowledge retrieve plan"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.retrieval_plan_validation/http/58"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.get_retrieval_run",
+      "host": "platform",
+      "api": [
+        "GET /v1/retrieval-runs/:id"
+      ],
+      "mcp": [
+        "knowledge_retrieve_run"
+      ],
+      "cli": [
+        "knowledge retrieve run"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.get_retrieval_run/http/59"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.retrieval_explanation",
+      "host": "platform",
+      "api": [
+        "GET /v1/retrieval-runs/:id/explanation"
+      ],
+      "mcp": [
+        "knowledge_retrieve_explain"
+      ],
+      "cli": [
+        "knowledge retrieve explain"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.retrieval_explanation/http/60"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.get_evidence_packet",
+      "host": "platform",
+      "api": [
+        "GET /v1/evidence-packets/:id"
+      ],
+      "mcp": [
+        "knowledge_retrieve_packet"
+      ],
+      "cli": [
+        "knowledge retrieve packet"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.get_evidence_packet/http/61"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.citation_replay",
+      "host": "platform",
+      "api": [
+        "GET /v1/evidence-packets/:id/citations"
+      ],
+      "mcp": [
+        "knowledge_retrieve_citations"
+      ],
+      "cli": [
+        "knowledge retrieve citations"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.citation_replay/http/62"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.evaluation_failures",
+      "host": "platform",
+      "api": [
+        "GET /v1/eval-runs/:id/failures"
+      ],
+      "mcp": [
+        "knowledge_eval_failures"
+      ],
+      "cli": [
+        "knowledge eval failures"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "knowledge.evaluation_failures/http/63"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.evaluation_report",
+      "host": "platform",
+      "api": [
+        "GET /v1/eval-runs/:id/report"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "no MCP tool yet; recorded for the Unit 5 MCP tool groups",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.evaluation_report/http/64"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "knowledge.chunking_procedures",
+      "host": "platform",
+      "api": [
+        "GET /v1/chunking-procedures"
+      ],
+      "mcp": [
+        "knowledge_chunk_strategies"
+      ],
+      "cli": [],
+      "excluded": {
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "knowledge.chunking_procedures/http/65"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.capture",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/captures",
+        "POST /v1/verification/benchmark-capture-profiles/:profileName/captures"
+      ],
+      "mcp": [
+        "verify_benchmark_capture"
+      ],
+      "cli": [
+        "verify benchmark capture"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.capture/http/66",
+        "verify.capture/http/67"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.parse_artifact",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/artifacts::parse"
+      ],
+      "mcp": [
+        "verify_artifact_parse"
+      ],
+      "cli": [
+        "verify artifact parse"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.parse_artifact/http/68"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.extraction",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/extractions::verify"
+      ],
+      "mcp": [
+        "verify_extract"
+      ],
+      "cli": [
+        "verify extract"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.extraction/http/69"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.structured_extraction",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/extractions"
+      ],
+      "mcp": [
+        "verify_extraction_run"
+      ],
+      "cli": [
+        "verify extraction run"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.structured_extraction/http/70"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.replay",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/runs/:runId(^[^:]+)::replay"
+      ],
+      "mcp": [
+        "verify_bundle_replay"
+      ],
+      "cli": [
+        "verify bundle replay"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.replay/http/71"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.benchmark",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/benchmarks::run"
+      ],
+      "mcp": [
+        "verify_benchmark_run"
+      ],
+      "cli": [
+        "verify benchmark run"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.benchmark/http/72"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.benchmark_compare",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/benchmarks::compare"
+      ],
+      "mcp": [
+        "verify_benchmark_compare"
+      ],
+      "cli": [
+        "verify benchmark compare"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.benchmark_compare/http/73"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.operation",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/operations/:id"
+      ],
+      "mcp": [
+        "verify_status"
+      ],
+      "cli": [
+        "verify status"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.operation/http/74"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.get_structured_extraction",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/extractions/:operationId"
+      ],
+      "mcp": [
+        "verify_extraction_show"
+      ],
+      "cli": [
+        "verify extraction show"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.get_structured_extraction/http/75"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.benchmark_run",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/benchmarks/:runId"
+      ],
+      "mcp": [
+        "verify_benchmark_show"
+      ],
+      "cli": [
+        "verify benchmark show"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.benchmark_run/http/76"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.benchmark_manifest",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/benchmarks/:runId/manifest"
+      ],
+      "mcp": [
+        "verify_benchmark_manifest"
+      ],
+      "cli": [
+        "verify benchmark manifest"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.benchmark_manifest/http/77"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.benchmark_comparison",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/benchmarks/comparisons/:comparisonId"
+      ],
+      "mcp": [
+        "verify_benchmark_comparison"
+      ],
+      "cli": [
+        "verify benchmark comparison"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.benchmark_comparison/http/78"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.capture_result",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/captures/:operationId"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "no MCP tool yet; recorded for the Unit 5 MCP tool groups",
+        "cli": "no CLI command yet; recorded for the Unit 5 `ks` CLI"
+      },
+      "fixtures": [
+        "verify.capture_result/http/79"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.provider_reconciliation",
+      "host": "platform",
+      "api": [
+        "GET /v1/verification/extractions/:operationId/provider-attempts/:providerAttemptId/reconciliation"
+      ],
+      "mcp": [
+        "verify_reconciliation_show"
+      ],
+      "cli": [
+        "verify reconciliation show"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.provider_reconciliation/http/80"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "verify.apply_provider_reconciliation",
+      "host": "platform",
+      "api": [
+        "POST /v1/verification/extractions/:operationId/provider-attempts/:providerAttemptId/reconciliation"
+      ],
+      "mcp": [
+        "verify_reconciliation_apply"
+      ],
+      "cli": [
+        "verify reconciliation apply"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "verify.apply_provider_reconciliation/http/81"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "system.health",
+      "host": "platform",
+      "api": [
+        "GET /health",
+        "GET /readiness"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "process probe; the MCP app serves its own /health",
+        "cli": "process probe"
+      },
+      "fixtures": [
+        "system.health/http/82",
+        "system.health/http/83"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "system.status",
+      "host": "platform",
+      "api": [
+        "GET /v1/system"
+      ],
+      "mcp": [],
+      "cli": [],
+      "excluded": {
+        "mcp": "operator status read",
+        "cli": "operator status read"
+      },
+      "fixtures": [
+        "system.status/http/84"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "system.describe",
+      "host": "platform",
+      "api": [
+        "GET /v1/describe"
+      ],
+      "mcp": [
+        "knowledge_describe"
+      ],
+      "cli": [
+        "describe"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "system.describe/http/0",
+        "system.describe/platform.mcp/1",
+        "system.describe/ks/2",
+        "system.describe/http/3",
+        "system.describe/platform.mcp/4",
+        "system.describe/ks/5",
+        "system.describe/http/85"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "system.guide",
+      "host": "platform",
+      "api": [
+        "GET /v1/guide",
+        "GET /v1/guide/*"
+      ],
+      "mcp": [
+        "knowledge_guide"
+      ],
+      "cli": [
+        "guide"
+      ],
+      "excluded": {},
+      "fixtures": [
+        "system.guide/http/86",
+        "system.guide/http/87"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.schema_search",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/schema_search"
+      ],
+      "mcp": [
+        "schema_search"
+      ],
+      "cli": [
+        "schema search"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.schema_search/executor.mcp/88"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.schema_get",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/schema_get"
+      ],
+      "mcp": [
+        "schema_get"
+      ],
+      "cli": [
+        "schema get"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.schema_get/executor.mcp/89"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.schema_manifest",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/schema_manifest"
+      ],
+      "mcp": [
+        "schema_manifest"
+      ],
+      "cli": [
+        "schema manifest"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.schema_manifest/executor.mcp/90"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.schema_materialize",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/schema_materialize"
+      ],
+      "mcp": [
+        "schema_materialize"
+      ],
+      "cli": [
+        "schema materialize"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.schema_materialize/executor.mcp/91"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.db_head",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/db_head"
+      ],
+      "mcp": [
+        "db_head"
+      ],
+      "cli": [
+        "db head"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.db_head/executor.mcp/92"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.db_read_intent",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/db_read_intent"
+      ],
+      "mcp": [
+        "db_read_intent"
+      ],
+      "cli": [
+        "db read-intent"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.db_read_intent/executor.mcp/93"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.db_sql_readonly",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/db_sql_readonly"
+      ],
+      "mcp": [
+        "db_sql_readonly"
+      ],
+      "cli": [
+        "db sql"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.db_sql_readonly/executor.mcp/94"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.db_explain",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/db_explain"
+      ],
+      "mcp": [
+        "db_explain"
+      ],
+      "cli": [
+        "db explain"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.db_explain/executor.mcp/95"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.ingest_plan",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/ingest_plan"
+      ],
+      "mcp": [
+        "ingest_plan"
+      ],
+      "cli": [
+        "ingest plan"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.ingest_plan/executor.mcp/96"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.ingest_apply",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/ingest_apply"
+      ],
+      "mcp": [
+        "ingest_apply"
+      ],
+      "cli": [
+        "ingest apply"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.ingest_apply/executor.mcp/97"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.ingest_receipt",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/ingest_receipt"
+      ],
+      "mcp": [
+        "ingest_receipt"
+      ],
+      "cli": [
+        "ingest receipt"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.ingest_receipt/executor.mcp/98"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.artifact_get",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/artifact_get"
+      ],
+      "mcp": [
+        "artifact_get"
+      ],
+      "cli": [
+        "artifact get"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.artifact_get/executor.mcp/99"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.chain_write",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/chain_write"
+      ],
+      "mcp": [
+        "chain_write"
+      ],
+      "cli": [
+        "chain write"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.chain_write/executor.mcp/100"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.evidence_units",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/evidence_units"
+      ],
+      "mcp": [
+        "evidence_units"
+      ],
+      "cli": [
+        "evidence units"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.evidence_units/executor.mcp/101"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.source_discover",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/source_discover"
+      ],
+      "mcp": [
+        "source_discover"
+      ],
+      "cli": [
+        "source discover"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.source_discover/executor.mcp/102"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.source_import",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/source_import"
+      ],
+      "mcp": [
+        "source_import"
+      ],
+      "cli": [
+        "source import"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.source_import/executor.mcp/103"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.source_attempt",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/source_attempt"
+      ],
+      "mcp": [
+        "source_attempt"
+      ],
+      "cli": [
+        "source attempt"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.source_attempt/executor.mcp/104"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.source_reconcile",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/source_reconcile"
+      ],
+      "mcp": [
+        "source_reconcile"
+      ],
+      "cli": [
+        "source reconcile"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.source_reconcile/executor.mcp/105"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.source_select",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/source_select"
+      ],
+      "mcp": [
+        "source_select"
+      ],
+      "cli": [
+        "source select"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.source_select/executor.mcp/106"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.source_prepare_captured",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/source_prepare_captured"
+      ],
+      "mcp": [
+        "source_prepare_captured"
+      ],
+      "cli": [
+        "source prepare-captured"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.source_prepare_captured/executor.mcp/107"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.checkpoint_harness",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/checkpoint_harness"
+      ],
+      "mcp": [
+        "checkpoint_harness"
+      ],
+      "cli": [
+        "checkpoint harness"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.checkpoint_harness/executor.mcp/108"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.checkpoint_commit",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/checkpoint_commit"
+      ],
+      "mcp": [
+        "checkpoint_commit"
+      ],
+      "cli": [
+        "checkpoint commit"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.checkpoint_commit/executor.mcp/109"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.checkpoint_head",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/checkpoint_head"
+      ],
+      "mcp": [
+        "checkpoint_head"
+      ],
+      "cli": [
+        "checkpoint head"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.checkpoint_head/executor.mcp/110"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.checkpoint_read",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/checkpoint_read"
+      ],
+      "mcp": [
+        "checkpoint_read"
+      ],
+      "cli": [
+        "checkpoint read"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.checkpoint_read/executor.mcp/111"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.checkpoint_restore",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/checkpoint_restore"
+      ],
+      "mcp": [
+        "checkpoint_restore"
+      ],
+      "cli": [
+        "checkpoint restore"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.checkpoint_restore/executor.mcp/112"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.checkpoint_tombstone",
+      "host": "executor",
+      "api": [
+        "POST /knowledge/checkpoint_tombstone"
+      ],
+      "mcp": [
+        "checkpoint_tombstone"
+      ],
+      "cli": [
+        "checkpoint tombstone"
+      ],
+      "ks": [],
+      "fixtures": [
+        "executor.checkpoint_tombstone/executor.mcp/113"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_capture_source",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "verify_capture_source"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture source"
+      ],
+      "fixtures": [
+        "executor.verify_capture_source/executor.mcp/114"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_capture_file",
+      "host": "executor",
+      "api": [
+        "POST /captures"
+      ],
+      "mcp": [
+        "verify_capture_file"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture file"
+      ],
+      "fixtures": [
+        "executor.verify_capture_file/executor.mcp/115"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_supported_media_types",
+      "host": "executor",
+      "api": [
+        "GET /media-types"
+      ],
+      "mcp": [
+        "verify_supported_media_types"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture media-types"
+      ],
+      "fixtures": [
+        "executor.verify_supported_media_types/executor.mcp/116"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_list_captures",
+      "host": "executor",
+      "api": [
+        "GET /captures"
+      ],
+      "mcp": [
+        "verify_list_captures"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture list"
+      ],
+      "fixtures": [
+        "executor.verify_list_captures/executor.mcp/117"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_read_capture",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "verify_read_capture"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture read"
+      ],
+      "fixtures": [
+        "executor.verify_read_capture/executor.mcp/118"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_search_capture",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "verify_search_capture"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture search"
+      ],
+      "fixtures": [
+        "executor.verify_search_capture/executor.mcp/119"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_locate_quote",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "verify_locate_quote"
+      ],
+      "cli": [],
+      "ks": [
+        "verify capture locate"
+      ],
+      "fixtures": [
+        "executor.verify_locate_quote/executor.mcp/120"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_register_artifact",
+      "host": "executor",
+      "api": [
+        "POST /artifacts"
+      ],
+      "mcp": [
+        "verify_register_artifact"
+      ],
+      "cli": [],
+      "ks": [
+        "verify artifact register"
+      ],
+      "fixtures": [
+        "executor.verify_register_artifact/executor.mcp/121"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_get_artifact",
+      "host": "executor",
+      "api": [
+        "GET /artifacts/:artifactId"
+      ],
+      "mcp": [
+        "verify_get_artifact"
+      ],
+      "cli": [],
+      "ks": [
+        "verify artifact get"
+      ],
+      "fixtures": [
+        "executor.verify_get_artifact/executor.mcp/122"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "executor.verify_capture_fragment",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "verify_capture_fragment"
+      ],
+      "cli": [],
+      "ks": [],
+      "fixtures": [
+        "executor.verify_capture_fragment/executor.mcp/123"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "protocol.invoke",
+      "api": [
+        "POST /knowledge-operation/v2/invoke"
+      ],
+      "mcp": [
+        "knowledge_operation_invoke"
+      ],
+      "cli": [],
+      "host": "executor",
+      "fixtures": [
+        "protocol.invoke/executor.http/124"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "protocol.protocol",
+      "api": [
+        "GET /knowledge-operation/v2/describe"
+      ],
+      "mcp": [],
+      "cli": [],
+      "host": "executor",
+      "fixtures": [
+        "protocol.protocol/executor.http/125"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "protocol.invocation",
+      "api": [
+        "GET /knowledge-operation/v2/operations/:id"
+      ],
+      "mcp": [
+        "knowledge_operation_get"
+      ],
+      "cli": [],
+      "host": "executor",
+      "fixtures": [
+        "protocol.invocation/executor.http/126"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "protocol.invocation_cancel",
+      "api": [
+        "POST /knowledge-operation/v2/operations/:id/cancel"
+      ],
+      "mcp": [
+        "knowledge_operation_cancel"
+      ],
+      "cli": [],
+      "host": "executor",
+      "fixtures": [
+        "protocol.invocation_cancel/executor.http/127"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "protocol.effect_receipt",
+      "api": [
+        "GET /knowledge-operation/v2/receipts/:key"
+      ],
+      "mcp": [
+        "knowledge_receipt_get"
+      ],
+      "cli": [],
+      "host": "executor",
+      "fixtures": [
+        "protocol.effect_receipt/executor.http/128"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "protocol.invocation_artifact",
+      "api": [
+        "GET /knowledge-operation/v2/artifacts/:id"
+      ],
+      "mcp": [],
+      "cli": [],
+      "host": "executor",
+      "fixtures": [
+        "protocol.invocation_artifact/executor.http/129"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.decide",
+      "api": [],
+      "mcp": [],
+      "cli": [
+        "decide"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.decide/jev.cli/136"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.submit",
+      "api": [
+        "POST /v1/jev/jobs"
+      ],
+      "mcp": [
+        "jev_submit"
+      ],
+      "cli": [
+        "submit"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.submit/jev.mcp/130"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.batch",
+      "api": [
+        "POST /v1/jev/batches"
+      ],
+      "mcp": [
+        "jev_batch"
+      ],
+      "cli": [
+        "batch"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.batch/jev.mcp/131"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.list",
+      "api": [
+        "GET /v1/jev/jobs"
+      ],
+      "mcp": [
+        "jev_list"
+      ],
+      "cli": [
+        "list"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.list/jev.mcp/132"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.get",
+      "api": [
+        "GET /v1/jev/jobs/:id"
+      ],
+      "mcp": [
+        "jev_get"
+      ],
+      "cli": [
+        "get"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.get/jev.mcp/133"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.cancel",
+      "api": [
+        "POST /v1/jev/jobs/:id/cancel"
+      ],
+      "mcp": [
+        "jev_cancel"
+      ],
+      "cli": [
+        "cancel"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.cancel/jev.mcp/134"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "jev.workers",
+      "api": [],
+      "mcp": [
+        "jev_workers"
+      ],
+      "cli": [
+        "workers"
+      ],
+      "host": "jev",
+      "fixtures": [
+        "jev.workers/jev.mcp/135"
+      ],
+      "coverage": "offline only"
+    },
+    {
+      "id": "system.health",
+      "host": "executor",
+      "api": [
+        "GET /health"
+      ],
+      "mcp": [],
+      "cli": [],
+      "fixtures": [],
+      "coverage": "registration only"
+    },
+    {
+      "id": "system.health",
+      "host": "jev",
+      "api": [
+        "GET /v1/jev/health"
+      ],
+      "mcp": [],
+      "cli": [],
+      "fixtures": [],
+      "coverage": "registration only"
+    },
+    {
+      "id": "system.guide",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "knowledge_guide"
+      ],
+      "cli": [],
+      "fixtures": [],
+      "coverage": "registration only"
+    },
+    {
+      "id": "system.describe",
+      "host": "executor",
+      "api": [],
+      "mcp": [
+        "knowledge_describe"
+      ],
+      "cli": [],
+      "fixtures": [],
+      "coverage": "registration only"
+    }
+  ],
+  "listings": {
+    "platform": [
+      "knowledge_chunk_build",
+      "knowledge_chunk_compare",
+      "knowledge_chunk_preview",
+      "knowledge_chunk_strategies",
+      "knowledge_describe",
+      "knowledge_document_compare",
+      "knowledge_document_convert",
+      "knowledge_embed_run",
+      "knowledge_eval_compare",
+      "knowledge_eval_failures",
+      "knowledge_eval_generate",
+      "knowledge_eval_run",
+      "knowledge_guide",
+      "knowledge_operation_result",
+      "knowledge_promotion_propose",
+      "knowledge_promotion_status",
+      "knowledge_retrieve_build_packet",
+      "knowledge_retrieve_citations",
+      "knowledge_retrieve_explain",
+      "knowledge_retrieve_packet",
+      "knowledge_retrieve_plan",
+      "knowledge_retrieve_run",
+      "knowledge_retrieve_search",
+      "knowledge_source_discover",
+      "knowledge_source_fetch",
+      "knowledge_source_resolve",
+      "knowledge_source_vet",
+      "knowledge_store_add_documents",
+      "knowledge_store_create",
+      "knowledge_store_evaluate",
+      "knowledge_store_status",
+      "verify_artifact_parse",
+      "verify_benchmark_capture",
+      "verify_benchmark_compare",
+      "verify_benchmark_comparison",
+      "verify_benchmark_manifest",
+      "verify_benchmark_run",
+      "verify_benchmark_show",
+      "verify_bundle_replay",
+      "verify_extract",
+      "verify_extraction_run",
+      "verify_extraction_show",
+      "verify_reconciliation_apply",
+      "verify_reconciliation_show",
+      "verify_status"
+    ],
+    "executor": [
+      "artifact_get",
+      "chain_write",
+      "checkpoint_commit",
+      "checkpoint_harness",
+      "checkpoint_head",
+      "checkpoint_read",
+      "checkpoint_restore",
+      "checkpoint_tombstone",
+      "db_explain",
+      "db_head",
+      "db_read_intent",
+      "db_sql_readonly",
+      "evidence_units",
+      "ingest_apply",
+      "ingest_plan",
+      "ingest_receipt",
+      "knowledge_describe",
+      "knowledge_guide",
+      "knowledge_operation_cancel",
+      "knowledge_operation_get",
+      "knowledge_operation_invoke",
+      "knowledge_receipt_get",
+      "schema_get",
+      "schema_manifest",
+      "schema_materialize",
+      "schema_search",
+      "source_attempt",
+      "source_discover",
+      "source_import",
+      "source_prepare_captured",
+      "source_reconcile",
+      "source_select",
+      "verify_capture_file",
+      "verify_capture_fragment",
+      "verify_capture_source",
+      "verify_get_artifact",
+      "verify_list_captures",
+      "verify_locate_quote",
+      "verify_read_capture",
+      "verify_register_artifact",
+      "verify_search_capture",
+      "verify_supported_media_types"
+    ],
+    "jev": [
+      "jev_batch",
+      "jev_cancel",
+      "jev_get",
+      "jev_list",
+      "jev_submit",
+      "jev_workers"
+    ]
+  },
+  "utilities": [
+    "verify benchmark capture diagnostics-companies",
+    "verify benchmark diff",
+    "verify attestation export",
+    "verify attestation inspect"
+  ]
+}

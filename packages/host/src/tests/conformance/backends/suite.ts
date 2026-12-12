@@ -198,6 +198,7 @@ class Driver {
   constructor(
     readonly session: Session,
     readonly backend: KnowledgeOperationBackend,
+    clock?: () => string,
   ) {
     this.service = new KnowledgeOperationService({
       verifier: new KnowledgeCredentialVerifier({
@@ -217,6 +218,7 @@ class Driver {
       dispatches: new DispatchRegistry(),
       signingIssuer: "knowledge-services",
       retryAfterMs: 100,
+      ...(clock ? { clock } : {}),
     });
   }
 
@@ -401,10 +403,11 @@ class Session {
     readonly kinds: ReportKindCatalog,
     /** A sibling session (its own tenant) shares the store and leaves closing it to the owner. */
     private readonly ownsStore = true,
+    fixedOrigin?: Origin,
   ) {
     // A fresh tenant per session: K02 records are write-once per id in a binding.
-    const tenant = randomUUID();
-    this.origin = liveOrigin(tenant, store.config.application, store.config.installationId);
+    const tenant = fixedOrigin?.tenantId ?? randomUUID();
+    this.origin = fixedOrigin ?? liveOrigin(tenant, store.config.application, store.config.installationId);
     this.scope = {
       tenant,
       application: store.config.application,
@@ -1688,4 +1691,42 @@ export function defineBackendConformance(
       }
     });
   }
+}
+
+// The offline operation replay shares K07 verification and the service driver with conformance.
+// Only public fixture identifiers and the receipt clock are pinned. Signing keys remain ephemeral.
+export async function candidateReplayDriver(entry: BackendConformance, kinds: ReportKindCatalog) {
+  const store = await entry.openDisposable();
+  const origin = {
+    ...liveOrigin("00000000-0000-4000-8000-000000000001", store.config.application, store.config.installationId),
+    invocationId: "inv-replay",
+  };
+  const session = new Session(entry, store, kinds, true, origin);
+  const driver = new Driver(session, await session.create(), () => "2026-05-04T00:00:00Z");
+  return {
+    register(payload: JsonValue, dispatchId = "dispatch-replay") {
+      const envelope = envelopeFor(session, {
+        operation: "report.register",
+        payload,
+        requestId: "request-replay",
+        effectKey: "effect-replay",
+        nativeContract: { name: "evidence-report-candidate", version: "v1" },
+      });
+      return driver.invoke({ ...envelope, dispatchId }).then((value) => OperationReceiptSchema.parse(value));
+    },
+    async read(ref: Ref, credentialRef: string | null) {
+      const token = driver.token(
+        "knowledge.read",
+        null,
+        credentialRef
+          ? {
+              origin: evaluatorOrigin(session, "independent-reader"),
+              evaluation: { ...JUDGE, credentialRef },
+            }
+          : {},
+      );
+      return (await driver.service.artifact(token, ref.id, ref.digest)).bytes;
+    },
+    close: () => session.close(),
+  };
 }

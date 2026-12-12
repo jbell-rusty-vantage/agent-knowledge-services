@@ -1,0 +1,133 @@
+{
+  "sourceDigests": [
+    "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+    "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+    "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+  ],
+  "request": {
+    "contentType": "ai-engineer:evidence_report@1",
+    "outputRevision": "00000000-0000-4000-8000-000000000004",
+    "body": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+    "assertions": [
+      "sdk-limit"
+    ],
+    "facets": {
+      "subject_entity": "sdk"
+    }
+  },
+  "receipt": {
+    "handle": {
+      "protocolVersion": "ks.knowledge_operation.v2",
+      "tenant": "00000000-0000-4000-8000-000000000001",
+      "application": "ai-engineer",
+      "binding": "in-memory",
+      "operationId": "op-effect-fd4313b93c5e24954c12c5a28142b804"
+    },
+    "effect": {
+      "effectKey": "effect-replay",
+      "semanticPayloadDigest": "sha256:a2abf2bbf5b288e0f4d7f5c4d2f01a0e03aff03487b6dd4daf2da2358fb59353",
+      "originatingOrigin": {
+        "kind": "mission_invocation",
+        "installationId": "sdk-test",
+        "applicationId": "ai-engineer",
+        "tenantId": "00000000-0000-4000-8000-000000000001",
+        "issuer": "conformance-issuer",
+        "subject": "conformance-runtime",
+        "mission": {
+          "missionId": "mission-conformance",
+          "runId": "run-conformance",
+          "activationId": null,
+          "operationId": "op-conformance",
+          "operationAttempt": 1,
+          "executionGeneration": 1,
+          "lane": "deep_agents"
+        },
+        "recoveryAuthorityRef": null,
+        "invocationId": "inv-replay",
+        "authenticatedAt": "2026-10-27T10:00:00Z"
+      },
+      "boundEffectDigest": "sha256:edc94a75d0b3b51836cb667542a834de6c1568866cd9295cd2519f44e2e62a7d",
+      "canonicalization": "kop-canonical-json.v1",
+      "currentCallerOrigin": {
+        "kind": "mission_invocation",
+        "installationId": "sdk-test",
+        "applicationId": "ai-engineer",
+        "tenantId": "00000000-0000-4000-8000-000000000001",
+        "issuer": "conformance-issuer",
+        "subject": "conformance-runtime",
+        "mission": {
+          "missionId": "mission-conformance",
+          "runId": "run-conformance",
+          "activationId": null,
+          "operationId": "op-conformance",
+          "operationAttempt": 1,
+          "executionGeneration": 1,
+          "lane": "deep_agents"
+        },
+        "recoveryAuthorityRef": null,
+        "invocationId": "inv-replay",
+        "authenticatedAt": "2026-10-27T10:00:00Z"
+      },
+      "dispatchId": "dispatch-replay",
+      "envelopeDigest": "sha256:99aa034ccb0188cac78dd3493a47850249c3b1c1fec19376aa80ec83c23bd2ff",
+      "dispatchSequence": 1
+    },
+    "outcome": "applied",
+    "nativeReceiptRef": {
+      "kind": "artifact",
+      "id": "candidate-00000000-0000-4000-8000-000000000004",
+      "version": "evidence-report-candidate.v1",
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "tenant": "00000000-0000-4000-8000-000000000001",
+      "binding": "in-memory"
+    },
+    "affectedRefs": [
+      {
+        "kind": "artifact",
+        "id": "candidate-00000000-0000-4000-8000-000000000004",
+        "version": "evidence-report-candidate.v1",
+        "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+        "tenant": "00000000-0000-4000-8000-000000000001",
+        "binding": "in-memory"
+      }
+    ],
+    "concurrencyToken": {
+      "before": null,
+      "after": "00000000-0000-4000-8000-000000000004"
+    },
+    "processedRevocationEpoch": 0,
+    "itemOutcomes": [],
+    "appliedAt": "2026-05-04T00:00:00Z",
+    "details": {
+      "state": "restricted_candidate",
+      "contentType": "ai-engineer:evidence_report@1",
+      "servedRevision": "00000000-0000-4000-8000-000000000004",
+      "subjectEntity": "sdk",
+      "changeDigest": "sha256:a2abf2bbf5b288e0f4d7f5c4d2f01a0e03aff03487b6dd4daf2da2358fb59353",
+      "postconditions": []
+    },
+    "digest": "sha256:b3a4030d91dbd907115556d02c0f2b815da78761dd802fe6200b8bc6f241ef08"
+  },
+  "writes": 1,
+  "judge": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+  "denied": [
+    {
+      "grant": null,
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "code": "SCOPE_DENIED",
+      "message": "candidate requires a named judge grant"
+    },
+    {
+      "grant": "judge.other",
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "code": "SCOPE_DENIED",
+      "message": "candidate unavailable under this grant"
+    },
+    {
+      "grant": "judge.sdk",
+      "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+      "code": "EXACT_REVISION_UNAVAILABLE",
+      "message": "candidate digest mismatch"
+    }
+  ]
+}
