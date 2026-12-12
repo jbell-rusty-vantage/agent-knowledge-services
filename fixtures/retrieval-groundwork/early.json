@@ -1,0 +1,2327 @@
+{
+  "version": "synthetic@1",
+  "questions": "sha256:f766594d2f0efa2150dcfdf8d88e9e2b38fdcaa83f0a835ce44727afe63e6ddd",
+  "judgments": "sha256:a11532a5c154be80662544619eac19a017280afe21e68ffe52880d0012292e60",
+  "variants": [
+    {
+      "ingestion": {
+        "kinds": [
+          "raw"
+        ],
+        "pin": {
+          "model": "synthetic@1",
+          "space": "00000000-0000-7000-8000-000000000011",
+          "dimensions": 1536,
+          "index": "fixture-cosine@1",
+          "provider": "deterministic-fake"
+        },
+        "approvalMode": "fixture-only",
+        "quarantine": [
+          "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+        ],
+        "members": [
+          {
+            "kind": "raw",
+            "text": "Choose Export to save the report as CSV.",
+            "procedure": "exact@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:bdd560138e60f1714b62a3ab8ecb174bb4bc7517e5fb57806b4cf27ac2e3a485",
+            "receipt": {
+              "input": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "output": "sha256:a2d2a69014d5a2b13b6ac52a95a9cdb7a2696e395977d087c6fabaceb87c19ba",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Open Preferences to view project settings.",
+            "procedure": "exact@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:56f4ef60c1ba0d5b27422ad9f99253bf522dd33126250f6e2aaf4232a03ee7a3",
+            "receipt": {
+              "input": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "output": "sha256:3aadaa3ddc1fcd7fc2f530ec30ac4d5da8f733520f395d3fa36b8fe1e8f47383",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "The SDK allows 20 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:1ddadbd50fe27bbf39f49e00ed4627ff242b36874679e3f0f425031e085fcb51",
+            "receipt": {
+              "input": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "output": "sha256:a77a92c341ada21a41104e48b777f1f8cf39305f6d5db4a6101f2c406c215e41",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:7112dbee42f676dec5bbdb4cae448889e0aa977061e7051dae8b6bdcbd52b8c8",
+            "receipt": {
+              "input": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "output": "sha256:4bc3b62618ddd58b959f869308547627c67f8330b71c2bbbc82ccac967492a10",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          }
+        ]
+      },
+      "digest": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+      "runs": [
+        {
+          "settings": {
+            "question": {
+              "id": "guide",
+              "partition": "screening",
+              "text": "How do I export a report?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:986fccefaeb88f49d25a14c22c6a28a822ca81092edeb67c563e889185941600",
+              "output": "sha256:571d9272aec39e3a7615c3d39e03a934d12e6284b2473b872db9932f5363ffd0",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+            "settings": "sha256:8cb45e5366be229099bb4c8c2f206f955291d704344746c907f21da38afc4639",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.04307955953269227,
+                "kind": "raw",
+                "projection": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                "span": {
+                  "source": "export",
+                  "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                  "start": 0,
+                  "end": 40
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:55a56b7093d78722340af61dced942745f2da4697a320839b98cb2c98ff66e64",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "then",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-02"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+            "settings": "sha256:472782a9aa7a0d1f27b9797ad0ccc50093642af0e619f64aa5557e42c8539bde",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": -0.07555273775824747,
+                "kind": "raw",
+                "projection": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:569ffff28257997782cc4bbc0c158f5f52754ef1f8f303dad99f88c6cb53ec97",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "now",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+            "settings": "sha256:a31c977ba98c50437e03c4409f89489b813333c5b4081c65df440618058c7376",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.019087301172860855,
+                "kind": "raw",
+                "projection": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                "span": {
+                  "source": "release",
+                  "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                  "start": 0,
+                  "end": 75
+                }
+              },
+              {
+                "rank": 2,
+                "score": -0.07555273775824747,
+                "kind": "raw",
+                "projection": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:709138ab46e7c55bfeff2d15a68cc9d47f512a244bb9cd9ed9eb2aee8f2e7fc5",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "before",
+              "partition": "held-out",
+              "text": "How often could I call the SDK in April?",
+              "tenant": "A",
+              "effective": "2026-04-29",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:f8223a393a5abcd34e1f7c037c2337b0b3ca3fc26e31576d5daa87d98ccdfcde",
+              "output": "sha256:6434f0e015a3d431f3e684843c4045c689ba3cd4e02c548df29f01c5e889aa36",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+            "settings": "sha256:299077350788804874ef4ed2e8ab107eeaf0a4e4caabe80203995a5010dc1a7c",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": -0.0010038205304977437,
+                "kind": "raw",
+                "projection": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:fd93889d740ee5da0d7ce99c79a9ab8e56d387f9db9815f1cf7aaec04bec6938",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "other",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "B",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+            "settings": "sha256:7a17f9b77051fb5cbfc6ba6364ef606e91b9fffeb49e3bb3c118268f2f0727ed",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:4e9d7f434a53c9d9687ec6747257e19827215e3421dff0683d6fd75f3cb68c82",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "absent",
+              "partition": "negative",
+              "text": "Where are my project settings?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:ccefef29b0b4002d5d30336f30317b4e24cbed4cb3ef7504d3b491a0f4ac93ce",
+              "output": "sha256:3f6930e4f973a36910c2f4b0cfa3a24eb852bd055c14413c816dbe0c35b88a5e",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e28602f1a727d992dacc0986acebc73886f26d58f31351c52eb4ffa27b2e62f9",
+            "settings": "sha256:fe72ada22f8ad7cfedc419394f94bb950e2f2abbc2b66399741bb92e6d9f60a6",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:65241428faf85ae7845df3541988aa1bfb342b49813c50294bf4fcf9d05978a9",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        }
+      ]
+    },
+    {
+      "ingestion": {
+        "kinds": [
+          "raw",
+          "context"
+        ],
+        "pin": {
+          "model": "synthetic@1",
+          "space": "00000000-0000-7000-8000-000000000011",
+          "dimensions": 1536,
+          "index": "fixture-cosine@1",
+          "provider": "deterministic-fake"
+        },
+        "approvalMode": "fixture-only",
+        "quarantine": [
+          "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+        ],
+        "members": [
+          {
+            "kind": "raw",
+            "text": "Choose Export to save the report as CSV.",
+            "procedure": "exact@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:bdd560138e60f1714b62a3ab8ecb174bb4bc7517e5fb57806b4cf27ac2e3a485",
+            "receipt": {
+              "input": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "output": "sha256:a2d2a69014d5a2b13b6ac52a95a9cdb7a2696e395977d087c6fabaceb87c19ba",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "Report exports\nChoose Export to save the report as CSV.",
+            "procedure": "heading@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:3211f40fdfd3be63c00de09cb9af4a03ba644711d1c2a4c76828ab839fa1ce06",
+            "receipt": {
+              "input": "sha256:cff586d057703c87ea94103c7b2f5e84d04488639f97edff784570a6d151727f",
+              "output": "sha256:7e3fecc509c3337b37936f93686e1c38ee8a04261c30ae3820d4358120404078",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Open Preferences to view project settings.",
+            "procedure": "exact@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:56f4ef60c1ba0d5b27422ad9f99253bf522dd33126250f6e2aaf4232a03ee7a3",
+            "receipt": {
+              "input": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "output": "sha256:3aadaa3ddc1fcd7fc2f530ec30ac4d5da8f733520f395d3fa36b8fe1e8f47383",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "Preferences\nOpen Preferences to view project settings.",
+            "procedure": "heading@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:0a6550bed318f7613c98fab434769e5888ef74f3c31dd2e25c2bf687b251f5ea",
+            "receipt": {
+              "input": "sha256:12978552047660f511d0e63bc320cbecde00f0c11e97daf7a9e80369ca009846",
+              "output": "sha256:161d8c0099f0ef37c4c9d93e039b97601f97aa43b0c2b34a413e68885238b11b",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "The SDK allows 20 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:1ddadbd50fe27bbf39f49e00ed4627ff242b36874679e3f0f425031e085fcb51",
+            "receipt": {
+              "input": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "output": "sha256:a77a92c341ada21a41104e48b777f1f8cf39305f6d5db4a6101f2c406c215e41",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "SDK rate limits\nThe SDK allows 20 requests per minute.",
+            "procedure": "heading@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:7b8ca98a81ea7c9bb2623f77ed5e9a0618302182ff452d35fa59d7683e112ab4",
+            "receipt": {
+              "input": "sha256:cebcff66636371a4637cdcd1ea8ee9f6a8dbe82cfa4c49ec60feee4a5cf285dc",
+              "output": "sha256:46a0cc7705c2035af0bed5aa2f3709dbc0b95b3adc1ed6522158ee815d2e99d4",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:7112dbee42f676dec5bbdb4cae448889e0aa977061e7051dae8b6bdcbd52b8c8",
+            "receipt": {
+              "input": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "output": "sha256:4bc3b62618ddd58b959f869308547627c67f8330b71c2bbbc82ccac967492a10",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "SDK rate limits\nEffective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+            "procedure": "heading@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:1e2484ab0a5fc91d9d5e814c45c8b08b8b5046ddfc4a5875d41d288d9d23bacd",
+            "receipt": {
+              "input": "sha256:36fe7edc52ff0d34f26197c6ff161a4fa7d427e6268402cad27e69c1eeee8657",
+              "output": "sha256:0e96ab61c4f6e0780359fe978dea306495aed4b2333be71be49539116c55fd7e",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          }
+        ]
+      },
+      "digest": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+      "runs": [
+        {
+          "settings": {
+            "question": {
+              "id": "guide",
+              "partition": "screening",
+              "text": "How do I export a report?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:986fccefaeb88f49d25a14c22c6a28a822ca81092edeb67c563e889185941600",
+              "output": "sha256:571d9272aec39e3a7615c3d39e03a934d12e6284b2473b872db9932f5363ffd0",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+            "settings": "sha256:8cb45e5366be229099bb4c8c2f206f955291d704344746c907f21da38afc4639",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.04307955953269227,
+                "kind": "raw",
+                "projection": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                "span": {
+                  "source": "export",
+                  "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                  "start": 0,
+                  "end": 40
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:7428ba70c281ff74b193e8dfda382b0b243e40870bb45ce5086f06e24c5dd2c0",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "then",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-02"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+            "settings": "sha256:472782a9aa7a0d1f27b9797ad0ccc50093642af0e619f64aa5557e42c8539bde",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.02018073637790171,
+                "kind": "context",
+                "projection": "sha256:cebcff66636371a4637cdcd1ea8ee9f6a8dbe82cfa4c49ec60feee4a5cf285dc",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:3c1c8609925b9781a4eaa2fd6ed385fbfc7d88da1f71e7eae47eb6ca48952180",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "now",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+            "settings": "sha256:a31c977ba98c50437e03c4409f89489b813333c5b4081c65df440618058c7376",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.02018073637790171,
+                "kind": "context",
+                "projection": "sha256:cebcff66636371a4637cdcd1ea8ee9f6a8dbe82cfa4c49ec60feee4a5cf285dc",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              },
+              {
+                "rank": 2,
+                "score": 0.019087301172860855,
+                "kind": "raw",
+                "projection": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                "span": {
+                  "source": "release",
+                  "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                  "start": 0,
+                  "end": 75
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:74253a5b09663b3f55477ddaee7c32ff1ff5a9feae4c053d30edb20b4efeb47b",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 2,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "before",
+              "partition": "held-out",
+              "text": "How often could I call the SDK in April?",
+              "tenant": "A",
+              "effective": "2026-04-29",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:f8223a393a5abcd34e1f7c037c2337b0b3ca3fc26e31576d5daa87d98ccdfcde",
+              "output": "sha256:6434f0e015a3d431f3e684843c4045c689ba3cd4e02c548df29f01c5e889aa36",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+            "settings": "sha256:299077350788804874ef4ed2e8ab107eeaf0a4e4caabe80203995a5010dc1a7c",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": -0.0010038205304977437,
+                "kind": "raw",
+                "projection": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:d394e4e66fde0f92bba27605bdcdd25245a729ce7a0c3dbcea0db6f177140a8b",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "other",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "B",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+            "settings": "sha256:7a17f9b77051fb5cbfc6ba6364ef606e91b9fffeb49e3bb3c118268f2f0727ed",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:8741e7490a8ff9e0041d680d4eab805a80a9ac7daa0640796e165a7b0c35efff",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "absent",
+              "partition": "negative",
+              "text": "Where are my project settings?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:ccefef29b0b4002d5d30336f30317b4e24cbed4cb3ef7504d3b491a0f4ac93ce",
+              "output": "sha256:3f6930e4f973a36910c2f4b0cfa3a24eb852bd055c14413c816dbe0c35b88a5e",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:4ec98f615977ac66a5ff24f1297e8cc822cd192bc44184309c0e008aac6ba5d0",
+            "settings": "sha256:fe72ada22f8ad7cfedc419394f94bb950e2f2abbc2b66399741bb92e6d9f60a6",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:29ac154e1316b1a0f1a76cbaaae50619d94e33c3a329b6d65ad12314e1fc8967",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        }
+      ]
+    },
+    {
+      "ingestion": {
+        "kinds": [
+          "raw",
+          "authored"
+        ],
+        "pin": {
+          "model": "synthetic@1",
+          "space": "00000000-0000-7000-8000-000000000011",
+          "dimensions": 1536,
+          "index": "fixture-cosine@1",
+          "provider": "deterministic-fake"
+        },
+        "approvalMode": "fixture-only",
+        "quarantine": [
+          "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+        ],
+        "members": [
+          {
+            "kind": "raw",
+            "text": "Choose Export to save the report as CSV.",
+            "procedure": "exact@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:bdd560138e60f1714b62a3ab8ecb174bb4bc7517e5fb57806b4cf27ac2e3a485",
+            "receipt": {
+              "input": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "output": "sha256:a2d2a69014d5a2b13b6ac52a95a9cdb7a2696e395977d087c6fabaceb87c19ba",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "Reports can be downloaded as CSV.",
+            "procedure": "synthetic-author@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:032129da83b32703b8f3e8e6668adcee16e96990579edc117e3ddf36ca93c7e8",
+            "receipt": {
+              "input": "sha256:6e39eeb98e0cbe8806e1e1bfbfcdee97b085b8feabea78ba67dddfb1a9710372",
+              "output": "sha256:eede936623116991fe582614a5866b6239ff3d9c4a659b522f59855a01a4935f",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Open Preferences to view project settings.",
+            "procedure": "exact@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:56f4ef60c1ba0d5b27422ad9f99253bf522dd33126250f6e2aaf4232a03ee7a3",
+            "receipt": {
+              "input": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "output": "sha256:3aadaa3ddc1fcd7fc2f530ec30ac4d5da8f733520f395d3fa36b8fe1e8f47383",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "Project settings appear under Preferences.",
+            "procedure": "synthetic-author@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:db5fb106a4b4a7ffa863769bc3e721dc714a486009f983d8530ea85ca37961e5",
+            "receipt": {
+              "input": "sha256:c06b42599a4d0d10b64e47871e7885ec6bd35b26df9f71df4e19533987a0156e",
+              "output": "sha256:19ee78a9407ef36f741b15580a4162d693383baead40725701be2f726402a541",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "The SDK allows 20 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:1ddadbd50fe27bbf39f49e00ed4627ff242b36874679e3f0f425031e085fcb51",
+            "receipt": {
+              "input": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "output": "sha256:a77a92c341ada21a41104e48b777f1f8cf39305f6d5db4a6101f2c406c215e41",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "The SDK permits twenty calls per minute.",
+            "procedure": "synthetic-author@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:76f2bb27b9b38374054c276186eed305a2b08682d9f577b5ef759a1a59fc39ed",
+            "receipt": {
+              "input": "sha256:94a2c49ac84998ee3455fa53094cd702fbbdba09ef90ca0eae943df7fb19dd45",
+              "output": "sha256:e53c723ab3c0abd536c50306de9bb473cd63a927893b689c7c14d84e95426a3b",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:7112dbee42f676dec5bbdb4cae448889e0aa977061e7051dae8b6bdcbd52b8c8",
+            "receipt": {
+              "input": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "output": "sha256:4bc3b62618ddd58b959f869308547627c67f8330b71c2bbbc82ccac967492a10",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "The revised rate limit permits forty calls a minute from May 1.",
+            "procedure": "synthetic-author@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:6b439166208977158933abf88fc6e0f9a29e1fc626c567e49f932cfeb1752af8",
+            "receipt": {
+              "input": "sha256:6cce4805d9a1c28cf72bad27e7741fa85939c6588507e4276db6985c1f892275",
+              "output": "sha256:ca0621e736dc44b9830c353b149aef12175b9097f5004a54246c8aaf20612cfd",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          }
+        ]
+      },
+      "digest": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+      "runs": [
+        {
+          "settings": {
+            "question": {
+              "id": "guide",
+              "partition": "screening",
+              "text": "How do I export a report?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:986fccefaeb88f49d25a14c22c6a28a822ca81092edeb67c563e889185941600",
+              "output": "sha256:571d9272aec39e3a7615c3d39e03a934d12e6284b2473b872db9932f5363ffd0",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+            "settings": "sha256:8cb45e5366be229099bb4c8c2f206f955291d704344746c907f21da38afc4639",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.04307955953269227,
+                "kind": "raw",
+                "projection": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                "span": {
+                  "source": "export",
+                  "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                  "start": 0,
+                  "end": 40
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:1e2280517257bd4f9ec7832769483f31ffd78286cfa63b515bc0a98ced4a245d",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "then",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-02"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+            "settings": "sha256:472782a9aa7a0d1f27b9797ad0ccc50093642af0e619f64aa5557e42c8539bde",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.009877748719114668,
+                "kind": "authored",
+                "projection": "sha256:94a2c49ac84998ee3455fa53094cd702fbbdba09ef90ca0eae943df7fb19dd45",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:50db9a531b6cb3b820f1ec30551adf6c8448521ff6e58a8151cf8bdded3126f6",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "now",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+            "settings": "sha256:a31c977ba98c50437e03c4409f89489b813333c5b4081c65df440618058c7376",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.019087301172860855,
+                "kind": "raw",
+                "projection": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                "span": {
+                  "source": "release",
+                  "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                  "start": 0,
+                  "end": 75
+                }
+              },
+              {
+                "rank": 2,
+                "score": 0.009877748719114668,
+                "kind": "authored",
+                "projection": "sha256:94a2c49ac84998ee3455fa53094cd702fbbdba09ef90ca0eae943df7fb19dd45",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:824cb862c6d0a798e14f334ad70be61069bb94c50640f55223a7d7952ec10a7c",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "before",
+              "partition": "held-out",
+              "text": "How often could I call the SDK in April?",
+              "tenant": "A",
+              "effective": "2026-04-29",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:f8223a393a5abcd34e1f7c037c2337b0b3ca3fc26e31576d5daa87d98ccdfcde",
+              "output": "sha256:6434f0e015a3d431f3e684843c4045c689ba3cd4e02c548df29f01c5e889aa36",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+            "settings": "sha256:299077350788804874ef4ed2e8ab107eeaf0a4e4caabe80203995a5010dc1a7c",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": -0.0010038205304977437,
+                "kind": "raw",
+                "projection": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:3b7d456f84064aa38de7514f990b4c539597a7217ad42f3236363287183e5561",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "other",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "B",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+            "settings": "sha256:7a17f9b77051fb5cbfc6ba6364ef606e91b9fffeb49e3bb3c118268f2f0727ed",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:8a42c5a428b778e2e9857b81d250fc6c5e668e352782acc066607e6e1ab3dc59",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "absent",
+              "partition": "negative",
+              "text": "Where are my project settings?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:ccefef29b0b4002d5d30336f30317b4e24cbed4cb3ef7504d3b491a0f4ac93ce",
+              "output": "sha256:3f6930e4f973a36910c2f4b0cfa3a24eb852bd055c14413c816dbe0c35b88a5e",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:e05ec6c859107571537dfa09ce067fec48295164e4649d73db9973983f8d5260",
+            "settings": "sha256:fe72ada22f8ad7cfedc419394f94bb950e2f2abbc2b66399741bb92e6d9f60a6",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:57797409f5d404d883efe2a1aacb815ebabf08fdbbf757a7a3585564f7d4bcc8",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        }
+      ]
+    },
+    {
+      "ingestion": {
+        "kinds": [
+          "raw",
+          "context",
+          "authored"
+        ],
+        "pin": {
+          "model": "synthetic@1",
+          "space": "00000000-0000-7000-8000-000000000011",
+          "dimensions": 1536,
+          "index": "fixture-cosine@1",
+          "provider": "deterministic-fake"
+        },
+        "approvalMode": "fixture-only",
+        "quarantine": [
+          "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+        ],
+        "members": [
+          {
+            "kind": "raw",
+            "text": "Choose Export to save the report as CSV.",
+            "procedure": "exact@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:bdd560138e60f1714b62a3ab8ecb174bb4bc7517e5fb57806b4cf27ac2e3a485",
+            "receipt": {
+              "input": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "output": "sha256:a2d2a69014d5a2b13b6ac52a95a9cdb7a2696e395977d087c6fabaceb87c19ba",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "Report exports\nChoose Export to save the report as CSV.",
+            "procedure": "heading@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:3211f40fdfd3be63c00de09cb9af4a03ba644711d1c2a4c76828ab839fa1ce06",
+            "receipt": {
+              "input": "sha256:cff586d057703c87ea94103c7b2f5e84d04488639f97edff784570a6d151727f",
+              "output": "sha256:7e3fecc509c3337b37936f93686e1c38ee8a04261c30ae3820d4358120404078",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "Reports can be downloaded as CSV.",
+            "procedure": "synthetic-author@1",
+            "partition": "screening",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-02",
+            "span": {
+              "source": "export",
+              "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+              "start": 0,
+              "end": 40
+            },
+            "approval": "sha256:032129da83b32703b8f3e8e6668adcee16e96990579edc117e3ddf36ca93c7e8",
+            "receipt": {
+              "input": "sha256:6e39eeb98e0cbe8806e1e1bfbfcdee97b085b8feabea78ba67dddfb1a9710372",
+              "output": "sha256:eede936623116991fe582614a5866b6239ff3d9c4a659b522f59855a01a4935f",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Open Preferences to view project settings.",
+            "procedure": "exact@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:56f4ef60c1ba0d5b27422ad9f99253bf522dd33126250f6e2aaf4232a03ee7a3",
+            "receipt": {
+              "input": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "output": "sha256:3aadaa3ddc1fcd7fc2f530ec30ac4d5da8f733520f395d3fa36b8fe1e8f47383",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "Preferences\nOpen Preferences to view project settings.",
+            "procedure": "heading@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:0a6550bed318f7613c98fab434769e5888ef74f3c31dd2e25c2bf687b251f5ea",
+            "receipt": {
+              "input": "sha256:12978552047660f511d0e63bc320cbecde00f0c11e97daf7a9e80369ca009846",
+              "output": "sha256:161d8c0099f0ef37c4c9d93e039b97601f97aa43b0c2b34a413e68885238b11b",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "Project settings appear under Preferences.",
+            "procedure": "synthetic-author@1",
+            "partition": "negative",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-05-06",
+            "span": {
+              "source": "settings",
+              "rawDigest": "sha256:bd1a585156e050959b0abf49a94e9cc4a230832ab67ab5e2f5a7c69b62ee9131",
+              "start": 0,
+              "end": 42
+            },
+            "approval": "sha256:db5fb106a4b4a7ffa863769bc3e721dc714a486009f983d8530ea85ca37961e5",
+            "receipt": {
+              "input": "sha256:c06b42599a4d0d10b64e47871e7885ec6bd35b26df9f71df4e19533987a0156e",
+              "output": "sha256:19ee78a9407ef36f741b15580a4162d693383baead40725701be2f726402a541",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "The SDK allows 20 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:1ddadbd50fe27bbf39f49e00ed4627ff242b36874679e3f0f425031e085fcb51",
+            "receipt": {
+              "input": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "output": "sha256:a77a92c341ada21a41104e48b777f1f8cf39305f6d5db4a6101f2c406c215e41",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "SDK rate limits\nThe SDK allows 20 requests per minute.",
+            "procedure": "heading@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:7b8ca98a81ea7c9bb2623f77ed5e9a0618302182ff452d35fa59d7683e112ab4",
+            "receipt": {
+              "input": "sha256:cebcff66636371a4637cdcd1ea8ee9f6a8dbe82cfa4c49ec60feee4a5cf285dc",
+              "output": "sha256:46a0cc7705c2035af0bed5aa2f3709dbc0b95b3adc1ed6522158ee815d2e99d4",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "The SDK permits twenty calls per minute.",
+            "procedure": "synthetic-author@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-04-01",
+            "learned": "2026-04-01",
+            "span": {
+              "source": "prior",
+              "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+              "start": 0,
+              "end": 38
+            },
+            "approval": "sha256:76f2bb27b9b38374054c276186eed305a2b08682d9f577b5ef759a1a59fc39ed",
+            "receipt": {
+              "input": "sha256:94a2c49ac84998ee3455fa53094cd702fbbdba09ef90ca0eae943df7fb19dd45",
+              "output": "sha256:e53c723ab3c0abd536c50306de9bb473cd63a927893b689c7c14d84e95426a3b",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "raw",
+            "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+            "procedure": "exact@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:7112dbee42f676dec5bbdb4cae448889e0aa977061e7051dae8b6bdcbd52b8c8",
+            "receipt": {
+              "input": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "output": "sha256:4bc3b62618ddd58b959f869308547627c67f8330b71c2bbbc82ccac967492a10",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "context",
+            "text": "SDK rate limits\nEffective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+            "procedure": "heading@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:1e2484ab0a5fc91d9d5e814c45c8b08b8b5046ddfc4a5875d41d288d9d23bacd",
+            "receipt": {
+              "input": "sha256:36fe7edc52ff0d34f26197c6ff161a4fa7d427e6268402cad27e69c1eeee8657",
+              "output": "sha256:0e96ab61c4f6e0780359fe978dea306495aed4b2333be71be49539116c55fd7e",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          {
+            "kind": "authored",
+            "text": "The revised rate limit permits forty calls a minute from May 1.",
+            "procedure": "synthetic-author@1",
+            "partition": "held-out",
+            "tenant": "A",
+            "effective": "2026-05-01",
+            "learned": "2026-05-03",
+            "span": {
+              "source": "release",
+              "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+              "start": 0,
+              "end": 75
+            },
+            "approval": "sha256:6b439166208977158933abf88fc6e0f9a29e1fc626c567e49f932cfeb1752af8",
+            "receipt": {
+              "input": "sha256:6cce4805d9a1c28cf72bad27e7741fa85939c6588507e4276db6985c1f892275",
+              "output": "sha256:ca0621e736dc44b9830c353b149aef12175b9097f5004a54246c8aaf20612cfd",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          }
+        ]
+      },
+      "digest": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+      "runs": [
+        {
+          "settings": {
+            "question": {
+              "id": "guide",
+              "partition": "screening",
+              "text": "How do I export a report?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:986fccefaeb88f49d25a14c22c6a28a822ca81092edeb67c563e889185941600",
+              "output": "sha256:571d9272aec39e3a7615c3d39e03a934d12e6284b2473b872db9932f5363ffd0",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+            "settings": "sha256:8cb45e5366be229099bb4c8c2f206f955291d704344746c907f21da38afc4639",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.04307955953269227,
+                "kind": "raw",
+                "projection": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                "span": {
+                  "source": "export",
+                  "rawDigest": "sha256:61e242f314483efb3bdee57f3a875695c85e2001cc55a1d3d1bcc29766dc14f5",
+                  "start": 0,
+                  "end": 40
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:f8e95858fdab0424f5141854eeacc6dd70346b2952822cdfe6bb286f818540e7",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "then",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-02"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+            "settings": "sha256:472782a9aa7a0d1f27b9797ad0ccc50093642af0e619f64aa5557e42c8539bde",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.02018073637790171,
+                "kind": "context",
+                "projection": "sha256:cebcff66636371a4637cdcd1ea8ee9f6a8dbe82cfa4c49ec60feee4a5cf285dc",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:e320ccaca7db365abbd5c771c53fc6bc6ac7cda69cba26da6b33ae2732dc5ddc",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "now",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+            "settings": "sha256:a31c977ba98c50437e03c4409f89489b813333c5b4081c65df440618058c7376",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": 0.02018073637790171,
+                "kind": "context",
+                "projection": "sha256:cebcff66636371a4637cdcd1ea8ee9f6a8dbe82cfa4c49ec60feee4a5cf285dc",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              },
+              {
+                "rank": 2,
+                "score": 0.019087301172860855,
+                "kind": "raw",
+                "projection": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                "span": {
+                  "source": "release",
+                  "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+                  "start": 0,
+                  "end": 75
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:4ed32ccbc02c23dc52ab735c7007a17dc12bc418570bcd80846e77bf62d1f58b",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 2,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "before",
+              "partition": "held-out",
+              "text": "How often could I call the SDK in April?",
+              "tenant": "A",
+              "effective": "2026-04-29",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:f8223a393a5abcd34e1f7c037c2337b0b3ca3fc26e31576d5daa87d98ccdfcde",
+              "output": "sha256:6434f0e015a3d431f3e684843c4045c689ba3cd4e02c548df29f01c5e889aa36",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+            "settings": "sha256:299077350788804874ef4ed2e8ab107eeaf0a4e4caabe80203995a5010dc1a7c",
+            "ranked": [
+              {
+                "rank": 1,
+                "score": -0.0010038205304977437,
+                "kind": "raw",
+                "projection": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                "span": {
+                  "source": "prior",
+                  "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+                  "start": 0,
+                  "end": 38
+                }
+              }
+            ],
+            "abstained": false
+          },
+          "packetDigest": "sha256:9b84423c58bf6f3efacec77a7586592b50349431180bd541e886cba51aa90c10",
+          "score": {
+            "recallAt10": 1,
+            "firstExpectedRank": 1,
+            "correctAbstention": null
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "other",
+              "partition": "held-out",
+              "text": "How often can I call the SDK?",
+              "tenant": "B",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+              "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+            "settings": "sha256:7a17f9b77051fb5cbfc6ba6364ef606e91b9fffeb49e3bb3c118268f2f0727ed",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:38e323e875873ab62587053c28a214ccf43b4102ec3f1e8d8d6a4ddacc75ebdc",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        },
+        {
+          "settings": {
+            "question": {
+              "id": "absent",
+              "partition": "negative",
+              "text": "Where are my project settings?",
+              "tenant": "A",
+              "effective": "2026-05-04",
+              "known": "2026-05-04"
+            },
+            "pin": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake"
+            },
+            "observed": {
+              "model": "synthetic@1",
+              "space": "00000000-0000-7000-8000-000000000011",
+              "dimensions": 1536,
+              "index": "fixture-cosine@1",
+              "provider": "deterministic-fake",
+              "ready": true
+            },
+            "requested": "vector",
+            "fallback": false,
+            "channel": "vector",
+            "problem": null,
+            "limit": 10,
+            "fusion": "none",
+            "reranker": "none",
+            "queryReceipt": {
+              "input": "sha256:ccefef29b0b4002d5d30336f30317b4e24cbed4cb3ef7504d3b491a0f4ac93ce",
+              "output": "sha256:3f6930e4f973a36910c2f4b0cfa3a24eb852bd055c14413c816dbe0c35b88a5e",
+              "modelDigest": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0"
+            }
+          },
+          "packet": {
+            "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+            "settings": "sha256:fe72ada22f8ad7cfedc419394f94bb950e2f2abbc2b66399741bb92e6d9f60a6",
+            "ranked": [],
+            "abstained": true
+          },
+          "packetDigest": "sha256:139795abca7a0a4b009a3f42f6331e518236ed6330ba8c5983384a8fda9dfa0d",
+          "score": {
+            "recallAt10": null,
+            "firstExpectedRank": null,
+            "correctAbstention": true
+          }
+        }
+      ]
+    }
+  ],
+  "alternate": {
+    "settings": {
+      "question": {
+        "id": "now",
+        "partition": "held-out",
+        "text": "How often can I call the SDK?",
+        "tenant": "A",
+        "effective": "2026-05-04",
+        "known": "2026-05-04"
+      },
+      "pin": {
+        "model": "synthetic@1",
+        "space": "00000000-0000-7000-8000-000000000011",
+        "dimensions": 1536,
+        "index": "fixture-cosine@1",
+        "provider": "deterministic-fake"
+      },
+      "observed": {
+        "model": "synthetic@1",
+        "space": "00000000-0000-7000-8000-000000000011",
+        "dimensions": 1536,
+        "index": "fixture-cosine@1",
+        "provider": "deterministic-fake",
+        "ready": false
+      },
+      "requested": "vector",
+      "fallback": true,
+      "channel": "lexical",
+      "problem": "INDEX_UNAVAILABLE",
+      "limit": 10,
+      "fusion": "none",
+      "reranker": "none",
+      "queryReceipt": null
+    },
+    "packet": {
+      "ingestion": "sha256:936a24173afff2e100873a40039259fddd9ab57fd3b994beb7f9aa2b2320de99",
+      "settings": "sha256:2010172b21dde28f40adaf79abfa487c1c5cf09485f3559890d2aa3c5f882faa",
+      "ranked": [
+        {
+          "rank": 1,
+          "score": 4,
+          "kind": "authored",
+          "projection": "sha256:94a2c49ac84998ee3455fa53094cd702fbbdba09ef90ca0eae943df7fb19dd45",
+          "span": {
+            "source": "prior",
+            "rawDigest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+            "start": 0,
+            "end": 38
+          }
+        },
+        {
+          "rank": 2,
+          "score": 3,
+          "kind": "raw",
+          "projection": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+          "span": {
+            "source": "release",
+            "rawDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+            "start": 0,
+            "end": 75
+          }
+        }
+      ],
+      "abstained": false
+    },
+    "packetDigest": "sha256:dd1fc3789ca9fbcfe2f699ef504b111e184dbb48ae6d29abb707e4abd374efed",
+    "score": {
+      "recallAt10": 1,
+      "firstExpectedRank": 2,
+      "correctAbstention": null
+    }
+  }
+}
