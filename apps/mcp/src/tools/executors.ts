@@ -1,3 +1,4 @@
+import { operationCatalog as legacyCatalog } from "@aiengineer/knowledge-contracts";
 import {
   assertOperationKindAdmitted,
   actorsMatch,
@@ -365,21 +366,10 @@ async function searchCanonicalRetrieval(options: KnowledgeMcpServerOptions, cont
  * transport adapter: durable admission, idempotency and step planning remain
  * in the injected application port.
  */
+const readTools = new Set(legacyCatalog.flatMap((o) => (o.effect === "read" && "on" in o.mcp ? o.mcp.on : [])));
 export function createMcpToolExecutor(options: KnowledgeMcpServerOptions) {
   return async (name: keyof typeof MCP_TOOL_CATALOG, kind: OperationKind, argumentsValue: unknown) => {
     const { context, input, expectedVersions } = McpToolArgumentsSchema.parse(argumentsValue);
-    const readTools = new Set([
-      "knowledge_chunk_strategies",
-      "knowledge_retrieve_plan",
-      "knowledge_retrieve_explain",
-      "knowledge_retrieve_run",
-      "knowledge_retrieve_packet",
-      "knowledge_retrieve_citations",
-      "knowledge_eval_failures",
-      "knowledge_promotion_status",
-      "knowledge_operation_result",
-      "knowledge_store_status",
-    ]);
     if (
       !isAuthorized(
         options.identity,

@@ -32,3 +32,4 @@ export {
   type GuideSkillEntry,
 } from "./guide-pages.generated.js";
 export { SKILL_CATALOG, type SkillSummary } from "./skill-catalog.generated.js";
+export * from "./registry.js";

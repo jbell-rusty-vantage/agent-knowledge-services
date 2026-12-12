@@ -13,7 +13,7 @@ import { knowledgeOperations } from "../apps/verification-executor/src/knowledge
 import { handleKnowledgeOperation } from "../apps/verification-executor/src/knowledge-operation/http.ts";
 import { createJevMcpServer } from "../apps/jev/src/mcp.ts";
 import { candidateReplay, hash } from "./replay-candidate.mjs";
-import { protocol, jev, executorRoutes } from "./legacy-hosts.mjs";
+import { protocol, jev, executorRoutes } from "../packages/contracts/src/operations/registry.ts";
 
 const root = "fixtures/operation-baseline/";
 const uuid = "00000000-0000-4000-8000-000000000001";

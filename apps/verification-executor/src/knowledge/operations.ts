@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  registry,
   ChainWriteRequestSchema,
   EvidenceUnitsInputSchema,
   ManagedSourceDiscoveryRequestSchema,
@@ -16,7 +17,12 @@ import {
   materializeScope,
   searchWorkspace,
 } from "@aiengineer/knowledge-db";
-import { defineOperation, OperationRegistry, type OperationDefinition } from "../operations/define.js";
+import {
+  defineOperation,
+  OperationRegistry,
+  type AnyOperation,
+  type OperationDefinition,
+} from "../operations/define.js";
 import { executorCapturedSource } from "./capture-registration.js";
 import type { KnowledgeServices } from "./context.js";
 import {
@@ -29,9 +35,15 @@ import {
 } from "@aiengineer/knowledge-contracts";
 import { KnowledgeCheckpointHarnessRequestSchema } from "./checkpoints-harness.js";
 
+const implementations = new Map<string, AnyOperation<KnowledgeServices>>();
 const defineKnowledgeOperation = <TInput extends z.ZodObject, TOutput extends z.ZodType>(
   definition: OperationDefinition<TInput, TOutput, KnowledgeServices>,
-) => defineOperation(definition);
+) => {
+  const operation = defineOperation(definition);
+  if (implementations.has(operation.name)) throw Error(`duplicate handler ${operation.name}`);
+  implementations.set(operation.name, operation);
+  return operation;
+};
 
 /**
  * The knowledge executor's operation catalog: schema_* read the pinned workspace, db_* read the
@@ -485,26 +497,16 @@ export const sourcePrepareCaptured = defineKnowledgeOperation({
   },
 });
 
-export const knowledgeOperations = new OperationRegistry<KnowledgeServices>([
-  sourcePrepareCaptured,
-  ...checkpointOperations,
-  schemaSearch,
-  schemaGet,
-  schemaManifest,
-  schemaMaterialize,
-  dbHead,
-  dbReadIntent,
-  dbSqlReadonly,
-  dbExplain,
-  ingestPlan,
-  ingestApply,
-  ingestReceipt,
-  artifactGet,
-  chainWrite,
-  evidenceUnits,
-  sourceDiscover,
-  sourceImport,
-  sourceAttempt,
-  sourceReconcile,
-  sourceSelect,
-]);
+// The registry determines which handlers may be mounted. No second offering list.
+const mounted = registry.flatMap((row) => {
+  const name = row.legacyId.slice("executor.".length);
+  if (!row.legacyId.startsWith("executor.") || !row.bindings.some((b) => b.api.includes(`POST /knowledge/${name}`)))
+    return [];
+  const handler = implementations.get(name);
+  if (!handler || typeof handler.run !== "function") throw Error(`missing handler ${row.id}`);
+  if (!row.bindings.some((b) => b.cli.includes(`knowledge ${handler.cli.command.join(" ")}`)))
+    throw Error(`command mismatch ${row.id}`);
+  return [handler];
+});
+if (mounted.length !== implementations.size) throw Error("unregistered executor handler");
+export const knowledgeOperations = new OperationRegistry<KnowledgeServices>(mounted);

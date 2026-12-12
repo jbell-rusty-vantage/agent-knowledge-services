@@ -470,7 +470,9 @@ def check(full: bool) -> int:
         [sys.executable, "-X", "utf8", str(TRACE), "check", "--range", f"{upstream}..HEAD" if upstream else "HEAD~1..HEAD"],
         "provenance of unpushed commits, warn-only",
     )
-    return 1 if (code or full_code or trace_code) else 0
+    registry = run(["node", "--import", "tsx", "scripts/check-operation-registry.mjs"], "registry")
+    replay = run(["node", "--import", "tsx", "scripts/replay-operation-baseline.mjs"], "retained replies")
+    return 1 if (code or full_code or trace_code or registry or replay) else 0
 
 
 def trace(args: list[str]) -> int:
