@@ -1,3 +1,4 @@
+import { canonicalCommand, runCatalogCommand } from "./catalog.js";
 import { CliInputError } from "./commands.js";
 import { ksHelp } from "./help.js";
 import { EXIT, KsUsageError, type KsIo } from "./io.js";
@@ -22,6 +23,17 @@ const error = (io: KsIo, value: Record<string, unknown>) => io.stderr(`${JSON.st
  * local commands load it lazily, and offline utilities load only their own module. Returns the exit code.
  */
 export async function runKs(argv: readonly string[], io: KsIo, options: KsOptions = {}): Promise<number> {
+  if (canonicalCommand(argv) && !["verify", "knowledge"].includes(argv[0]!)) {
+    try {
+      return await runCatalogCommand(argv, io, options.fetch ?? fetch, (words) => runKs(words, io, options));
+    } catch (e) {
+      error(io, {
+        code: e instanceof KsUsageError ? "USAGE" : "CLI_ERROR",
+        message: e instanceof KsUsageError ? e.message : "Invalid input or unavailable connection",
+      });
+      return EXIT.error;
+    }
+  }
   const firstOption = argv.findIndex((token) => token.startsWith("-"));
   const words = firstOption < 0 ? argv : argv.slice(0, firstOption);
   if (argv.length === 0 || HELP.has(argv[0]!)) {

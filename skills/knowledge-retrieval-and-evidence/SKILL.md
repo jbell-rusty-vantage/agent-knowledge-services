@@ -3,48 +3,29 @@ name: knowledge-retrieval-and-evidence
 description: Use when planning scoped knowledge retrieval, inspecting retrieval explanations, or building immutable evidence packets.
 license: Proprietary
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   contract: "knowledge-service/v1"
 ---
 
 # Knowledge retrieval and evidence
 
-Declare the tenant, purpose, admitted vector-store/version, domains, hard filters, query classes, candidate bounds, and required evidence before searching. Validate the retrieval plan, then search through the public client or bounded MCP tool.
+Start with `ks about --query retrieve` or `knowledge_about` with `{"topic":"catalog","query":"retrieve"}`.
+Use only offered operations. Read `ks guide workspace/retrieve` or follow a returned workspace path.
+A dated fact needs both the world date and the knowledge cutoff. A supporting passage needs an exact source locator.
+Never copy an answer from the producer. Keep the reader independent.
 
-## Official retrieval operations
+## Choose the route
 
-The platform CLI commands are `ks knowledge retrieve plan`, `ks knowledge retrieve search`,
-`ks knowledge retrieve explain`, `ks knowledge retrieve run`, `ks knowledge retrieve packet`, and `ks knowledge retrieve citations`.
-Their MCP equivalents are `knowledge_retrieve_plan`, `knowledge_retrieve_search`, `knowledge_retrieve_explain`,
-`knowledge_retrieve_run`, `knowledge_retrieve_packet`, and `knowledge_retrieve_citations`. The search creates the canonical retrieval run;
-the result is an immutable evidence packet. Save its `retrievalRunId`, packet ID, member IDs and
-citation locators before answering.
+- Use `retrieve.query` for an authorized named query. Inspect `ks describe operation:retrieve.query` on the executor connection or use `knowledge_describe` if connected through the gateway. Supply the named intent and typed filters. A named history query can answer what was known on a date without an embedding.
+- Use `retrieve.plan` and `retrieve.run` for a natural-language question over admitted publications. Check that the route is offered, the policy permits the target spaces and the required index and provider are available. KS embeds the question. Each binding ranks its own candidates. Never supply a raw vector, SQL or a provider key.
+- `discover.search` seeks new sources. `discover.rank` orders candidates you already have. Neither verifies a claim.
+- If a required channel is missing, report the limitation. Use a different route only when permitted and name the route actually used. Never describe a text-only result as semantic.
 
-```text
-ks knowledge retrieve plan --context '<OperationContext>' --input '<RetrievalPlan>'
-ks knowledge retrieve search --context '<OperationContext>' --input '<RetrievalPlan>'
-ks knowledge retrieve explain --context '<OperationContext>' --input '{"runId":"<uuid>"}'
-ks knowledge retrieve run --context '<OperationContext>' --input '{"runId":"<uuid>"}'
-ks knowledge retrieve packet --context '<OperationContext>' --input '{"packetId":"<uuid>"}'
-ks knowledge retrieve citations --context '<OperationContext>' --input '{"packetId":"<uuid>"}'
-```
+## Find the supporting passage
 
-Use the accepted search operation ID as `runId` for the run read, then read the returned evidence
-packet IDs. An accepted operation alone does not prove that a packet exists.
+For “How often can I call the SDK?” use the question as `plan.query`. Inspect the contract for the required policy, targets, anchors, bounds and subqueries. Pin the authorized knowledge sequence and world scope. Preserve filters and abstention requirements across retries.
 
-MCP calls carry the same plan under `input.plan` (or `input`) and an admitted request context; they
-do not grant access. `knowledge_retrieve_build_packet` exists in the MCP catalog for the packet
-operation, but it does not make a caller a publisher or an authority to activate a space.
-
-Inspect exact, FTS, semantic, graph, rerank, diversity, context, freshness, and filter stages separately. Treat context-only neighbors as context, never proof. Cite immutable locators and expose fit, non-fit, assurance, freshness, contradictions, graph paths, and score-stage explanations.
-
-## Citation replay and revoked support
-
-Replay a citation with `ks knowledge retrieve citations` or `knowledge_retrieve_citations`, supplying
-only the retained `packetId`. The authenticated host resolves its stored representation, byte
-digest and exact selector; never supply replacement bytes or a storage address. Check the returned
-packet digest, selected-content digests, and every replay failure before citing the result. A later retrieval
-must omit support that is revoked or no longer admitted; it may abstain rather than return a stale
-fact.
-
-Request more evidence only within declared bounds. Abstain when coverage is insufficient, identifiers conflict, evidence is unauthorized, or a locator cannot replay. Never infer the existence or count of inaccessible records, bypass tenant filters, query raw vectors/SQL, or turn a retrieval result into a publication decision.
+1. Run `ks describe operation:retrieve.run` to inspect the plan. With the issued context and a file containing the plan, use `ks retrieve plan --context '<context>' --json plan.json`, then `ks retrieve run --context '<context>' --json plan.json`. The grouped MCP tool `knowledge_retrieve` accepts the selected operation, `input.plan` and context.
+2. Poll `ks operation status --operation-id <uuid>` or call `knowledge_operation` with `operation.status`. When complete, inspect `retrieve.run_status` and `retrieve.packet` with the returned identifiers. An accepted submission proves no result yet.
+3. Compare channel ranks and missing evidence with `retrieve.explain`. Follow summary or context hits back to authorized original passages. Count repeated variants of the same passage once. Keep supporting and contrary evidence distinct.
+4. If `retrieve.replay` is available, use only the retained packet ID. Verify the digest and exact locator. Never provide substitute bytes or a storage address. Abstain when evidence is missing, revoked, ambiguous or outside scope. Never infer inaccessible counts or publish a result.

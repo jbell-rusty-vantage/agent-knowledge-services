@@ -47,6 +47,8 @@ async function serve(command: string): Promise<void> {
   const http = transport
     ? undefined
     : createJevHttpServer(application, {
+        identities: process.env.KNOWLEDGE_API_IDENTITIES ?? "",
+        tenantId: process.env.KNOWLEDGE_TENANT_ID ?? "",
         ...(config.token ? { token: config.token } : {}),
         reportPath: resolve("docs/jev/results/index.html"),
         experimentReadmePath: resolve("scripts/experiments/jev/README.md"),
@@ -151,9 +153,9 @@ async function main(): Promise<void> {
   }
   const result = command === "decide" ? await runDecision(positionals) : await runClient(command, positionals, values);
   if (values.out) {
-    await writeFile(resolve(values.out), JSON.stringify(result, null, 2) + "\n");
-    process.stdout.write(JSON.stringify({ output: resolve(values.out) }) + "\n");
-  } else process.stdout.write(JSON.stringify(result, null, 2) + "\n");
+    await writeFile(resolve(values.out), `${JSON.stringify(result, null, 2)}\n`);
+    process.stdout.write(`${JSON.stringify({ output: resolve(values.out) })}\n`);
+  } else process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
 async function runDecision(positionals: string[]) {
@@ -179,6 +181,6 @@ main().catch((error: unknown) => {
       : error instanceof Error
         ? error.message
         : "Jev command failed";
-  process.stderr.write(JSON.stringify({ error: message }) + "\n");
+  process.stderr.write(`${JSON.stringify({ error: message })}\n`);
   process.exitCode = 2;
 });

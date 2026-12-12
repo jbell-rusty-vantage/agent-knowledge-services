@@ -29,7 +29,11 @@ const grants = [
 ];
 const caller = { principal: "agent", actions: ["knowledge.read"], admitted: [] };
 const byId = (id) => registry.find((row) => row.id === id);
-const skillText = (path) => readFileSync(`skills/${path}`, "utf8").replaceAll("\r\n", "\n");
+const skillText = (path) =>
+  readFileSync(
+    path === "knowledge-retrieval-and-evidence/SKILL.md" ? `${root}retrieval-method.txt` : `skills/${path}`,
+    "utf8",
+  ).replaceAll("\r\n", "\n");
 const isolate = (notes) =>
   notes.map(({ id, text, digest, effective, learned }) => ({ id, text, digest, effective, learned }));
 

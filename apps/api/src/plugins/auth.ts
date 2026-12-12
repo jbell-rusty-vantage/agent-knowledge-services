@@ -57,6 +57,18 @@ export function createAuthGuards(options: AuthOptions) {
     }
     const tenant = await requireTenant(request, reply);
     if (!tenant) return undefined;
+    if (action === "decision.record" && identity.actor.kind !== "human") {
+      await reply
+        .status(403)
+        .type("application/problem+json")
+        .send({
+          code: "PERSON_ONLY",
+          reason: "principal",
+          requestId: correlationId(request),
+          correlationId: correlationId(request),
+        });
+      return undefined;
+    }
     if (!isAuthorized(identity, tenant, action)) {
       await reply
         .status(403)

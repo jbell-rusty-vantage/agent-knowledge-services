@@ -10,7 +10,10 @@ export function tenantId(request: FastifyRequest) {
 }
 export function registerCorrelation(server: FastifyInstance): void {
   server.addHook("onRequest", async (request, reply) => {
-    const id = correlationId(request);
+    const requested = request.headers["ks-request-id"];
+    const id =
+      typeof requested === "string" && /^[a-zA-Z0-9._-]{1,128}$/.test(requested) ? requested : correlationId(request);
+    reply.header("ks-request-id", id);
     request.headers["x-correlation-id"] = id;
     reply.header("x-correlation-id", id);
   });

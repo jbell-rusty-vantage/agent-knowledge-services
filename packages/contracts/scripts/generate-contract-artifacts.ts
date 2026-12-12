@@ -1,4 +1,5 @@
 import {
+  AboutReply,
   VerificationExtractionFieldEvidenceResultSchema,
   ApplyProviderReconciliationRequestSchema,
   VerificationProviderReconciliationResourceSchema,
@@ -348,6 +349,20 @@ add({
   operationId: "getSystemStatus",
   summary: "Authenticated service status",
   responseSchema: ref("ServiceStatus"),
+});
+add({
+  method: "get",
+  path: "/v1/about",
+  fastifyRoute: "/v1/about",
+  operationId: "system_about",
+  summary: "Find authorized operations",
+  responseSchema: AboutReply.toJSONSchema(),
+  extraParameters: ["topic", "query", "after", "limit"].map((name) => ({
+    name,
+    in: "query",
+    required: name === "topic",
+    schema: name === "limit" ? { type: "integer", minimum: 1, maximum: 100 } : { type: "string" },
+  })),
 });
 add({
   method: "get",

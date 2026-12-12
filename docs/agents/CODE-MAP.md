@@ -147,7 +147,7 @@ In-process Streamable HTTP MCP tools. createMcpRuntime composes through createHo
 **Interface:** MCP tool definitions are grouped under tools/ and checked against the application catalog at registration. Public names use the knowledge_* and verify_* command-group prefixes with no old aliases. index.ts composes the entrypoint; server/http.ts hosts Streamable HTTP and server/vercel.ts adapts the serverless request. Retrieval, evidence packet, citation replay, evaluation, vector-store status and every verification read/reconciliation tool call shared application reads; knowledge_retrieve_search calls submitCanonicalRetrievalRun. Verification mutations call VerificationOperationApplicationService.submit* after bindResolvedVerificationContext and the shared admission gates. Failures carry the API problem code; an absent capability is CAPABILITY_NOT_ADMITTED.
 **Package:** @aiengineer/knowledge-mcp ([`apps/mcp/package.json`](../../apps/mcp/package.json))
 **Export subpaths:** none declared. Declared metadata; build outputs are not read.
-**Declared internal package dependencies:** [application](#application), [contracts](#contracts), [host](#host), [persistence](#persistence)
+**Declared internal package dependencies:** [application](#application), [client](#client), [contracts](#contracts), [host](#host), [persistence](#persistence)
 **Other runtime dependencies:** @modelcontextprotocol/sdk, fastify, zod
 **Reviewed runtime/data relationships:** [application](#application), [host](#host)
 **Checks:** No specific test anchor registered. Package script names: build, dev, start, typecheck.
@@ -1167,7 +1167,7 @@ Dedicated Jev HTTP/Streamable HTTP MCP and stdio host, plus HTTP CLI through the
 **Interface:** jev serve/mcp-stdio; /v1/jev/jobs, batches, health and /mcp; jev_submit/batch/get/list/cancel/workers.
 **Package:** @aiengineer/knowledge-jev-service ([`apps/jev/package.json`](../../apps/jev/package.json))
 **Export subpaths:** none declared. Declared metadata; build outputs are not read.
-**Declared internal package dependencies:** [application](#application), [client](#client), [contracts](#contracts)
+**Declared internal package dependencies:** [application](#application), [client](#client), [contracts](#contracts), [host](#host)
 **Other runtime dependencies:** @modelcontextprotocol/sdk, zod
 **Reviewed runtime/data relationships:** [application](#application), [client](#client), [contracts](#contracts), [jev](#jev)
 **Checks:** No specific test anchor registered. Package script names: build, typecheck.

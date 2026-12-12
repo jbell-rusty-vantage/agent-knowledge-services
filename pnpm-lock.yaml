@@ -181,6 +181,9 @@ importers:
 
   apps/jev:
     dependencies:
+      '@aiengineer/knowledge-host':
+        specifier: workspace:*
+        version: link:../../packages/host
       '@aiengineer/knowledge-application':
         specifier: workspace:*
         version: link:../../packages/application
@@ -209,6 +212,9 @@ importers:
 
   apps/mcp:
     dependencies:
+      '@aiengineer/knowledge-client':
+        specifier: workspace:*
+        version: link:../../packages/client
       '@aiengineer/knowledge-application':
         specifier: workspace:*
         version: link:../../packages/application
@@ -231,9 +237,6 @@ importers:
         specifier: 'catalog:'
         version: 4.5.4
     devDependencies:
-      '@aiengineer/knowledge-client':
-        specifier: workspace:*
-        version: link:../../packages/client
       tsup:
         specifier: 'catalog:'
         version: 8.5.1(postcss@8.5.26)(tsx@4.23.13)(typescript@7.0.2)

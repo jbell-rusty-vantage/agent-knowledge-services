@@ -1,3 +1,4 @@
+import { distributionAccess } from "@aiengineer/knowledge-host/config";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -101,12 +102,23 @@ async function handleApi(application: Application, request: IncomingMessage, res
 
 export function createJevHttpServer(
   application: Application,
-  options: { token?: string; reportPath?: string; experimentReadmePath?: string } = {},
+  options: {
+    identities?: string;
+    tenantId?: string;
+    token?: string;
+    reportPath?: string;
+    experimentReadmePath?: string;
+  } = {},
 ) {
+  const access = distributionAccess("jev", options.tenantId, options.identities ?? "", () => true);
   const server = createServer((request, response) => {
     void (async () => {
       // Reports contain public experiment data only; all operations share authorization.
-      authorize(request, options.token);
+      const path = new URL(request.url ?? "/", "http://localhost").pathname;
+      if (request.method === "GET" && path === "/v1/jev/health") return json(response, 200, { status: "ok" });
+      if (options.identities?.trim() || path === "/v1/jev/about") {
+        if (!(await access(request, response))) return;
+      } else authorize(request, options.token);
       if (request.method === "GET" && request.url === "/" && options.reportPath) {
         const html = await readFile(options.reportPath);
         response.writeHead(200, { "content-type": "text/html; charset=utf-8", "x-content-type-options": "nosniff" });

@@ -1,0 +1,1997 @@
+{
+  "version": "1.0.0",
+  "discovery": {
+    "instructions": "Start with knowledge_about to find an operation or knowledge_guide to browse the workspace. Use knowledge_describe with ref operation:<id> before calling a task. Send operation, input and the issued context. Poll accepted work with operation.status. Never infer access from a skill.",
+    "tools": [
+      "knowledge_assert",
+      "knowledge_convert",
+      "knowledge_discover",
+      "knowledge_evaluate",
+      "knowledge_ingest",
+      "knowledge_capture",
+      "knowledge_inspect",
+      "knowledge_operation",
+      "knowledge_retrieve",
+      "knowledge_about",
+      "knowledge_describe",
+      "knowledge_guide",
+      "knowledge_transform"
+    ],
+    "readerTools": [
+      "knowledge_evaluate",
+      "knowledge_operation",
+      "knowledge_retrieve",
+      "knowledge_about",
+      "knowledge_describe",
+      "knowledge_guide",
+      "knowledge_transform"
+    ],
+    "initial": [
+      {
+        "name": "knowledge_assert",
+        "description": "Propose knowledge for independent review.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "assert.promotion"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "selection",
+                    "selectionArtifact",
+                    "chunkSetId",
+                    "representationDecisionId",
+                    "projectionProcedureId",
+                    "purpose",
+                    "contextualPrefix",
+                    "visibility",
+                    "classification",
+                    "targetDomains",
+                    "expectedValue",
+                    "risks",
+                    "exclusions",
+                    "reason"
+                  ]
+                }
+              },
+              "description": "Propose selected chunks, claims or records of a chunk set for promotion into vector spaces, for a re"
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_convert",
+        "description": "Convert captured content to readable text.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "convert.document"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "captureOperationId",
+                    "document",
+                    "profile",
+                    "providerRoute"
+                  ]
+                }
+              },
+              "description": "Convert the bytes of a finished capture into a document with structural nodes, and open it for revie"
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_discover",
+        "description": "Search for new sources or rank supplied candidates.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "discover.rank"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "query",
+                    "candidates"
+                  ]
+                }
+              },
+              "description": "Order candidates already supplied. No new sources are fetched."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "discover.resolve"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "candidates"
+                  ]
+                }
+              },
+              "description": "Turn URLs, DOIs, arXiv ids and OpenReview ids into canonical identifiers and stable source ids."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_evaluate",
+        "description": "Evaluate results and inspect failures.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "evaluate.dataset"
+                },
+                "input": {
+                  "required": [
+                    "id",
+                    "version",
+                    "name",
+                    "cases",
+                    "reviewed"
+                  ]
+                }
+              },
+              "description": "Freeze the retrieval evaluation cases you supply into one versioned dataset with a manifest digest."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "evaluate.experiment"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "id",
+                    "hypothesis",
+                    "dataset",
+                    "arms"
+                  ]
+                }
+              },
+              "description": "Score two to twenty arms of recorded retrieval outputs on one dataset and compare each arm with the "
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "evaluate.failures"
+                },
+                "input": {
+                  "required": [
+                    "runId"
+                  ]
+                }
+              },
+              "description": "Read the failing cases of one stored evaluation run, with their metrics and recorded output."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "evaluate.run"
+                },
+                "input": {
+                  "required": [
+                    "dataset",
+                    "outputs"
+                  ]
+                }
+              },
+              "description": "Score retrieval outputs you recorded against a dataset: recall, precision, MRR, nDCG and related mea"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "evaluate.store"
+                },
+                "input": {
+                  "required": []
+                }
+              },
+              "description": "Measure how well approximate search in one vector-space version matches exact search for a query vec"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "verify.status"
+                },
+                "input": {
+                  "required": [
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Read the state and receipt ids of one verification operation."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_ingest",
+        "description": "Plan placement and inspect storage receipts.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "ingest.store_add"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "vectorStoreId",
+                    "documents"
+                  ]
+                }
+              },
+              "description": "Attach converted documents to a vector store so they can be prepared for it."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "ingest.store_create"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "slug",
+                    "name",
+                    "purpose",
+                    "storeClass",
+                    "visibility",
+                    "quotaProfile",
+                    "retentionPolicy",
+                    "deletionPolicy"
+                  ]
+                }
+              },
+              "description": "Create a vector store owned by the caller, with its class, visibility, quota, retention and deletion"
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_capture",
+        "description": "Capture a source or an exact fragment.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "inspect.capture"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "source",
+                    "request"
+                  ]
+                }
+              },
+              "description": "Fetch one HTTP source or staged upload and store its bytes sealed under a digest."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_inspect",
+        "description": "Inspect schemas, source passages and artifacts.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "inspect.vet"
+                },
+                "input": {
+                  "required": [
+                    "schema_version",
+                    "store_class",
+                    "video_id",
+                    "title",
+                    "research_as_of",
+                    "primary",
+                    "selected_documents",
+                    "engineering_claims"
+                  ]
+                }
+              },
+              "description": "Check a bundle of selected documents and claims and open a review of the result for a human reviewer"
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_operation",
+        "description": "Inspect operation progress and results.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "operation.result"
+                },
+                "input": {
+                  "required": [
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Read the outputs of a finished operation."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "operation.status"
+                },
+                "input": {
+                  "required": [
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Poll a knowledge operation by its UUID. Use operation.result when it finishes."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_retrieve",
+        "description": "Read knowledge and recover supporting passages.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.build_packet"
+                },
+                "input": {
+                  "required": [
+                    "planId",
+                    "runId",
+                    "packetId",
+                    "packet"
+                  ]
+                }
+              },
+              "description": "Store one complete evidence packet that you assembled, under its plan and run ids."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.explain"
+                },
+                "input": {
+                  "required": [
+                    "runId"
+                  ]
+                }
+              },
+              "description": "Read why a retrieval run ranked its candidates: stage scores, final score, rank and the channels tha"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.packet"
+                },
+                "input": {
+                  "required": [
+                    "packetId"
+                  ]
+                }
+              },
+              "description": "Read one stored evidence packet: its members with source locators and scores, coverage and abstentio"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.plan"
+                },
+                "input": {
+                  "required": [
+                    "plan"
+                  ]
+                }
+              },
+              "description": "Validate the retrieval plan before searching."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.run_status"
+                },
+                "input": {
+                  "required": [
+                    "runId"
+                  ]
+                }
+              },
+              "description": "Read a retrieval run and locate its evidence packet."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.store_operation"
+                },
+                "input": {
+                  "required": [
+                    "vectorStoreId",
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Read the state of one operation that belongs to a vector store."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_about",
+        "description": "Find authorized operations by keyword.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "const": "catalog"
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "after": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "topic"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "knowledge_describe",
+        "description": "Read one operation contract or refusal code by ref.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "knowledge_guide",
+        "description": "Browse workspace, then follow a returned path as topic.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "knowledge_transform",
+        "description": "Compare representations, chunk or embed content.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.chunk"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "representationId",
+                    "profileName",
+                    "profileVersion"
+                  ]
+                }
+              },
+              "description": "Chunk the stored nodes of one converted representation with one profile and store the chunk set."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.chunk_compare"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "nodes",
+                    "profiles"
+                  ]
+                }
+              },
+              "description": "Chunk the same nodes with two to twelve profiles and report chunk and token counts for each."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.chunk_preview"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "nodes",
+                    "profileName",
+                    "profileVersion"
+                  ]
+                }
+              },
+              "description": "Chunk the nodes you supply with one profile and report the chunks without storing them."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.chunk_strategies"
+                },
+                "input": {
+                  "required": []
+                }
+              },
+              "description": "List the chunking profiles the service advertises, with their versions."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.compare"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "left",
+                    "right"
+                  ]
+                }
+              },
+              "description": "Compare two versions of a document's nodes and report which were added, removed or changed."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.embed"
+                },
+                "input": {
+                  "required": [
+                    "schemaVersion",
+                    "vectorSpaceVersionId",
+                    "promotionDecisionId",
+                    "projectionIds",
+                    "providerRoute",
+                    "expectedDimensions",
+                    "modelSlug"
+                  ]
+                }
+              },
+              "description": "Embed approved projections into one vector-space version and record the run."
+            }
+          ]
+        }
+      }
+    ],
+    "reader": [
+      {
+        "name": "knowledge_evaluate",
+        "description": "Evaluate results and inspect failures.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "evaluate.failures"
+                },
+                "input": {
+                  "required": [
+                    "runId"
+                  ]
+                }
+              },
+              "description": "Read the failing cases of one stored evaluation run, with their metrics and recorded output."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "verify.status"
+                },
+                "input": {
+                  "required": [
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Read the state and receipt ids of one verification operation."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_operation",
+        "description": "Inspect operation progress and results.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "operation.result"
+                },
+                "input": {
+                  "required": [
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Read the outputs of a finished operation."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "operation.status"
+                },
+                "input": {
+                  "required": [
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Poll a knowledge operation by its UUID. Use operation.result when it finishes."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_retrieve",
+        "description": "Read knowledge and recover supporting passages.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.explain"
+                },
+                "input": {
+                  "required": [
+                    "runId"
+                  ]
+                }
+              },
+              "description": "Read why a retrieval run ranked its candidates: stage scores, final score, rank and the channels tha"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.packet"
+                },
+                "input": {
+                  "required": [
+                    "packetId"
+                  ]
+                }
+              },
+              "description": "Read one stored evidence packet: its members with source locators and scores, coverage and abstentio"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.plan"
+                },
+                "input": {
+                  "required": [
+                    "plan"
+                  ]
+                }
+              },
+              "description": "Validate the retrieval plan before searching."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.run_status"
+                },
+                "input": {
+                  "required": [
+                    "runId"
+                  ]
+                }
+              },
+              "description": "Read a retrieval run and locate its evidence packet."
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "retrieve.store_operation"
+                },
+                "input": {
+                  "required": [
+                    "vectorStoreId",
+                    "operationId"
+                  ]
+                }
+              },
+              "description": "Read the state of one operation that belongs to a vector store."
+            }
+          ]
+        }
+      },
+      {
+        "name": "knowledge_about",
+        "description": "Find authorized operations by keyword.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "const": "catalog"
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "after": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "topic"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "knowledge_describe",
+        "description": "Read one operation contract or refusal code by ref.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "knowledge_guide",
+        "description": "Browse workspace, then follow a returned path as topic.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "knowledge_transform",
+        "description": "Compare representations, chunk or embed content.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "operation": {
+                  "const": "transform.chunk_strategies"
+                },
+                "input": {
+                  "required": []
+                }
+              },
+              "description": "List the chunking profiles the service advertises, with their versions."
+            }
+          ]
+        }
+      }
+    ],
+    "readerTokens": 1022,
+    "bytes": 10401,
+    "tokens": 2601,
+    "full": {
+      "tools": [
+        "knowledge_assert",
+        "knowledge_convert",
+        "knowledge_discover",
+        "knowledge_evaluate",
+        "knowledge_ingest",
+        "knowledge_inspect",
+        "knowledge_capture",
+        "knowledge_operation",
+        "knowledge_retrieve",
+        "knowledge_about",
+        "knowledge_describe",
+        "knowledge_guide",
+        "knowledge_transform"
+      ],
+      "tokens": 4891
+    },
+    "branches": [
+      "assert.promotion",
+      "convert.document",
+      "discover.rank",
+      "discover.resolve",
+      "evaluate.dataset",
+      "evaluate.experiment",
+      "evaluate.failures",
+      "evaluate.run",
+      "evaluate.store",
+      "verify.status",
+      "ingest.store_add",
+      "ingest.store_create",
+      "inspect.capture",
+      "inspect.vet",
+      "operation.result",
+      "operation.status",
+      "retrieve.build_packet",
+      "retrieve.explain",
+      "retrieve.packet",
+      "retrieve.plan",
+      "retrieve.run_status",
+      "retrieve.store_operation",
+      "transform.chunk",
+      "transform.chunk_compare",
+      "transform.chunk_preview",
+      "transform.chunk_strategies",
+      "transform.compare",
+      "transform.embed"
+    ],
+    "commands": 91,
+    "workspace": [
+      "workspace",
+      "workspace/operation",
+      "workspace/operation/operation.status"
+    ],
+    "lookups": {
+      "http": "GET /v1/describe?ref=operation:operation.status",
+      "mcp": {
+        "name": "knowledge_describe",
+        "arguments": {
+          "ref": "operation:operation.status"
+        }
+      },
+      "cli": "ks describe operation:operation.status",
+      "workspace": "workspace/operation/operation.status",
+      "commonEntryHash": "sha256:f2e1ec5fefcdfaea867179adcf8a7843d1718e8bc2da7a57776e1c7a880a33b6"
+    },
+    "entry": {
+      "ref": "operation:operation.status",
+      "id": "operation.status",
+      "summary": "Poll a knowledge operation by its UUID. Use operation.result when it finishes.",
+      "contractVersion": "1.0.0",
+      "registryHash": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+      "entryHash": "sha256:f2e1ec5fefcdfaea867179adcf8a7843d1718e8bc2da7a57776e1c7a880a33b6",
+      "class": "read",
+      "action": "knowledge.read",
+      "requires": null,
+      "bounds": "legacy",
+      "tool": "knowledge_operation",
+      "command": "ks operation status",
+      "routes": [
+        "GET /v1/operations/:id"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "operationId"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "source_discovery",
+              "source_resolution",
+              "capture",
+              "source_vetting",
+              "vector_store_create",
+              "vector_store_documents",
+              "vector_store_ingestion",
+              "vector_store_evaluation",
+              "transformation",
+              "representation_comparison",
+              "representation_decision",
+              "chunk_preview",
+              "chunk_comparison",
+              "chunk_set",
+              "promotion_proposal",
+              "promotion_decision",
+              "embedding_run",
+              "space_publication",
+              "publication_verification",
+              "publication_rollback",
+              "retrieval_run",
+              "evidence_packet",
+              "evaluation_dataset",
+              "experiment",
+              "evaluation_run",
+              "review_decision",
+              "verification_capture",
+              "verification_extraction",
+              "verification_replay",
+              "verification_parse_artifact",
+              "verification_benchmark",
+              "verification_benchmark_compare",
+              "verification_structured_extraction"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "needs_review",
+              "quarantined",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "context": {
+            "type": "object",
+            "properties": {
+              "tenantId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "projectId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "operationId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "attemptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "workItemId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "missionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "correlationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "causationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "actor": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "human"
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "displayName": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "service"
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "serviceIdentity": {
+                        "type": "string",
+                        "enum": [
+                          "knowledge_api",
+                          "knowledge_worker",
+                          "acquisition_executor",
+                          "conversion_executor",
+                          "inspection_agent",
+                          "content_curator_agent",
+                          "embedding_executor",
+                          "retrieval_executor",
+                          "evaluation_executor",
+                          "human_reviewer",
+                          "mission_control_client",
+                          "retention_worker",
+                          "control_plane"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id",
+                      "serviceIdentity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "model"
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "serviceIdentity": {
+                        "type": "string",
+                        "enum": [
+                          "inspection_agent",
+                          "content_curator_agent"
+                        ]
+                      },
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "providerRunId": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id",
+                      "serviceIdentity",
+                      "model",
+                      "providerRunId"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "capabilityVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 255
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contractVersion": {
+                "type": "string",
+                "const": "v1"
+              },
+              "externalExecution": {
+                "type": "object",
+                "properties": {
+                  "runtime": {
+                    "type": "string",
+                    "enum": [
+                      "eve",
+                      "vercel_workflow",
+                      "mission_control",
+                      "other"
+                    ]
+                  },
+                  "runId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rootRunId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "turnId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "toolCallId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "runtime",
+                  "runId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "tenantId",
+              "operationId",
+              "attemptId",
+              "correlationId",
+              "actor",
+              "capabilityVersion",
+              "idempotencyKey",
+              "reason",
+              "contractVersion"
+            ],
+            "additionalProperties": false
+          },
+          "inputDigest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "rowVersion": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "receiptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "failure": {
+            "type": "object",
+            "properties": {
+              "receiptId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "producer_contract_failure",
+                  "capture_unavailable",
+                  "capture_forbidden",
+                  "capture_oversized",
+                  "capture_drifted",
+                  "locator_missing",
+                  "locator_ambiguous",
+                  "locator_invalid",
+                  "parser_failure",
+                  "conversion_failure",
+                  "ocr_failure",
+                  "extraction_schema_failure",
+                  "extraction_value_failure",
+                  "identity_missing",
+                  "identity_ambiguous",
+                  "identity_conflicted",
+                  "metric_semantics_failure",
+                  "unit_failure",
+                  "period_failure",
+                  "comparability_failure",
+                  "computation_replay_failure",
+                  "semantic_quality_failure",
+                  "claim_decomposition_failure",
+                  "judge_output_failure",
+                  "provider_authentication_failure",
+                  "provider_rate_limit",
+                  "provider_timeout",
+                  "provider_upstream_failure",
+                  "harness_failure",
+                  "persistence_failure",
+                  "artifact_registration_failure",
+                  "policy_rejection",
+                  "human_review_timeout",
+                  "cancelled"
+                ]
+              },
+              "errorClass": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{2,79}$"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "qualityFailure": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "receiptId",
+              "category",
+              "errorClass",
+              "retryable",
+              "qualityFailure"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "operationId",
+          "kind",
+          "state",
+          "context",
+          "inputDigest",
+          "rowVersion",
+          "createdAt",
+          "updatedAt",
+          "receiptIds"
+        ],
+        "additionalProperties": false
+      },
+      "shape": "envelope",
+      "next": [
+        "operation.result"
+      ],
+      "example": {
+        "operationId": "00000000-0000-7000-8000-000000000001"
+      }
+    },
+    "denials": [
+      {
+        "id": "transform.decision",
+        "status": 403,
+        "code": "PERSON_ONLY",
+        "reason": "principal",
+        "detail": "This action requires a person.",
+        "see": "refusal:PERSON_ONLY"
+      },
+      {
+        "id": "operation.nothing",
+        "status": 404,
+        "code": "NOT_FOUND",
+        "reason": "operation",
+        "detail": "Check the operation ID in system.about.",
+        "see": "refusal:NOT_FOUND"
+      },
+      {
+        "id": "discover.rank",
+        "status": 403,
+        "code": "FORBIDDEN",
+        "reason": "scope",
+        "detail": "Use an authorized scope.",
+        "see": "refusal:FORBIDDEN"
+      }
+    ],
+    "status": {
+      "before": "queued",
+      "after": "cancelled",
+      "receipts": 1
+    }
+  },
+  "vector": {
+    "question": "How often can I call the SDK?",
+    "named": {
+      "tools": [
+        "retrieve.query"
+      ],
+      "may2": [
+        {
+          "text": "The SDK allows 20 requests per minute.",
+          "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9"
+        }
+      ],
+      "refusal": {
+        "code": "FORBIDDEN",
+        "reason": "scope",
+        "detail": "Use an authorized scope.",
+        "see": "refusal:FORBIDDEN"
+      }
+    },
+    "semantic": {
+      "tools": [
+        "operation.status",
+        "retrieve.packet",
+        "retrieve.plan",
+        "retrieve.run",
+        "retrieve.run_status"
+      ],
+      "plan": {
+        "query": "How often can I call the SDK?",
+        "policyVersion": "00000000-0000-7000-8000-000000000010",
+        "intents": [
+          "knowledge_evidence"
+        ],
+        "spaces": [
+          "source_native_sections"
+        ],
+        "anchors": {
+          "entities": [],
+          "concepts": [],
+          "useCases": []
+        },
+        "hardFilters": [],
+        "softBoosts": [],
+        "temporalScope": {},
+        "worldScope": {
+          "kind": "at",
+          "at": "2026-05-04T00:00:00Z"
+        },
+        "knowledgeScope": {
+          "atKnowledgeSeq": 2
+        },
+        "subqueries": [
+          {
+            "id": "limit",
+            "text": "How often can I call the SDK?",
+            "coverageRole": "required"
+          }
+        ],
+        "candidateK": 10,
+        "finalK": 3,
+        "graph": {
+          "maxDepth": 0,
+          "allowedEdges": []
+        },
+        "abstention": {
+          "minimumCoverage": 1
+        }
+      },
+      "target": {
+        "vectorSpace": "source_native_sections",
+        "vectorSpaceVersionId": "00000000-0000-7000-8000-000000000011",
+        "dimensions": 1536,
+        "embeddingModel": "synthetic@1",
+        "projectionProcedureId": "00000000-0000-7000-8000-000000000013"
+      },
+      "locator": {
+        "representationId": "00000000-0000-7000-8000-000000000016",
+        "startOffset": 0,
+        "endOffset": 75,
+        "quoteDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed"
+      },
+      "provider": "deterministic-fake",
+      "dimensions": 1536,
+      "inputDigest": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+      "outputDigest": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+      "packetDigest": "sha256:3ad5fa256891101a5f9727c5105d690968b8503df8569a9108ec5cb4c276e2f0",
+      "receiptIds": [
+        "c4e5b64b-bcc0-5d91-af59-763f4d0b4088",
+        "759358bf-dfb9-53fc-ac53-5970e5a152af"
+      ],
+      "quote": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+      "sourceDigest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "publication": "00000000-0000-7000-8000-000000000019",
+      "missingPublication": "RETRIEVAL_PUBLICATION_NOT_AUTHORIZED",
+      "embeddingCalls": 1
+    }
+  },
+  "mounted": {
+    "tools": [
+      "knowledge_assert",
+      "knowledge_convert",
+      "knowledge_discover",
+      "knowledge_evaluate",
+      "knowledge_ingest",
+      "knowledge_inspect",
+      "knowledge_capture",
+      "knowledge_operation",
+      "knowledge_retrieve",
+      "knowledge_about",
+      "knowledge_describe",
+      "knowledge_guide",
+      "knowledge_transform"
+    ],
+    "executorHead": 2,
+    "jevJobs": 0,
+    "childMcp": 404,
+    "staleBearer": 401,
+    "wrongTenant": 403
+  },
+  "presets": {
+    "inherited": [
+      {
+        "ref": "instruction_part:source-evidence@1",
+        "hash": "sha256:0a6bf299f8a292992076b57ce8edcfba02992412558bbde19d21c48862036e92"
+      },
+      {
+        "ref": "agent_profile:release-research@1",
+        "hash": "sha256:f2ff8516dd6cc5c6d5cdfb3260a685c7a8e2e5b9974ca753ae38b7767ce82799"
+      },
+      {
+        "ref": "harness_profile:release-worker@1",
+        "hash": "sha256:4bf6f3de1c09a5aee49d2334ec2da95605e1052083910936b5fa2272e3ce7232"
+      },
+      {
+        "ref": "workflow_profile:release-workflow@1",
+        "hash": "sha256:99dbe3177a529008c95e2bba0ed91cccd98f7a8c11bdc71d3004d67d0050cd79"
+      },
+      {
+        "ref": "transfer_profile:release-transfer@1",
+        "hash": "sha256:3b04df07cefcf0fe7de8d7d2650209b1ffb3593732014b69efcbf2d6920b3734"
+      }
+    ],
+    "ingestion": {
+      "initial": {
+        "role": "ingestion",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Prepare a candidate for the SDK rate limit. Preserve both clocks and preview the change. Stop for independent review.",
+        "tools": [
+          {
+            "operation": "schema.search",
+            "tool": "knowledge_inspect",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "query"
+            ]
+          },
+          {
+            "operation": "schema.get",
+            "tool": "knowledge_inspect",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "operation": "ingest.plan",
+            "tool": "knowledge_ingest",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "intent"
+            ]
+          },
+          {
+            "operation": "retrieve.evidence_units",
+            "tool": "knowledge_retrieve",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": []
+          }
+        ],
+        "deny": [
+          "self-approval",
+          "apply",
+          "publication"
+        ],
+        "outputs": [
+          "candidate",
+          "placement plan",
+          "expected questions",
+          "proposed change",
+          "preview digest"
+        ],
+        "skill": "knowledge-ingest@1.3.0",
+        "route": "dated change → resolve SDK identity → cite release and conflicting evidence → propose fact.assert_state → dry run only"
+      },
+      "estimatedTokens": 254,
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "## The proposal rule (overrides every shortcut)\n\n1. **Cite or stage.** Every fact/relationship/event proposal cites ≥ 1 `{ runId, claimId }` from a sealed run.\n   Anything you cannot cite becomes `candidate.stage` with a `reason`, or is left out.\n2. **Declare time twice.** Every fact has a `worldInterval` (`from` required) and a `temporalBasis`\n   (`explicit` with an `extent` quoting the date; `observation_bounded` when the source only proves \"true when captured\").\n   Knowledge time is handled by the executor.",
+          "scope": "The selected tool list is exhaustive. Skip any other skill steps."
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "intent": "fact.assert_state",
+          "required": [
+            "worldInterval",
+            "temporalBasis",
+            "claimId"
+          ],
+          "fallback": "candidate.stage"
+        }
+      ]
+    },
+    "named": {
+      "initial": {
+        "role": "retrieval",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Answer from a fresh reader. Use the supplied tenant and knowledge cutoff. Abstain when the passage is unavailable.",
+        "tools": [
+          {
+            "operation": "retrieve.query",
+            "tool": "knowledge_retrieve",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "intent"
+            ]
+          }
+        ],
+        "deny": [
+          "producer transcript",
+          "answer key",
+          "content changes",
+          "publication"
+        ],
+        "outputs": [
+          "frozen packet",
+          "ranked references",
+          "exact passage",
+          "gaps and reasons"
+        ],
+        "skill": "knowledge-retrieval-and-evidence@1.3.0",
+        "route": "Use the named history query with both clocks. Abstain on semantic requests."
+      },
+      "estimatedTokens": 160,
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "- Use `retrieve.query` for an authorized named query. Inspect `ks describe operation:retrieve.query` on the executor connection or use `knowledge_describe` if connected through the gateway. Supply the named intent and typed filters. A named history query can answer what was known on a date without an embedding.",
+          "methodDigest": "sha256:97b8ef77ada1b9c69e43aa538221839358e1955976576e88eedeb8a900fa09b3"
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "query": "sdk.limit.history@1",
+          "filters": [
+            "tenant",
+            "effectiveAt",
+            "knownAt"
+          ]
+        }
+      ]
+    },
+    "semantic": {
+      "initial": {
+        "role": "retrieval",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Answer from a fresh reader. Use the supplied tenant and knowledge cutoff. Abstain when the passage is unavailable.",
+        "tools": [
+          {
+            "operation": "operation.status",
+            "tool": "knowledge_operation",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "operationId"
+            ]
+          },
+          {
+            "operation": "retrieve.packet",
+            "tool": "knowledge_retrieve",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "packetId"
+            ]
+          },
+          {
+            "operation": "retrieve.plan",
+            "tool": "knowledge_retrieve",
+            "action": "retrieval.plan.validate",
+            "requires": null,
+            "required": [
+              "plan"
+            ]
+          },
+          {
+            "operation": "retrieve.run",
+            "tool": "knowledge_retrieve",
+            "action": "operation.submit",
+            "requires": "AI Gateway embedding configuration for the canonical retrieval executor",
+            "required": [
+              "plan"
+            ]
+          },
+          {
+            "operation": "retrieve.run_status",
+            "tool": "knowledge_retrieve",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "runId"
+            ]
+          }
+        ],
+        "deny": [
+          "producer transcript",
+          "answer key",
+          "content changes",
+          "publication"
+        ],
+        "outputs": [
+          "frozen packet",
+          "ranked references",
+          "exact passage",
+          "gaps and reasons"
+        ],
+        "skill": "knowledge-retrieval-and-evidence@1.3.0",
+        "route": "Submit only the scoped retrieval plan. Reopen the original and cite the passage. Abstain without publication access."
+      },
+      "estimatedTokens": 316,
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "- Use `retrieve.plan` and `retrieve.run` for a natural-language question over admitted publications. Check that the route is offered, the policy permits the target spaces and the required index and provider are available. KS embeds the question. Each binding ranks its own candidates. Never supply a raw vector, SQL or a provider key.",
+          "methodDigest": "sha256:97b8ef77ada1b9c69e43aa538221839358e1955976576e88eedeb8a900fa09b3"
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "query": "sdk.limit.history@1",
+          "filters": [
+            "tenant",
+            "effectiveAt",
+            "knownAt"
+          ]
+        }
+      ]
+    },
+    "review": {
+      "initial": {
+        "role": "review",
+        "standing": "Keep source IDs exact and explain disagreements.",
+        "instruction": "Independently compare each assertion with supporting and contrary premises. Report any uncovered finding.",
+        "tools": [
+          {
+            "operation": "inspect.read",
+            "tool": "knowledge_inspect",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "captureId"
+            ]
+          },
+          {
+            "operation": "retrieve.evidence_units",
+            "tool": "knowledge_retrieve",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": []
+          },
+          {
+            "operation": "retrieve.explain",
+            "tool": "knowledge_retrieve",
+            "action": "knowledge.read",
+            "requires": null,
+            "required": [
+              "runId"
+            ]
+          }
+        ],
+        "deny": [
+          "producer privileges",
+          "approval",
+          "admission",
+          "publication"
+        ],
+        "outputs": [
+          "assessment by dimension",
+          "uncovered claims",
+          "review recommendation"
+        ],
+        "skill": "knowledge-verification@1.5.0",
+        "route": "assertion → inspect independent observations → check premise and contrary passages → recommend or hold"
+      },
+      "estimatedTokens": 223,
+      "onDemand": [
+        {
+          "lookup": "method",
+          "excerpt": "## Non-negotiable rules\n\n- Never treat display excerpts as selectors.\n- Never retry with the producer deployment.\n- Never call provider SDKs directly for admitted verification.\n- Never fabricate artifact IDs, receipts, or human labels.\n- `completed` + `review_required` is a held result, not a failure.",
+          "scope": "The selected tool list is exhaustive. Skip any other skill steps."
+        },
+        {
+          "lookup": "synthetic domain slice",
+          "entity": "sdk",
+          "feature": "dated limit",
+          "locator": "source digest and exact UTF-8 span",
+          "authority": "Prefer the dated release note. Retain conflicting summaries.",
+          "query": "sdk.limit.history@1",
+          "filters": [
+            "tenant",
+            "effectiveAt",
+            "knownAt"
+          ]
+        }
+      ]
+    }
+  }
+}

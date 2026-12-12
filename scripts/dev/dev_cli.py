@@ -474,7 +474,8 @@ def check(full: bool) -> int:
     replay = run(["node", "--import", "tsx", "scripts/replay-operation-baseline.mjs"], "retained replies")
     profiles = run(["node", "--import", "tsx", "scripts/check-report-projection.mjs"], "report contracts")
     preview = run(["node", "--import", "tsx", "scripts/preview-sdk-jobs.mjs"], "SDK jobs")
-    return 1 if (code or full_code or trace_code or registry or replay or profiles or preview) else 0
+    surface = run(["node", "--import", "tsx", "scripts/checkpoint-1.mjs"], "K1 surface parity")
+    return 1 if (code or full_code or trace_code or registry or replay or profiles or preview or surface) else 0
 
 
 def trace(args: list[str]) -> int:

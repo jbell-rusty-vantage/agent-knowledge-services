@@ -218,7 +218,10 @@ async function replay() {
   assert.equal(decide.status, 2);
   record("jev.decide", "jev.cli", "offline", ["decide"], 2, JSON.parse(decide.stderr), false);
   const actualRoutes = [...new Set(routes)].sort();
-  assert.deepEqual([...new Set(rows.filter((r) => r.host === "platform").flatMap((r) => r.api))].sort(), actualRoutes);
+  assert.deepEqual(
+    [...new Set([...rows.filter((r) => r.host === "platform").flatMap((r) => r.api), "GET /v1/about"])].sort(),
+    actualRoutes,
+  );
   const commands = rows.flatMap((r) => (r.host === "platform" ? r.cli : (r.ks ?? [])));
   for (const name of commands) assert.ok(KS_COMMANDS[name], name);
   const utilities = Object.keys(KS_COMMANDS).filter((name) => !commands.includes(name));

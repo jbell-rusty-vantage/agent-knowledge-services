@@ -78,6 +78,7 @@ export async function startExecutorServer(options: ServeOptions): Promise<Runnin
         : {}),
     });
     server = createHttpServer(executor, {
+      identities: env.KNOWLEDGE_API_IDENTITIES ?? "",
       ...(options.token ? { token: options.token } : {}),
       ...(knowledge ? { knowledge } : {}),
       ...(options.scopedAccess ? { scopedAccess: options.scopedAccess } : {}),

@@ -12,7 +12,7 @@ surfaces:
 | MCP (stdio) | `knowledge-verify mcp-stdio` | Local harnesses (Cursor, Claude Code) |
 | HTTP | `/artifacts` (POST bytes → handle, GET by id/digest), `/captures` (POST document bytes → capture; GET list), `/media-types`, `/health`, `/knowledge/<operation>`, `/knowledge-operation/v2/*` | Sandbox → store handoff, knowledge operations, K01 |
 
-**SV-17.** The file-store verifier chain (`verify-claims`, `verify-extraction`, `judge`, `policy`, `seal`,
+**SV-17.** The file-store verifier chain (`verify-extraction`, `judge`, `policy`, `seal`,
 `check-report`, `status`, the `/runs/:runId` route and their MCP tools), the legacy intent files, the evidence oracle
 over sealed file-store runs and the report, recovery and content-link operations were retired. Verification runs,
 claims and seals are owned by the `knowledge_verification` component and reached through `ks.knowledge_operation.v2`

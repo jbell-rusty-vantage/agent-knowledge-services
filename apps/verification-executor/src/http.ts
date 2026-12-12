@@ -5,7 +5,7 @@ import type { VerificationExecutor } from "./executor.js";
 import type { KnowledgeServices } from "./knowledge/context.js";
 import { handleKnowledgeOperation } from "./knowledge-operation/http.js";
 import { KNOWLEDGE_OPERATION_CREDENTIAL_HEADER } from "./knowledge-operation/mcp-tools.js";
-import { databaseReleaseStatus } from "@aiengineer/knowledge-host/config";
+import { distributionAccess } from "@aiengineer/knowledge-host/config";
 import type { KnowledgeOperationService } from "@aiengineer/knowledge-host/knowledge-operation";
 import { knowledgeOperations } from "./knowledge/operations.js";
 import { createVerificationMcpServer, errorEnvelope } from "./mcp.js";
@@ -15,9 +15,8 @@ import { z } from "zod";
 
 /**
  * Routes
- *   GET  /health                   store, tenant, and (when configured) workspace/database heads and the
- *                                  AI Engineer database release the process started on
- *   POST /mcp                      Streamable HTTP MCP (stateless; one server per request)
+ *   GET  /health                   liveness only
+ *   POST /mcp                      Private legacy transport, disabled for the scoped HTTP host
  *   POST /artifacts                raw bytes -> handle (headers: content-type, x-artifact-label, x-run-id)
  *   POST /captures                 document bytes -> capture (headers: content-type, x-filename, x-source-uri, x-capture-id, x-run-id)
  *   GET  /media-types              content types the executor can capture
@@ -51,6 +50,7 @@ function json(response: ServerResponse, status: number, value: unknown): void {
 }
 
 export interface HttpServerOptions {
+  readonly identities?: string;
   readonly token?: string;
   readonly knowledge?: KnowledgeServices;
   readonly scopedAccess?: ScopedExecutorAccess;
@@ -64,29 +64,6 @@ const scopedInvocation = z.strictObject({
   payload: z.unknown(),
 });
 const scopedCatalog = z.strictObject({ assignment: z.unknown() });
-
-async function healthPayload(
-  executor: VerificationExecutor,
-  knowledge: KnowledgeServices | undefined,
-): Promise<Record<string, unknown>> {
-  const base = { status: "ok", store: executor.store.rootDir, tenantId: executor.store.tenantId };
-  if (!knowledge) return base;
-  const databaseHead = await knowledge.reads.databaseHead().catch(() => undefined);
-  return {
-    ...base,
-    knowledge: {
-      workspaceDir: knowledge.workspace.dir,
-      workspaceHead: knowledge.workspace.migrationHead,
-      workspaceFingerprint: knowledge.workspace.fingerprint ?? null,
-      databaseHead: databaseHead ?? null,
-      headMatches: databaseHead === knowledge.workspace.migrationHead,
-      // The AI Engineer database release the process started on (release, state, range, verdict; read at startup).
-      databaseRelease: knowledge.databaseRelease ? databaseReleaseStatus(knowledge.databaseRelease) : null,
-      defaultTenantId: knowledge.config.defaultTenantId,
-      operations: knowledgeOperations.list().map((operation) => operation.name),
-    },
-  };
-}
 
 async function handleKnowledge(
   request: IncomingMessage,
@@ -143,6 +120,19 @@ async function handleKnowledge(
 
 export function createHttpServer(executor: VerificationExecutor, options: HttpServerOptions = {}): Server {
   if (options.scopedAccess && !options.token) throw new ScopedAccessError("SCOPED_HOST_AUTH_REQUIRED");
+  const access = distributionAccess(
+    "executor",
+    options.knowledge?.config.defaultTenantId ?? executor.store.tenantId,
+    options.identities ?? "",
+    (id) =>
+      Boolean(options.knowledge) ||
+      id === "system.about" ||
+      id === "convert.media_types" ||
+      id.startsWith("inspect.capture") ||
+      id === "inspect.captures" ||
+      id === "inspect.register_artifact" ||
+      id === "inspect.registered_artifact",
+  );
   return createServer(async (request, response) => {
     let url: URL;
     try {
@@ -151,10 +141,11 @@ export function createHttpServer(executor: VerificationExecutor, options: HttpSe
       return json(response, 400, { error: "INVALID_REQUEST_URL" });
     }
     try {
-      if (request.method === "GET" && url.pathname === "/health")
-        return json(response, 200, await healthPayload(executor, options.knowledge));
+      if (request.method === "GET" && url.pathname === "/health") return json(response, 200, { status: "ok" });
       if (await handleKnowledgeOperation(request, response, url, options.knowledgeOperation)) return;
-      if (options.token) {
+      if ((options.identities?.trim() || url.pathname === "/knowledge/about") && !url.pathname.startsWith("/scoped/")) {
+        if (!(await access(request, response))) return;
+      } else if (options.token) {
         const header = request.headers.authorization ?? "";
         if (header !== `Bearer ${options.token}`) return json(response, 401, { error: "UNAUTHORIZED" });
       }

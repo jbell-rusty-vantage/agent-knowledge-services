@@ -74,7 +74,7 @@ Reviewer grants (OVE-169 W1)
                                              (reviewer_is_producer) even with a grant
 
 Retired (SV-17)
-  verify-claims, verify-extraction, judge, policy, seal, check-report and status are retired with the
+  Legacy verification commands are retired with the
   executor's file-store run truth. Register and assess reports, read exact packages and apply admitted effects
   through ks.knowledge_operation.v2 (/knowledge-operation/v2/*, MCP knowledge_operation_*).
 
@@ -406,7 +406,6 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
         str(flags.as) as "text" | "json" | "handle" | undefined,
       );
       break;
-    case "verify-claims":
     case "verify-extraction":
     case "judge":
     case "policy":

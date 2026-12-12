@@ -46,7 +46,12 @@ try {
   const artifact = command(["artifact", registered.artifactId, "--as", "text"]);
   assert.equal(artifact.content, "# Working note\n");
 
-  for (const retired of ["verify-claims", "policy", "seal", "status"]) {
+  const removed = invoke(["verify-claims", "--run", run]);
+  assert.equal(removed.status, 2);
+  const [message, help] = JSON.parse(removed.stderr).error.split("\n\n", 2);
+  assert.equal(message, "Unknown command: verify-claims");
+  assert.ok(help && !help.includes("verify-claims"));
+  for (const retired of ["policy", "seal", "status"]) {
     const result = invoke([retired, "--run", run]);
     assert.equal(result.status, 2, retired);
     assert.match(result.stderr, /retired \(SV-17\)/);

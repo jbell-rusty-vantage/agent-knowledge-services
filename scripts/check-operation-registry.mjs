@@ -299,7 +299,13 @@ function project({ owner, proof, ...row }) {
   const output = result ? outputJsonSchema(result) : (wireReply ?? {});
   assert.ok(Object.keys(input).length, id);
   const wire = http.map((p) => ({ http: p.http, operationId: p.operationId, hash: digest(p.definition) }));
-  if (about) wire.push({ http: "GET /v1/about", operationId: "system_about" });
+  // K1 pins the about contract separately. Preserve its original wire shape after mounting it.
+  if (about) {
+    assert.equal(wire.length, 1);
+    assert.equal(wire[0].http, "GET /v1/about");
+    assert.equal(wire[0].operationId, "system_about");
+    delete wire[0].hash;
+  }
   return {
     ...row,
     wire,
@@ -313,11 +319,12 @@ function project({ owner, proof, ...row }) {
 }
 function build() {
   used.clear();
+  assert.ok(routes.has("GET /v1/about"));
   const document = registry.map(project).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   assert.equal(document.length, 116);
   assert.equal(
     used.size,
-    80,
+    81,
     operations
       .filter((p) => !used.has(p.http))
       .map((p) => p.http)

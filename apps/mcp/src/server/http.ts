@@ -9,7 +9,8 @@ import {
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import type { KnowledgeMcpAppOptions } from "../tools/executors.js";
-import { createKnowledgeMcpServer } from "../tools/register.js";
+import { mountedAdapters, type Mounts } from "./mounted.js";
+import { createPublicGateway, type PublicAdapter } from "../tools/gateway.js";
 
 function bearerToken(request: FastifyRequest): string | undefined {
   const authorization = request.headers.authorization;
@@ -17,7 +18,14 @@ function bearerToken(request: FastifyRequest): string | undefined {
 }
 
 /** Stateless MCP HTTP host. The bearer is resolved by the same identity map as HTTP. */
-export function buildKnowledgeMcpApp(options: KnowledgeMcpAppOptions): FastifyInstance {
+export function buildKnowledgeMcpApp(
+  options: KnowledgeMcpAppOptions & {
+    mounts?: Mounts;
+    adapters?: readonly PublicAdapter[];
+    replay?: boolean;
+    admitted?: readonly string[];
+  },
+): FastifyInstance {
   // Raw HTTP URLs and exception messages can contain tenant evidence or credentials.
   // Operational telemetry must use the application's bounded event projections.
   const app = Fastify({ logger: false });
@@ -32,13 +40,21 @@ export function buildKnowledgeMcpApp(options: KnowledgeMcpAppOptions): FastifyIn
   });
   app.get("/health", async () => ({
     status: "ok",
-    ...(options.databaseRelease ? { databaseRelease: options.databaseRelease } : {}),
   }));
   app.all("/mcp", async (request, reply) => {
     const token = bearerToken(request);
     const identity = token ? await options.resolveIdentity(token) : undefined;
     if (!identity) return reply.status(401).send({ code: "UNAUTHORIZED" });
-    const server = createKnowledgeMcpServer({
+    const tenantId =
+      request.headers["x-tenant-id"] ?? (identity.grants.length === 1 ? identity.grants[0]?.tenantId : undefined);
+    if (!tenantId) return reply.status(400).send({ code: "INVALID_CONTRACT", reason: "tenant_required" });
+    if (typeof tenantId !== "string" || !identity.grants.some((g) => g.tenantId === tenantId))
+      return reply.status(403).send({ code: "FORBIDDEN", reason: "tenant" });
+    const server = createPublicGateway({
+      tenantId,
+      adapters: [...(options.adapters ?? []), ...(await mountedAdapters(options.mounts ?? {}, tenantId, token!))],
+      replay: Boolean(options.replay),
+      admitted: options.admitted ?? [],
       operationService: options.operationService,
       apiOrigin: options.apiOrigin,
       identity,
@@ -96,6 +112,8 @@ export async function createMcpRuntime(environment: Environment = process.env) {
     const { apiOrigin, knowledge, operations, verify } = host;
     const app = buildKnowledgeMcpApp({
       ...(host.databaseRelease ? { databaseRelease: databaseReleaseStatus(host.databaseRelease) } : {}),
+      replay: Boolean(knowledge.replayEvidencePacketCitations),
+      mounts: { executor: environment.KS_GATEWAY_EXECUTOR_ORIGIN, jev: environment.KS_GATEWAY_JEV_ORIGIN },
       operationService: operations.service,
       apiOrigin,
       knowledge: {

@@ -1,28 +1,29 @@
 # Platform API, MCP and ks
 
-**What it does.** The platform surfaces expose one operation catalog (`packages/application/src/operations/catalog.ts`)
-three ways: the HTTP API (`@aiengineer/knowledge-api`, `apps/api`), the platform MCP server
-(`@aiengineer/knowledge-mcp`, `apps/mcp`, server name `ai-engineer-knowledge-services`) and the `ks` CLI
-(`@aiengineer/knowledge-cli`, `apps/cli`). The API and MCP call `packages/application` in process; MCP has no API
-client. Mutations come back as accepted operations, which the durable worker (`@aiengineer/knowledge-worker`,
-`apps/worker`) executes; the worker has no routes or tools of its own. Concepts: [service
-boundaries](../knowledge/service-boundaries.md#purpose), [durable execution](../knowledge/durable-execution-and-recovery.md#durable-execution-and-recovery).
+The [K1 registry](../packages/contracts/src/operations/registry.ts) identifies operations across HTTP, MCP, the ks CLI and the navigable workspace. The platform runs operations through the application service. Its worker handles durable work. The public MCP gateway can also reach configured private executor and Jev HTTP origins. [Service boundaries](../knowledge/service-boundaries.md#purpose) · [Durable execution](../knowledge/durable-execution-and-recovery.md#durable-execution-and-recovery)
+
+## Checkpoint 1 · U32
+
+Open the [walkthrough](checkpoint-1.html) or inspect the [recorded calls](../fixtures/checkpoint-1/review.json) and [retrieval skill](../skills/knowledge-retrieval-and-evidence/SKILL.md). Run from a built workspace. The replay checks the HTML and JSON for drift. Use `--render` only to refresh reviewed evidence.
+
+```sh
+node --import tsx scripts/checkpoint-1.mjs
+ks about --profile local --query status
+ks describe operation:operation.status --profile local
+ks guide workspace/operation/operation.status --profile local
+```
+
+1. On a configured host use `GET /v1/about?topic=catalog&query=status` or `knowledge_about`. Follow `operation.status` to its required UUID field with `knowledge_describe`. The workspace leaf returns the same contract. Use `ks operation status --operation-id <uuid>`, then follow `operation.result`. The [client](../packages/client/src/catalog.ts) verifies a child catalog against the pinned digest before resolving child guidance.
+2. The [fixture](../scripts/checkpoint-1.mjs) compares an actual in-memory receipt across HTTP, MCP and CLI. Workspace pages and offline guidance only describe operations. Only an authorized operator can cancel in this example. Control stays off agent MCP. A reader gets FORBIDDEN on candidate ranking and PERSON_ONLY on a representation decision. A human with separate authority can discover the decision. Protocol and authority-only operations stay out of the tool list.
+3. Supply the tenant and bearer for the selected host. The [gateway](../apps/mcp/src/tools/gateway.ts) derives the available set at request time. Configure trusted server origins only through `KS_GATEWAY_EXECUTOR_ORIGIN` and `KS_GATEWAY_JEV_ORIGIN`. Mounted hosts must share the identity mapping and bind their installation tenant. The [loopback proof](../scripts/check-gateway.mjs) exercises real HTTP with temporary credentials, a synthetic head and empty jobs. Child MCP is closed in that configuration. Legacy private adapters remain for baseline replay.
+4. The old promotion status name obscured general operation polling. Source discovery also conflated ranking supplied candidates with seeking new sources. Compare `discover.rank` and `discover.search` in the [generated guidance](../packages/contracts/src/operations/surface.ts). The old skill assumed semantic access. A named history grant now leads only to history. A separate retrieval grant admits a plan and submission with no content mutation. The deterministic adapter and single-candidate binding test admission and receipt lineage. No provider, installed index, quality gain, sealed MC preset or paired deployment is qualified here.
 
 **Code.** `apps/api/src/routes/{system,operationReads,operationMutations,retrieval,knowledge,verification}.ts`;
 `apps/mcp/src/index.ts`, `src/tools/register.ts`, `src/tools/{system,knowledge,verify,operations}.ts`;
 `apps/cli/src/ks-commands.ts` (`KS_COMMANDS`), `src/io.ts`; `apps/worker/src/`.
 
-**Tests.** `apps/mcp/src/tests/catalog.test.ts`; `apps/api/src/tests/openapi-parity.test.ts`, `guide.test.ts`;
-`apps/cli/src/tests/commands.test.ts`; `apps/worker/src/activity-registry.test.ts`. `apps/cli/src/tests/ks.test.ts`
-and `remote-profile.test.ts` need the built `dist`; the worker's "process restart" suite skips unless
-`RUN_LOCAL_PERSISTENCE_TESTS=1`.
-
 **Reach it.**
-- MCP tools (names come from the catalog): `knowledge_source_discover|resolve|fetch|vet`,
-  `knowledge_store_create|add_documents|evaluate|status`, `knowledge_document_convert|compare`,
-  `knowledge_chunk_preview|compare|build|strategies`, `knowledge_promotion_propose|status`, `knowledge_embed_run`, the
-  `knowledge_retrieve_*` and `knowledge_eval_*` tools, `knowledge_operation_result`, `knowledge_guide`,
-  `knowledge_describe`, and the platform `verify_*` tools.
+- MCP exposes `knowledge_about`, `knowledge_describe`, `knowledge_guide` and up to ten task groups. Read the live branch list before choosing an operation.
 - HTTP: `/health`, `/readiness`, `/v1/system`, `/v1/describe`, `/v1/guide[/*]`, `/v1/operations[...]`,
   `/v1/a2a/tasks|callbacks`, and the knowledge, retrieval and verification routes. Start with `corepack pnpm dev:api`
   (MCP: `corepack pnpm dev:mcp`, worker: `corepack pnpm dev:worker`); both servers read `PORT` (default 4100).
@@ -30,8 +31,7 @@ and `remote-profile.test.ts` need the built `dist`; the worker's "process restar
   `knowledge ...` and `verify ...`; needs `KNOWLEDGE_API_URL`, `KNOWLEDGE_API_TOKEN`) and local (the `verify capture` and
   `verify artifact` commands; `KNOWLEDGE_LOCAL_*`).
 
-**Prove it.** `./dev test mcp src/tests/catalog.test.ts` (the registered tools equal the catalog). Also
-`./dev test api src/tests/openapi-parity.test.ts` and `./dev test cli src/tests/commands.test.ts`.
+**Prove it.** Run `./dev check`, `./dev trace check` and `./dev check --full`. The full check includes the replay above.
 
 **Gotchas.**
 - `createKnowledgeMcpServer` throws `MCP_TOOL_CATALOG_MISMATCH` when registered tools and the catalog differ.
@@ -54,7 +54,7 @@ The platform, executor and Jev expose 102 catalog rows plus six private routes a
 
 Run `node --import tsx scripts/check-operation-registry.mjs` after a workspace build. The full gate also checks the registry and retained replies. The [contract registry](../packages/contracts/src/operations/registry.ts) joins the written schemas, host bindings, caller kinds, required actions and optional capabilities. Follow `operation.status` to `operations.status` in the legacy projection, then `apps/api/src/routes/operationMutations.ts` and the operation service read. The candidate groups it under `knowledge_operation`. Current agents still call `knowledge_promotion_status`. The [change list](../fixtures/operation-baseline/changes.json) allows no changed reply.
 
-The [1.0.0 manifest](../packages/contracts/versions/1.0.0.json) is an engineering candidate. Its document and each row are SHA-256 hashed over sorted canonical JSON. The generator joins observed Fastify registrations and OpenAPI variants, executor handlers, private dispatch methods and SDK listings. Run with `--write` only to regenerate a reviewed candidate. Legacy schemas may be open and an empty result schema makes no bounds guarantee. K01 has a separate digest over its index and schema contents. The candidate includes the checked catalog search handler, exercised offline. Wiring about, removing the old command and tool adapters, enforcing grants at all edges and measuring a single filtered listing belong to U32. Never route to a proposed binding solely from this file.
+The [1.0.0 manifest](../packages/contracts/versions/1.0.0.json) is an engineering candidate. Its document and each row are SHA-256 hashed over sorted canonical JSON. The generator joins observed Fastify registrations and OpenAPI variants, executor handlers, private dispatch methods and SDK listings. Run with `--write` only to regenerate a reviewed candidate. Legacy schemas may be open and an empty result schema makes no bounds guarantee. K01 has a separate digest over its index and schema contents. The candidate includes the checked catalog search handler, exercised offline. See the scoped U32 proof above for the mounted catalog and measured tool listings. Never route to a proposed binding solely from this file.
 
 ## Report projection and SDK job preview
 

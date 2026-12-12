@@ -31,3 +31,5 @@ export type SemanticJudgeConfig = z.infer<typeof SemanticJudgeConfigSchema>;
 export function loadSemanticJudgeConfig(environment: NodeJS.ProcessEnv = process.env): SemanticJudgeConfig {
   return SemanticJudgeConfigSchema.parse(environment);
 }
+export * from "./surface.js";
+export * from "./distribution.js";

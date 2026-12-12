@@ -14,6 +14,15 @@ const SHARED = `Profiles (chosen by the command, never by a failure)
            KNOWLEDGE_LOCAL_FIRECRAWL_API_KEY (document conversion); [--out <file>] [--human]
   offline  a workflow over frozen files or the operation contracts; no service, store or provider
 
+Scoped discovery
+  ks about --query status
+  ks guide workspace/operation
+  ks describe operation:operation.status
+  ks operation status --operation-id <uuid>
+  ks operation cancel --operation-id <uuid> --context '<OperationContext>'
+  Use KNOWLEDGE_TENANT_ID or --tenant with the remote profile. Use --profile local for offline guidance.
+  ks <verb> <operation> --help lists required input. Use --json <path> or --json -.
+
 Guide and describe
   ks guide [topic]              the guidance as Markdown: without a topic the start page (the jobs, the skill and the
                                 tools of each, the rules that always hold); a skill name prints that skill, and
@@ -21,7 +30,8 @@ Guide and describe
   ks describe <ref> [--human]   everything about one tool, operation or skill: purpose, input schema, field notes,
                                 a valid example and the result; ref is tool:<tool name>, operation:<kind> or skill:<name>
 
-Exit codes
+Scoped lookups exit 3 for denied access, 1 for a missing entry and 4 for a service fault.
+Other commands use these exit codes
   0  success
   1  the command ran but its quality gate failed (read the JSON, fix the input, run again)
   2  usage, authorization, network or executor error (JSON on stderr); never a fallback to another profile;

@@ -6,7 +6,7 @@ import handler from "./server/vercel.js";
 export * from "./server/http.js";
 export { createMcpRequestHandler } from "./server/vercel.js";
 export * from "./tools/executors.js";
-export { createKnowledgeMcpServer } from "./tools/register.js";
+export { createPublicGateway, describeSurface } from "./tools/gateway.js";
 export default handler;
 
 async function main() {

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@aiengineer/knowledge-client": "workspace:*",
     "@aiengineer/knowledge-application": "workspace:*",
     "@aiengineer/knowledge-contracts": "workspace:*",
     "@aiengineer/knowledge-host": "workspace:*",
@@ -19,7 +20,6 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@aiengineer/knowledge-client": "workspace:*",
     "tsup": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

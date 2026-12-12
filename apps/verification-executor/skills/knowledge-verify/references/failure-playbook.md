@@ -31,4 +31,4 @@ editing files the executor produced.
 
 | symptom | meaning | fix |
 |---|---|---|
-| `<command> is retired (SV-17)` (exit 2) for `verify-claims`, `verify-extraction`, `judge`, `policy`, `seal`, `check-report` and `status` | the executor's verification chain was removed | claims, runs and seals go through ks.knowledge_operation.v2 (K01) on the knowledge_verification component |
+| `<command> is retired (SV-17)` (exit 2) for `verify-extraction`, `judge`, `policy`, `seal`, `check-report` and `status` | the executor's verification chain was removed | claims, runs and seals go through ks.knowledge_operation.v2 (K01) on the knowledge_verification component |

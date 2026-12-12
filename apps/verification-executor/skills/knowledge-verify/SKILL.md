@@ -4,7 +4,7 @@ description: >-
   Use when a task needs source-attributed evidence: capture sources as immutable evidence
   (including PDF, DOCX, XLSX, CSV and other documents), read and search captures, locate exact
   quotes, and register or read artifacts through the knowledge-verify CLI. The executor's
-  verification chain (verify-claims, judge, policy, seal, check-report, status) is retired.
+  verification chain (judge, policy, seal, check-report, status) is retired.
 allowed-tools:
   - Bash(knowledge-verify *)
 ---
@@ -16,7 +16,7 @@ executor runs **outside** your sandbox (`VERIFY_EXECUTOR_URL` is set); the CLI f
 command and prints one JSON document. You cannot edit its store or its receipts.
 
 The CLI and MCP (`verify_*` tools) provide only capture, locate, register and artifact tools.
-`verify-claims`, `verify-extraction`, `judge`, `policy`, `seal`, `check-report` and `status` exit `2` with `retired (SV-17)`; claims, runs and seals go through ks.knowledge_operation.v2 (K01) on the knowledge_verification component (`/knowledge-operation/v2/*`).
+`verify-extraction`, `judge`, `policy`, `seal`, `check-report` and `status` exit `2` with `retired (SV-17)`; claims, runs and seals go through ks.knowledge_operation.v2 (K01) on the knowledge_verification component (`/knowledge-operation/v2/*`).
 A seal is not admission; mechanics, semantic support and policy remain separate.
 
 Read [media and evidence decisions](references/capabilities.md) before choosing a capture.
