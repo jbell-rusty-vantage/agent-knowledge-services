@@ -270,7 +270,15 @@ try {
     query: source.subject,
     results: matches.map((m) => ({ url: m.url, title: m.id })),
   };
-  const { encounterId: searchId } = await call("producer", "discover.import", search);
+  const discoveryKey = key();
+  let external;
+  if (config.toolReplay && ai) {
+    const { importLeads } = await import("./tool-replay.mjs");
+    external = importLeads(search.results, search.query, put, discoveryKey);
+    search.results = external.leads.map((row) => ({ url: row.finalUrl, title: row.title }));
+  }
+  const discovery = await call("producer", "discover.import", search, discoveryKey);
+  const { encounterId: searchId } = discovery;
   const selectionRequest = {
     question,
     observedAt: "2026-05-03T11:00:00Z",
@@ -297,6 +305,38 @@ try {
   await server.close();
   server = await start();
   assert.deepEqual(await call("producer", "inspect.capture_source", captureInput(0), captureKey), captures[0]);
+  if (config.toolReplay) {
+    assert.deepEqual(await call("producer", "discover.import", search, discoveryKey), discovery);
+    await call("producer", "discover.import", { ...search, query: "changed" }, discoveryKey, 409);
+    const { fallback } = await import("./tool-replay.mjs");
+    const trace = {
+      application,
+      tenant,
+      project,
+      binding,
+      installationId,
+      question,
+      origin: "simulated",
+      admitted: false,
+      discoveryKey,
+      searchId,
+      selection,
+      choices: selectionRequest.choices,
+      sourceId: source.ref,
+      edition: source.id,
+      observedAt: current.observedAt,
+      effectiveAt: current.effectiveAt,
+      rights: current.rights,
+      losses: current.losses,
+      capture: captures[0],
+      contrary,
+      external: external ?? null,
+      local: await fallback(),
+    };
+    assert.equal(trace.capture.digest, current.ref);
+    writeFileSync(join(root, `${project}-tools.json`), JSON.stringify(trace, null, 2), { flag: "wx" });
+    console.log("tool trace", project, hash(trace));
+  }
   assert.deepEqual(await call("producer", "retrieve.preflight", input, id), initial);
   await call("producer", "retrieve.preflight", { ...input, head: "0" }, id, 409);
   await call(
@@ -586,7 +626,7 @@ try {
       context: prefix,
       authored,
     };
-    writeFileSync(join(root, project + "-placement.json"), JSON.stringify(bundle, null, 2), { flag: "wx" });
+    writeFileSync(join(root, `${project}-placement.json`), JSON.stringify(bundle, null, 2), { flag: "wx" });
     console.log("frozen placement", project, hash(bundle));
     console.log("fresh reader proposed", claimId, found.head);
     console.log("committed", effect.receipt);

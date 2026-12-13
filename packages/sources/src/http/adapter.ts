@@ -37,12 +37,13 @@ export class ExactHttpAcquisitionAdapter implements AcquisitionAdapter {
     private readonly pinnedTransport: PinnedHttpTransport = nodePinnedHttpTransport,
   ) {}
   supports(request: AcquisitionRequest): SupportDecision {
+    if (request.renderingPolicy === "required") return { supported: false, reason: "rendering required" };
     return request.target.kind === "http"
       ? { supported: true, reason: "exact HTTP capture" }
       : { supported: false, reason: "HTTP target required" };
   }
   async plan(request: AcquisitionRequest): Promise<AcquisitionPlan> {
-    if (request.target.kind !== "http") throw new Error("UNSUPPORTED_TARGET");
+    if (request.target.kind !== "http" || !this.supports(request).supported) throw new Error("UNSUPPORTED_TARGET");
     const url = await assertSafeHttpUrl(request.target.url, this.policy, this.resolver);
     return {
       adapterKey: this.adapterKey,
