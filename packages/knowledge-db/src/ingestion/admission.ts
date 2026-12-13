@@ -89,7 +89,7 @@ function project(changes: Delta["changes"]) {
   return { relations, counts: { rows: changes.length }, omitted: { rows: changes.length - (200 - left) } };
 }
 function statementFailure(error: unknown): never {
-  if (error instanceof PathError || error instanceof z.ZodError) throw error;
+  if (PathError.is(error) || error instanceof z.ZodError) throw error;
   const details = z.object({ code: z.string().regex(/^[0-9A-Z]{5}$/), message: z.string() }).safeParse(error);
   if (!details.success) throw error;
   const { code, message } = details.data;

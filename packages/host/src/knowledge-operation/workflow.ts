@@ -585,7 +585,7 @@ export class WorkflowService {
           }
           assertActive(access);
         } catch (error) {
-          if (!(error instanceof PathError)) throw error;
+          if (!PathError.is(error)) throw error;
           value = { state: "refused", reason: error.code };
         }
         return {
@@ -637,7 +637,7 @@ export async function workflowRequest(
   } catch (error) {
     if (error instanceof CredentialRefusal)
       return { status: 401, value: { code: "UNAUTHORIZED", reason: error.reason } };
-    if (error instanceof PathError)
+    if (PathError.is(error))
       return {
         status: error.code === "SCOPE_DENIED" ? 403 : error.code === "NOT_FOUND" ? 404 : 409,
         value: { code: error.code, reason: error.reason },

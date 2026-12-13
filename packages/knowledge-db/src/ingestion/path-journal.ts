@@ -18,13 +18,20 @@ export type PathCaller = {
 export const key = z.string().min(1).max(128);
 export const sha = z.string().regex(/^sha256:[0-9a-f]{64}$/);
 export const hash = (value: unknown) => digestCanonical(value as JsonValue);
+// The standalone executor bundles its own copy. Installed adapters may import this
+// module from another package, so constructor equality alone loses typed refusals.
+const pathErrorBrand = Symbol.for("@aiengineer/knowledge-db/path-error/v1");
 export class PathError extends Error {
+  static is(value: unknown): value is PathError {
+    return value instanceof Error && Object.getOwnPropertyDescriptor(value, pathErrorBrand)?.value === true;
+  }
   constructor(
     readonly code: string,
     readonly reason: string,
     readonly why?: string,
   ) {
     super(`${code} ${reason}`);
+    Object.defineProperty(this, pathErrorBrand, { value: true });
   }
 }
 export function stop(code: string, reason: string): never {

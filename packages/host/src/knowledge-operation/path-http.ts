@@ -71,7 +71,7 @@ export async function pathRequest(
     const value = await dispatchPath(service.runtime, grant, op, input, requestId);
     return { status: 200, value };
   } catch (error) {
-    if (error instanceof PathError) {
+    if (PathError.is(error)) {
       const status =
         error.code === "FORBIDDEN" || error.code === "SCOPE_DENIED"
           ? 403
