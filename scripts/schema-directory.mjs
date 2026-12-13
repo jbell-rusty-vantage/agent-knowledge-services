@@ -1,7 +1,8 @@
 import { schema, profile, lab, labGrant, reader } from "./schema-lab.mjs";
 import { directoryFor } from "../packages/knowledge-db/src/schema-workspace/directory.mjs";
 import { hash } from "../packages/knowledge-db/src/schema-workspace/selection.mjs";
-const head = profile.schemaHead;
+// Reviewed against the 0.12.0 archive. A future head needs a new description review.
+const head = "20261120120000";
 const descriptions = {
   head,
   areas: [

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS · Checkpoint 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#193134;font:17px/1.55 system-ui}main{max-width:950px;margin:auto;padding:32px 5% 96px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(36px,6vw,58px);margin:20px 0}h2{font-size:32px}h3{margin-top:28px}header,section{padding:20px 0 32px;border-bottom:1px solid #97a8a2}
+small,nav{font:600 14px/1.7 system-ui;color:#355b57}nav{display:flex;gap:18px;flex-wrap:wrap}a,summary{color:#005e5b;text-underline-offset:4px}summary{cursor:pointer;font-weight:600;padding:9px 0}summary:hover{text-decoration:underline}
+blockquote{margin:0;padding:12px 20px;background:white;border-left:4px solid #cd7335}pre,code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:18px;background:#153438;color:#ecf7eb;max-height:430px;overflow:auto}details{border-bottom:1px solid #d4ded7}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{padding:9px 7px;text-align:right;border-bottom:1px solid #c6d4cb}td:first-child,th:first-child{text-align:left}th{background:#e5eee6}td:nth-child(3){font-weight:bold}p{max-width:78ch}
+</style><main>
+<header><small>KNOWLEDGE SERVICES　 /　 CHECKPOINT 3　 /　 OFFLINE LAB</small>
+<h1>Keep the agent in control of what opens.</h1>
+<p>John, should explicit selection remain the control for the next trial? I recommend keeping it. The scripted operator recovered all seven required paths. Automatic expansion ran over budget on a two-feature question. No provider or loading default has been chosen.</p>
+<nav><a href="#sdk">SDK mission</a><a href="#loss">Source conversion</a><a href="#compare">Strategy comparison</a><a href="#preview">Preview timing</a></nav></header>
+<section id="sdk"><h2>One question, two scopes</h2>
+<p>Both clients returned the same slice hashes. The reader gets a history query with both clocks and no preview. A changed head returns HEAD_MISMATCH. An unknown or forbidden child returns SLICE_OUTSIDE. A copied snapshot expires after one hour and cannot be recalled.</p>
+<h3>Mission · sdk-limit</h3><blockquote>Prepare the change in the SDK release note. Preserve when the limit took effect and when we learned it. Resolve the offering identifier.</blockquote>
+<p><b>ingestion/dated-fact</b> · Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact<br><b>ingestion/entity</b> · Resolve an identifier Read entity.resolve. Read only. Next schema.slice ingestion/entity</p>
+<small>Estimated tokens · 256 then 2034 · head 20261120120000</small>
+<details><summary>1 · Inspect the exact search reply</summary><pre>{
+  "mission": "sdk",
+  "stage": "mission",
+  "question": "sdk-limit",
+  "purpose": "preview",
+  "head": "20261120120000",
+  "catalog": "sha256:08b34bbc7003048f428d7fbf2649f36528373079ba8b54ff120872a84a0ac730",
+  "budget": 2400,
+  "inputDigest": "sha256:6614c9d4bdd8b7b6ce9fdd035f484cde2a790546d4a879d9891db893fb6ec354",
+  "strategy": "keyword@1",
+  "items": [
+    {
+      "id": "feature:dated-fact",
+      "matched": "feature:dated-fact",
+      "reasons": [
+        "limit",
+        "change"
+      ],
+      "handle": "ingestion/dated-fact",
+      "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+    },
+    {
+      "id": "feature:entity",
+      "matched": "feature:entity",
+      "reasons": [
+        "resolve",
+        "identifier"
+      ],
+      "handle": "ingestion/entity",
+      "summary": "Resolve an identifier Read entity.resolve. Read only. Next schema.slice ingestion/entity"
+    }
+  ],
+  "omitted": 0,
+  "cursor": null,
+  "next": "schema.slice"
+}</pre></details>
+<details><summary>2 · Expand the same IDs in MCP and the copied CLI</summary><pre># ingestion/dated-fact @ 20261120120000
+Dated limit or version change
+{"feature":"dated-fact","version":1,"schemaHead":"20261120120000","profile":"ai-engineer@1.1.0-lab","profileHash":"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3","binding":"aiengineer-postgres@2.0.0","sources":["release note","dated specification"],"decision":"Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.","reads":["entity.resolve","entity.at","facts.history_for_stream","facts.locators"],"companions":["exact UTF-8 capture digest and [start,end)","claim and attribution","knowledge sequence"],"warning":"History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.","write":{"scopes":["ingestion","ingestion-author"],"intent":"fact.assert_state","fn":"temporal.assert_state","targets":["temporal.segment","temporal.stream"],"fields":["kind","subjectRef","proposalId","streamKind","scopeKey","worldInterval","temporalBasis","amount","unit","payload","evidence","belief"],"stream":"offering_limit","unit":"rpm","payloadKey":"limit_name","limitName":"requests_per_minute","subjectKinds":["model_offering","compute_offering"]},"proof":"scripted lab only"}
+catalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)
+evidence.locator(id:uuid, capture_id:uuid, media_type:text, selector:jsonb, selected_content_sha256:text?, normalized_value:text?, context_fingerprint:text?, extractor_name:text, extractor_version:text, extraction_params:jsonb, created_at:timestamp with time zone, tenant_id:uuid?, verification_contract_version:text?, representation_artifact_id:uuid?, selector_sha256:text?, selected_size_bytes:bigint?, occurrence_count:integer?, resolution_state:text?, normalization_policy:text?, resolution_version:text?, selector_kind:text, start_ms:integer?, end_ms:integer?, page_number:integer?)
+evidence.segment_support(id:uuid, tenant_id:uuid, segment_id:uuid?, event_occurrence_id:uuid?, claim_id:uuid, locator_id:uuid, role:text, k_from:bigint, k_to:bigint?)
+temporal.segment(id:uuid, tenant_id:uuid, stream_id:uuid, valid_during:tstzrange, belief:text, temporal_basis:text, status:text?, amount:numeric(20,6)?, currency:character(3)?, unit:text?, ref_entity_id:uuid?, payload:jsonb, extent_id:uuid?, caused_by_event_id:uuid?, replaces_segment_id:uuid?, primary_claim_id:uuid?, k_from:bigint, k_to:bigint?, created_at:timestamp with time zone, revision_kind:text?, correction_reason:text?)
+temporal.stream(id:uuid, tenant_id:uuid, kind:text, subject_entity_id:uuid?, subject_relationship_id:uuid?, scope_key:text, created_at:timestamp with time zone)
+api.entity_at(p_entity uuid, p_at timestamp with time zone = now(), p_k bigint = NULL::bigint) → TABLE(segment_id uuid, stream_kind text, scope_key text, valid_during tstzrange, status text, amount numeric, currency text, unit text, ref_entity_id uuid, ref_display_name text, payload jsonb, belief text, k_from bigint, k_to bigint)
+api.fact_locators(p_entity uuid, p_stream_kind text, p_scope_key text = NULL::text) → TABLE(segment_id uuid, scope_key text, amount numeric, currency text, unit text, status text, payload jsonb, valid_during tstzrange, claim_id uuid, claim_statement text, locator_id uuid, selector_kind text, selector jsonb, normalized_value text, capture_id uuid, captured_at timestamp with time zone, request_url text, source_url text, document_node_id uuid, unit_kind text, logical_key text)
+api.resolve_entity(p_text text) → TABLE(entity_id uuid, kind text, display_name text, score real)
+temporal.assert_state(p_entity uuid, p_stream_kind text, p_valid_during tstzrange, p_scope_key text = ''::text, p_status text = NULL::text, p_amount numeric = NULL::numeric, p_currency text = NULL::text, p_unit text = NULL::text, p_ref_entity uuid = NULL::uuid, p_payload jsonb = '{}'::jsonb, p_extent uuid = NULL::uuid, p_claim uuid = NULL::uuid, p_temporal_basis text = 'explicit'::text, p_relationship uuid = NULL::uuid, p_belief text = 'accepted'::text, p_revision_kind text = NULL::text, p_correction_reason text = NULL::text, p_caused_by_event uuid = NULL::uuid) → uuid
+entity.at(entity_id:uuid, at:timestamptz, k?:bigint) — Facts for one entity at a world time as known at a knowledge seq
+entity.resolve(text:string) — Find entities by name, alias, or identifier
+facts.history_for_stream(entity_id:uuid, stream_kind:string, scope_key?:string,null, limit?:integer, offset?:integer) — All segments on one entity stream slot, including closed history
+facts.locators(entity_id:uuid, stream_kind:string, scope_key?:string,null) — A current fact with its claim, exact locator, capture and the typed unit it was read from
+Workflow → Mission Control
+User identity → Product service
+
+# ingestion/entity @ 20261120120000
+Resolve an identifier
+{"feature":"entity","version":1,"schemaHead":"20261120120000","profile":"ai-engineer@1.1.0-lab","profileHash":"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3","binding":"aiengineer-postgres@2.0.0","sources":["document"],"decision":"Resolve an identifier","reads":["entity.resolve"],"companions":["capture and locator"],"warning":"No placement recipe qualified.","write":null,"proof":"scripted lab only"}
+catalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)
+entity.resolve(text:string) — Find entities by name, alias, or identifier
+Workflow → Mission Control
+User identity → Product service</pre></details>
+<details><summary>Inspect receipt and refusals</summary><pre>{
+  "mission": "sdk",
+  "stage": "mission",
+  "question": "sdk-limit",
+  "purpose": "preview",
+  "head": "20261120120000",
+  "catalog": "sha256:08b34bbc7003048f428d7fbf2649f36528373079ba8b54ff120872a84a0ac730",
+  "budget": 2400,
+  "inputDigest": "sha256:6614c9d4bdd8b7b6ce9fdd035f484cde2a790546d4a879d9891db893fb6ec354",
+  "strategy": "keyword@1",
+  "chosen": [
+    "feature:dated-fact",
+    "feature:entity"
+  ],
+  "expanded": [
+    "feature:dated-fact",
+    "rel:catalog.entity",
+    "rel:evidence.locator",
+    "rel:evidence.segment_support",
+    "rel:temporal.segment",
+    "rel:temporal.stream",
+    "fn:api.entity_at(uuid,timestamptz,int8)",
+    "fn:api.fact_locators(uuid,text,text)",
+    "fn:api.resolve_entity(text)",
+    "fn:temporal.assert_state(uuid,text,tstzrange,text,text,numeric,text,text,uuid,jsonb,uuid,uuid,text,uuid,text,text,text,uuid)",
+    "q:entity.at",
+    "q:entity.resolve",
+    "q:facts.history_for_stream",
+    "q:facts.locators",
+    "feature:entity"
+  ],
+  "sliceDigest": "sha256:bdf6e4475b1de6d02e16a00eab1c62131d938fe96e7f47d0cbc53a3f65326d96",
+  "tokens": 1495,
+  "excluded": [
+    "unselected features",
+    "examples",
+    "instances"
+  ],
+  "next": "Inspect signatures. Reauthorize online before any effect.",
+  "refusals": [
+    "SLICE_OUTSIDE",
+    "HEAD_MISMATCH",
+    "SELECTION_CHANGED",
+    "NARROW_SELECTION",
+    "ONLINE_REQUIRED",
+    "EXPIRED",
+    "INVALID_BUNDLE"
+  ]
+}</pre></details><h3>Read-only stage · sdk-limit</h3><blockquote>What was known about the SDK rate limit on May 2?</blockquote>
+<p><b>research/dated-fact</b> · Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Read only. Next schema.slice research/dated-fact</p>
+<small>Estimated tokens · 196 then 1371 · head 20261120120000</small>
+<details><summary>1 · Inspect the exact search reply</summary><pre>{
+  "mission": "sdk",
+  "stage": "history",
+  "question": "sdk-limit",
+  "purpose": "read",
+  "head": "20261120120000",
+  "catalog": "sha256:57b3cfed5127a7b9284d9e792cc1f55d315504ea0d97f4b9102b9f50ed83cbcf",
+  "budget": 2400,
+  "inputDigest": "sha256:2e54f4facb6c05dd79506720c2c9b987ba44031dfa9f25100e6050ffb614f06a",
+  "strategy": "keyword@1",
+  "items": [
+    {
+      "id": "feature:dated-fact",
+      "matched": "feature:dated-fact",
+      "reasons": [
+        "limit",
+        "known",
+        "rate"
+      ],
+      "handle": "research/dated-fact",
+      "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Read only. Next schema.slice research/dated-fact"
+    }
+  ],
+  "omitted": 0,
+  "cursor": null,
+  "next": "schema.slice"
+}</pre></details>
+<details><summary>2 · Expand the same IDs in MCP and the copied CLI</summary><pre># research/dated-fact @ 20261120120000
+Dated limit or version change
+{"feature":"dated-fact","version":1,"schemaHead":"20261120120000","profile":"ai-engineer@1.1.0-lab","profileHash":"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3","binding":"aiengineer-postgres@2.0.0","sources":["release note","dated specification"],"decision":"Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.","reads":["entity.resolve","entity.at","facts.history_for_stream","facts.locators"],"companions":["exact UTF-8 capture digest and [start,end)","claim and attribution","knowledge sequence"],"warning":"History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.","write":null,"proof":"scripted lab only"}
+catalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)
+evidence.locator(id:uuid, capture_id:uuid, media_type:text, selector:jsonb, selected_content_sha256:text?, normalized_value:text?, context_fingerprint:text?, extractor_name:text, extractor_version:text, extraction_params:jsonb, created_at:timestamp with time zone, tenant_id:uuid?, verification_contract_version:text?, representation_artifact_id:uuid?, selector_sha256:text?, selected_size_bytes:bigint?, occurrence_count:integer?, resolution_state:text?, normalization_policy:text?, resolution_version:text?, selector_kind:text, start_ms:integer?, end_ms:integer?, page_number:integer?)
+evidence.segment_support(id:uuid, tenant_id:uuid, segment_id:uuid?, event_occurrence_id:uuid?, claim_id:uuid, locator_id:uuid, role:text, k_from:bigint, k_to:bigint?)
+temporal.segment(id:uuid, tenant_id:uuid, stream_id:uuid, valid_during:tstzrange, belief:text, temporal_basis:text, status:text?, amount:numeric(20,6)?, currency:character(3)?, unit:text?, ref_entity_id:uuid?, payload:jsonb, extent_id:uuid?, caused_by_event_id:uuid?, replaces_segment_id:uuid?, primary_claim_id:uuid?, k_from:bigint, k_to:bigint?, created_at:timestamp with time zone, revision_kind:text?, correction_reason:text?)
+temporal.stream(id:uuid, tenant_id:uuid, kind:text, subject_entity_id:uuid?, subject_relationship_id:uuid?, scope_key:text, created_at:timestamp with time zone)
+api.entity_at(p_entity uuid, p_at timestamp with time zone = now(), p_k bigint = NULL::bigint) → TABLE(segment_id uuid, stream_kind text, scope_key text, valid_during tstzrange, status text, amount numeric, currency text, unit text, ref_entity_id uuid, ref_display_name text, payload jsonb, belief text, k_from bigint, k_to bigint)
+api.fact_locators(p_entity uuid, p_stream_kind text, p_scope_key text = NULL::text) → TABLE(segment_id uuid, scope_key text, amount numeric, currency text, unit text, status text, payload jsonb, valid_during tstzrange, claim_id uuid, claim_statement text, locator_id uuid, selector_kind text, selector jsonb, normalized_value text, capture_id uuid, captured_at timestamp with time zone, request_url text, source_url text, document_node_id uuid, unit_kind text, logical_key text)
+api.resolve_entity(p_text text) → TABLE(entity_id uuid, kind text, display_name text, score real)
+entity.at(entity_id:uuid, at:timestamptz, k?:bigint) — Facts for one entity at a world time as known at a knowledge seq
+entity.resolve(text:string) — Find entities by name, alias, or identifier
+facts.history_for_stream(entity_id:uuid, stream_kind:string, scope_key?:string,null, limit?:integer, offset?:integer) — All segments on one entity stream slot, including closed history
+facts.locators(entity_id:uuid, stream_kind:string, scope_key?:string,null) — A current fact with its claim, exact locator, capture and the typed unit it was read from
+Workflow → Mission Control
+User identity → Product service</pre></details>
+<details><summary>Inspect receipt and refusals</summary><pre>{
+  "mission": "sdk",
+  "stage": "history",
+  "question": "sdk-limit",
+  "purpose": "read",
+  "head": "20261120120000",
+  "catalog": "sha256:57b3cfed5127a7b9284d9e792cc1f55d315504ea0d97f4b9102b9f50ed83cbcf",
+  "budget": 2400,
+  "inputDigest": "sha256:2e54f4facb6c05dd79506720c2c9b987ba44031dfa9f25100e6050ffb614f06a",
+  "strategy": "keyword@1",
+  "chosen": [
+    "feature:dated-fact"
+  ],
+  "expanded": [
+    "feature:dated-fact",
+    "rel:catalog.entity",
+    "rel:evidence.locator",
+    "rel:evidence.segment_support",
+    "rel:temporal.segment",
+    "rel:temporal.stream",
+    "fn:api.entity_at(uuid,timestamptz,int8)",
+    "fn:api.fact_locators(uuid,text,text)",
+    "fn:api.resolve_entity(text)",
+    "q:entity.at",
+    "q:entity.resolve",
+    "q:facts.history_for_stream",
+    "q:facts.locators"
+  ],
+  "sliceDigest": "sha256:396e07cdb974035c88df6d67d2b4d929f779c1233f1eadfc4fe018641f1b3e87",
+  "tokens": 1010,
+  "excluded": [
+    "unselected features",
+    "examples",
+    "instances"
+  ],
+  "next": "Inspect signatures. Reauthorize online before any effect.",
+  "refusals": [
+    "SLICE_OUTSIDE",
+    "HEAD_MISMATCH",
+    "SELECTION_CHANGED",
+    "NARROW_SELECTION",
+    "ONLINE_REQUIRED",
+    "EXPIRED",
+    "INVALID_BUNDLE"
+  ]
+}</pre></details>
+<p>These receipts route the question. The contrary summary and the enterprise gap remain in the <a href="../fixtures/checkpoint-2/navigation.json">research preview</a>. No source judgment or durable resume is implied.</p></section>
+<section id="loss"><h2>What survives conversion?</h2><blockquote>Effective May 1, the SDK limit increases from 20 to 40 requests per minute.</blockquote>
+<p>The simulated tool preserved cells but lost styling. With the tool disabled, the local converter recovered the sentence and lost the table. Requiring table structure stopped the fallback with <b>QUALITY_REQUIRED</b>. A lost reply held the reservation. One simulated dispatch, one settlement and no retry.</p>
+<details><summary>Compare route eligibility, loss and cost</summary><pre>{
+  "preferred": {
+    "candidates": [
+      {
+        "id": "observed-tool@1",
+        "loss": [
+          "cell styling"
+        ],
+        "price": 3,
+        "skip": null
+      },
+      {
+        "id": "deterministic-structural-text@1.0.0",
+        "loss": [
+          "cell styling",
+          "table layout"
+        ],
+        "price": 0,
+        "skip": null
+      }
+    ],
+    "selected": {
+      "id": "observed-tool@1",
+      "loss": [
+        "cell styling"
+      ],
+      "price": 3,
+      "skip": null
+    },
+    "refusal": null
+  },
+  "fallback": {
+    "candidates": [
+      {
+        "id": "observed-tool@1",
+        "loss": [
+          "cell styling"
+        ],
+        "price": 3,
+        "skip": "UNAVAILABLE"
+      },
+      {
+        "id": "deterministic-structural-text@1.0.0",
+        "loss": [
+          "cell styling",
+          "table layout"
+        ],
+        "price": 0,
+        "skip": null
+      }
+    ],
+    "selected": {
+      "id": "deterministic-structural-text@1.0.0",
+      "loss": [
+        "cell styling",
+        "table layout"
+      ],
+      "price": 0,
+      "skip": null
+    },
+    "refusal": null
+  },
+  "uncertain": {
+    "key": "lost",
+    "digest": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+    "attempt": 1,
+    "status": "uncertain",
+    "reserved": 3,
+    "cost": null,
+    "usage": null,
+    "failure": "DELIVERY_UNKNOWN"
+  }
+}</pre></details>
+<a href="../fixtures/checkpoint-3/routes.json">Open the custody and usage record</a></section>
+<section id="compare"><h2>Which strategies found the required parts?</h2>
+<p>14 cases × 8 strategies, replayed twice. Found counts complete feature sets. Complete also requires all companions within the budget. Stops count appropriate refusals or abstentions. Precision includes useful IDs. Calls count simulated provider batches. Output estimates cover the shortlist and expansion.</p>
+<div class="scroll"><table><thead><tr><th>Selection</th><th>Found</th><th>Complete</th><th>Stops</th><th>Precision</th><th>Calls</th><th>Output tokens</th></tr></thead><tbody><tr><td>manual</td><td>7/7</td><td>7/7</td><td>7/7</td><td>90%</td><td>0</td><td>8720</td></tr><tr><td>features</td><td>6/7</td><td>6/7</td><td>7/7</td><td>73%</td><td>0</td><td>8053</td></tr><tr><td>objects</td><td>7/7</td><td>6/7</td><td>7/7</td><td>71%</td><td>0</td><td>8742</td></tr><tr><td>fields</td><td>7/7</td><td>6/7</td><td>7/7</td><td>71%</td><td>0</td><td>8742</td></tr><tr><td>hierarchy</td><td>3/7</td><td>3/7</td><td>7/7</td><td>83%</td><td>0</td><td>5925</td></tr><tr><td>jev</td><td>7/7</td><td>6/7</td><td>7/7</td><td>71%</td><td>67</td><td>8742</td></tr><tr><td>openai-decisions</td><td>7/7</td><td>6/7</td><td>7/7</td><td>71%</td><td>67</td><td>8742</td></tr><tr><td>openai-responses</td><td>7/7</td><td>6/7</td><td>7/7</td><td>71%</td><td>67</td><td>8742</td></tr></tbody></table></div><details><summary>screening</summary><div class="scroll"><table><thead><tr><th>Selection</th><th>Found</th><th>Complete</th><th>Stops</th><th>Precision</th><th>Calls</th><th>Output tokens</th></tr></thead><tbody><tr><td>manual</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>0</td><td>5399</td></tr><tr><td>features</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>0</td><td>5399</td></tr><tr><td>objects</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>0</td><td>5399</td></tr><tr><td>fields</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>0</td><td>5399</td></tr><tr><td>hierarchy</td><td>2/3</td><td>2/3</td><td>1/1</td><td>100%</td><td>0</td><td>5004</td></tr><tr><td>jev</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>30</td><td>5399</td></tr><tr><td>openai-decisions</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>30</td><td>5399</td></tr><tr><td>openai-responses</td><td>3/3</td><td>3/3</td><td>1/1</td><td>100%</td><td>30</td><td>5399</td></tr></tbody></table></div></details><details><summary>held-out</summary><div class="scroll"><table><thead><tr><th>Selection</th><th>Found</th><th>Complete</th><th>Stops</th><th>Precision</th><th>Calls</th><th>Output tokens</th></tr></thead><tbody><tr><td>manual</td><td>3/3</td><td>3/3</td><td>—</td><td>100%</td><td>0</td><td>2641</td></tr><tr><td>features</td><td>2/3</td><td>2/3</td><td>—</td><td>75%</td><td>0</td><td>1617</td></tr><tr><td>objects</td><td>3/3</td><td>2/3</td><td>—</td><td>71%</td><td>0</td><td>2306</td></tr><tr><td>fields</td><td>3/3</td><td>2/3</td><td>—</td><td>71%</td><td>0</td><td>2306</td></tr><tr><td>hierarchy</td><td>1/3</td><td>1/3</td><td>—</td><td>100%</td><td>0</td><td>824</td></tr><tr><td>jev</td><td>3/3</td><td>2/3</td><td>—</td><td>71%</td><td>15</td><td>2306</td></tr><tr><td>openai-decisions</td><td>3/3</td><td>2/3</td><td>—</td><td>71%</td><td>15</td><td>2306</td></tr><tr><td>openai-responses</td><td>3/3</td><td>2/3</td><td>—</td><td>71%</td><td>15</td><td>2306</td></tr></tbody></table></div></details><details><summary>negative</summary><div class="scroll"><table><thead><tr><th>Selection</th><th>Found</th><th>Complete</th><th>Stops</th><th>Precision</th><th>Calls</th><th>Output tokens</th></tr></thead><tbody><tr><td>manual</td><td>1/1</td><td>1/1</td><td>6/6</td><td>50%</td><td>0</td><td>680</td></tr><tr><td>features</td><td>1/1</td><td>1/1</td><td>6/6</td><td>33%</td><td>0</td><td>1037</td></tr><tr><td>objects</td><td>1/1</td><td>1/1</td><td>6/6</td><td>33%</td><td>0</td><td>1037</td></tr><tr><td>fields</td><td>1/1</td><td>1/1</td><td>6/6</td><td>33%</td><td>0</td><td>1037</td></tr><tr><td>hierarchy</td><td>0/1</td><td>0/1</td><td>6/6</td><td>0%</td><td>0</td><td>97</td></tr><tr><td>jev</td><td>1/1</td><td>1/1</td><td>6/6</td><td>33%</td><td>22</td><td>1037</td></tr><tr><td>openai-decisions</td><td>1/1</td><td>1/1</td><td>6/6</td><td>33%</td><td>22</td><td>1037</td></tr><tr><td>openai-responses</td><td>1/1</td><td>1/1</td><td>6/6</td><td>33%</td><td>22</td><td>1037</td></tr></tbody></table></div></details>
+<p><b>First miss.</b> For “Find revision_kind”, the area filter dropped time before inspecting its fields. Searching “history” recovered the dated fact. For “Check claim support and inspect the anchored digest”, four automatic choices exceeded the ceiling. Choosing claim and digest alone worked.</p>
+<details><summary>Inspect the failure and recovery</summary><pre>[
+  {
+    "trace": {
+      "id": "support",
+      "strategy": "manual",
+      "batches": [],
+      "chosen": [
+        "feature:digest",
+        "feature:claim"
+      ],
+      "expanded": [
+        "feature:digest",
+        "feature:claim"
+      ],
+      "lookups": 2,
+      "inputTokens": 172,
+      "outputTokens": 935,
+      "catalog": "sha256:57b3cfed5127a7b9284d9e792cc1f55d315504ea0d97f4b9102b9f50ed83cbcf",
+      "input": "sha256:0b5fb0d5aeda6e39591c64a4fa57e5ceb83d803ef3e3d4db3d11ca99a3d43acb",
+      "manualQuery": "claim digest",
+      "considered": [
+        "feature:dated-fact",
+        "feature:digest",
+        "feature:claim"
+      ],
+      "receipt": {
+        "mission": "audit",
+        "stage": "research",
+        "question": "memo-1",
+        "purpose": "read",
+        "head": "20261120120000",
+        "catalog": "sha256:57b3cfed5127a7b9284d9e792cc1f55d315504ea0d97f4b9102b9f50ed83cbcf",
+        "budget": 2400,
+        "inputDigest": "sha256:62b40ec87b9219a88d1b15f7ba747eebb3c6de6205f57eefc47cc68b48f34e2b",
+        "strategy": "manual@1",
+        "chosen": [
+          "feature:digest",
+          "feature:claim"
+        ],
+        "expanded": [
+          "feature:digest",
+          "q:content.document_digest",
+          "feature:claim",
+          "rel:evidence.claim",
+          "q:evidence.claim_support"
+        ],
+        "sliceDigest": "sha256:0143f5ae670a40ba91d6492fb650ed163659a428d166781247abe7e81e910496",
+        "tokens": 436,
+        "excluded": [
+          "unselected features",
+          "examples",
+          "instances"
+        ],
+        "next": "Inspect signatures. Reauthorize online before any effect."
+      },
+      "slices": [
+        "sha256:9535740ee9c823bdbb1f70c131528771b6783fff70823c7096dbf59be55f8373",
+        "sha256:3cadd4b579730855f3e6304b2027e219357388def379d9bb50bed6288951df4c"
+      ]
+    },
+    "score": {
+      "partition": "held-out",
+      "required": true,
+      "before": true,
+      "beforeIncludingCompanions": false,
+      "complete": true,
+      "correct": 2,
+      "irrelevantTokens": 0,
+      "validStop": false,
+      "miss": false,
+      "falseAccept": false,
+      "firstFailure": null,
+      "missed": [],
+      "missing": []
+    }
+  },
+  {
+    "trace": {
+      "id": "support",
+      "strategy": "fields",
+      "batches": [],
+      "chosen": [
+        "feature:digest",
+        "feature:claim",
+        "feature:dated-fact",
+        "feature:edge"
+      ],
+      "expanded": [],
+      "lookups": 2,
+      "inputTokens": 181,
+      "outputTokens": 206,
+      "catalog": "sha256:57b3cfed5127a7b9284d9e792cc1f55d315504ea0d97f4b9102b9f50ed83cbcf",
+      "input": "sha256:0b5fb0d5aeda6e39591c64a4fa57e5ceb83d803ef3e3d4db3d11ca99a3d43acb",
+      "stop": "NARROW_SELECTION"
+    },
+    "score": {
+      "partition": "held-out",
+      "required": true,
+      "before": true,
+      "beforeIncludingCompanions": false,
+      "complete": false,
+      "correct": 2,
+      "irrelevantTokens": 0,
+      "validStop": false,
+      "miss": true,
+      "falseAccept": false,
+      "firstFailure": "NARROW_SELECTION",
+      "missed": [],
+      "missing": [
+        "q:evidence.claim_support",
+        "q:content.document_digest"
+      ]
+    }
+  }
+]</pre></details>
+<p><b>Cost.</b> Each simulated model route used 67 batches, including 38 on the six tasks it completed. Explicit selection avoided those 38 general-model calls on shared successes. No external inference was needed. Real price and quality remain unknown. All three doubles use the same word matching. Responses returns booleans.</p>
+<p>Removing egress permission blocked dispatch. The three lab surfaces replayed one receipt per route. Neither a score nor an example authorizes a write.</p>
+<details><summary>Inspect model proof and a refusal</summary><pre>[
+  {
+    "version": "schema-relevance@1",
+    "route": "jev",
+    "mode": "require",
+    "model": "jev-1.13.0",
+    "observed": "jev-1.13.0",
+    "attempt": 1,
+    "logicalKey": "53b5828524e8b50e18b42bdd73e96ef32bf542ed072a63d066004ed4d4e08a5b",
+    "inputDigest": "9b4d9c61ef16c66cee833ada1396e5630bc5c0d33c19bd31b32b71598e70a3f4",
+    "latencyMs": 2,
+    "usage": {
+      "input_tokens": 56,
+      "output_tokens": 8
+    },
+    "cost": 1,
+    "reason": "approved bounded relevance",
+    "authority": "suggestions only",
+    "results": [
+      {
+        "id": "dated_fact",
+        "questionDigest": "5ae230e0e7bba6000364bdd99859318c8366e6dd2bb0f8b3dfdbafebe1509d47",
+        "probability": 0.8
+      },
+      {
+        "id": "entity",
+        "questionDigest": "a4c6afc255fff22993043131880d33fb7a3851a86d86473435dde6ff636c9b05",
+        "probability": 0.8
+      }
+    ]
+  },
+  {
+    "version": "schema-relevance@1",
+    "route": "openai-decisions",
+    "mode": "require",
+    "model": "gpt-6-luna",
+    "observed": "gpt-6-luna",
+    "attempt": 1,
+    "logicalKey": "53b5828524e8b50e18b42bdd73e96ef32bf542ed072a63d066004ed4d4e08a5b",
+    "inputDigest": "9b4d9c61ef16c66cee833ada1396e5630bc5c0d33c19bd31b32b71598e70a3f4",
+    "latencyMs": 2,
+    "usage": {
+      "input_tokens": 56,
+      "output_tokens": 8
+    },
+    "cost": 1,
+    "reason": "approved bounded relevance",
+    "authority": "suggestions only",
+    "results": [
+      {
+        "id": "dated_fact",
+        "questionDigest": "5ae230e0e7bba6000364bdd99859318c8366e6dd2bb0f8b3dfdbafebe1509d47",
+        "probability": 0.8
+      },
+      {
+        "id": "entity",
+        "questionDigest": "a4c6afc255fff22993043131880d33fb7a3851a86d86473435dde6ff636c9b05",
+        "probability": 0.8
+      }
+    ]
+  },
+  {
+    "route": "jev",
+    "code": "FORBIDDEN",
+    "dispatches": 0
+  }
+]</pre></details>
+<details><summary>Local p50 and p95 in ms · 28 samples per route, prebuilt catalogs</summary><pre>[
+  {
+    "strategy": "manual",
+    "n": 28,
+    "p50": 0.6,
+    "p95": 1.15
+  },
+  {
+    "strategy": "features",
+    "n": 28,
+    "p50": 0.07,
+    "p95": 0.51
+  },
+  {
+    "strategy": "objects",
+    "n": 28,
+    "p50": 0.31,
+    "p95": 0.62
+  },
+  {
+    "strategy": "fields",
+    "n": 28,
+    "p50": 0.36,
+    "p95": 0.65
+  },
+  {
+    "strategy": "hierarchy",
+    "n": 28,
+    "p50": 0.09,
+    "p95": 0.57
+  },
+  {
+    "strategy": "jev",
+    "n": 28,
+    "p50": 5.01,
+    "p95": 9.5
+  },
+  {
+    "strategy": "openai-decisions",
+    "n": 28,
+    "p50": 4.28,
+    "p95": 7.4
+  },
+  {
+    "strategy": "openai-responses",
+    "n": 28,
+    "p50": 4.8,
+    "p95": 7.04
+  }
+]</pre></details>
+<a href="../fixtures/checkpoint-3/comparison.json">Pins and partitions</a> · <a href="../fixtures/checkpoint-3/trials.json">All trials</a> · <a href="../fixtures/checkpoint-3/expanded.json">Expanded bytes</a></section>
+<section id="preview"><h2>When should the example appear?</h2>
+<p>All three scripted inputs reached the same proposal with zero writes. Copying 7 from the example passed shape validation but failed the fixture’s independent amount check against the release note. Missing evidence stopped the preview. A reader had no preview authority.</p>
+<details><summary>On demand · ~112 initial tokens</summary><pre>{
+  "timing": "demand",
+  "initial": {
+    "route": {
+      "id": "feature:dated-fact",
+      "matched": "feature:dated-fact",
+      "reasons": [
+        "limit",
+        "change"
+      ],
+      "handle": "ingestion/dated-fact",
+      "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+    }
+  },
+  "initialTokens": 112,
+  "includingExpansionAndExample": 1821,
+  "budget": 2400,
+  "preview": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+  "writes": 0,
+  "failures": [
+    "LOCATOR_REQUIRED",
+    "UNSUPPORTED_AMOUNT",
+    "INVALID_LIMIT"
+  ]
+}</pre></details><details><summary>Fields early · ~149 initial tokens</summary><pre>{
+  "timing": "fields",
+  "initial": {
+    "route": {
+      "id": "feature:dated-fact",
+      "matched": "feature:dated-fact",
+      "reasons": [
+        "limit",
+        "change"
+      ],
+      "handle": "ingestion/dated-fact",
+      "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+    },
+    "fields": [
+      "kind",
+      "subjectRef",
+      "proposalId",
+      "streamKind",
+      "scopeKey",
+      "worldInterval",
+      "temporalBasis",
+      "amount",
+      "unit",
+      "payload",
+      "evidence",
+      "belief"
+    ]
+  },
+  "initialTokens": 149,
+  "includingExpansionAndExample": 1858,
+  "budget": 2400,
+  "preview": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+  "writes": 0,
+  "failures": [
+    "LOCATOR_REQUIRED",
+    "UNSUPPORTED_AMOUNT",
+    "INVALID_LIMIT"
+  ]
+}</pre></details><details><summary>Fields and example early · ~183 initial tokens</summary><pre>{
+  "timing": "example",
+  "initial": {
+    "route": {
+      "id": "feature:dated-fact",
+      "matched": "feature:dated-fact",
+      "reasons": [
+        "limit",
+        "change"
+      ],
+      "handle": "ingestion/dated-fact",
+      "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+    },
+    "fields": [
+      "kind",
+      "subjectRef",
+      "proposalId",
+      "streamKind",
+      "scopeKey",
+      "worldInterval",
+      "temporalBasis",
+      "amount",
+      "unit",
+      "payload",
+      "evidence",
+      "belief"
+    ],
+    "sample": {
+      "subjectRef": "sample-only",
+      "amount": 7,
+      "unit": "rpm",
+      "worldInterval": {
+        "from": "2025-01-01"
+      },
+      "evidence": "link the primary passage"
+    }
+  },
+  "initialTokens": 183,
+  "includingExpansionAndExample": 1860,
+  "budget": 2400,
+  "preview": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+  "writes": 0,
+  "failures": [
+    "LOCATOR_REQUIRED",
+    "UNSUPPORTED_AMOUNT",
+    "INVALID_LIMIT"
+  ]
+}</pre></details>
+<p>Keep examples on demand through the U36 placement trials. Source retrieval remains a separate U37 evaluation. Other media, durable storage, live ranking, prices and production access remain open.</p></section>
+<h3>Replay locally from built KS</h3><pre>node scripts/checkpoint-3.mjs --regression</pre><a href="checkpoint-3.md">Engineering notes and commands</a> · <a href="../fixtures/checkpoint-3/decisions.json">Decision refusals</a> · <a href="../fixtures/checkpoint-3/tasks.json">Frozen tasks</a></main></html>

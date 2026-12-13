@@ -8,6 +8,10 @@ export function directoryFor({ scope, descriptions, project, read, head, grant }
     grant.application !== scope.application ||
     grant.binding !== scope.binding ||
     grant.profile !== scope.profile ||
+    grant.profileHash !== scope.profileHash ||
+    grant.release !== scope.release ||
+    grant.purpose !== scope.purpose ||
+    grant.head !== scope.head ||
     grant.task !== scope.task ||
     !grant.scopes.includes(scope.slicer) ||
     !["read", "preview"].includes(scope.purpose) ||

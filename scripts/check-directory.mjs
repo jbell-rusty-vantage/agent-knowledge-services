@@ -79,12 +79,37 @@ for (const id of ["mission", "earlier", "graph"]) {
       );
       const broken = structuredClone(directory);
       broken.features[0].objects.pop();
-      fail(() => select(broken, "schema.slice", choice), "COMPANION_MISSING");
+      fail(() => select(broken, "schema.slice", choice), "INVALID_BUNDLE");
+      const { catalog, ...incomplete } = broken;
+      assert.equal(catalog, choice.catalog);
+      broken.catalog = hash(incomplete);
+      fail(
+        () => select(broken, "schema.slice", { ...choice, catalog: broken.catalog, resume: undefined }),
+        "COMPANION_MISSING",
+      );
+      fail(() => select(directory, "schema.search", { ...input, tenant: "B" }), "INVALID_CONTRACT");
+      for (const [verb, value] of [
+        ["search", "SDK limit change"],
+        ["slice", "ingestion/dated-fact"],
+      ]) {
+        const p = spawnSync(
+          process.execPath,
+          ["ks.mjs", "schema", verb, value, "--query", "SDK limit change", "--workspace", ".", "--pin", pin],
+          { cwd: path, encoding: "utf8", env: { SystemRoot: process.env.SystemRoot } },
+        );
+        assert.equal(p.status, 0, p.stderr);
+        const result = JSON.parse(p.stdout);
+        if (verb === "search") assert.equal(result.items[0].handle, "ingestion/dated-fact");
+        else assert.equal(result.slices[0].sliceHash, second.slices[0].sliceHash);
+      }
       for (const grant of [
         { tenant: "B" },
         { task: "unknown" },
         { profile: "other" },
         { binding: "other" },
+        { purpose: "read" },
+        { release: "other" },
+        { profileHash: "other" },
         { preview: false },
       ])
         fail(() => fixture("producer", { grant }), "FORBIDDEN");

@@ -36,10 +36,29 @@ export function rank(directory, query, depth = "fields", hierarchy = false) {
     .sort((a, b) => b.reasons.length - a.reasons.length);
   return { rows, dropped };
 }
+export function verifyDirectory({ catalog, ...data }) {
+  if (hash(data) !== catalog) refuse("INVALID_BUNDLE");
+}
 export function select(directory, operation, input) {
+  verifyDirectory(directory);
   const { scope, features, catalog } = directory;
   const { mission, stage, question, query, budget, expectedSchemaHead, limit = 6, ambiguous = false } = input;
   if (input.currentAuthorization || input.effect) refuse("ONLINE_REQUIRED");
+  const allowed = [
+    "mission",
+    "stage",
+    "question",
+    "query",
+    "budget",
+    "limit",
+    "ambiguous",
+    "catalog",
+    "application",
+    "slicer",
+    "expectedSchemaHead",
+    ...(operation === "schema.search" ? ["cursor"] : ["resume", "ids"]),
+  ];
+  if (Object.keys(input).some((key) => !allowed.includes(key))) refuse("INVALID_CONTRACT");
   if (expectedSchemaHead !== scope.head) refuse("HEAD_MISMATCH");
   if (input.application !== scope.application || input.slicer !== scope.slicer || input.catalog !== catalog)
     refuse("FORBIDDEN");
@@ -97,7 +116,7 @@ export function select(directory, operation, input) {
     new Set(input.ids).size !== input.ids.length
   )
     refuse("INVALID_CONTRACT");
-  if (input.resume && input.resume !== inputDigest) refuse("SELECTION_CHANGED");
+  if (input.resume !== undefined && input.resume !== inputDigest) refuse("SELECTION_CHANGED");
   if (ambiguous) refuse("AMBIGUOUS");
   const slices = [];
   const expanded = new Set();

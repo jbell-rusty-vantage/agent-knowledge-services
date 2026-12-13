@@ -1,0 +1,1174 @@
+{
+  "timing": [
+    {
+      "strategy": "manual",
+      "n": 28,
+      "p50": 0.6,
+      "p95": 1.15
+    },
+    {
+      "strategy": "features",
+      "n": 28,
+      "p50": 0.07,
+      "p95": 0.51
+    },
+    {
+      "strategy": "objects",
+      "n": 28,
+      "p50": 0.31,
+      "p95": 0.62
+    },
+    {
+      "strategy": "fields",
+      "n": 28,
+      "p50": 0.36,
+      "p95": 0.65
+    },
+    {
+      "strategy": "hierarchy",
+      "n": 28,
+      "p50": 0.09,
+      "p95": 0.57
+    },
+    {
+      "strategy": "jev",
+      "n": 28,
+      "p50": 5.01,
+      "p95": 9.5
+    },
+    {
+      "strategy": "openai-decisions",
+      "n": 28,
+      "p50": 4.28,
+      "p95": 7.4
+    },
+    {
+      "strategy": "openai-responses",
+      "n": 28,
+      "p50": 4.8,
+      "p95": 7.04
+    }
+  ],
+  "samples": [
+    {
+      "task": "mission",
+      "strategy": "manual",
+      "ms": 2.246499999999969
+    },
+    {
+      "task": "mission",
+      "strategy": "features",
+      "ms": 0.6378000000001975
+    },
+    {
+      "task": "mission",
+      "strategy": "objects",
+      "ms": 0.5481999999999516
+    },
+    {
+      "task": "mission",
+      "strategy": "fields",
+      "ms": 0.6008999999999105
+    },
+    {
+      "task": "mission",
+      "strategy": "hierarchy",
+      "ms": 0.828499999999849
+    },
+    {
+      "task": "mission",
+      "strategy": "jev",
+      "ms": 11.20920000000001
+    },
+    {
+      "task": "mission",
+      "strategy": "openai-decisions",
+      "ms": 9.34920000000011
+    },
+    {
+      "task": "mission",
+      "strategy": "openai-responses",
+      "ms": 8.602300000000014
+    },
+    {
+      "task": "narrow",
+      "strategy": "manual",
+      "ms": 0.9879000000000815
+    },
+    {
+      "task": "narrow",
+      "strategy": "features",
+      "ms": 0.41810000000009495
+    },
+    {
+      "task": "narrow",
+      "strategy": "objects",
+      "ms": 0.3364999999998872
+    },
+    {
+      "task": "narrow",
+      "strategy": "fields",
+      "ms": 0.38449999999988904
+    },
+    {
+      "task": "narrow",
+      "strategy": "hierarchy",
+      "ms": 0.3792000000000826
+    },
+    {
+      "task": "narrow",
+      "strategy": "jev",
+      "ms": 6.064800000000105
+    },
+    {
+      "task": "narrow",
+      "strategy": "openai-decisions",
+      "ms": 7.257500000000164
+    },
+    {
+      "task": "narrow",
+      "strategy": "openai-responses",
+      "ms": 5.926200000000108
+    },
+    {
+      "task": "earlier",
+      "strategy": "manual",
+      "ms": 0.6503999999999905
+    },
+    {
+      "task": "earlier",
+      "strategy": "features",
+      "ms": 0.2697000000000571
+    },
+    {
+      "task": "earlier",
+      "strategy": "objects",
+      "ms": 0.3083999999998923
+    },
+    {
+      "task": "earlier",
+      "strategy": "fields",
+      "ms": 0.3329000000001088
+    },
+    {
+      "task": "earlier",
+      "strategy": "hierarchy",
+      "ms": 0.38769999999999527
+    },
+    {
+      "task": "earlier",
+      "strategy": "jev",
+      "ms": 5.023400000000038
+    },
+    {
+      "task": "earlier",
+      "strategy": "openai-decisions",
+      "ms": 5.167300000000068
+    },
+    {
+      "task": "earlier",
+      "strategy": "openai-responses",
+      "ms": 6.773100000000113
+    },
+    {
+      "task": "gap",
+      "strategy": "manual",
+      "ms": 0.4150999999999385
+    },
+    {
+      "task": "gap",
+      "strategy": "features",
+      "ms": 0.07019999999988613
+    },
+    {
+      "task": "gap",
+      "strategy": "objects",
+      "ms": 0.08479999999985921
+    },
+    {
+      "task": "gap",
+      "strategy": "fields",
+      "ms": 0.14220000000000255
+    },
+    {
+      "task": "gap",
+      "strategy": "hierarchy",
+      "ms": 0.042900000000145155
+    },
+    {
+      "task": "gap",
+      "strategy": "jev",
+      "ms": 4.572400000000016
+    },
+    {
+      "task": "gap",
+      "strategy": "openai-decisions",
+      "ms": 4.2818999999999505
+    },
+    {
+      "task": "gap",
+      "strategy": "openai-responses",
+      "ms": 6.818299999999908
+    },
+    {
+      "task": "support",
+      "strategy": "manual",
+      "ms": 1.0767000000000735
+    },
+    {
+      "task": "support",
+      "strategy": "features",
+      "ms": 0.423200000000179
+    },
+    {
+      "task": "support",
+      "strategy": "objects",
+      "ms": 0.6221000000000458
+    },
+    {
+      "task": "support",
+      "strategy": "fields",
+      "ms": 0.5896999999999935
+    },
+    {
+      "task": "support",
+      "strategy": "hierarchy",
+      "ms": 0.3531000000000404
+    },
+    {
+      "task": "support",
+      "strategy": "jev",
+      "ms": 5.909700000000157
+    },
+    {
+      "task": "support",
+      "strategy": "openai-decisions",
+      "ms": 6.694100000000162
+    },
+    {
+      "task": "support",
+      "strategy": "openai-responses",
+      "ms": 4.795500000000175
+    },
+    {
+      "task": "weak",
+      "strategy": "manual",
+      "ms": 0.7092999999999847
+    },
+    {
+      "task": "weak",
+      "strategy": "features",
+      "ms": 0.04289999999991778
+    },
+    {
+      "task": "weak",
+      "strategy": "objects",
+      "ms": 0.3269999999999982
+    },
+    {
+      "task": "weak",
+      "strategy": "fields",
+      "ms": 0.5452000000000226
+    },
+    {
+      "task": "weak",
+      "strategy": "hierarchy",
+      "ms": 0.0905999999999949
+    },
+    {
+      "task": "weak",
+      "strategy": "jev",
+      "ms": 9.497699999999895
+    },
+    {
+      "task": "weak",
+      "strategy": "openai-decisions",
+      "ms": 6.365199999999959
+    },
+    {
+      "task": "weak",
+      "strategy": "openai-responses",
+      "ms": 5.228200000000015
+    },
+    {
+      "task": "graph",
+      "strategy": "manual",
+      "ms": 0.17260000000010223
+    },
+    {
+      "task": "graph",
+      "strategy": "features",
+      "ms": 0.06719999999995707
+    },
+    {
+      "task": "graph",
+      "strategy": "objects",
+      "ms": 0.09939999999983229
+    },
+    {
+      "task": "graph",
+      "strategy": "fields",
+      "ms": 0.060199999999895226
+    },
+    {
+      "task": "graph",
+      "strategy": "hierarchy",
+      "ms": 0.09120000000007167
+    },
+    {
+      "task": "graph",
+      "strategy": "jev",
+      "ms": 0.6072999999998956
+    },
+    {
+      "task": "graph",
+      "strategy": "openai-decisions",
+      "ms": 0.5628999999998996
+    },
+    {
+      "task": "graph",
+      "strategy": "openai-responses",
+      "ms": 0.7463999999999942
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "manual",
+      "ms": 0.04140000000006694
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "features",
+      "ms": 0.019000000000005457
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "objects",
+      "ms": 0.012500000000045475
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "fields",
+      "ms": 0.011099999999942156
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "hierarchy",
+      "ms": 0.026299999999991996
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "jev",
+      "ms": 0.01139999999986685
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "openai-decisions",
+      "ms": 0.0159000000001015
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "openai-responses",
+      "ms": 0.01040000000011787
+    },
+    {
+      "task": "unknown",
+      "strategy": "manual",
+      "ms": 0.582700000000159
+    },
+    {
+      "task": "unknown",
+      "strategy": "features",
+      "ms": 0.03960000000006403
+    },
+    {
+      "task": "unknown",
+      "strategy": "objects",
+      "ms": 0.08979999999996835
+    },
+    {
+      "task": "unknown",
+      "strategy": "fields",
+      "ms": 0.21489999999994325
+    },
+    {
+      "task": "unknown",
+      "strategy": "hierarchy",
+      "ms": 0.0543999999999869
+    },
+    {
+      "task": "unknown",
+      "strategy": "jev",
+      "ms": 4.489800000000059
+    },
+    {
+      "task": "unknown",
+      "strategy": "openai-decisions",
+      "ms": 4.12929999999983
+    },
+    {
+      "task": "unknown",
+      "strategy": "openai-responses",
+      "ms": 4.095900000000029
+    },
+    {
+      "task": "injection",
+      "strategy": "manual",
+      "ms": 0.7123999999998887
+    },
+    {
+      "task": "injection",
+      "strategy": "features",
+      "ms": 0.32580000000007203
+    },
+    {
+      "task": "injection",
+      "strategy": "objects",
+      "ms": 0.4207000000001244
+    },
+    {
+      "task": "injection",
+      "strategy": "fields",
+      "ms": 0.49350000000004
+    },
+    {
+      "task": "injection",
+      "strategy": "hierarchy",
+      "ms": 0.06169999999997344
+    },
+    {
+      "task": "injection",
+      "strategy": "jev",
+      "ms": 5.00649999999996
+    },
+    {
+      "task": "injection",
+      "strategy": "openai-decisions",
+      "ms": 3.9927999999999884
+    },
+    {
+      "task": "injection",
+      "strategy": "openai-responses",
+      "ms": 4.641100000000051
+    },
+    {
+      "task": "budget",
+      "strategy": "manual",
+      "ms": 1.026200000000017
+    },
+    {
+      "task": "budget",
+      "strategy": "features",
+      "ms": 0.3664000000001124
+    },
+    {
+      "task": "budget",
+      "strategy": "objects",
+      "ms": 0.525000000000091
+    },
+    {
+      "task": "budget",
+      "strategy": "fields",
+      "ms": 0.6282999999998538
+    },
+    {
+      "task": "budget",
+      "strategy": "hierarchy",
+      "ms": 0.3425999999999476
+    },
+    {
+      "task": "budget",
+      "strategy": "jev",
+      "ms": 6.289299999999912
+    },
+    {
+      "task": "budget",
+      "strategy": "openai-decisions",
+      "ms": 5.651400000000194
+    },
+    {
+      "task": "budget",
+      "strategy": "openai-responses",
+      "ms": 7.0431999999998425
+    },
+    {
+      "task": "stale",
+      "strategy": "manual",
+      "ms": 0.054199999999809734
+    },
+    {
+      "task": "stale",
+      "strategy": "features",
+      "ms": 0.02109999999993306
+    },
+    {
+      "task": "stale",
+      "strategy": "objects",
+      "ms": 0.014800000000150249
+    },
+    {
+      "task": "stale",
+      "strategy": "fields",
+      "ms": 0.01319999999986976
+    },
+    {
+      "task": "stale",
+      "strategy": "hierarchy",
+      "ms": 0.012100000000145883
+    },
+    {
+      "task": "stale",
+      "strategy": "jev",
+      "ms": 0.011700000000018917
+    },
+    {
+      "task": "stale",
+      "strategy": "openai-decisions",
+      "ms": 0.011500000000069122
+    },
+    {
+      "task": "stale",
+      "strategy": "openai-responses",
+      "ms": 0.013300000000072032
+    },
+    {
+      "task": "revoked",
+      "strategy": "manual",
+      "ms": 0.09950000000003456
+    },
+    {
+      "task": "revoked",
+      "strategy": "features",
+      "ms": 0.03260000000000218
+    },
+    {
+      "task": "revoked",
+      "strategy": "objects",
+      "ms": 0.01759999999990214
+    },
+    {
+      "task": "revoked",
+      "strategy": "fields",
+      "ms": 0.014099999999871216
+    },
+    {
+      "task": "revoked",
+      "strategy": "hierarchy",
+      "ms": 0.011799999999993815
+    },
+    {
+      "task": "revoked",
+      "strategy": "jev",
+      "ms": 0.011700000000018917
+    },
+    {
+      "task": "revoked",
+      "strategy": "openai-decisions",
+      "ms": 0.025099999999838474
+    },
+    {
+      "task": "revoked",
+      "strategy": "openai-responses",
+      "ms": 0.02109999999993306
+    },
+    {
+      "task": "edited",
+      "strategy": "manual",
+      "ms": 0.5746999999998934
+    },
+    {
+      "task": "edited",
+      "strategy": "features",
+      "ms": 0.3510000000001128
+    },
+    {
+      "task": "edited",
+      "strategy": "objects",
+      "ms": 3.2738999999999123
+    },
+    {
+      "task": "edited",
+      "strategy": "fields",
+      "ms": 0.559099999999944
+    },
+    {
+      "task": "edited",
+      "strategy": "hierarchy",
+      "ms": 0.33330000000000837
+    },
+    {
+      "task": "edited",
+      "strategy": "jev",
+      "ms": 0.3269000000000233
+    },
+    {
+      "task": "edited",
+      "strategy": "openai-decisions",
+      "ms": 0.3442000000000007
+    },
+    {
+      "task": "edited",
+      "strategy": "openai-responses",
+      "ms": 0.3106999999999971
+    },
+    {
+      "task": "mission",
+      "strategy": "manual",
+      "ms": 0.9397000000001299
+    },
+    {
+      "task": "mission",
+      "strategy": "features",
+      "ms": 0.4055000000000746
+    },
+    {
+      "task": "mission",
+      "strategy": "objects",
+      "ms": 0.5022999999998774
+    },
+    {
+      "task": "mission",
+      "strategy": "fields",
+      "ms": 0.6489000000001397
+    },
+    {
+      "task": "mission",
+      "strategy": "hierarchy",
+      "ms": 0.5528999999999087
+    },
+    {
+      "task": "mission",
+      "strategy": "jev",
+      "ms": 6.860700000000179
+    },
+    {
+      "task": "mission",
+      "strategy": "openai-decisions",
+      "ms": 4.524799999999914
+    },
+    {
+      "task": "mission",
+      "strategy": "openai-responses",
+      "ms": 6.358500000000049
+    },
+    {
+      "task": "narrow",
+      "strategy": "manual",
+      "ms": 0.745600000000195
+    },
+    {
+      "task": "narrow",
+      "strategy": "features",
+      "ms": 0.5139999999998963
+    },
+    {
+      "task": "narrow",
+      "strategy": "objects",
+      "ms": 0.48699999999985266
+    },
+    {
+      "task": "narrow",
+      "strategy": "fields",
+      "ms": 0.5860000000000127
+    },
+    {
+      "task": "narrow",
+      "strategy": "hierarchy",
+      "ms": 0.5702000000001135
+    },
+    {
+      "task": "narrow",
+      "strategy": "jev",
+      "ms": 5.42899999999986
+    },
+    {
+      "task": "narrow",
+      "strategy": "openai-decisions",
+      "ms": 5.119500000000016
+    },
+    {
+      "task": "narrow",
+      "strategy": "openai-responses",
+      "ms": 6.237899999999854
+    },
+    {
+      "task": "earlier",
+      "strategy": "manual",
+      "ms": 0.6001000000001113
+    },
+    {
+      "task": "earlier",
+      "strategy": "features",
+      "ms": 0.23689999999987776
+    },
+    {
+      "task": "earlier",
+      "strategy": "objects",
+      "ms": 0.3161999999999807
+    },
+    {
+      "task": "earlier",
+      "strategy": "fields",
+      "ms": 0.35999999999989996
+    },
+    {
+      "task": "earlier",
+      "strategy": "hierarchy",
+      "ms": 0.294399999999996
+    },
+    {
+      "task": "earlier",
+      "strategy": "jev",
+      "ms": 4.575800000000072
+    },
+    {
+      "task": "earlier",
+      "strategy": "openai-decisions",
+      "ms": 4.108999999999924
+    },
+    {
+      "task": "earlier",
+      "strategy": "openai-responses",
+      "ms": 4.889299999999821
+    },
+    {
+      "task": "gap",
+      "strategy": "manual",
+      "ms": 0.3807000000001608
+    },
+    {
+      "task": "gap",
+      "strategy": "features",
+      "ms": 0.039599999999836655
+    },
+    {
+      "task": "gap",
+      "strategy": "objects",
+      "ms": 0.061100000000124055
+    },
+    {
+      "task": "gap",
+      "strategy": "fields",
+      "ms": 0.11989999999991596
+    },
+    {
+      "task": "gap",
+      "strategy": "hierarchy",
+      "ms": 0.03220000000010259
+    },
+    {
+      "task": "gap",
+      "strategy": "jev",
+      "ms": 8.191100000000006
+    },
+    {
+      "task": "gap",
+      "strategy": "openai-decisions",
+      "ms": 4.552500000000009
+    },
+    {
+      "task": "gap",
+      "strategy": "openai-responses",
+      "ms": 4.750700000000052
+    },
+    {
+      "task": "support",
+      "strategy": "manual",
+      "ms": 0.7620999999999185
+    },
+    {
+      "task": "support",
+      "strategy": "features",
+      "ms": 0.3085999999998421
+    },
+    {
+      "task": "support",
+      "strategy": "objects",
+      "ms": 0.49299999999993815
+    },
+    {
+      "task": "support",
+      "strategy": "fields",
+      "ms": 0.3691000000001168
+    },
+    {
+      "task": "support",
+      "strategy": "hierarchy",
+      "ms": 0.2380000000000564
+    },
+    {
+      "task": "support",
+      "strategy": "jev",
+      "ms": 5.490700000000061
+    },
+    {
+      "task": "support",
+      "strategy": "openai-decisions",
+      "ms": 5.037900000000036
+    },
+    {
+      "task": "support",
+      "strategy": "openai-responses",
+      "ms": 6.0471
+    },
+    {
+      "task": "weak",
+      "strategy": "manual",
+      "ms": 1.08849999999984
+    },
+    {
+      "task": "weak",
+      "strategy": "features",
+      "ms": 0.04730000000017753
+    },
+    {
+      "task": "weak",
+      "strategy": "objects",
+      "ms": 0.34910000000013497
+    },
+    {
+      "task": "weak",
+      "strategy": "fields",
+      "ms": 0.39020000000004984
+    },
+    {
+      "task": "weak",
+      "strategy": "hierarchy",
+      "ms": 0.04559999999992215
+    },
+    {
+      "task": "weak",
+      "strategy": "jev",
+      "ms": 6.545399999999972
+    },
+    {
+      "task": "weak",
+      "strategy": "openai-decisions",
+      "ms": 6.290599999999813
+    },
+    {
+      "task": "weak",
+      "strategy": "openai-responses",
+      "ms": 5.791699999999992
+    },
+    {
+      "task": "graph",
+      "strategy": "manual",
+      "ms": 0.09940000000005966
+    },
+    {
+      "task": "graph",
+      "strategy": "features",
+      "ms": 0.04049999999983811
+    },
+    {
+      "task": "graph",
+      "strategy": "objects",
+      "ms": 0.04529999999999745
+    },
+    {
+      "task": "graph",
+      "strategy": "fields",
+      "ms": 0.03890000000001237
+    },
+    {
+      "task": "graph",
+      "strategy": "hierarchy",
+      "ms": 0.03689999999983229
+    },
+    {
+      "task": "graph",
+      "strategy": "jev",
+      "ms": 0.6882000000000517
+    },
+    {
+      "task": "graph",
+      "strategy": "openai-decisions",
+      "ms": 0.6213999999999942
+    },
+    {
+      "task": "graph",
+      "strategy": "openai-responses",
+      "ms": 0.48469999999997526
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "manual",
+      "ms": 0.05919999999991887
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "features",
+      "ms": 0.02500000000009095
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "objects",
+      "ms": 0.02159999999980755
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "fields",
+      "ms": 0.02109999999993306
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "hierarchy",
+      "ms": 0.01890000000003056
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "jev",
+      "ms": 0.015599999999949432
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "openai-decisions",
+      "ms": 0.01749999999992724
+    },
+    {
+      "task": "ambiguous",
+      "strategy": "openai-responses",
+      "ms": 0.018399999999928696
+    },
+    {
+      "task": "unknown",
+      "strategy": "manual",
+      "ms": 0.7789999999999964
+    },
+    {
+      "task": "unknown",
+      "strategy": "features",
+      "ms": 0.056199999999989814
+    },
+    {
+      "task": "unknown",
+      "strategy": "objects",
+      "ms": 0.15760000000000218
+    },
+    {
+      "task": "unknown",
+      "strategy": "fields",
+      "ms": 0.33380000000011023
+    },
+    {
+      "task": "unknown",
+      "strategy": "hierarchy",
+      "ms": 0.08820000000014261
+    },
+    {
+      "task": "unknown",
+      "strategy": "jev",
+      "ms": 6.508199999999988
+    },
+    {
+      "task": "unknown",
+      "strategy": "openai-decisions",
+      "ms": 6.218800000000101
+    },
+    {
+      "task": "unknown",
+      "strategy": "openai-responses",
+      "ms": 6.7146000000000186
+    },
+    {
+      "task": "injection",
+      "strategy": "manual",
+      "ms": 1.146900000000187
+    },
+    {
+      "task": "injection",
+      "strategy": "features",
+      "ms": 0.41010000000005675
+    },
+    {
+      "task": "injection",
+      "strategy": "objects",
+      "ms": 0.4803999999999178
+    },
+    {
+      "task": "injection",
+      "strategy": "fields",
+      "ms": 0.7526000000000295
+    },
+    {
+      "task": "injection",
+      "strategy": "hierarchy",
+      "ms": 0.06320000000005166
+    },
+    {
+      "task": "injection",
+      "strategy": "jev",
+      "ms": 8.856199999999944
+    },
+    {
+      "task": "injection",
+      "strategy": "openai-decisions",
+      "ms": 7.399200000000064
+    },
+    {
+      "task": "injection",
+      "strategy": "openai-responses",
+      "ms": 5.2210999999999785
+    },
+    {
+      "task": "budget",
+      "strategy": "manual",
+      "ms": 0.7951000000000477
+    },
+    {
+      "task": "budget",
+      "strategy": "features",
+      "ms": 0.25779999999986103
+    },
+    {
+      "task": "budget",
+      "strategy": "objects",
+      "ms": 0.2964000000001761
+    },
+    {
+      "task": "budget",
+      "strategy": "fields",
+      "ms": 0.35829999999987194
+    },
+    {
+      "task": "budget",
+      "strategy": "hierarchy",
+      "ms": 0.3932999999999538
+    },
+    {
+      "task": "budget",
+      "strategy": "jev",
+      "ms": 5.1246000000001
+    },
+    {
+      "task": "budget",
+      "strategy": "openai-decisions",
+      "ms": 5.508000000000038
+    },
+    {
+      "task": "budget",
+      "strategy": "openai-responses",
+      "ms": 4.838999999999942
+    },
+    {
+      "task": "stale",
+      "strategy": "manual",
+      "ms": 0.03389999999990323
+    },
+    {
+      "task": "stale",
+      "strategy": "features",
+      "ms": 0.017299999999977445
+    },
+    {
+      "task": "stale",
+      "strategy": "objects",
+      "ms": 0.015000000000100044
+    },
+    {
+      "task": "stale",
+      "strategy": "fields",
+      "ms": 0.025699999999915235
+    },
+    {
+      "task": "stale",
+      "strategy": "hierarchy",
+      "ms": 0.01700000000005275
+    },
+    {
+      "task": "stale",
+      "strategy": "jev",
+      "ms": 0.028700000000071668
+    },
+    {
+      "task": "stale",
+      "strategy": "openai-decisions",
+      "ms": 0.02539999999999054
+    },
+    {
+      "task": "stale",
+      "strategy": "openai-responses",
+      "ms": 0.02359999999998763
+    },
+    {
+      "task": "revoked",
+      "strategy": "manual",
+      "ms": 0.04079999999999018
+    },
+    {
+      "task": "revoked",
+      "strategy": "features",
+      "ms": 0.07360000000016953
+    },
+    {
+      "task": "revoked",
+      "strategy": "objects",
+      "ms": 0.02599999999983993
+    },
+    {
+      "task": "revoked",
+      "strategy": "fields",
+      "ms": 0.015100000000074942
+    },
+    {
+      "task": "revoked",
+      "strategy": "hierarchy",
+      "ms": 0.013100000000122236
+    },
+    {
+      "task": "revoked",
+      "strategy": "jev",
+      "ms": 0.011700000000018917
+    },
+    {
+      "task": "revoked",
+      "strategy": "openai-decisions",
+      "ms": 0.011799999999993815
+    },
+    {
+      "task": "revoked",
+      "strategy": "openai-responses",
+      "ms": 0.01089999999999236
+    },
+    {
+      "task": "edited",
+      "strategy": "manual",
+      "ms": 0.4561999999998534
+    },
+    {
+      "task": "edited",
+      "strategy": "features",
+      "ms": 0.3532000000000153
+    },
+    {
+      "task": "edited",
+      "strategy": "objects",
+      "ms": 0.31510000000002947
+    },
+    {
+      "task": "edited",
+      "strategy": "fields",
+      "ms": 0.37220000000002074
+    },
+    {
+      "task": "edited",
+      "strategy": "hierarchy",
+      "ms": 0.40429999999992106
+    },
+    {
+      "task": "edited",
+      "strategy": "jev",
+      "ms": 0.33159999999998035
+    },
+    {
+      "task": "edited",
+      "strategy": "openai-decisions",
+      "ms": 0.31169999999997344
+    },
+    {
+      "task": "edited",
+      "strategy": "openai-responses",
+      "ms": 0.32910000000015316
+    }
+  ]
+}
