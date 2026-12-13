@@ -18,6 +18,7 @@ const row = (name, prefix) =>
       return `<td>${(m.recallAt10 * 100).toFixed(1)}%</td><td>${m.mrrAt10.toFixed(2)}</td><td>${m.correctStops}/${m.negative}</td>`;
     })
     .join("")}</tr>`;
+const outputs = JSON.parse(readFileSync("fixtures/domain-evidence/preview.json", "utf8"));
 const output = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KS · Two domains, two evidence checks</title>
 <style>
@@ -27,7 +28,7 @@ aside{border-left:4px solid #a74d23;padding:12px 16px;background:#ffeddd}.scroll
 </style><main><small>KNOWLEDGE SERVICES　 /　 U37　 /　 OFFLINE REVIEW</small>
 <h1>Can a reader check the claim?</h1>
 <p>Both examples use fictional records and real schema vocabulary. Open the original passages, compare what changed and inspect the reasons for withholding a claim.</p>
-<nav><a href="#api">Frontier model API</a><a href="#label">Supplement and trial</a><a href="#results">Retrieval results</a></nav>
+<nav><a href="#api">Frontier model API</a><a href="#label">Supplement and trial</a><a href="#outputs">Checkpoint 4 preview</a><a href="#results">Retrieval results</a></nav>
 <section id="api"><small>01　 /　 AI ENGINEER</small><h2>Can both agents use the full quota?</h2>
 <p><b>No.</b> Two workers share one Standard project allowance. For May 2, the earlier knowledge snapshot shows 60 requests per minute. By May 4 the reader can also see the change to 120, effective May 1 and learned May 3.</p>
 ${quote("quota-apr")}${quote("quota-may")}
@@ -43,7 +44,22 @@ ${quote("label-v2")}${quote("intervention")}
 <aside>Text search returned ${bio.pediatricGap.candidates} passages for a pediatric subgroup question. None established that subgroup. The scripted check withheld the claim. This unresolved search error matters even when recall looks high.</aside>
 ${show("Open the read-only graph projection", bio.expanded.slices)}
 ${show("Compare the two source locations", [bio.label, bio.intervention])}</section>
-<section id="results"><small>03　 /　 WHAT THE TEST MEASURED</small><h2>How often did search find the sources?</h2>
+<section id="outputs"><small>03　 /　 CHECKPOINT 4 PREVIEW</small><h2>Same sources, different outputs</h2>
+<p>Each pair shares one evidence selection. The answer and structured fields have separate body hashes and locations. Copying an anchor between them fails. The examples are restricted drafts pending independent review.</p>
+${outputs
+  .map(
+    ({
+      evidence,
+      text,
+      structured,
+    }) => `<h3>${evidence.scope.binding === "biotech" ? "Biotech" : "AI Engineer"}</h3><pre>${esc(text.text)}</pre>
+${show("Open the structured revision", JSON.parse(structured.text))}
+${show("Compare the first finding in both revisions", { answer: text.entries[0], comparison: structured.entries[0], support: evidence.findings[0].support })}
+<p><b>Withheld</b> · ${esc(evidence.gap.text)}</p>`,
+  )
+  .join("")}
+<a href="../fixtures/domain-evidence/preview.json">Open both evidence selections and all four output revisions</a></section>
+<section id="results"><small>04　 /　 WHAT THE TEST MEASURED</small><h2>How often did search find the sources?</h2>
 <p>28 questions, 35 source records and 924 requests per pass. Two passes matched, including 23 requests without a named read. No tested time, tenant or domain leak. The table shows held-out cases on raw passages.</p>
 <div class="scroll"><table><thead><tr><th></th><th colspan="3">AI Engineer</th><th colspan="3">Biotech</th></tr>
 <tr><th>Route</th><th>Recall</th><th>MRR</th><th>Stops</th><th>Recall</th><th>MRR</th><th>Stops</th></tr></thead><tbody>

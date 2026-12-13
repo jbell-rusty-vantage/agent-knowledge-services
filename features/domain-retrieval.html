@@ -7,7 +7,7 @@ aside{border-left:4px solid #a74d23;padding:12px 16px;background:#ffeddd}.scroll
 </style><main><small>KNOWLEDGE SERVICES　 /　 U37　 /　 OFFLINE REVIEW</small>
 <h1>Can a reader check the claim?</h1>
 <p>Both examples use fictional records and real schema vocabulary. Open the original passages, compare what changed and inspect the reasons for withholding a claim.</p>
-<nav><a href="#api">Frontier model API</a><a href="#label">Supplement and trial</a><a href="#results">Retrieval results</a></nav>
+<nav><a href="#api">Frontier model API</a><a href="#label">Supplement and trial</a><a href="#outputs">Checkpoint 4 preview</a><a href="#results">Retrieval results</a></nav>
 <section id="api"><small>01　 /　 AI ENGINEER</small><h2>Can both agents use the full quota?</h2>
 <p><b>No.</b> Two workers share one Standard project allowance. For May 2, the earlier knowledge snapshot shows 60 requests per minute. By May 4 the reader can also see the change to 120, effective May 1 and learned May 3.</p>
 <blockquote><small>Orbital R1 · Responses API · April quota</small><br>The Standard project pool allows 60 requests per minute across all agents using the pinned R1 model.</blockquote><blockquote><small>Orbital R1 · API change notice · Standard projects</small><br>Effective May 1, the Standard Responses API quota increases to 120 requests per minute per project. Parallel agents share this pool.</blockquote>
@@ -188,7 +188,290 @@ aside{border-left:4px solid #a74d23;padding:12px 16px;background:#ffeddd}.scroll
     "quote": "The intervention supplied 100 mg elemental magnesium as magnesium citrate in a sachet. No bisglycinate product was tested."
   }
 ]</pre></details></section>
-<section id="results"><small>03　 /　 WHAT THE TEST MEASURED</small><h2>How often did search find the sources?</h2>
+<section id="outputs"><small>03　 /　 CHECKPOINT 4 PREVIEW</small><h2>Same sources, different outputs</h2>
+<p>Each pair shares one evidence selection. The answer and structured fields have separate body hashes and locations. Copying an anchor between them fails. The examples are restricted drafts pending independent review.</p>
+<h3>AI Engineer</h3><pre>projectQuota — The Orbital R1 Standard project shares 120 requests per minute across agents.
+modelSnapshot — Loom 3.2 pins orbital-r1-2026-04-17 for R1.
+retryOwner — When the workflow owns backoff, the SDK setting is max_retries=0.
+handoff — The worker checks the tool receipt before another dispatch.</pre>
+<details><summary>Open the structured revision</summary><pre>{
+  "handoff": "The worker checks the tool receipt before another dispatch.",
+  "modelSnapshot": "Loom 3.2 pins orbital-r1-2026-04-17 for R1.",
+  "projectQuota": "The Orbital R1 Standard project shares 120 requests per minute across agents.",
+  "retryOwner": "When the workflow owns backoff, the SDK setting is max_retries=0."
+}</pre></details>
+<details><summary>Compare the first finding in both revisions</summary><pre>{
+  "answer": {
+    "occurrence": {
+      "schemaVersion": "research-core.occurrence.v2",
+      "id": "answer/1/projectQuota",
+      "tenant": "A",
+      "binding": "ai-engineer",
+      "assertion": {
+        "kind": "assertion",
+        "id": "projectQuota/v1",
+        "version": "research-core.assertion.v2",
+        "digest": "sha256:26120993f5024f714695f58b932aafef2fb2acf53ec5a5ed279c5575ea9270dd",
+        "tenant": "A",
+        "binding": "ai-engineer"
+      },
+      "body": {
+        "kind": "artifact",
+        "id": "answer/1",
+        "version": "domain.bytes.v1",
+        "digest": "sha256:8d169692560ab3d915bef672e7074cd40df18304bc530d03a369d4d3372d34ae",
+        "tenant": "A",
+        "binding": "ai-engineer"
+      },
+      "span": {
+        "basis": "utf16-code-units-v1",
+        "start": 15,
+        "end": 92
+      },
+      "blockPath": "findings/projectQuota",
+      "quoteDigest": "sha256:c39f565323b62abef20b14e98201e2dd6070bb3859e354e676bb9b10632f1b17",
+      "obligations": [
+        "sdk-limit"
+      ],
+      "attribution": "ORB-R1",
+      "discoveredBy": "producer_ledger"
+    },
+    "pointer": null,
+    "support": {
+      "kind": "support_set",
+      "id": "support/projectQuota",
+      "version": "research-core.support_set.v2",
+      "digest": "sha256:07d4fb7a344c021375272e4d99ae8197f40889fc5b5ff863e99fc9afb3bce08d",
+      "tenant": "A",
+      "binding": "ai-engineer"
+    }
+  },
+  "comparison": {
+    "occurrence": {
+      "schemaVersion": "research-core.occurrence.v2",
+      "id": "comparison/2/projectQuota",
+      "tenant": "A",
+      "binding": "ai-engineer",
+      "assertion": {
+        "kind": "assertion",
+        "id": "projectQuota/v1",
+        "version": "research-core.assertion.v2",
+        "digest": "sha256:26120993f5024f714695f58b932aafef2fb2acf53ec5a5ed279c5575ea9270dd",
+        "tenant": "A",
+        "binding": "ai-engineer"
+      },
+      "body": {
+        "kind": "artifact",
+        "id": "comparison/2",
+        "version": "domain.bytes.v1",
+        "digest": "sha256:71dcf7e60431ade03e7820656ed2bd0f88f98272615c8ee5a87e38932ce8afdf",
+        "tenant": "A",
+        "binding": "ai-engineer"
+      },
+      "span": {
+        "basis": "utf16-code-units-v1",
+        "start": 150,
+        "end": 229
+      },
+      "blockPath": "findings/projectQuota",
+      "quoteDigest": "sha256:aeecc548c8f7b0fa83600658c7932d879964c96979f3cab65635520d67986870",
+      "obligations": [
+        "sdk-limit"
+      ],
+      "attribution": "ORB-R1",
+      "discoveredBy": "producer_ledger"
+    },
+    "pointer": "/projectQuota",
+    "support": {
+      "kind": "support_set",
+      "id": "support/projectQuota",
+      "version": "research-core.support_set.v2",
+      "digest": "sha256:07d4fb7a344c021375272e4d99ae8197f40889fc5b5ff863e99fc9afb3bce08d",
+      "tenant": "A",
+      "binding": "ai-engineer"
+    }
+  },
+  "support": {
+    "schemaVersion": "research-core.support_set.v2",
+    "id": "support/projectQuota",
+    "tenant": "A",
+    "binding": "ai-engineer",
+    "assertion": {
+      "kind": "assertion",
+      "id": "projectQuota/v1",
+      "version": "research-core.assertion.v2",
+      "digest": "sha256:26120993f5024f714695f58b932aafef2fb2acf53ec5a5ed279c5575ea9270dd",
+      "tenant": "A",
+      "binding": "ai-engineer"
+    },
+    "qualifiersDigest": "sha256:f5677f190162652517ed34c31e6290d85becf04ae37b223b1adab3293034e556",
+    "provenance": "declared_citation",
+    "required": [
+      {
+        "premise": "projectQuota",
+        "evidence": [
+          {
+            "kind": "fragment",
+            "id": "quota-may",
+            "version": "research-core.fragment.v2",
+            "digest": "sha256:d076f49cc78b6f35ae44727de8344f39f505eb4affd7143cd2d55d44eed471ba",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        ],
+        "derivedFrom": []
+      }
+    ],
+    "contrary": [
+      {
+        "kind": "fragment",
+        "id": "blog",
+        "version": "research-core.fragment.v2",
+        "digest": "sha256:4333a80f711b79b7f2a196974a57d34f6f79222d371406ba1aae14f28bcc4b2b",
+        "tenant": "A",
+        "binding": "ai-engineer"
+      }
+    ]
+  }
+}</pre></details>
+<p><b>Withheld</b> · What exact negotiated platinum indemnity applies?</p><h3>Biotech</h3><pre>declared — Glen Mineral revision 2 lists 100 mg elemental magnesium from bisglycinate per two capsules.
+studied — The LANTERN-8 intervention supplied 100 mg elemental magnesium as citrate in a sachet.
+material — Revision 2 uses unbuffered magnesium bisglycinate.
+comparator — The comparator arm used a matching placebo sachet without magnesium.</pre>
+<details><summary>Open the structured revision</summary><pre>{
+  "comparator": "The comparator arm used a matching placebo sachet without magnesium.",
+  "declared": "Glen Mineral revision 2 lists 100 mg elemental magnesium from bisglycinate per two capsules.",
+  "material": "Revision 2 uses unbuffered magnesium bisglycinate.",
+  "studied": "The LANTERN-8 intervention supplied 100 mg elemental magnesium as citrate in a sachet."
+}</pre></details>
+<details><summary>Compare the first finding in both revisions</summary><pre>{
+  "answer": {
+    "occurrence": {
+      "schemaVersion": "research-core.occurrence.v2",
+      "id": "answer/1/declared",
+      "tenant": "A",
+      "binding": "biotech",
+      "assertion": {
+        "kind": "assertion",
+        "id": "declared/v1",
+        "version": "research-core.assertion.v2",
+        "digest": "sha256:2ce61bfcde78d0121e367d7f97ae2e0627577de06b1f3275fd40a074d06e8134",
+        "tenant": "A",
+        "binding": "biotech"
+      },
+      "body": {
+        "kind": "artifact",
+        "id": "answer/1",
+        "version": "domain.bytes.v1",
+        "digest": "sha256:65957f8de28e9325e07ad602bc04bd51dfb0dae79db88cb12ee5cc7fe6b5c1fb",
+        "tenant": "A",
+        "binding": "biotech"
+      },
+      "span": {
+        "basis": "utf16-code-units-v1",
+        "start": 11,
+        "end": 103
+      },
+      "blockPath": "findings/declared",
+      "quoteDigest": "sha256:c968189e0280bdf0039375cf753cd28de997bc13fa216807a4c67b8b8b783f2c",
+      "obligations": [
+        "trial-equivalence"
+      ],
+      "attribution": "GLEN-60",
+      "discoveredBy": "producer_ledger"
+    },
+    "pointer": null,
+    "support": {
+      "kind": "support_set",
+      "id": "support/declared",
+      "version": "research-core.support_set.v2",
+      "digest": "sha256:1574325ddc72e3aec45c8d9043980eeb00d3c31ffd03bd2c46cad60af0246c30",
+      "tenant": "A",
+      "binding": "biotech"
+    }
+  },
+  "comparison": {
+    "occurrence": {
+      "schemaVersion": "research-core.occurrence.v2",
+      "id": "comparison/2/declared",
+      "tenant": "A",
+      "binding": "biotech",
+      "assertion": {
+        "kind": "assertion",
+        "id": "declared/v1",
+        "version": "research-core.assertion.v2",
+        "digest": "sha256:2ce61bfcde78d0121e367d7f97ae2e0627577de06b1f3275fd40a074d06e8134",
+        "tenant": "A",
+        "binding": "biotech"
+      },
+      "body": {
+        "kind": "artifact",
+        "id": "comparison/2",
+        "version": "domain.bytes.v1",
+        "digest": "sha256:9bbae45a17f469a3b4fc7d97704e1072f61896a649c16f1979567fd86b68d562",
+        "tenant": "A",
+        "binding": "biotech"
+      },
+      "span": {
+        "basis": "utf16-code-units-v1",
+        "start": 96,
+        "end": 190
+      },
+      "blockPath": "findings/declared",
+      "quoteDigest": "sha256:0c3764c8268779c35a70b2bb9e591d6b3573c5bfeccb8419010eba0d1d9228c7",
+      "obligations": [
+        "trial-equivalence"
+      ],
+      "attribution": "GLEN-60",
+      "discoveredBy": "producer_ledger"
+    },
+    "pointer": "/declared",
+    "support": {
+      "kind": "support_set",
+      "id": "support/declared",
+      "version": "research-core.support_set.v2",
+      "digest": "sha256:1574325ddc72e3aec45c8d9043980eeb00d3c31ffd03bd2c46cad60af0246c30",
+      "tenant": "A",
+      "binding": "biotech"
+    }
+  },
+  "support": {
+    "schemaVersion": "research-core.support_set.v2",
+    "id": "support/declared",
+    "tenant": "A",
+    "binding": "biotech",
+    "assertion": {
+      "kind": "assertion",
+      "id": "declared/v1",
+      "version": "research-core.assertion.v2",
+      "digest": "sha256:2ce61bfcde78d0121e367d7f97ae2e0627577de06b1f3275fd40a074d06e8134",
+      "tenant": "A",
+      "binding": "biotech"
+    },
+    "qualifiersDigest": "sha256:0e1f44f70bc544f6266cdb5fdcd1435c4247c028c0d6a981188970535dd6b5e3",
+    "provenance": "declared_citation",
+    "required": [
+      {
+        "premise": "declared",
+        "evidence": [
+          {
+            "kind": "fragment",
+            "id": "label-v2",
+            "version": "research-core.fragment.v2",
+            "digest": "sha256:9ca5b2e06223a9020a6dfc8588090c2133c751ecf35569032841b45b4c44469b",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        ],
+        "derivedFrom": []
+      }
+    ],
+    "contrary": []
+  }
+}</pre></details>
+<p><b>Withheld</b> · Where is the pediatric fracture prevention subgroup?</p>
+<a href="../fixtures/domain-evidence/preview.json">Open both evidence selections and all four output revisions</a></section>
+<section id="results"><small>04　 /　 WHAT THE TEST MEASURED</small><h2>How often did search find the sources?</h2>
 <p>28 questions, 35 source records and 924 requests per pass. Two passes matched, including 23 requests without a named read. No tested time, tenant or domain leak. The table shows held-out cases on raw passages.</p>
 <div class="scroll"><table><thead><tr><th></th><th colspan="3">AI Engineer</th><th colspan="3">Biotech</th></tr>
 <tr><th>Route</th><th>Recall</th><th>MRR</th><th>Stops</th><th>Recall</th><th>MRR</th><th>Stops</th></tr></thead><tbody>

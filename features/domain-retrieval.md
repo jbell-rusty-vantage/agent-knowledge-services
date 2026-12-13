@@ -26,3 +26,9 @@ Use the applicable domain in every new knowledge proof. Shared behavior should e
 ## Ledger reconciliation
 
 [The inventory](../fixtures/domain-retrieval/ledger.json) binds each normalized question to its observation line numbers. The 191 JSON rows match the JSONL prefix exactly. Five further observations give 196 rows and 105 normalized texts. There are 91 repeated observations and 14 texts with differing verdicts. Counting level plus text gives 113. Removing 56 workspace traversals gives 140 observations. None establishes a 141-case source split. No imported questions or made-up labels. Obtain the intended case manifest and adjudicate repeated observations before using those historical results as a quality benchmark.
+
+## Checkpoint 4 groundwork
+
+Run `node --import tsx scripts/domain-evidence.mjs` to replay the [two-form preview](../fixtures/domain-evidence/preview.json). The [script](../scripts/domain-evidence.mjs) reopens U37 packets under the same question and scope. It builds research-core fragment, assertion, support and occurrence records, preserving contrary passages and missing obligations. Capture locations count UTF-8 bytes. Report spans count UTF-16 code units per the existing contract. Each structured value also has a typed JSON field location. Body, ledger and selection are bound separately in each revision envelope.
+
+The fixtures reject an altered body, wrong tenant, unavailable capture, copied anchor, missing use or missing judgment. This is scripted coverage. The remaining E02 work includes independent occurrence discovery, circular and out-of-bounds cases, collection, file, code change and receipt vectors, non-claim and capacity controls, and the negotiated admission path. No actual judgment, product admission, storage or U36 qualification follows from this preview.

@@ -1,0 +1,2175 @@
+[
+  {
+    "evidence": {
+      "version": "domain.selection.v1",
+      "scope": {
+        "tenant": "A",
+        "binding": "ai-engineer"
+      },
+      "ingestion": "sha256:89ab78caeafed9259439b63fec83b9edcb80cbd32e54f58ee5271cd9b5869dd5",
+      "pin": {
+        "version": "0.12.0",
+        "head": "20261120120000",
+        "fingerprint": "sha256:de0b4820cecdeddbd47ba0b505e320596d6eaef1d3a056fdb1e8fadfac25687c",
+        "historySubjects": [
+          "orbital-standard"
+        ],
+        "historyType": "model_offering",
+        "stream": "offering_limit",
+        "unit": "rpm",
+        "queries": [
+          "entity.resolve",
+          "entity.at",
+          "facts.history_for_stream",
+          "facts.locators"
+        ]
+      },
+      "fragments": [
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "quota-may",
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "sourceVersion": "quota-may",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/quota-may",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:35c562542f1ec787f32f6bdeaf387cc388f098055c3b1149ecba1145bb99b7d6",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/quota-may",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:35c562542f1ec787f32f6bdeaf387cc388f098055c3b1149ecba1145bb99b7d6",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":186,\"start\":54}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:166393c806689af1a756ddc0b1ef6c95c31f55342aa8014a8a2ef8a08f7e535e",
+          "selectedSize": 132,
+          "context": {
+            "header": "Orbital R1 · API change notice · Standard projects",
+            "footnotes": [],
+            "surroundingDigest": "sha256:35c562542f1ec787f32f6bdeaf387cc388f098055c3b1149ecba1145bb99b7d6"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "orbital-standard"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "blog",
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "sourceVersion": "blog",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/blog",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:c68233004f5279ee5321f9f7fa3e6ace2c53e8f8e591b9dc7a0dee7a3c48af33",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/blog",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:c68233004f5279ee5321f9f7fa3e6ace2c53e8f8e591b9dc7a0dee7a3c48af33",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":133,\"start\":49}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:bb2d7054aeba7de68da2d82238a1ac723a3df5d3177103f65c7d4226e0c067e9",
+          "selectedSize": 84,
+          "context": {
+            "header": "Orbit community roundup · quota interpretation",
+            "footnotes": [],
+            "surroundingDigest": "sha256:c68233004f5279ee5321f9f7fa3e6ace2c53e8f8e591b9dc7a0dee7a3c48af33"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "orbital-standard"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "sdk-pin",
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "sourceVersion": "sdk-pin",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/sdk-pin",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:3f7e258e52014c81d33f7cfae6da3abde59a504ae4e18e58f46c7f034b6840c5",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/sdk-pin",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:3f7e258e52014c81d33f7cfae6da3abde59a504ae4e18e58f46c7f034b6840c5",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":161,\"start\":40}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:d0d1b0c3ee168d18b047f045af74fa0034854367ef2f2eaf000377ff9ebc8bc0",
+          "selectedSize": 121,
+          "context": {
+            "header": "Loom Python SDK 3.2 · model selection",
+            "footnotes": [],
+            "surroundingDigest": "sha256:3f7e258e52014c81d33f7cfae6da3abde59a504ae4e18e58f46c7f034b6840c5"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "loom"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "sdk-retry",
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "sourceVersion": "sdk-retry",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/sdk-retry",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:a6afb209d827abc403c07aa4690828d2263554cca487b7bf23ad58b1b1b519cb",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/sdk-retry",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:a6afb209d827abc403c07aa4690828d2263554cca487b7bf23ad58b1b1b519cb",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":163,\"start\":37}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:ec692b5326199f7da0142174beaa3e65ffd4c5a8d33c1d7b5435d1ab28159285",
+          "selectedSize": 126,
+          "context": {
+            "header": "Loom Python SDK 3.2 · retry policy",
+            "footnotes": [],
+            "surroundingDigest": "sha256:a6afb209d827abc403c07aa4690828d2263554cca487b7bf23ad58b1b1b519cb"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "loom"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "runbook",
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "sourceVersion": "runbook",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/runbook",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:59dacc0a30240414ce5273b8f038e1a4570377df7ee913b33d83b3a9131ef416",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/runbook",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:59dacc0a30240414ce5273b8f038e1a4570377df7ee913b33d83b3a9131ef416",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":194,\"start\":53}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:dcd06582966554f6464be2f2d569ed5db27378c6004344138fbbcc0b11f726d6",
+          "selectedSize": 141,
+          "context": {
+            "header": "Weave agent orchestration · recovery after handoff",
+            "footnotes": [],
+            "surroundingDigest": "sha256:59dacc0a30240414ce5273b8f038e1a4570377df7ee913b33d83b3a9131ef416"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "weave"
+        }
+      ],
+      "findings": [
+        {
+          "field": "projectQuota",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "projectQuota/v1",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "logicalId": "projectQuota",
+            "proposition": "The Orbital R1 Standard project shares 120 requests per minute across agents.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "The Orbital R1 Standard project shares 120 requests per minute across agents."
+            },
+            "subject": "ORB-R1",
+            "object": null,
+            "qualifiers": {
+              "profile": "engineering.v2",
+              "entity": "ORB-R1",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "runtime": null,
+              "softwareVersion": null,
+              "configuration": null,
+              "benchmarkEnvironment": null,
+              "denominator": null,
+              "repositoryCommit": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "ai-engineer",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/projectQuota",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/projectQuota",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "projectQuota/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:26120993f5024f714695f58b932aafef2fb2acf53ec5a5ed279c5575ea9270dd",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "qualifiersDigest": "sha256:f5677f190162652517ed34c31e6290d85becf04ae37b223b1adab3293034e556",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "projectQuota",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "quota-may",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:d076f49cc78b6f35ae44727de8344f39f505eb4affd7143cd2d55d44eed471ba",
+                    "tenant": "A",
+                    "binding": "ai-engineer"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": [
+              {
+                "kind": "fragment",
+                "id": "blog",
+                "version": "research-core.fragment.v2",
+                "digest": "sha256:4333a80f711b79b7f2a196974a57d34f6f79222d371406ba1aae14f28bcc4b2b",
+                "tenant": "A",
+                "binding": "ai-engineer"
+              }
+            ]
+          },
+          "packet": "sha256:f68c6520ecb309ce93699404e56a891f9a01ad5ad87efd147e582a4a814369ac",
+          "question": "sdk-limit",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        },
+        {
+          "field": "modelSnapshot",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "modelSnapshot/v1",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "logicalId": "modelSnapshot",
+            "proposition": "Loom 3.2 pins orbital-r1-2026-04-17 for R1.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "Loom 3.2 pins orbital-r1-2026-04-17 for R1."
+            },
+            "subject": "LOOM-3.2",
+            "object": null,
+            "qualifiers": {
+              "profile": "engineering.v2",
+              "entity": "LOOM-3.2",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "runtime": null,
+              "softwareVersion": "3.2",
+              "configuration": null,
+              "benchmarkEnvironment": null,
+              "denominator": null,
+              "repositoryCommit": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "ai-engineer",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/modelSnapshot",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/modelSnapshot",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "modelSnapshot/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:641cdab1d8b0218e5dad2196c774c81cc70d0adee03939f7eceeb6c85da6c665",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "qualifiersDigest": "sha256:6ed7b566de6f662b5594af52e6d037a4e7ee1c00594ae98f180dad40060af6eb",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "modelSnapshot",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "sdk-pin",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:9e3a4962ab901343af024a9adb0d009ebd74698c872c03accee68363d8e4ed05",
+                    "tenant": "A",
+                    "binding": "ai-engineer"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": []
+          },
+          "packet": "sha256:a13f4f08a85cb040f2170d39c7b4a8f8c93950b6d409d12f757e9f1c9e0275ad",
+          "question": "model-pin",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        },
+        {
+          "field": "retryOwner",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "retryOwner/v1",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "logicalId": "retryOwner",
+            "proposition": "When the workflow owns backoff, the SDK setting is max_retries=0.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "When the workflow owns backoff, the SDK setting is max_retries=0."
+            },
+            "subject": "LOOM-3.2",
+            "object": null,
+            "qualifiers": {
+              "profile": "engineering.v2",
+              "entity": "LOOM-3.2",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "runtime": null,
+              "softwareVersion": "3.2",
+              "configuration": null,
+              "benchmarkEnvironment": null,
+              "denominator": null,
+              "repositoryCommit": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "ai-engineer",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/retryOwner",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/retryOwner",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "retryOwner/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:6af26739dda077756191c71b18da904feb9cc3dd14be465cfcca42fb6a5215b3",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "qualifiersDigest": "sha256:6ed7b566de6f662b5594af52e6d037a4e7ee1c00594ae98f180dad40060af6eb",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "retryOwner",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "sdk-retry",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:70514f062834077bf51d5f97ea6f6cb1c87b88f20b039c60dc70bfb87b69fdb0",
+                    "tenant": "A",
+                    "binding": "ai-engineer"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": []
+          },
+          "packet": "sha256:141398687f4fe93f3743d3be22946a53d6e09347793c68d14169b12502c90389",
+          "question": "orchestration-retry",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        },
+        {
+          "field": "handoff",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "handoff/v1",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "logicalId": "handoff",
+            "proposition": "The worker checks the tool receipt before another dispatch.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "The worker checks the tool receipt before another dispatch."
+            },
+            "subject": "WEAVE-7",
+            "object": null,
+            "qualifiers": {
+              "profile": "engineering.v2",
+              "entity": "WEAVE-7",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "runtime": null,
+              "softwareVersion": null,
+              "configuration": null,
+              "benchmarkEnvironment": null,
+              "denominator": null,
+              "repositoryCommit": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "ai-engineer",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/handoff",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/handoff",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "handoff/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:db4b00bd1e3f911caab438de514f30c1c79760f7afa3c8a5723f1fb80c1954b9",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "qualifiersDigest": "sha256:0a389850563d2041a104b42619164184062919488519786edbd3e02cbb65afaa",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "handoff",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "runbook",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:0766b0f250c0864011bbcaa7538f8b6222fd7caf18ba6afd0837c21e3791cdc2",
+                    "tenant": "A",
+                    "binding": "ai-engineer"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": []
+          },
+          "packet": "sha256:141398687f4fe93f3743d3be22946a53d6e09347793c68d14169b12502c90389",
+          "question": "orchestration-retry",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        }
+      ],
+      "gap": {
+        "case": "gap",
+        "question": "sdk-enterprise",
+        "text": "What exact negotiated platinum indemnity applies?",
+        "disposition": "withhold"
+      }
+    },
+    "text": {
+      "text": "projectQuota — The Orbital R1 Standard project shares 120 requests per minute across agents.\nmodelSnapshot — Loom 3.2 pins orbital-r1-2026-04-17 for R1.\nretryOwner — When the workflow owns backoff, the SDK setting is max_retries=0.\nhandoff — The worker checks the tool receipt before another dispatch.",
+      "entries": [
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/projectQuota",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "projectQuota/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:26120993f5024f714695f58b932aafef2fb2acf53ec5a5ed279c5575ea9270dd",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:8d169692560ab3d915bef672e7074cd40df18304bc530d03a369d4d3372d34ae",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 15,
+              "end": 92
+            },
+            "blockPath": "findings/projectQuota",
+            "quoteDigest": "sha256:c39f565323b62abef20b14e98201e2dd6070bb3859e354e676bb9b10632f1b17",
+            "obligations": [
+              "sdk-limit"
+            ],
+            "attribution": "ORB-R1",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/projectQuota",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:07d4fb7a344c021375272e4d99ae8197f40889fc5b5ff863e99fc9afb3bce08d",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/modelSnapshot",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "modelSnapshot/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:641cdab1d8b0218e5dad2196c774c81cc70d0adee03939f7eceeb6c85da6c665",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:8d169692560ab3d915bef672e7074cd40df18304bc530d03a369d4d3372d34ae",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 109,
+              "end": 152
+            },
+            "blockPath": "findings/modelSnapshot",
+            "quoteDigest": "sha256:a9e9e739d8014202c23412ce64fe734bc5d0e6afa3a37851a5ef61c5bcfe5bb3",
+            "obligations": [
+              "model-pin"
+            ],
+            "attribution": "LOOM-3.2",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/modelSnapshot",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:07db57f1599aed85a445ca4fe94fbf21930a13ef92e5615083a030c61d7117a1",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/retryOwner",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "retryOwner/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:6af26739dda077756191c71b18da904feb9cc3dd14be465cfcca42fb6a5215b3",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:8d169692560ab3d915bef672e7074cd40df18304bc530d03a369d4d3372d34ae",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 166,
+              "end": 231
+            },
+            "blockPath": "findings/retryOwner",
+            "quoteDigest": "sha256:91225a60605bd0522fca0aa85483027404f17ff10a3cd5ab04afae77c7552d6d",
+            "obligations": [
+              "orchestration-retry"
+            ],
+            "attribution": "LOOM-3.2",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/retryOwner",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:c799802644f02e6036d35cae583231801105dcb5a8cd4612a01fb918149e3e20",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/handoff",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "handoff/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:db4b00bd1e3f911caab438de514f30c1c79760f7afa3c8a5723f1fb80c1954b9",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:8d169692560ab3d915bef672e7074cd40df18304bc530d03a369d4d3372d34ae",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 242,
+              "end": 301
+            },
+            "blockPath": "findings/handoff",
+            "quoteDigest": "sha256:e4deafa50ee9bf9cfd0df52cd8d939d799249a12cafc29ac3343cd84ed925954",
+            "obligations": [
+              "orchestration-retry"
+            ],
+            "attribution": "WEAVE-7",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/handoff",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:1ec3b05f72c96cd12fa9350b6d2d08f247753a155a988f9a05bb61243036e3f6",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        }
+      ],
+      "envelope": {
+        "revision": "answer/1",
+        "form": "text",
+        "selection": "sha256:a04e5b80bc7311786907b6b6b23d3dc4cb94c5378990247ed7b06ee1f44b07fe",
+        "ledger": "sha256:408012d8f760812e7ff75afe0bd259f6d364ddc20c7211bd568071588908a9e3",
+        "body": {
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "id": "answer/1",
+          "kind": "artifact",
+          "version": "domain.bytes.v1",
+          "digest": "sha256:8d169692560ab3d915bef672e7074cd40df18304bc530d03a369d4d3372d34ae"
+        }
+      },
+      "digest": "sha256:f252649a757b9a7338b172e35db0bb78f2b8b00c765246f225d87f9af2914dec"
+    },
+    "structured": {
+      "text": "{\"handoff\":\"The worker checks the tool receipt before another dispatch.\",\"modelSnapshot\":\"Loom 3.2 pins orbital-r1-2026-04-17 for R1.\",\"projectQuota\":\"The Orbital R1 Standard project shares 120 requests per minute across agents.\",\"retryOwner\":\"When the workflow owns backoff, the SDK setting is max_retries=0.\"}",
+      "entries": [
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/projectQuota",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "projectQuota/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:26120993f5024f714695f58b932aafef2fb2acf53ec5a5ed279c5575ea9270dd",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:71dcf7e60431ade03e7820656ed2bd0f88f98272615c8ee5a87e38932ce8afdf",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 150,
+              "end": 229
+            },
+            "blockPath": "findings/projectQuota",
+            "quoteDigest": "sha256:aeecc548c8f7b0fa83600658c7932d879964c96979f3cab65635520d67986870",
+            "obligations": [
+              "sdk-limit"
+            ],
+            "attribution": "ORB-R1",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/projectQuota",
+          "support": {
+            "kind": "support_set",
+            "id": "support/projectQuota",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:07d4fb7a344c021375272e4d99ae8197f40889fc5b5ff863e99fc9afb3bce08d",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/modelSnapshot",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "modelSnapshot/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:641cdab1d8b0218e5dad2196c774c81cc70d0adee03939f7eceeb6c85da6c665",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:71dcf7e60431ade03e7820656ed2bd0f88f98272615c8ee5a87e38932ce8afdf",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 89,
+              "end": 134
+            },
+            "blockPath": "findings/modelSnapshot",
+            "quoteDigest": "sha256:8494045988ce83df1e6d5350e666942351817be775fe0ac07f831f162c5641f3",
+            "obligations": [
+              "model-pin"
+            ],
+            "attribution": "LOOM-3.2",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/modelSnapshot",
+          "support": {
+            "kind": "support_set",
+            "id": "support/modelSnapshot",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:07db57f1599aed85a445ca4fe94fbf21930a13ef92e5615083a030c61d7117a1",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/retryOwner",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "retryOwner/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:6af26739dda077756191c71b18da904feb9cc3dd14be465cfcca42fb6a5215b3",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:71dcf7e60431ade03e7820656ed2bd0f88f98272615c8ee5a87e38932ce8afdf",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 243,
+              "end": 310
+            },
+            "blockPath": "findings/retryOwner",
+            "quoteDigest": "sha256:705ff4f043a25eb732e0e0b1ef7218feb4047a3e990d6baecfd610c84763f18a",
+            "obligations": [
+              "orchestration-retry"
+            ],
+            "attribution": "LOOM-3.2",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/retryOwner",
+          "support": {
+            "kind": "support_set",
+            "id": "support/retryOwner",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:c799802644f02e6036d35cae583231801105dcb5a8cd4612a01fb918149e3e20",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/handoff",
+            "tenant": "A",
+            "binding": "ai-engineer",
+            "assertion": {
+              "kind": "assertion",
+              "id": "handoff/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:db4b00bd1e3f911caab438de514f30c1c79760f7afa3c8a5723f1fb80c1954b9",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:71dcf7e60431ade03e7820656ed2bd0f88f98272615c8ee5a87e38932ce8afdf",
+              "tenant": "A",
+              "binding": "ai-engineer"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 11,
+              "end": 72
+            },
+            "blockPath": "findings/handoff",
+            "quoteDigest": "sha256:1eeaa03028fe3ec294d0a30a5e3a3b2399e504a5ea4831672540ab3306ae6cd8",
+            "obligations": [
+              "orchestration-retry"
+            ],
+            "attribution": "WEAVE-7",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/handoff",
+          "support": {
+            "kind": "support_set",
+            "id": "support/handoff",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:1ec3b05f72c96cd12fa9350b6d2d08f247753a155a988f9a05bb61243036e3f6",
+            "tenant": "A",
+            "binding": "ai-engineer"
+          }
+        }
+      ],
+      "envelope": {
+        "revision": "comparison/2",
+        "form": "structured",
+        "selection": "sha256:a04e5b80bc7311786907b6b6b23d3dc4cb94c5378990247ed7b06ee1f44b07fe",
+        "ledger": "sha256:33e1c31dba01fcd66f47d9c2e6f8f48f0c8499ef6d053255c848d7bfbab89d29",
+        "body": {
+          "tenant": "A",
+          "binding": "ai-engineer",
+          "id": "comparison/2",
+          "kind": "artifact",
+          "version": "domain.bytes.v1",
+          "digest": "sha256:71dcf7e60431ade03e7820656ed2bd0f88f98272615c8ee5a87e38932ce8afdf"
+        }
+      },
+      "digest": "sha256:e043f8de1dcf200663ea233bfb42523eb3da1d8c6412038d9d0336efec692dca"
+    },
+    "status": "unadmitted"
+  },
+  {
+    "evidence": {
+      "version": "domain.selection.v1",
+      "scope": {
+        "tenant": "A",
+        "binding": "biotech"
+      },
+      "ingestion": "sha256:89ab78caeafed9259439b63fec83b9edcb80cbd32e54f58ee5271cd9b5869dd5",
+      "pin": {
+        "version": "biotech-schema-v2.4.0",
+        "releaseDigest": "sha256:126973f3f89d765e9acd125d978cd9d69fe5328fe8b957af60866fcab6d330e3",
+        "sdlLF": "sha256:00c40c26d5db16398dd00d1a4350082a7f58f98f09c68e4bbd002cdcff20f641",
+        "types": [
+          "Product",
+          "ProductVariant",
+          "Package",
+          "LabelVersion",
+          "IngredientMaterial",
+          "ChemicalSubstance",
+          "Study",
+          "StudyArm",
+          "InterventionComponent",
+          "OutcomeDefinition",
+          "StudyResult",
+          "MerchantListing"
+        ],
+        "relations": [
+          "HAS_VARIANT",
+          "HAS_PACKAGE",
+          "HAS_LABEL_VERSION",
+          "DECLARES_COMPONENT",
+          "REALIZES_SUBSTANCE",
+          "HAS_ARM",
+          "HAS_COMPONENT",
+          "ADMINISTERS",
+          "RESULT_FOR_ARM"
+        ],
+        "historySubjects": [
+          "glen"
+        ],
+        "historyType": "LabelVersion"
+      },
+      "fragments": [
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "label-v2",
+          "tenant": "A",
+          "binding": "biotech",
+          "sourceVersion": "label-v2",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/label-v2",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:2e80a1d766173b40356e46f34e90875d989c182131105e12d50cf8a0cfcc2df9",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/label-v2",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:2e80a1d766173b40356e46f34e90875d989c182131105e12d50cf8a0cfcc2df9",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":170,\"start\":44}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:6b94139feebe0092cc2d9a3520112c16fda31a81c232ab43f956a10f67e7a5d0",
+          "selectedSize": 126,
+          "context": {
+            "header": "Glen Mineral · 60 capsules · label rev 2",
+            "footnotes": [],
+            "surroundingDigest": "sha256:2e80a1d766173b40356e46f34e90875d989c182131105e12d50cf8a0cfcc2df9"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "glen"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "intervention",
+          "tenant": "A",
+          "binding": "biotech",
+          "sourceVersion": "intervention",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/intervention",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:9cedd3eae99bb329f57d16d611fef01655b3e75ef1e5a87e040ea51896018f41",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/intervention",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:9cedd3eae99bb329f57d16d611fef01655b3e75ef1e5a87e040ea51896018f41",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":169,\"start\":47}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:c0eee9b018b9691285f716ba0ff95411e433c073c8360cd4d75cace1ea5b6ac2",
+          "selectedSize": 122,
+          "context": {
+            "header": "LANTERN-8 · schedule A · trial intervention",
+            "footnotes": [],
+            "surroundingDigest": "sha256:9cedd3eae99bb329f57d16d611fef01655b3e75ef1e5a87e040ea51896018f41"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "lantern"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "listing",
+          "tenant": "A",
+          "binding": "biotech",
+          "sourceVersion": "listing",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/listing",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:919a074569bdb45fbdd8020a5ebb74d52cade13711c854361485c15b8931a23b",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/listing",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:919a074569bdb45fbdd8020a5ebb74d52cade13711c854361485c15b8931a23b",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":114,\"start\":32}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:c1f26675841a95fb6dd5cc20d42e0e9715bb1dc3921420964688789287472d43",
+          "selectedSize": 82,
+          "context": {
+            "header": "Retail listing · Glen Mineral",
+            "footnotes": [],
+            "surroundingDigest": "sha256:919a074569bdb45fbdd8020a5ebb74d52cade13711c854361485c15b8931a23b"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "glen"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "material",
+          "tenant": "A",
+          "binding": "biotech",
+          "sourceVersion": "material",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/material",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:e6304792130844573f5761602f00c977b93a06781482f532db63ef6e74be77db",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/material",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:e6304792130844573f5761602f00c977b93a06781482f532db63ef6e74be77db",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":190,\"start\":35}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:a1c97a930340e021695395b1894e8f55fede65951eb199f36c87f15fcc0256de",
+          "selectedSize": 155,
+          "context": {
+            "header": "Ingredient specification · GM-BG",
+            "footnotes": [],
+            "surroundingDigest": "sha256:e6304792130844573f5761602f00c977b93a06781482f532db63ef6e74be77db"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "glen-material"
+        },
+        {
+          "schemaVersion": "research-core.fragment.v2",
+          "id": "placebo",
+          "tenant": "A",
+          "binding": "biotech",
+          "sourceVersion": "placebo",
+          "capture": {
+            "kind": "artifact",
+            "id": "capture/placebo",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:af76ce6c37935b226245aeca9ce062d70e457c1ed0389e157fbb9a1b50dcb906",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "representation": {
+            "kind": "artifact",
+            "id": "plain/placebo",
+            "version": "domain.bytes.v1",
+            "digest": "sha256:af76ce6c37935b226245aeca9ce062d70e457c1ed0389e157fbb9a1b50dcb906",
+            "tenant": "A",
+            "binding": "biotech"
+          },
+          "selector": {
+            "kind": "text_position",
+            "value": "{\"basis\":\"utf8\",\"end\":96,\"start\":20}",
+            "resolverVersion": "offset.v1",
+            "normalizationVersion": "verbatim.v1"
+          },
+          "selectedDigest": "sha256:117c3a48570884955cdeaa1d550e37fa0392fbf9075ff553af33c16df049ca68",
+          "selectedSize": 76,
+          "context": {
+            "header": "LANTERN-8 · arm P",
+            "footnotes": [],
+            "surroundingDigest": "sha256:af76ce6c37935b226245aeca9ce062d70e457c1ed0389e157fbb9a1b50dcb906"
+          },
+          "parserLineage": [
+            "plain.v1"
+          ],
+          "captureCompleteness": "complete",
+          "access": {
+            "rights": "restricted",
+            "limits": [
+              "synthetic lab only"
+            ]
+          },
+          "originFamily": "lantern"
+        }
+      ],
+      "findings": [
+        {
+          "field": "declared",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "declared/v1",
+            "tenant": "A",
+            "binding": "biotech",
+            "logicalId": "declared",
+            "proposition": "Glen Mineral revision 2 lists 100 mg elemental magnesium from bisglycinate per two capsules.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "Glen Mineral revision 2 lists 100 mg elemental magnesium from bisglycinate per two capsules."
+            },
+            "subject": "GLEN-60",
+            "object": null,
+            "qualifiers": {
+              "profile": "scientific.v2",
+              "entity": "GLEN-60",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "claimClass": "source_report",
+              "studyDesign": null,
+              "species": null,
+              "intervention": null,
+              "comparator": null,
+              "endpoint": null,
+              "sampleSize": null,
+              "effectMeasure": null,
+              "followUp": null,
+              "causalClaim": "none",
+              "appraisalDomain": null,
+              "appraisalJudgment": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "biotech",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/declared",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/declared",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "declared/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:2ce61bfcde78d0121e367d7f97ae2e0627577de06b1f3275fd40a074d06e8134",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "qualifiersDigest": "sha256:0e1f44f70bc544f6266cdb5fdcd1435c4247c028c0d6a981188970535dd6b5e3",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "declared",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "label-v2",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:9ca5b2e06223a9020a6dfc8588090c2133c751ecf35569032841b45b4c44469b",
+                    "tenant": "A",
+                    "binding": "biotech"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": []
+          },
+          "packet": "sha256:5fa154858fe726b33e27da680082b4534a6788818ad0b52a1294629fcc0b576b",
+          "question": "trial-equivalence",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        },
+        {
+          "field": "studied",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "studied/v1",
+            "tenant": "A",
+            "binding": "biotech",
+            "logicalId": "studied",
+            "proposition": "The LANTERN-8 intervention supplied 100 mg elemental magnesium as citrate in a sachet.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "The LANTERN-8 intervention supplied 100 mg elemental magnesium as citrate in a sachet."
+            },
+            "subject": "LT8-C",
+            "object": null,
+            "qualifiers": {
+              "profile": "scientific.v2",
+              "entity": "LT8-C",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "claimClass": "source_report",
+              "studyDesign": null,
+              "species": null,
+              "intervention": null,
+              "comparator": null,
+              "endpoint": null,
+              "sampleSize": null,
+              "effectMeasure": null,
+              "followUp": null,
+              "causalClaim": "none",
+              "appraisalDomain": null,
+              "appraisalJudgment": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "biotech",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/studied",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/studied",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "studied/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:368cc24e2d6f9d7764c6d3d5f414b8eb50e1ef117de4c8f282b929faf7da1e43",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "qualifiersDigest": "sha256:a295fc22454b4488a6ea7fb2bac0a851b45c3cb881ffc816db61a9f122adc4a6",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "studied",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "intervention",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:5ab4e7e29c9315ce8e05d5c70440369748ee3cde4c94e8941594c94cb2a32cd9",
+                    "tenant": "A",
+                    "binding": "biotech"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": [
+              {
+                "kind": "fragment",
+                "id": "listing",
+                "version": "research-core.fragment.v2",
+                "digest": "sha256:d827fe3150522dce0f16543f5f3ac49a72043877f3c4b5f4c70b0a3246df0e9b",
+                "tenant": "A",
+                "binding": "biotech"
+              }
+            ]
+          },
+          "packet": "sha256:5fa154858fe726b33e27da680082b4534a6788818ad0b52a1294629fcc0b576b",
+          "question": "trial-equivalence",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        },
+        {
+          "field": "material",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "material/v1",
+            "tenant": "A",
+            "binding": "biotech",
+            "logicalId": "material",
+            "proposition": "Revision 2 uses unbuffered magnesium bisglycinate.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "Revision 2 uses unbuffered magnesium bisglycinate."
+            },
+            "subject": "GM-BG",
+            "object": null,
+            "qualifiers": {
+              "profile": "scientific.v2",
+              "entity": "GM-BG",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "claimClass": "source_report",
+              "studyDesign": null,
+              "species": null,
+              "intervention": null,
+              "comparator": null,
+              "endpoint": null,
+              "sampleSize": null,
+              "effectMeasure": null,
+              "followUp": null,
+              "causalClaim": "none",
+              "appraisalDomain": null,
+              "appraisalJudgment": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "biotech",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/material",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/material",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "material/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:194e620ab23a27e24d610a5a3bee7c3648c5edce062140db0ede83815930521b",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "qualifiersDigest": "sha256:9a98527f55f8a65ceee2858ca93f390fb8ae9e502851c4406353758a132b9277",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "material",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "material",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:0db90c4eaf831dd8b559712df766904a3584568c19ef788df42b271ab611dc0c",
+                    "tenant": "A",
+                    "binding": "biotech"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": []
+          },
+          "packet": "sha256:55a0b22a69fef62ee0b51a766e89fc89649260c2354907c39dfc368b323d6c81",
+          "question": "compound-identity",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        },
+        {
+          "field": "comparator",
+          "assertion": {
+            "schemaVersion": "research-core.assertion.v2",
+            "id": "comparator/v1",
+            "tenant": "A",
+            "binding": "biotech",
+            "logicalId": "comparator",
+            "proposition": "The comparator arm used a matching placebo sachet without magnesium.",
+            "kind": "source_report",
+            "value": {
+              "type": "text",
+              "value": "The comparator arm used a matching placebo sachet without magnesium."
+            },
+            "subject": "LT8-P",
+            "object": null,
+            "qualifiers": {
+              "profile": "scientific.v2",
+              "entity": "LT8-P",
+              "population": null,
+              "time": {
+                "from": null,
+                "to": null,
+                "asOf": "2026-05-04T00:00:00Z"
+              },
+              "unit": null,
+              "jurisdiction": null,
+              "baseline": null,
+              "negation": false,
+              "modality": "asserted",
+              "comparison": null,
+              "claimClass": "source_report",
+              "studyDesign": null,
+              "species": null,
+              "intervention": null,
+              "comparator": null,
+              "endpoint": null,
+              "sampleSize": null,
+              "effectMeasure": null,
+              "followUp": null,
+              "causalClaim": "none",
+              "appraisalDomain": null,
+              "appraisalJudgment": null
+            },
+            "riskReasons": [],
+            "producer": {
+              "kind": "standalone",
+              "installationId": "offline",
+              "applicationId": "biotech",
+              "tenantId": "A",
+              "issuer": "fixture",
+              "subject": "script",
+              "mission": null,
+              "recoveryAuthorityRef": null,
+              "invocationId": "preview/comparator",
+              "authenticatedAt": "2026-05-04T00:00:00Z"
+            },
+            "premises": []
+          },
+          "support": {
+            "schemaVersion": "research-core.support_set.v2",
+            "id": "support/comparator",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "comparator/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:e5c65ff174e1be5d61d756d8c55d4144e12c60da5a34dac64b5fb556a7223190",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "qualifiersDigest": "sha256:64512363907fbb8e6c172e0db3d8a491bf355233ec30353321a656e07779e8b6",
+            "provenance": "declared_citation",
+            "required": [
+              {
+                "premise": "comparator",
+                "evidence": [
+                  {
+                    "kind": "fragment",
+                    "id": "placebo",
+                    "version": "research-core.fragment.v2",
+                    "digest": "sha256:70d2cd2a49aeb3f9408dd697ceefd7372a76e5f0b64ad86cfd38d0b73f5b3ec2",
+                    "tenant": "A",
+                    "binding": "biotech"
+                  }
+                ],
+                "derivedFrom": []
+              }
+            ],
+            "contrary": []
+          },
+          "packet": "sha256:bdc8969cab92570304fe50273126b73cf1bfdffc62e9845bb7adaba58bed2dc3",
+          "question": "trial-comparator",
+          "judgment": {
+            "author": "fixture-reader",
+            "role": "scripted coverage check",
+            "basis": "passage reopened",
+            "use": "restricted preview only",
+            "assessment": "pending independent review"
+          }
+        }
+      ],
+      "gap": {
+        "case": "trial-gap",
+        "question": "trial-equivalence",
+        "text": "Where is the pediatric fracture prevention subgroup?",
+        "disposition": "withhold"
+      }
+    },
+    "text": {
+      "text": "declared — Glen Mineral revision 2 lists 100 mg elemental magnesium from bisglycinate per two capsules.\nstudied — The LANTERN-8 intervention supplied 100 mg elemental magnesium as citrate in a sachet.\nmaterial — Revision 2 uses unbuffered magnesium bisglycinate.\ncomparator — The comparator arm used a matching placebo sachet without magnesium.",
+      "entries": [
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/declared",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "declared/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:2ce61bfcde78d0121e367d7f97ae2e0627577de06b1f3275fd40a074d06e8134",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:65957f8de28e9325e07ad602bc04bd51dfb0dae79db88cb12ee5cc7fe6b5c1fb",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 11,
+              "end": 103
+            },
+            "blockPath": "findings/declared",
+            "quoteDigest": "sha256:c968189e0280bdf0039375cf753cd28de997bc13fa216807a4c67b8b8b783f2c",
+            "obligations": [
+              "trial-equivalence"
+            ],
+            "attribution": "GLEN-60",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/declared",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:1574325ddc72e3aec45c8d9043980eeb00d3c31ffd03bd2c46cad60af0246c30",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/studied",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "studied/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:368cc24e2d6f9d7764c6d3d5f414b8eb50e1ef117de4c8f282b929faf7da1e43",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:65957f8de28e9325e07ad602bc04bd51dfb0dae79db88cb12ee5cc7fe6b5c1fb",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 114,
+              "end": 200
+            },
+            "blockPath": "findings/studied",
+            "quoteDigest": "sha256:e6a784875fdd55d3d61034083be500e4634e97b2ebe3bb0f7be8d4fad45fdfc6",
+            "obligations": [
+              "trial-equivalence"
+            ],
+            "attribution": "LT8-C",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/studied",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:74a7b9d05440cd7248d6e94b7c04127e86566b5c97421bf557c1a79ac1fa4165",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/material",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "material/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:194e620ab23a27e24d610a5a3bee7c3648c5edce062140db0ede83815930521b",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:65957f8de28e9325e07ad602bc04bd51dfb0dae79db88cb12ee5cc7fe6b5c1fb",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 212,
+              "end": 262
+            },
+            "blockPath": "findings/material",
+            "quoteDigest": "sha256:8335fe9ccab77803468475d0f9999d565c5ec4ea8df6ae4ad701e670342a6f96",
+            "obligations": [
+              "compound-identity"
+            ],
+            "attribution": "GM-BG",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/material",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:3af86e802bb5dd062dc4baf6e8033ac5d070a230516c3b97c83a1d20711f92d9",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "answer/1/comparator",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "comparator/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:e5c65ff174e1be5d61d756d8c55d4144e12c60da5a34dac64b5fb556a7223190",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "answer/1",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:65957f8de28e9325e07ad602bc04bd51dfb0dae79db88cb12ee5cc7fe6b5c1fb",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 276,
+              "end": 344
+            },
+            "blockPath": "findings/comparator",
+            "quoteDigest": "sha256:5fd1e2372525b9e4bfa9667905f6fc3a9c716d8e06a4d2b359061d2e29d7d289",
+            "obligations": [
+              "trial-comparator"
+            ],
+            "attribution": "LT8-P",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": null,
+          "support": {
+            "kind": "support_set",
+            "id": "support/comparator",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:8b6f09ce74577e00c7ab226cf158db7b11fe101d936536cce257528631ab3e21",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        }
+      ],
+      "envelope": {
+        "revision": "answer/1",
+        "form": "text",
+        "selection": "sha256:04b64199a292c695cedf3217e6571758a6cf124d4ba69cf3936e6f8c8ceb6fdd",
+        "ledger": "sha256:2c285206bd6f8002e9e6ae2ad059b2bf6fc887bf7b38ab9c51670964d0425e3c",
+        "body": {
+          "tenant": "A",
+          "binding": "biotech",
+          "id": "answer/1",
+          "kind": "artifact",
+          "version": "domain.bytes.v1",
+          "digest": "sha256:65957f8de28e9325e07ad602bc04bd51dfb0dae79db88cb12ee5cc7fe6b5c1fb"
+        }
+      },
+      "digest": "sha256:f5181e041a66a3fa204d32d308e8923234c8ca57dcb3b9b88d405fafb0a9a77e"
+    },
+    "structured": {
+      "text": "{\"comparator\":\"The comparator arm used a matching placebo sachet without magnesium.\",\"declared\":\"Glen Mineral revision 2 lists 100 mg elemental magnesium from bisglycinate per two capsules.\",\"material\":\"Revision 2 uses unbuffered magnesium bisglycinate.\",\"studied\":\"The LANTERN-8 intervention supplied 100 mg elemental magnesium as citrate in a sachet.\"}",
+      "entries": [
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/declared",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "declared/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:2ce61bfcde78d0121e367d7f97ae2e0627577de06b1f3275fd40a074d06e8134",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:9bbae45a17f469a3b4fc7d97704e1072f61896a649c16f1979567fd86b68d562",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 96,
+              "end": 190
+            },
+            "blockPath": "findings/declared",
+            "quoteDigest": "sha256:0c3764c8268779c35a70b2bb9e591d6b3573c5bfeccb8419010eba0d1d9228c7",
+            "obligations": [
+              "trial-equivalence"
+            ],
+            "attribution": "GLEN-60",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/declared",
+          "support": {
+            "kind": "support_set",
+            "id": "support/declared",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:1574325ddc72e3aec45c8d9043980eeb00d3c31ffd03bd2c46cad60af0246c30",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/studied",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "studied/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:368cc24e2d6f9d7764c6d3d5f414b8eb50e1ef117de4c8f282b929faf7da1e43",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:9bbae45a17f469a3b4fc7d97704e1072f61896a649c16f1979567fd86b68d562",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 265,
+              "end": 353
+            },
+            "blockPath": "findings/studied",
+            "quoteDigest": "sha256:be9baff52c2e9fcb8c65df4b11a0d69ef9d1d4faa80163725df7658e86e472dc",
+            "obligations": [
+              "trial-equivalence"
+            ],
+            "attribution": "LT8-C",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/studied",
+          "support": {
+            "kind": "support_set",
+            "id": "support/studied",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:74a7b9d05440cd7248d6e94b7c04127e86566b5c97421bf557c1a79ac1fa4165",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/material",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "material/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:194e620ab23a27e24d610a5a3bee7c3648c5edce062140db0ede83815930521b",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:9bbae45a17f469a3b4fc7d97704e1072f61896a649c16f1979567fd86b68d562",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 202,
+              "end": 254
+            },
+            "blockPath": "findings/material",
+            "quoteDigest": "sha256:7c5f04db584afce3774ef7fe89a3e268337d5642a21fe25429685a1fa146ec6c",
+            "obligations": [
+              "compound-identity"
+            ],
+            "attribution": "GM-BG",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/material",
+          "support": {
+            "kind": "support_set",
+            "id": "support/material",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:3af86e802bb5dd062dc4baf6e8033ac5d070a230516c3b97c83a1d20711f92d9",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        },
+        {
+          "occurrence": {
+            "schemaVersion": "research-core.occurrence.v2",
+            "id": "comparison/2/comparator",
+            "tenant": "A",
+            "binding": "biotech",
+            "assertion": {
+              "kind": "assertion",
+              "id": "comparator/v1",
+              "version": "research-core.assertion.v2",
+              "digest": "sha256:e5c65ff174e1be5d61d756d8c55d4144e12c60da5a34dac64b5fb556a7223190",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "body": {
+              "kind": "artifact",
+              "id": "comparison/2",
+              "version": "domain.bytes.v1",
+              "digest": "sha256:9bbae45a17f469a3b4fc7d97704e1072f61896a649c16f1979567fd86b68d562",
+              "tenant": "A",
+              "binding": "biotech"
+            },
+            "span": {
+              "basis": "utf16-code-units-v1",
+              "start": 14,
+              "end": 84
+            },
+            "blockPath": "findings/comparator",
+            "quoteDigest": "sha256:dccaeec5262d4d00743ebc2c618dce63247767c6093a95de01aa851704a34e64",
+            "obligations": [
+              "trial-comparator"
+            ],
+            "attribution": "LT8-P",
+            "discoveredBy": "producer_ledger"
+          },
+          "pointer": "/comparator",
+          "support": {
+            "kind": "support_set",
+            "id": "support/comparator",
+            "version": "research-core.support_set.v2",
+            "digest": "sha256:8b6f09ce74577e00c7ab226cf158db7b11fe101d936536cce257528631ab3e21",
+            "tenant": "A",
+            "binding": "biotech"
+          }
+        }
+      ],
+      "envelope": {
+        "revision": "comparison/2",
+        "form": "structured",
+        "selection": "sha256:04b64199a292c695cedf3217e6571758a6cf124d4ba69cf3936e6f8c8ceb6fdd",
+        "ledger": "sha256:8110b70a02a893c5996ac1f3b6695e74b8af39f857be08bab86f7b5ccfb89de6",
+        "body": {
+          "tenant": "A",
+          "binding": "biotech",
+          "id": "comparison/2",
+          "kind": "artifact",
+          "version": "domain.bytes.v1",
+          "digest": "sha256:9bbae45a17f469a3b4fc7d97704e1072f61896a649c16f1979567fd86b68d562"
+        }
+      },
+      "digest": "sha256:0dfd147984a87d2bd0263801e05ffa4812baac979e85f1cb538713e3d01589a7"
+    },
+    "status": "unadmitted"
+  }
+]
