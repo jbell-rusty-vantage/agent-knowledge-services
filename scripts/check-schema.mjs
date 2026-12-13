@@ -19,7 +19,7 @@ import {
 } from "./schema-lab.mjs";
 const folder = "fixtures/checkpoint-2/";
 const record = (path, data) => {
-  const bytes = typeof data === "string" ? `${data}\n` : `${JSON.stringify(data, null, 2)}\n`;
+  const bytes = typeof data === "string" ? data : `${JSON.stringify(data, null, 2)}\n`;
   if (process.argv.includes("--write")) {
     mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });
     writeFileSync(path, bytes);
@@ -30,7 +30,6 @@ const catalog = candidate();
 record("packages/contracts/versions/1.1.0.json", catalog);
 const notes = load("fixtures/operation-baseline/sdk.json");
 const [prior, release, summary] = notes;
-const prompt = release.text;
 const { application, schemaHead } = profile;
 const fail = (fn, code) => assert.throws(fn, (e) => e.code === code || e.message === code);
 const all = { ...labGrant, scopes: schema.names };
@@ -61,6 +60,7 @@ function refuses(fn, code, reason) {
   failures.push({ reason, code });
 }
 async function walk(role, grant) {
+  const prompt = grant.preview ? release.text : "What was known about the SDK rate limit on May 2?";
   let current = grant;
   let head = schemaHead;
   const dispatch = lab(
@@ -109,7 +109,31 @@ async function walk(role, grant) {
       .find((p) => p.title.toLowerCase().includes("limit"))
       .summary.split("Next schema.slice ")[1];
     assert.equal(fileRoute, route);
-    record(`${folder + role}/${fileRoute}.md`, second.text);
+    // The static workspace must have a real destination for every advertised child.
+    for (const item of index) {
+      const child = item.summary.split("Next schema.slice ")[1];
+      assert.match(child, /^[a-z-]+\/[a-z-]+$/);
+      const page = dispatch("schema.slice", { ...input, slicer: child });
+      if (child === fileRoute) assert.deepEqual(page, second);
+      record(`${folder + role}/${child}.md`, page.text);
+      assert.equal(schemaHash(readFileSync(`${folder + role}/${child}.md`)), page.sliceHash);
+      let captured;
+      const files = schemaWorkspace({
+        ...schema,
+        grant: () => current,
+        head: () => head,
+        put: (bytes, authority) => {
+          assert.equal(authority, grant);
+          captured = bytes;
+          return schemaHash(bytes).slice(7);
+        },
+      });
+      const ref = files("schema.slice", { ...input, slicer: child, format: "files" });
+      assert.equal(ref.text, undefined);
+      assert.equal(ref.artifact.hash, page.sliceHash);
+      assert.equal(ref.artifact.bytes, captured.length);
+      assert.equal(captured.toString("utf8"), page.text);
+    }
     const budget = {
       initial: tokens(initial),
       fileIndex: tokens(index),

@@ -10,6 +10,7 @@ package exports point at `dist`. `./dev test <package> <file>` is the same comma
 | Feature | What a user gets | Proof |
 | --- | --- | --- |
 | [Schema navigation](executor-and-knowledge-cli.md#dated-release-note--k1-110-candidate) | Find a dated fact and inspect its scoped signature | `node --import tsx scripts/check-schema.mjs` |
+| [Checkpoint 2](checkpoint-2.html) · [Binding and rank](retrieval-and-search.md#checkpoint-2) | Read as of two clocks, check a receipt and trace a question to history SQL | `node scripts/checkpoint-2.mjs` |
 | [Capture and registration](capture-and-registration.md#capture-and-registration) | Fetch or upload a source, keep it as an immutable capture, make it quotable | `./dev test knowledge-db src/capture/register.test.ts` |
 | [Verification and admission](verification-and-admission.md#verification-and-admission) | Deterministic and semantic verification, policy admission, the governed claim chain | `./dev test verification examples/05-semantic-recorded-judge.test.ts` |
 | [Retrieval and search](retrieval-and-search.md#retrieval-and-search) | Policy-scoped hybrid search that returns evidence packets | `./dev test retrieval src/search/retrieve.test.ts` |

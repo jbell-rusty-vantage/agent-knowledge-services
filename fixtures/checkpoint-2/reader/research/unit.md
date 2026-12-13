@@ -1,0 +1,7 @@
+# research/unit @ 20261120120000
+Open a typed document unit
+{"feature":"unit","version":1,"schemaHead":"20261120120000","profile":"ai-engineer@1.1.0-lab","profileHash":"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3","binding":"aiengineer-postgres@2.0.0","sources":["document"],"decision":"Open a typed document unit","reads":["content.document_units"],"companions":["capture and locator"],"warning":"No placement recipe qualified.","write":null,"proof":"scripted lab only"}
+content.document_node(id:uuid, tenant_id:uuid, representation_id:uuid, parent_id:uuid?, ordinal:integer, stable_local_key:text, unit_kind:text, role:text?, inline_text:text?, artifact_id:uuid?, selector:jsonb, page_number:integer?, start_offset:integer?, end_offset:integer?, bbox:jsonb?, language:text?, normalized_content_sha256:text, created_at:timestamp with time zone, start_ms:integer?, end_ms:integer?, speaker_entity_id:uuid?, unit_kind_version:integer, attributes:jsonb, logical_key:text?, grammar_version:text?)
+content.document_units(document_id:uuid, unit_kinds?:text[]) — Typed units of a document across its versions (newest first)
+Workflow → Mission Control
+User identity → Product service

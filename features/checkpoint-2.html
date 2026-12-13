@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The SDK limit · KS checkpoint 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#172e37;font:17px/1.55 system-ui,sans-serif}main,header>div{max-width:980px;padding:26px clamp(18px,5vw,56px);margin:auto}header{color:#f7fbf9;background:#10333d}header a{color:#acebdc}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:#006859;text-underline-offset:3px}small,.tag{font:bold .78rem/1.5 system-ui;letter-spacing:.11em;text-transform:uppercase}header small{color:#91dcc9}h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:400}h1{font-size:clamp(2rem,5vw,3.6rem);margin:20px 0 10px}h2{font-size:2rem;margin:12px 0}h3{margin:24px 0 8px;font-size:1.16rem}p{max-width:75ch}section{padding:22px 0 32px;border-bottom:1px solid #bdcec8}blockquote,aside{margin:16px 0;padding:16px 20px;background:white;border-left:4px solid #007865}blockquote{font:1.32rem/1.45 Georgia,serif}aside{background:#fff1da;border-color:#ab5c1c}pre,code{font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#102e37;color:#d5f7ef;padding:16px;border-radius:6px;max-height:30rem;overflow:auto}details{border:1px solid #d4ded8;background:white;margin:8px 0;border-radius:6px;padding:12px 15px;min-width:0}summary{color:#09594f;font-weight:600;cursor:pointer}.tag{color:#006859}table{border-collapse:collapse;font-size:.93rem;width:100%;background:white}th,td{padding:10px 12px;border-bottom:1px solid #d7e0de;text-align:left;vertical-align:top}th{color:#466568;font-size:.82rem}td:first-child{font-weight:600}meter{accent-color:#007865;width:100%}.scroll{overflow:auto}li{margin:8px 0}footer{padding:24px 0}a:focus-visible,summary:focus-visible{outline:3px solid #da8128} @media print{pre{max-height:none}details{break-inside:avoid}}
+</style>
+<header><div><small>BellLabs &nbsp; / &nbsp; Knowledge Services &nbsp; / &nbsp; Review 02</small>
+<h1>When did the SDK limit change?</h1>
+<p>One source, two clocks and a scoped path from a question to a checkable answer. Synthetic lab · review pending</p>
+<nav><a href="#agent">Agent view</a><a href="#time">Readback</a><a href="#engineer">Engineer view</a><a href="#review">Decision</a></nav></div></header>
+<main><section id="agent"><span class="tag">01 &nbsp; Agent view</span><h2>Start with the release note</h2>
+<blockquote>Effective May 1, the SDK limit increases from 20 to 40 requests per minute.</blockquote>
+<p>The producer gets one inspection tool and the ingestion scope. The prompt names no database objects. These two lookups navigate the schema. Resolving the entity and checking evidence are subsequent work.</p>
+<details><summary>Open the initial context · 260 estimated tokens</summary><pre>{
+  "prompt": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+  "application": "ai-engineer",
+  "slicer": "ingestion",
+  "instructions": "Identify where this belongs and how to verify it. No self-approval.",
+  "tools": [
+    {
+      "name": "knowledge_inspect",
+      "description": "Find a feature by purpose with schema.search. Follow its schema.slice link at the returned head. schema.get opens one object.",
+      "inputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "schema.search"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "application",
+                  "slicer",
+                  "query"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "input"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "schema.get"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "application",
+                  "slicer",
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "input"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "schema.slice"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "application",
+                  "slicer"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "input"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  ]
+}</pre></details>
+<h3>1 &nbsp; Find the feature</h3>
+<p><code>knowledge_inspect → schema.search</code> returns <b>Dated limit or version change</b>. Valid time tells us when the change took effect. Knowledge time tells us when the reader could have known it. Semantic similarity alone cannot answer that question.</p>
+<details><summary>First reply · 126 tokens</summary><pre>{
+  "schemaHead": "20261120120000",
+  "items": [
+    {
+      "id": "feature:dated-fact",
+      "kind": "type",
+      "title": "Dated limit or version change",
+      "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+    }
+  ],
+  "counts": {
+    "items": 1
+  },
+  "omitted": {
+    "items": 0
+  },
+  "characters": 401
+}</pre></details>
+<h3>2 &nbsp; Open the authorized slice</h3>
+<p><code>schema.slice → ingestion/dated-fact</code> at head <code>20261120120000</code>. The slice lists the allowed fields, the governed function and four named reads. The producer may propose a change. Approval stays separate.</p>
+<details><summary>Exact producer slice · 1266 tokens</summary><pre># ingestion/dated-fact @ 20261120120000
+Dated limit or version change
+{"feature":"dated-fact","version":1,"schemaHead":"20261120120000","profile":"ai-engineer@1.1.0-lab","profileHash":"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3","binding":"aiengineer-postgres@2.0.0","sources":["release note","dated specification"],"decision":"Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.","reads":["entity.resolve","entity.at","facts.history_for_stream","facts.locators"],"companions":["exact UTF-8 capture digest and [start,end)","claim and attribution","knowledge sequence"],"warning":"History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.","write":{"scopes":["ingestion","ingestion-author"],"intent":"fact.assert_state","fn":"temporal.assert_state","targets":["temporal.segment","temporal.stream"],"fields":["kind","subjectRef","proposalId","streamKind","scopeKey","worldInterval","temporalBasis","amount","unit","payload","evidence","belief"],"stream":"offering_limit","unit":"rpm","payloadKey":"limit_name","limitName":"requests_per_minute","subjectKinds":["model_offering","compute_offering"]},"proof":"scripted lab only"}
+catalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)
+evidence.locator(id:uuid, capture_id:uuid, media_type:text, selector:jsonb, selected_content_sha256:text?, normalized_value:text?, context_fingerprint:text?, extractor_name:text, extractor_version:text, extraction_params:jsonb, created_at:timestamp with time zone, tenant_id:uuid?, verification_contract_version:text?, representation_artifact_id:uuid?, selector_sha256:text?, selected_size_bytes:bigint?, occurrence_count:integer?, resolution_state:text?, normalization_policy:text?, resolution_version:text?, selector_kind:text, start_ms:integer?, end_ms:integer?, page_number:integer?)
+evidence.segment_support(id:uuid, tenant_id:uuid, segment_id:uuid?, event_occurrence_id:uuid?, claim_id:uuid, locator_id:uuid, role:text, k_from:bigint, k_to:bigint?)
+temporal.segment(id:uuid, tenant_id:uuid, stream_id:uuid, valid_during:tstzrange, belief:text, temporal_basis:text, status:text?, amount:numeric(20,6)?, currency:character(3)?, unit:text?, ref_entity_id:uuid?, payload:jsonb, extent_id:uuid?, caused_by_event_id:uuid?, replaces_segment_id:uuid?, primary_claim_id:uuid?, k_from:bigint, k_to:bigint?, created_at:timestamp with time zone, revision_kind:text?, correction_reason:text?)
+temporal.stream(id:uuid, tenant_id:uuid, kind:text, subject_entity_id:uuid?, subject_relationship_id:uuid?, scope_key:text, created_at:timestamp with time zone)
+api.entity_at(p_entity uuid, p_at timestamp with time zone = now(), p_k bigint = NULL::bigint) → TABLE(segment_id uuid, stream_kind text, scope_key text, valid_during tstzrange, status text, amount numeric, currency text, unit text, ref_entity_id uuid, ref_display_name text, payload jsonb, belief text, k_from bigint, k_to bigint)
+api.fact_locators(p_entity uuid, p_stream_kind text, p_scope_key text = NULL::text) → TABLE(segment_id uuid, scope_key text, amount numeric, currency text, unit text, status text, payload jsonb, valid_during tstzrange, claim_id uuid, claim_statement text, locator_id uuid, selector_kind text, selector jsonb, normalized_value text, capture_id uuid, captured_at timestamp with time zone, request_url text, source_url text, document_node_id uuid, unit_kind text, logical_key text)
+api.resolve_entity(p_text text) → TABLE(entity_id uuid, kind text, display_name text, score real)
+temporal.assert_state(p_entity uuid, p_stream_kind text, p_valid_during tstzrange, p_scope_key text = ''::text, p_status text = NULL::text, p_amount numeric = NULL::numeric, p_currency text = NULL::text, p_unit text = NULL::text, p_ref_entity uuid = NULL::uuid, p_payload jsonb = '{}'::jsonb, p_extent uuid = NULL::uuid, p_claim uuid = NULL::uuid, p_temporal_basis text = 'explicit'::text, p_relationship uuid = NULL::uuid, p_belief text = 'accepted'::text, p_revision_kind text = NULL::text, p_correction_reason text = NULL::text, p_caused_by_event uuid = NULL::uuid) → uuid
+entity.at(entity_id:uuid, at:timestamptz, k?:bigint) — Facts for one entity at a world time as known at a knowledge seq
+entity.resolve(text:string) — Find entities by name, alias, or identifier
+facts.history_for_stream(entity_id:uuid, stream_kind:string, scope_key?:string,null, limit?:integer, offset?:integer) — All segments on one entity stream slot, including closed history
+facts.locators(entity_id:uuid, stream_kind:string, scope_key?:string,null) — A current fact with its claim, exact locator, capture and the typed unit it was read from
+Workflow → Mission Control
+User identity → Product service</pre></details>
+<details><summary>Exact reader slice · 1010 tokens</summary><pre># research/dated-fact @ 20261120120000
+Dated limit or version change
+{"feature":"dated-fact","version":1,"schemaHead":"20261120120000","profile":"ai-engineer@1.1.0-lab","profileHash":"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3","binding":"aiengineer-postgres@2.0.0","sources":["release note","dated specification"],"decision":"Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.","reads":["entity.resolve","entity.at","facts.history_for_stream","facts.locators"],"companions":["exact UTF-8 capture digest and [start,end)","claim and attribution","knowledge sequence"],"warning":"History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.","write":null,"proof":"scripted lab only"}
+catalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)
+evidence.locator(id:uuid, capture_id:uuid, media_type:text, selector:jsonb, selected_content_sha256:text?, normalized_value:text?, context_fingerprint:text?, extractor_name:text, extractor_version:text, extraction_params:jsonb, created_at:timestamp with time zone, tenant_id:uuid?, verification_contract_version:text?, representation_artifact_id:uuid?, selector_sha256:text?, selected_size_bytes:bigint?, occurrence_count:integer?, resolution_state:text?, normalization_policy:text?, resolution_version:text?, selector_kind:text, start_ms:integer?, end_ms:integer?, page_number:integer?)
+evidence.segment_support(id:uuid, tenant_id:uuid, segment_id:uuid?, event_occurrence_id:uuid?, claim_id:uuid, locator_id:uuid, role:text, k_from:bigint, k_to:bigint?)
+temporal.segment(id:uuid, tenant_id:uuid, stream_id:uuid, valid_during:tstzrange, belief:text, temporal_basis:text, status:text?, amount:numeric(20,6)?, currency:character(3)?, unit:text?, ref_entity_id:uuid?, payload:jsonb, extent_id:uuid?, caused_by_event_id:uuid?, replaces_segment_id:uuid?, primary_claim_id:uuid?, k_from:bigint, k_to:bigint?, created_at:timestamp with time zone, revision_kind:text?, correction_reason:text?)
+temporal.stream(id:uuid, tenant_id:uuid, kind:text, subject_entity_id:uuid?, subject_relationship_id:uuid?, scope_key:text, created_at:timestamp with time zone)
+api.entity_at(p_entity uuid, p_at timestamp with time zone = now(), p_k bigint = NULL::bigint) → TABLE(segment_id uuid, stream_kind text, scope_key text, valid_during tstzrange, status text, amount numeric, currency text, unit text, ref_entity_id uuid, ref_display_name text, payload jsonb, belief text, k_from bigint, k_to bigint)
+api.fact_locators(p_entity uuid, p_stream_kind text, p_scope_key text = NULL::text) → TABLE(segment_id uuid, scope_key text, amount numeric, currency text, unit text, status text, payload jsonb, valid_during tstzrange, claim_id uuid, claim_statement text, locator_id uuid, selector_kind text, selector jsonb, normalized_value text, capture_id uuid, captured_at timestamp with time zone, request_url text, source_url text, document_node_id uuid, unit_kind text, logical_key text)
+api.resolve_entity(p_text text) → TABLE(entity_id uuid, kind text, display_name text, score real)
+entity.at(entity_id:uuid, at:timestamptz, k?:bigint) — Facts for one entity at a world time as known at a knowledge seq
+entity.resolve(text:string) — Find entities by name, alias, or identifier
+facts.history_for_stream(entity_id:uuid, stream_kind:string, scope_key?:string,null, limit?:integer, offset?:integer) — All segments on one entity stream slot, including closed history
+facts.locators(entity_id:uuid, stream_kind:string, scope_key?:string,null) — A current fact with its claim, exact locator, capture and the typed unit it was read from
+Workflow → Mission Control
+User identity → Product service</pre></details>
+<p>With the same harness and scope, removing preview removes the write operation, function and field list. The four reads remain. The separate reader uses the research scope and cannot request the producer slice.</p>
+<details><summary>Compare preview on and off · 1266 → 1011 tokens</summary><pre>{
+  "preset": "sdk-jobs@1",
+  "before": {
+    "application": "ai-engineer",
+    "read": true,
+    "scopes": [
+      "ingestion"
+    ],
+    "preview": true
+  },
+  "after": {
+    "application": "ai-engineer",
+    "read": true,
+    "scopes": [
+      "ingestion"
+    ],
+    "preview": false
+  },
+  "removed": [
+    "fact.assert_state",
+    "temporal.assert_state",
+    "kind",
+    "subjectRef",
+    "proposalId",
+    "streamKind",
+    "scopeKey",
+    "worldInterval",
+    "temporalBasis",
+    "amount",
+    "unit",
+    "payload",
+    "evidence",
+    "belief"
+  ],
+  "retained": [
+    "entity.resolve",
+    "entity.at",
+    "facts.history_for_stream",
+    "facts.locators"
+  ],
+  "hashes": [
+    "sha256:615b5a076f586313f44541af3bc55b331bb65228091f323738718e373d632e4c",
+    "sha256:84b708ab8211bf7567daaf2116787bf76411af3e4ec21eb9875c889076b4fc2b"
+  ],
+  "tokens": [
+    1266,
+    1011
+  ]
+}</pre></details>
+<h3>Worked example &nbsp;·&nbsp; Load on demand</h3>
+<p><code>entity.resolve</code> returns a single synthetic <code>compute_offering</code>. The pinned vocabulary permits this offering to have a rate limit. An unresolved identity or a library alone stops the proposal. The SDK name by itself establishes no plan or enterprise coverage.</p>
+<p>Propose <code>fact.assert_state</code> for <code>offering_limit</code>, 40 rpm from May 1. Keep the conflict visible. Check the supporting passage and expected reads before preview. The proposal made 0 writes.</p>
+<details><summary>Entity, proposal, expected answers and preview digest</summary><pre>{
+  "resolve": {
+    "name": "entity.resolve",
+    "params": {
+      "text": "SDK"
+    },
+    "fixtureRows": [
+      {
+        "entity_id": "00000000-0000-4000-8000-000000000042",
+        "kind": "compute_offering",
+        "display_name": "SDK"
+      }
+    ]
+  },
+  "slice": "sha256:615b5a076f586313f44541af3bc55b331bb65228091f323738718e373d632e4c",
+  "subject": {
+    "ref": "sdk",
+    "mode": "resolved",
+    "entityId": "00000000-0000-4000-8000-000000000042",
+    "kind": "compute_offering"
+  },
+  "proposal": {
+    "proposalId": "limit-v2",
+    "belief": "disputed",
+    "evidence": [
+      {
+        "runId": "lab",
+        "claimId": "sdk-limit-v2",
+        "locatorRef": "sha256:0346853f4565f8489cefefb5de0e17fc061d0d5d5b979f4af143124d4ab1308e",
+        "role": "primary"
+      }
+    ],
+    "dependsOn": [],
+    "kind": "fact.assert_state",
+    "subjectRef": "sdk",
+    "streamKind": "offering_limit",
+    "scopeKey": "requests_per_minute|",
+    "worldInterval": {
+      "from": "2026-05-01T00:00:00Z",
+      "to": null,
+      "bounds": "[)"
+    },
+    "amount": 40,
+    "unit": "rpm",
+    "payload": {
+      "limit_name": "requests_per_minute"
+    },
+    "temporalBasis": "explicit"
+  },
+  "locator": {
+    "source": "release",
+    "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+    "start": 0,
+    "end": 75
+  },
+  "expectations": [
+    {
+      "at": "2026-05-02",
+      "k": 1,
+      "rpm": 20
+    },
+    {
+      "at": "2026-05-02",
+      "k": 2,
+      "rpm": 40
+    },
+    {
+      "at": "2026-05-04",
+      "k": 2,
+      "rpm": 40
+    }
+  ],
+  "previewDigest": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+  "status": "proposal only",
+  "writes": 0
+}</pre></details>
+<details><summary>Inspect refusal cases</summary><pre>[
+  {
+    "reason": "unknown scope",
+    "code": "SLICER_UNKNOWN"
+  },
+  {
+    "reason": "reader escalates",
+    "code": "FORBIDDEN"
+  },
+  {
+    "reason": "foreign owner",
+    "code": "SLICE_OUTSIDE"
+  },
+  {
+    "reason": "unlisted object",
+    "code": "SLICE_OUTSIDE"
+  },
+  {
+    "reason": "unauthorized function",
+    "code": "SLICE_OUTSIDE"
+  },
+  {
+    "reason": "stale caller",
+    "code": "HEAD_MISMATCH"
+  },
+  {
+    "reason": "grant injection",
+    "code": "INVALID_CONTRACT"
+  },
+  {
+    "reason": "no custody",
+    "code": "CAPABILITY_NOT_ADMITTED"
+  },
+  {
+    "reason": "no truncation",
+    "code": "SLICE_OVER_CEILING"
+  },
+  {
+    "reason": "head first",
+    "code": "HEAD_MISMATCH"
+  },
+  {
+    "reason": "no preview",
+    "code": "FORBIDDEN"
+  },
+  {
+    "reason": "missing span",
+    "code": "LOCATOR_REQUIRED"
+  },
+  {
+    "reason": "tenant field",
+    "code": "FIELD_OUTSIDE"
+  },
+  {
+    "reason": "no identity",
+    "code": "ENTITY_UNRESOLVED"
+  },
+  {
+    "reason": "library is not an offering",
+    "code": "ENTITY_UNRESOLVED"
+  }
+]</pre></details>
+</section>
+<section id="time"><span class="tag">02 &nbsp; Independent readback</span><h2>One date can have two answers</h2>
+<blockquote>What was known about the SDK rate limit on May 2?</blockquote>
+<p>The independent lookup starts from a question with no expected answer. The release took effect May 1 and entered the fixture on May 3. Sequences 1 and 2 identify the two knowledge states.</p>
+<details><summary>Fresh reader context · 253 tokens</summary><pre>{
+  "prompt": "What was known about the SDK rate limit on May 2?",
+  "application": "ai-engineer",
+  "slicer": "research",
+  "instructions": "Identify where this belongs and how to verify it. No self-approval.",
+  "tools": [
+    {
+      "name": "knowledge_inspect",
+      "description": "Find a feature by purpose with schema.search. Follow its schema.slice link at the returned head. schema.get opens one object.",
+      "inputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "schema.search"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "application",
+                  "slicer",
+                  "query"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "input"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "schema.get"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "application",
+                  "slicer",
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "input"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "const": "schema.slice"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "application",
+                  "slicer"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "input"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  ]
+}</pre></details>
+<p>Browse all six feature routes in the <a href="../fixtures/checkpoint-2/producer/index.json">producer index</a> or <a href="../fixtures/checkpoint-2/reader/index.json">reader index</a>. Follow the selector in each summary to the matching Markdown file.</p>
+<div class="scroll"><table><tr><th>Effective date asked</th><th>Known by</th><th>Answer</th><th>Evidence available</th></tr>
+<tr><td>May 2</td><td>May 2 · k 1</td><td>20 rpm</td><td>Earlier note only</td></tr>
+<tr><td>May 2</td><td>May 4 · k 2</td><td>40 rpm</td><td>Backdated release</td></tr>
+<tr><td>May 4</td><td>May 4 · k 2</td><td>40 rpm</td><td>Release plus earlier note</td></tr>
+<tr><td>Tenant B</td><td>Either</td><td>Denied</td><td>No result</td></tr></table></div>
+<p>Use <code>entity.at(entity_id, at, k)</code> for as-of facts. History includes closed rows. <code>facts.locators</code> describes current facts. A historical citation needs the exact authorized capture at the same cutoff.</p>
+<details><summary>May 2 · pinned read after the head advanced</summary><pre>{
+  "record": {
+    "pin": {
+      "application": "ai-engineer",
+      "binding": "aiengineer-postgres",
+      "schemaHead": "20261120120000",
+      "release": "0.12.0"
+    },
+    "tenant": "A",
+    "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+    "view": {
+      "entity": "00000000-0000-4000-8000-000000000042",
+      "at": "2026-05-02T00:00:00Z",
+      "k": 1
+    },
+    "query": "entity.at",
+    "rows": [
+      {
+        "segment_id": "prior",
+        "stream_kind": "offering_limit",
+        "amount": 20,
+        "unit": "rpm",
+        "k_from": 1
+      }
+    ]
+  },
+  "digest": "sha256:954254b0c6e21f67a26c9f231928c4cdf2aebf9d6fa6aa3bd13f68c59d2c4908"
+}</pre></details>
+<details><summary>May 4 · current lab read</summary><pre>{
+  "record": {
+    "pin": {
+      "application": "ai-engineer",
+      "binding": "aiengineer-postgres",
+      "schemaHead": "20261120120000",
+      "release": "0.12.0"
+    },
+    "tenant": "A",
+    "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+    "view": {
+      "entity": "00000000-0000-4000-8000-000000000042",
+      "at": "2026-05-04T00:00:00Z",
+      "k": 2
+    },
+    "query": "entity.at",
+    "rows": [
+      {
+        "segment_id": "release",
+        "stream_kind": "offering_limit",
+        "amount": 40,
+        "unit": "rpm",
+        "k_from": 2
+      }
+    ]
+  },
+  "digest": "sha256:9c2c51d93011bf0611474c8cca4ce236fd550ceb33a0e4d1aea43c1e2b9805a7"
+}</pre></details>
+<h3>Which source deserves weight?</h3>
+<details><summary>prior · primary · learned 2026-04-01</summary><blockquote>The SDK allows 20 requests per minute.</blockquote><pre>{
+  "source": "prior",
+  "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+  "start": 0,
+  "end": 38
+}</pre></details><details><summary>release · primary · learned 2026-05-03</summary><blockquote>Effective May 1, the SDK limit increases from 20 to 40 requests per minute.</blockquote><pre>{
+  "source": "release",
+  "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+  "start": 0,
+  "end": 75
+}</pre></details><details><summary>summary · contrary · learned 2026-05-03</summary><blockquote>The SDK limit remains 20 requests per minute.</blockquote><pre>{
+  "source": "summary",
+  "digest": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2",
+  "start": 0,
+  "end": 45
+}</pre></details>
+<p>The dated original states the change. Retain the conflicting summary as contrary material. A derivative of a passage contributes no extra independent source. This is a producer judgment awaiting independent assessment.</p>
+<aside><b>Enterprise applicability remains open.</b> No plan is specified. Withhold that claim. The preview places <code>sdk-enterprise</code> under the <code>sdk-limit</code> obligation. Durable encounter logging, resume, bundle assembly, assessment and independent reuse remain pending.</aside>
+<details><summary>Question, acceptance condition and proposed gap record</summary><pre>{
+  "obligation": {
+    "id": "sdk-limit",
+    "description": "What changed, and what could a reader know on May 2 and May 4?",
+    "weight": 10000,
+    "required": true
+  },
+  "accept": "Unique offering, dated primary passage, valid time and known sequence. Revisit on correction or a contrary primary note.",
+  "gap": {
+    "question": "sdk-enterprise",
+    "parent": "sdk-limit",
+    "missing": "Explicit applicability to enterprise accounts",
+    "where": "Proposed scoped question / encounter ledger (U34), linked to this task obligation",
+    "action": "Withhold enterprise claim. A missing plan is not a negative finding.",
+    "status": "open, no durable write"
+  },
+  "pending": [
+    "U34 encounter and resume",
+    "E02 evidence bundle",
+    "U36 assessment tooling",
+    "U38 independent reuse"
+  ]
+}</pre></details>
+</section>
+<section id="engineer"><span class="tag">03 &nbsp; Engineer view</span><h2>Reproduce the boundary checks</h2>
+<p>Run from the built KS checkout. The inventory flag requires the sibling AI Engineer sources. Omit both flags for the focused offline replay.</p>
+<pre>node scripts/checkpoint-2.mjs --regression --inventory</pre>
+<p><a href="../fixtures/checkpoint-2/navigation.json">Navigation receipts</a> · <a href="../fixtures/checkpoint-2/binding.json">Binding receipts</a> · <a href="../packages/contracts/versions/1.1.0.json">K1 candidate delta</a> · <a href="../profiles/ai-engineer/profile.json">Profile</a></p>
+<p><code>ai-engineer@1.1.0-lab</code> · <code>aiengineer-postgres@2.0.0</code> · installed archive <code>0.12.0</code>. The lab uses the archive's head. A missing or changed head fails before the ceiling check. Each estimate rounds UTF-8 bytes divided by four up. The producer's complete second reply costs 1410 tokens including metadata.</p>
+<details><summary>Nine scopes and six lenses · inspect counts and ceilings</summary><div class="scroll"><table><tr><th>Selector</th><th>Kind</th><th>Cards</th><th>Tokens / cap</th><th>Usage</th></tr><tr><td>full</td><td>scope</td><td>6</td><td>25739 / 30000</td><td><meter min="0" max="30000" value="25739"></meter></td></tr><tr><td>research</td><td>scope</td><td>6</td><td>12228 / 15000</td><td><meter min="0" max="15000" value="12228"></meter></td></tr><tr><td>db-aware-research</td><td>scope</td><td>6</td><td>8839 / 11000</td><td><meter min="0" max="11000" value="8839"></meter></td></tr><tr><td>ingestion</td><td>scope</td><td>6</td><td>6149 / 8000</td><td><meter min="0" max="8000" value="6149"></meter></td></tr><tr><td>ingestion-author</td><td>scope</td><td>4</td><td>5233 / 7000</td><td><meter min="0" max="7000" value="5233"></meter></td></tr><tr><td>course-authoring</td><td>scope</td><td>2</td><td>6565 / 8500</td><td><meter min="0" max="8500" value="6565"></meter></td></tr><tr><td>learner-assistant</td><td>scope</td><td>0</td><td>4890 / 6000</td><td><meter min="0" max="6000" value="4890"></meter></td></tr><tr><td>report-writer</td><td>scope</td><td>5</td><td>11346 / 14000</td><td><meter min="0" max="14000" value="11346"></meter></td></tr><tr><td>content-refresh</td><td>scope</td><td>2</td><td>3975 / 5000</td><td><meter min="0" max="5000" value="3975"></meter></td></tr><tr><td>ours</td><td>lens</td><td>0</td><td>3779 / 14000</td><td><meter min="0" max="14000" value="3779"></meter></td></tr><tr><td>private</td><td>lens</td><td>0</td><td>339 / 14000</td><td><meter min="0" max="14000" value="339"></meter></td></tr><tr><td>corpus</td><td>lens</td><td>1</td><td>11596 / 14000</td><td><meter min="0" max="14000" value="11596"></meter></td></tr><tr><td>evidence</td><td>lens</td><td>0</td><td>2243 / 14000</td><td><meter min="0" max="14000" value="2243"></meter></td></tr><tr><td>machinery</td><td>lens</td><td>0</td><td>7015 / 14000</td><td><meter min="0" max="14000" value="7015"></meter></td></tr><tr><td>legacy</td><td>lens</td><td>0</td><td>26 / 14000</td><td><meter min="0" max="14000" value="26"></meter></td></tr></table></div></details>
+<p>The <a href="../packages/bindings/aiengineer-postgres/src/schema-projection.ts">binding</a> intersects installed definitions with profile recipes and host grants. The <a href="../packages/knowledge-db/src/schema-workspace/slicer.ts">engine</a> checks the projection and renders the slice. Unknown scopes, excluded objects and oversized slices refuse. The neutral weather fixture blocks imports of named adapters.</p>
+<div class="scroll"><table><tr><th>Port · open source</th><th>Proof</th><th>Replay</th><th>Digest prefix</th></tr><tr><td><a href="../packages/knowledge-db/src/db-read/snapshot.ts">officialRead</a></td><td>lab@1</td><td>identical</td><td><code>163de104ed02f7e4</code></td></tr><tr><td><a href="../packages/bindings/aiengineer-postgres/src/domain-ports.ts">recordedRead</a></td><td>lab@1</td><td>identical</td><td><code>d80b43cb3a3c82e2</code></td></tr><tr><td><a href="../packages/knowledge-db/src/schema-workspace/slicer.ts">schemaWorkspace</a></td><td>lab@1</td><td>identical</td><td><code>68386c0f218e5b7c</code></td></tr><tr><td><a href="../packages/bindings/aiengineer-postgres/src/report-projection.ts">reportProjection</a></td><td>lab@1</td><td>identical</td><td><code>1021c1375baa6cd9</code></td></tr><tr><td><a href="../packages/persistence/src/postgres.ts">rank</a></td><td>lab@1</td><td>identical</td><td><code>29bdf2ea9f8c63c6</code></td></tr><tr><td><a href="../packages/bindings/aiengineer-postgres/src/ingestion-apply.ts">apply</a></td><td>lab@1</td><td>identical</td><td><code>f73bda0eb77ed813</code></td></tr></table></div>
+<p>Each port rejects a changed application, tenant, binding, release, schema head or withdrawn port. A recorded read reissues the pinned query and verifies the digest. Changed rows yield <code>EXACT_REVISION_UNAVAILABLE</code>. The apply adapter uses a separate synthetic worker and in-memory effect double. Retry and receipt reconstruction return the same logical effect.</p>
+<details><summary>Preview, simulated commit and receipt lookup</summary><pre>{
+  "preview": {
+    "previewDigest": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+    "writes": 0
+  },
+  "actor": "synthetic-effect-worker",
+  "producerApply": "SCOPE_DENIED",
+  "committed": {
+    "outcome": "applied",
+    "nativeReceiptRef": {
+      "kind": "receipt",
+      "id": "00000000-0000-4000-8000-000000000051",
+      "version": "knowledge-ingestion-receipt.v1",
+      "digest": "sha256:0ee768cdb5e95ef1ba4fcd3bd34c20e8753c03835f6565d4e7f8ba0dc1538cba",
+      "tenant": "A",
+      "binding": "aiengineer-postgres"
+    },
+    "affectedRefs": [],
+    "concurrencyToken": {
+      "before": "1",
+      "after": "2"
+    },
+    "processedRevocationEpoch": 0,
+    "details": {
+      "receiptId": "00000000-0000-4000-8000-000000000051",
+      "outcome": "applied",
+      "duplicateOf": null,
+      "admission": null
+    }
+  },
+  "lookup": {
+    "outcome": "applied",
+    "nativeReceiptRef": {
+      "kind": "receipt",
+      "id": "00000000-0000-4000-8000-000000000051",
+      "version": "knowledge-ingestion-receipt.v1",
+      "digest": "sha256:0ee768cdb5e95ef1ba4fcd3bd34c20e8753c03835f6565d4e7f8ba0dc1538cba",
+      "tenant": "A",
+      "binding": "aiengineer-postgres"
+    },
+    "affectedRefs": [],
+    "concurrencyToken": {
+      "before": "1",
+      "after": "2"
+    },
+    "processedRevocationEpoch": 0,
+    "details": {
+      "receiptId": "00000000-0000-4000-8000-000000000051",
+      "outcome": "applied",
+      "duplicateOf": null,
+      "admission": null
+    }
+  },
+  "effects": 1
+}</pre></details>
+<details><summary>All six proof digests and exclusions</summary><pre>[
+  {
+    "port": "officialRead",
+    "version": "lab@1",
+    "inputDigest": "sha256:8c21400d2328ef9e521a1918b3702abe60724ca970b9d5abd3a0acb8d902df2c",
+    "resultDigest": "sha256:0fe9cca9063f2489d5b395f33844cec2d7f52626df9ef010e7548e440e585a4e",
+    "replay": "identical",
+    "negative": [
+      "application",
+      "tenant",
+      "binding",
+      "schemaHead",
+      "release",
+      "revoked port"
+    ],
+    "proofDigest": "sha256:163de104ed02f7e461e2a921f06a55dda5f2a2e01dc87410c0893fceab3ca31e"
+  },
+  {
+    "port": "recordedRead",
+    "version": "lab@1",
+    "inputDigest": "sha256:2f38036b7f334bce3e7fd427471fe4d0b715ba432ba6e153179c655678ee3334",
+    "resultDigest": "sha256:e3e99fa8354b70e0794a05aa35924c892a18b7a8714dd249286968b185441e51",
+    "replay": "identical",
+    "negative": [
+      "application",
+      "tenant",
+      "binding",
+      "schemaHead",
+      "release",
+      "revoked port"
+    ],
+    "proofDigest": "sha256:d80b43cb3a3c82e236bda8605bb31598e98734a9a010e14f04aa95f39b1899e3"
+  },
+  {
+    "port": "schemaWorkspace",
+    "version": "lab@1",
+    "inputDigest": "sha256:c1447524595670a6be247792910714a502f52cc6bdcb4e47653b577c52fcf283",
+    "resultDigest": "sha256:3b25cb5b805e3f798db3f0778f5726152ad18cee9f7a186b0caba50b56b4e38d",
+    "replay": "identical",
+    "negative": [
+      "application",
+      "tenant",
+      "binding",
+      "schemaHead",
+      "release",
+      "revoked port"
+    ],
+    "proofDigest": "sha256:68386c0f218e5b7c3a90f256eb189e802eafa1987fada424fe993dca5074abfe"
+  },
+  {
+    "port": "reportProjection",
+    "version": "lab@1",
+    "inputDigest": "sha256:abc694465c07008b1d2408b82bfd24de10720fcf782e92754a21c77be09fd411",
+    "resultDigest": "sha256:f4ec06f7d6c4c5b7555379251f30d07d8332070d495a9a716ff398cc79737770",
+    "replay": "identical",
+    "negative": [
+      "application",
+      "tenant",
+      "binding",
+      "schemaHead",
+      "release",
+      "revoked port"
+    ],
+    "proofDigest": "sha256:1021c1375baa6cd931dd8a04fc1c65fd41bd9d1b468ee834936d5e9c24ed706a"
+  },
+  {
+    "port": "rank",
+    "version": "lab@1",
+    "inputDigest": "sha256:16cdb01aef3917b894cac0fee8ddb55bb1ab925838f30a1d9ad688ce05639a33",
+    "resultDigest": "sha256:b268e3568ca725209af4818a242c29cabde2288785d76b367a54235fcf0dd253",
+    "replay": "identical",
+    "negative": [
+      "application",
+      "tenant",
+      "binding",
+      "schemaHead",
+      "release",
+      "revoked port"
+    ],
+    "proofDigest": "sha256:29bdf2ea9f8c63c6399dfbc31931015474f47142ec97c05f90d49ebb072a87e4"
+  },
+  {
+    "port": "apply",
+    "version": "lab@1",
+    "inputDigest": "sha256:1f09fad23732d4188940908541c194444cef1d137e95cea249ea63b99273930c",
+    "resultDigest": "sha256:45911b0d3543460d6891de6cbb856f90b49eb85c76cd0f31b26f37ab16feac75",
+    "replay": "identical",
+    "negative": [
+      "application",
+      "tenant",
+      "binding",
+      "schemaHead",
+      "release",
+      "revoked port"
+    ],
+    "proofDigest": "sha256:f73bda0eb77ed813897f6c3f1c619939b390a6276e387a965d11fc03de468c99"
+  }
+]</pre></details>
+<h3>Trace the paraphrase</h3><blockquote>How often can I call the SDK?</blockquote>
+<p>The <a href="../packages/application/src/knowledge/retrieval/canonical-retrieval-executor.ts">KS embedding adapter</a> returns a 1,536-dimensional test vector. The <a href="../packages/bindings/aiengineer-postgres/src/domain-ports.ts">domain binding</a> checks the published space, lens, model and index. Compare <code>embedding.output</code> to <code>decodedVectorDigest</code> in the SQL call. They match. The SQL text is real. A transaction double supplies the rows and scores.</p>
+<details><summary>May 4 · embedding and authorized passage references</summary><pre>{
+  "space": "source_native_sections",
+  "publicationId": "00000000-0000-4000-8000-000000000019",
+  "lens": "corpus",
+  "index": "fixture-cosine@1",
+  "model": "synthetic@1",
+  "dimensions": 1536,
+  "view": {
+    "entity": "00000000-0000-4000-8000-000000000042",
+    "at": "2026-05-04T00:00:00Z",
+    "k": 2
+  },
+  "question": "How often can I call the SDK?",
+  "embedding": {
+    "space": "00000000-0000-4000-8000-000000000011",
+    "provider": "deterministic-fake",
+    "model": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0",
+    "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+    "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8"
+  },
+  "candidates": [
+    {
+      "id": "release",
+      "score": 0.01639344262295082,
+      "channels": {
+        "ann": {
+          "rank": 1,
+          "score": 1
+        }
+      },
+      "locator": {
+        "source": "release",
+        "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+        "start": 0,
+        "end": 75
+      }
+    },
+    {
+      "id": "prior",
+      "score": 0.016129032258064516,
+      "channels": {
+        "ann": {
+          "rank": 2,
+          "score": 0.5
+        }
+      },
+      "locator": {
+        "source": "prior",
+        "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+        "start": 0,
+        "end": 38
+      }
+    }
+  ]
+}</pre></details>
+<details><summary>History SQL and bound values · vector represented by hashes</summary><pre>{
+  "sql": "select * from api.hybrid_knowledge_search_history_1536($1,$2,$3::extensions.halfvec(1536),$4::jsonb,$5,$6,$7,$8::bigint,$9::uuid[],$10::timestamptz,$11::timestamptz,$12::timestamptz,$13::uuid)",
+  "tenant": "A",
+  "space": "00000000-0000-4000-8000-000000000011",
+  "question": "How often can I call the SDK?",
+  "vectorHash": "sha256:2be72d1c9dbca5d2f0848d0c3c081f03300db487f3139663d1ee5e4405dd8585",
+  "decodedVectorDigest": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+  "filters": "{}",
+  "limit": 10,
+  "candidateLimit": 10,
+  "rrfK": 60,
+  "k": 2,
+  "entities": [
+    "00000000-0000-4000-8000-000000000042"
+  ],
+  "at": "2026-05-04T00:00:00Z",
+  "pub": "00000000-0000-4000-8000-000000000019",
+  "rows": [
+    "release",
+    "prior"
+  ]
+}</pre></details>
+<details><summary>May 2 · earlier source only</summary><pre>{
+  "space": "source_native_sections",
+  "publicationId": "00000000-0000-4000-8000-000000000019",
+  "lens": "corpus",
+  "index": "fixture-cosine@1",
+  "model": "synthetic@1",
+  "dimensions": 1536,
+  "view": {
+    "entity": "00000000-0000-4000-8000-000000000042",
+    "at": "2026-05-02T00:00:00Z",
+    "k": 1
+  },
+  "question": "How often can I call the SDK?",
+  "embedding": {
+    "space": "00000000-0000-4000-8000-000000000011",
+    "provider": "deterministic-fake",
+    "model": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0",
+    "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+    "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8"
+  },
+  "candidates": [
+    {
+      "id": "prior",
+      "score": 0.01639344262295082,
+      "channels": {
+        "ann": {
+          "rank": 1,
+          "score": 1
+        }
+      },
+      "locator": {
+        "source": "prior",
+        "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+        "start": 0,
+        "end": 38
+      }
+    }
+  ]
+}</pre></details>
+<p>A missing publication, incompatible index or disallowed lens stops before embedding. A missing or revoked original stops evidence recovery. Signed-in AI Engineer search separately calls <code>api.search_knowledge</code> with corpus or evidence lenses. Its client omits the optional vector. No broader RPC grant was added.</p>
+<details><summary>Signed-in source inventory and exact revisions</summary><pre>{
+  "service": {
+    "project": "ai-engineer-services",
+    "path": "packages/application/src/knowledge/search-knowledge.ts",
+    "revision": "33492c5cbbc8660392b90b055ef7911f6848a168",
+    "digest": "c49c919fa604f1337c703cacce62e6a8a6727d9df840e3c642a4ef086bee2302"
+  },
+  "contract": {
+    "project": "agent-engineer-db-contract",
+    "path": "supabase/migrations/20261115130000_build08_d82_signed_in_knowledge_reads.sql",
+    "revision": "81ce3ea13cb5e67baf67378d82269e6b7d4b1b1d",
+    "digest": "cad380205e3b602481e12dce808aea8b6fa15d1b85aeb780e00d40455015d7e0"
+  },
+  "rpc": "api.search_knowledge",
+  "arguments": [
+    "p_query: payload.query,",
+    "p_lenses: [...lenses],",
+    "...(payload.tiers ? { p_tiers: payload.tiers } : {}),",
+    "...(payload.spaces ? { p_space_slugs: payload.spaces } : {}),",
+    "...(payload.kinds ? { p_content_kinds: payload.kinds } : {}),",
+    "...(payload.as_of ? { p_as_of: payload.as_of } : {}),",
+    "p_limit: payload.limit ?? defaultLimit,",
+    "p_collapse: payload.collapse ?? true,"
+  ],
+  "optional": "p_query_embedding halfvec default null",
+  "supplied": false,
+  "allowedLenses": [
+    "corpus",
+    "evidence"
+  ],
+  "workspaceParameter": false,
+  "proof": "Source inspection only. Installed grants, indexes and returned channels unknown."
+}</pre></details>
+<aside>Installed SQL execution, index health, ranking quality, provider costs, real-agent effectiveness, production policy, live writes and MC integration remain unproved. The public catalog and release pins are unchanged.</aside></section>
+<section id="review"><span class="tag">04 &nbsp; Decision for John</span><h2>What should the agent see first?</h2>
+<p>My recommendation is to show the feature, reason, clock requirements, locator requirement, permission and next lookup immediately. Open signatures and permitted fields on the second lookup. Keep example values, raw receipts and wider schema pages on demand.</p>
+<p>Would you move anything between those levels? In particular, should the worked example open automatically for a producer?</p></section>
+<footer>KS · December 12, 2026 · Local evidence only · Awaiting review</footer></main></html>
