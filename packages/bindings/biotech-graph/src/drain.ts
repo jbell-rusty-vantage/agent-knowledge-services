@@ -167,8 +167,6 @@ export function createDispatchDrain(input: {
         const pinned =
           input.env[SCHEMA_RELEASE_ENV]?.trim() || input.schemaReleaseDigest || BIOTECH_SCHEMA_RELEASE_V2_2_0;
         if (!/^sha256:[0-9a-f]{64}$/.test(pinned)) throw new Error("DRAIN_RELEASE_PIN_INVALID");
-        const served = String((await executor.describe()).schemaReleaseDigest ?? "");
-        if (served !== pinned) throw new Error("DRAIN_RELEASE_PIN_MISMATCH: the BKS executor serves another release");
         delivery = new BiotechGraphDelivery({
           outbox: new PostgresOutboxReader(input.db),
           executor,

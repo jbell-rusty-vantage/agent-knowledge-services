@@ -244,6 +244,8 @@ export class BksExecutorClient {
       );
     if (parsed.data.intentId !== intent.intentId)
       throw new BksExecutorError("BKS_RESPONSE_INVALID", "read result answers another intent", 200);
+    if (parsed.data.pins.schemaReleaseDigest !== intent.pins.schemaReleaseDigest)
+      throw new BksExecutorError("BKS_RESPONSE_INVALID", "read result names another schema release", 200);
     if (readResultDigest(raw) !== parsed.data.digests.resultDigest) {
       throw new BksExecutorError(
         "BKS_RESULT_DIGEST_MISMATCH",

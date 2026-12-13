@@ -1,5 +1,6 @@
 import type { ComponentDatabase, SqlClient } from "@aiengineer/knowledge-binding-aiengineer-postgres";
 import type { FetchLike } from "./client.js";
+import { BIOTECH_SCHEMA_RELEASE_V2_2_0 } from "./descriptor.js";
 import {
   ADMISSION_ACK_V1,
   ADMISSION_CONSUME_REPORT_V1,
@@ -72,6 +73,7 @@ export class StubBksExecutor {
   readonly markers = new Map<string, StubMarker>();
   readonly reports = new Map<string, StubReport>();
   readonly faults: StubFaults = {};
+  schemaReleaseDigest: string = BIOTECH_SCHEMA_RELEASE_V2_2_0;
   graphRevision = 0;
   calls = 0;
 
@@ -91,6 +93,7 @@ export class StubBksExecutor {
       return json(401, { ok: false, code: "BKS_UNAUTHORIZED", message: "token" });
     const path = new URL(url).pathname;
     const body = init.body ? (JSON.parse(init.body) as Record<string, unknown>) : {};
+    if (path === "/describe") return json(200, { schemaReleaseDigest: this.schemaReleaseDigest });
     if (path === "/kg/admission/dispatch/consume") {
       if (body.tenantId !== this.scope.tenantId)
         return json(403, { ok: false, code: "BKS_FORBIDDEN_SCOPE", message: "tenant" });

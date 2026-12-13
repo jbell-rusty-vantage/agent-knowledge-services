@@ -173,6 +173,11 @@ export class BiotechGraphDelivery {
 
   /** Push-trigger the BKS consumer for the tenant, then reconcile this dispatch from the component row and the marker. */
   async deliver(scope: AuthScope, dispatchId: string): Promise<DeliveryResult> {
+    // A long-lived drain can outlive a release change. Recheck immediately before each tenant trigger.
+    const pin = this.options.schemaReleaseDigest;
+    if (!/^sha256:[0-9a-f]{64}$/.test(pin)) throw new Error("DRAIN_RELEASE_PIN_INVALID");
+    if ((await this.options.executor.describe()).schemaReleaseDigest !== pin)
+      throw new Error("DRAIN_RELEASE_PIN_MISMATCH: the BKS executor serves another release");
     const report = await this.options.executor.consume(scope.tenant, this.options.consumeLimit ?? 10);
     const ack = report.results.find((r) => r.dispatchId === dispatchId) ?? null;
     return this.reconcile(scope, dispatchId, ack);
