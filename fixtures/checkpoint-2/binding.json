@@ -1,0 +1,453 @@
+{
+  "fixture": "synthetic only, transaction and native effect doubles",
+  "installed": {
+    "tenant": "A",
+    "application": "ai-engineer",
+    "binding": "aiengineer-postgres",
+    "release": "0.12.0",
+    "schemaHead": "20261120120000",
+    "ports": [
+      "officialRead",
+      "recordedRead",
+      "schemaWorkspace",
+      "reportProjection",
+      "rank",
+      "apply"
+    ]
+  },
+  "qualifiers": "sha256:f7d7858590fa81bbba89c024ca18d1e721df3dd46e8a8213806b5725890fffbf",
+  "proofs": [
+    {
+      "port": "officialRead",
+      "version": "lab@1",
+      "inputDigest": "sha256:8c21400d2328ef9e521a1918b3702abe60724ca970b9d5abd3a0acb8d902df2c",
+      "resultDigest": "sha256:0fe9cca9063f2489d5b395f33844cec2d7f52626df9ef010e7548e440e585a4e",
+      "replay": "identical",
+      "negative": [
+        "application",
+        "tenant",
+        "binding",
+        "schemaHead",
+        "release",
+        "revoked port"
+      ],
+      "proofDigest": "sha256:163de104ed02f7e461e2a921f06a55dda5f2a2e01dc87410c0893fceab3ca31e"
+    },
+    {
+      "port": "recordedRead",
+      "version": "lab@1",
+      "inputDigest": "sha256:2f38036b7f334bce3e7fd427471fe4d0b715ba432ba6e153179c655678ee3334",
+      "resultDigest": "sha256:e3e99fa8354b70e0794a05aa35924c892a18b7a8714dd249286968b185441e51",
+      "replay": "identical",
+      "negative": [
+        "application",
+        "tenant",
+        "binding",
+        "schemaHead",
+        "release",
+        "revoked port"
+      ],
+      "proofDigest": "sha256:d80b43cb3a3c82e236bda8605bb31598e98734a9a010e14f04aa95f39b1899e3"
+    },
+    {
+      "port": "schemaWorkspace",
+      "version": "lab@1",
+      "inputDigest": "sha256:c1447524595670a6be247792910714a502f52cc6bdcb4e47653b577c52fcf283",
+      "resultDigest": "sha256:3b25cb5b805e3f798db3f0778f5726152ad18cee9f7a186b0caba50b56b4e38d",
+      "replay": "identical",
+      "negative": [
+        "application",
+        "tenant",
+        "binding",
+        "schemaHead",
+        "release",
+        "revoked port"
+      ],
+      "proofDigest": "sha256:68386c0f218e5b7c3a90f256eb189e802eafa1987fada424fe993dca5074abfe"
+    },
+    {
+      "port": "reportProjection",
+      "version": "lab@1",
+      "inputDigest": "sha256:abc694465c07008b1d2408b82bfd24de10720fcf782e92754a21c77be09fd411",
+      "resultDigest": "sha256:f4ec06f7d6c4c5b7555379251f30d07d8332070d495a9a716ff398cc79737770",
+      "replay": "identical",
+      "negative": [
+        "application",
+        "tenant",
+        "binding",
+        "schemaHead",
+        "release",
+        "revoked port"
+      ],
+      "proofDigest": "sha256:1021c1375baa6cd931dd8a04fc1c65fd41bd9d1b468ee834936d5e9c24ed706a"
+    },
+    {
+      "port": "rank",
+      "version": "lab@1",
+      "inputDigest": "sha256:16cdb01aef3917b894cac0fee8ddb55bb1ab925838f30a1d9ad688ce05639a33",
+      "resultDigest": "sha256:b268e3568ca725209af4818a242c29cabde2288785d76b367a54235fcf0dd253",
+      "replay": "identical",
+      "negative": [
+        "application",
+        "tenant",
+        "binding",
+        "schemaHead",
+        "release",
+        "revoked port"
+      ],
+      "proofDigest": "sha256:29bdf2ea9f8c63c6399dfbc31931015474f47142ec97c05f90d49ebb072a87e4"
+    },
+    {
+      "port": "apply",
+      "version": "lab@1",
+      "inputDigest": "sha256:1f09fad23732d4188940908541c194444cef1d137e95cea249ea63b99273930c",
+      "resultDigest": "sha256:45911b0d3543460d6891de6cbb856f90b49eb85c76cd0f31b26f37ab16feac75",
+      "replay": "identical",
+      "negative": [
+        "application",
+        "tenant",
+        "binding",
+        "schemaHead",
+        "release",
+        "revoked port"
+      ],
+      "proofDigest": "sha256:f73bda0eb77ed813897f6c3f1c619939b390a6276e387a965d11fc03de468c99"
+    }
+  ],
+  "official": {
+    "record": {
+      "pin": {
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "schemaHead": "20261120120000",
+        "release": "0.12.0"
+      },
+      "tenant": "A",
+      "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+      "view": {
+        "entity": "00000000-0000-4000-8000-000000000042",
+        "at": "2026-05-04T00:00:00Z",
+        "k": 2
+      },
+      "query": "entity.at",
+      "rows": [
+        {
+          "segment_id": "release",
+          "stream_kind": "offering_limit",
+          "amount": 40,
+          "unit": "rpm",
+          "k_from": 2
+        }
+      ]
+    },
+    "digest": "sha256:9c2c51d93011bf0611474c8cca4ce236fd550ceb33a0e4d1aea43c1e2b9805a7"
+  },
+  "recorded": {
+    "record": {
+      "pin": {
+        "application": "ai-engineer",
+        "binding": "aiengineer-postgres",
+        "schemaHead": "20261120120000",
+        "release": "0.12.0"
+      },
+      "tenant": "A",
+      "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+      "view": {
+        "entity": "00000000-0000-4000-8000-000000000042",
+        "at": "2026-05-02T00:00:00Z",
+        "k": 1
+      },
+      "query": "entity.at",
+      "rows": [
+        {
+          "segment_id": "prior",
+          "stream_kind": "offering_limit",
+          "amount": 20,
+          "unit": "rpm",
+          "k_from": 1
+        }
+      ]
+    },
+    "digest": "sha256:954254b0c6e21f67a26c9f231928c4cdf2aebf9d6fa6aa3bd13f68c59d2c4908"
+  },
+  "changedReplay": "EXACT_REVISION_UNAVAILABLE",
+  "named": [
+    {
+      "sql": "select * from (select * from api.entity_at($1::uuid, $2::timestamptz, $3::bigint)) as facts order by segment_id limit 101",
+      "params": [
+        "00000000-0000-4000-8000-000000000042",
+        "2026-05-02T00:00:00Z",
+        1
+      ]
+    },
+    {
+      "sql": "select * from (select * from api.entity_at($1::uuid, $2::timestamptz, $3::bigint)) as facts order by segment_id limit 101",
+      "params": [
+        "00000000-0000-4000-8000-000000000042",
+        "2026-05-04T00:00:00Z",
+        2
+      ]
+    }
+  ],
+  "schema": "sha256:5cc12b3855f84eb971eff5efa3d76edb60d4b27976b52552600326ff059dd3d7",
+  "projection": "sha256:88713bd566d749cbcded5ed9d043029fac53567ca569788540d34bc586a41e8f",
+  "apply": {
+    "preview": {
+      "previewDigest": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+      "writes": 0
+    },
+    "actor": "synthetic-effect-worker",
+    "producerApply": "SCOPE_DENIED",
+    "committed": {
+      "outcome": "applied",
+      "nativeReceiptRef": {
+        "kind": "receipt",
+        "id": "00000000-0000-4000-8000-000000000051",
+        "version": "knowledge-ingestion-receipt.v1",
+        "digest": "sha256:0ee768cdb5e95ef1ba4fcd3bd34c20e8753c03835f6565d4e7f8ba0dc1538cba",
+        "tenant": "A",
+        "binding": "aiengineer-postgres"
+      },
+      "affectedRefs": [],
+      "concurrencyToken": {
+        "before": "1",
+        "after": "2"
+      },
+      "processedRevocationEpoch": 0,
+      "details": {
+        "receiptId": "00000000-0000-4000-8000-000000000051",
+        "outcome": "applied",
+        "duplicateOf": null,
+        "admission": null
+      }
+    },
+    "lookup": {
+      "outcome": "applied",
+      "nativeReceiptRef": {
+        "kind": "receipt",
+        "id": "00000000-0000-4000-8000-000000000051",
+        "version": "knowledge-ingestion-receipt.v1",
+        "digest": "sha256:0ee768cdb5e95ef1ba4fcd3bd34c20e8753c03835f6565d4e7f8ba0dc1538cba",
+        "tenant": "A",
+        "binding": "aiengineer-postgres"
+      },
+      "affectedRefs": [],
+      "concurrencyToken": {
+        "before": "1",
+        "after": "2"
+      },
+      "processedRevocationEpoch": 0,
+      "details": {
+        "receiptId": "00000000-0000-4000-8000-000000000051",
+        "outcome": "applied",
+        "duplicateOf": null,
+        "admission": null
+      }
+    },
+    "effects": 1
+  },
+  "rank": {
+    "may2": {
+      "space": "source_native_sections",
+      "publicationId": "00000000-0000-4000-8000-000000000019",
+      "lens": "corpus",
+      "index": "fixture-cosine@1",
+      "model": "synthetic@1",
+      "dimensions": 1536,
+      "view": {
+        "entity": "00000000-0000-4000-8000-000000000042",
+        "at": "2026-05-02T00:00:00Z",
+        "k": 1
+      },
+      "question": "How often can I call the SDK?",
+      "embedding": {
+        "space": "00000000-0000-4000-8000-000000000011",
+        "provider": "deterministic-fake",
+        "model": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0",
+        "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+        "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8"
+      },
+      "candidates": [
+        {
+          "id": "prior",
+          "score": 0.01639344262295082,
+          "channels": {
+            "ann": {
+              "rank": 1,
+              "score": 1
+            }
+          },
+          "locator": {
+            "source": "prior",
+            "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+            "start": 0,
+            "end": 38
+          }
+        }
+      ]
+    },
+    "may4": {
+      "space": "source_native_sections",
+      "publicationId": "00000000-0000-4000-8000-000000000019",
+      "lens": "corpus",
+      "index": "fixture-cosine@1",
+      "model": "synthetic@1",
+      "dimensions": 1536,
+      "view": {
+        "entity": "00000000-0000-4000-8000-000000000042",
+        "at": "2026-05-04T00:00:00Z",
+        "k": 2
+      },
+      "question": "How often can I call the SDK?",
+      "embedding": {
+        "space": "00000000-0000-4000-8000-000000000011",
+        "provider": "deterministic-fake",
+        "model": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0",
+        "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+        "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8"
+      },
+      "candidates": [
+        {
+          "id": "release",
+          "score": 0.01639344262295082,
+          "channels": {
+            "ann": {
+              "rank": 1,
+              "score": 1
+            }
+          },
+          "locator": {
+            "source": "release",
+            "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+            "start": 0,
+            "end": 75
+          }
+        },
+        {
+          "id": "prior",
+          "score": 0.016129032258064516,
+          "channels": {
+            "ann": {
+              "rank": 2,
+              "score": 0.5
+            }
+          },
+          "locator": {
+            "source": "prior",
+            "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+            "start": 0,
+            "end": 38
+          }
+        }
+      ]
+    },
+    "earlierWorld": {
+      "space": "source_native_sections",
+      "publicationId": "00000000-0000-4000-8000-000000000019",
+      "lens": "corpus",
+      "index": "fixture-cosine@1",
+      "model": "synthetic@1",
+      "dimensions": 1536,
+      "view": {
+        "entity": "00000000-0000-4000-8000-000000000042",
+        "at": "2026-04-30T00:00:00Z",
+        "k": 2
+      },
+      "question": "How often can I call the SDK?",
+      "embedding": {
+        "space": "00000000-0000-4000-8000-000000000011",
+        "provider": "deterministic-fake",
+        "model": "sha256:54065bc052243e065990fd4209df7351db8d0e97984e9210d171c92fb22ec8a0",
+        "input": "sha256:febd7edfdfd6d4dae41e00efab8023b4187a8ea80d48c971943b47e4a9380be0",
+        "output": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8"
+      },
+      "candidates": [
+        {
+          "id": "prior",
+          "score": 0.01639344262295082,
+          "channels": {
+            "ann": {
+              "rank": 1,
+              "score": 1
+            }
+          },
+          "locator": {
+            "source": "prior",
+            "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+            "start": 0,
+            "end": 38
+          }
+        }
+      ]
+    },
+    "sql": [
+      {
+        "sql": "select * from api.hybrid_knowledge_search_history_1536($1,$2,$3::extensions.halfvec(1536),$4::jsonb,$5,$6,$7,$8::bigint,$9::uuid[],$10::timestamptz,$11::timestamptz,$12::timestamptz,$13::uuid)",
+        "tenant": "A",
+        "space": "00000000-0000-4000-8000-000000000011",
+        "question": "How often can I call the SDK?",
+        "vectorHash": "sha256:2be72d1c9dbca5d2f0848d0c3c081f03300db487f3139663d1ee5e4405dd8585",
+        "decodedVectorDigest": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+        "filters": "{}",
+        "limit": 10,
+        "candidateLimit": 10,
+        "rrfK": 60,
+        "k": 2,
+        "entities": [
+          "00000000-0000-4000-8000-000000000042"
+        ],
+        "at": "2026-05-04T00:00:00Z",
+        "pub": "00000000-0000-4000-8000-000000000019",
+        "rows": [
+          "release",
+          "prior"
+        ]
+      },
+      {
+        "sql": "select * from api.hybrid_knowledge_search_history_1536($1,$2,$3::extensions.halfvec(1536),$4::jsonb,$5,$6,$7,$8::bigint,$9::uuid[],$10::timestamptz,$11::timestamptz,$12::timestamptz,$13::uuid)",
+        "tenant": "A",
+        "space": "00000000-0000-4000-8000-000000000011",
+        "question": "How often can I call the SDK?",
+        "vectorHash": "sha256:2be72d1c9dbca5d2f0848d0c3c081f03300db487f3139663d1ee5e4405dd8585",
+        "decodedVectorDigest": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+        "filters": "{}",
+        "limit": 10,
+        "candidateLimit": 10,
+        "rrfK": 60,
+        "k": 1,
+        "entities": [
+          "00000000-0000-4000-8000-000000000042"
+        ],
+        "at": "2026-05-02T00:00:00Z",
+        "pub": "00000000-0000-4000-8000-000000000019",
+        "rows": [
+          "prior"
+        ]
+      },
+      {
+        "sql": "select * from api.hybrid_knowledge_search_history_1536($1,$2,$3::extensions.halfvec(1536),$4::jsonb,$5,$6,$7,$8::bigint,$9::uuid[],$10::timestamptz,$11::timestamptz,$12::timestamptz,$13::uuid)",
+        "tenant": "A",
+        "space": "00000000-0000-4000-8000-000000000011",
+        "question": "How often can I call the SDK?",
+        "vectorHash": "sha256:2be72d1c9dbca5d2f0848d0c3c081f03300db487f3139663d1ee5e4405dd8585",
+        "decodedVectorDigest": "sha256:caa3b2fb251e948dac789a976dd97e2120918c23e9c05ce74353522a542384e8",
+        "filters": "{}",
+        "limit": 10,
+        "candidateLimit": 10,
+        "rrfK": 60,
+        "k": 2,
+        "entities": [
+          "00000000-0000-4000-8000-000000000042"
+        ],
+        "at": "2026-04-30T00:00:00Z",
+        "pub": "00000000-0000-4000-8000-000000000019",
+        "rows": [
+          "prior"
+        ]
+      }
+    ],
+    "ineligibleEmbeddingCalls": 0,
+    "wrongReceipt": "RETRIEVAL_EMBEDDING_MISMATCH",
+    "revoked": "EVIDENCE_UNAVAILABLE"
+  }
+}

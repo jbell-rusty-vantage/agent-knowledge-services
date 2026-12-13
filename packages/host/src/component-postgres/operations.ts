@@ -90,10 +90,14 @@ function toRecord(tenant: string, row: OperationRow): OperationRecord {
 const json = (value: unknown) => (value === undefined || value === null ? null : canonicalJson(value as JsonValue));
 
 export class PostgresOperationStore implements OperationStore {
-  constructor(private readonly db: ComponentDatabase) {}
+  constructor(
+    private readonly db: ComponentDatabase,
+    private readonly checkScope?: (scope: AuthScope) => void,
+  ) {}
 
   private async call(scope: AuthScope, role: BoundedRole, work: (c: SqlClient) => Promise<OperationRow | null>) {
     try {
+      this.checkScope?.(scope);
       const row = await this.db.transaction({ tenantId: scope.tenant, role, readOnly: role === READER }, work);
       return row === null ? null : toRecord(scope.tenant, row);
     } catch (error) {

@@ -8,6 +8,6 @@ export class PostgresResearchBinding extends SharedStore {
     binding = "aiengineer-postgres",
     options: ConstructorParameters<typeof SharedStore>[2] = {},
   ) {
-    super(db, binding, options);
+    super(db, binding, { ...options, application: "ai-engineer" });
   }
 }

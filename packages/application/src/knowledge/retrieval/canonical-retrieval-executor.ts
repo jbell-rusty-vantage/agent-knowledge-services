@@ -18,6 +18,7 @@ import { deterministicUuid } from "@aiengineer/knowledge-core";
 import type { LocalApiIdentity } from "../../access/api-access.js";
 import {
   RETRIEVAL_SUPPORT_LIMITS,
+  type ActiveRetrievalTarget,
   type CanonicalRetrievalRepository,
   type HybridSearchResult,
   type ResolvedRetrievalSupport,
@@ -109,6 +110,38 @@ interface FusedHit {
   score: number;
 }
 
+/** Shared query embedding boundary. A receipt for another model or space must never reach rank. */
+export async function embedRankQuery(
+  embeddings: Pick<EmbeddingAdapter, "embedOne">,
+  target: ActiveRetrievalTarget,
+  providerRoute: string[],
+  context: { operationId: string; idempotencyKey: string },
+  question: string,
+) {
+  if (target.dimensions !== 1_536) throw new Error(`UNSUPPORTED_RETRIEVAL_DIMENSIONS:${target.dimensions}`);
+  const receipt = await embeddings.embedOne({
+    vectorSpaceVersionId: target.vectorSpaceVersionId,
+    modelSlug: target.embeddingModel,
+    expectedDimensions: target.dimensions,
+    providerRoute: providerRoute,
+    idempotencyKey: `${context.idempotencyKey}:query:${target.vectorSpaceVersionId}`,
+    input: {
+      projectionId: deterministicUuid("retrieval-query", `${context.operationId}:${target.vectorSpaceVersionId}`),
+      text: question,
+    },
+  });
+
+  if (
+    receipt.vectorSpaceVersionId !== target.vectorSpaceVersionId ||
+    receipt.modelSlug !== target.embeddingModel ||
+    receipt.expectedDimensions !== target.dimensions ||
+    receipt.item.embedding.length !== target.dimensions ||
+    receipt.item.embedding.some((n) => !Number.isFinite(n))
+  )
+    throw Error("RETRIEVAL_EMBEDDING_MISMATCH");
+  return receipt;
+}
+
 export class CanonicalRetrievalExecutor implements CanonicalRetrievalExecutorPort {
   constructor(
     private readonly database: CanonicalRetrievalRepository,
@@ -193,24 +226,20 @@ export class CanonicalRetrievalExecutor implements CanonicalRetrievalExecutorPor
         `RETRIEVAL_PUBLICATION_NOT_AUTHORIZED:${unauthorized.map((target) => target.vectorSpace).join(",")}`,
       );
 
+    for (const target of resolved.targets) {
+      if (!plan.spaces.some((space) => space === target.vectorSpace)) throw Error("RETRIEVAL_SPACE_NOT_ADMITTED");
+      if (target.dimensions !== 1536) throw Error(`UNSUPPORTED_RETRIEVAL_DIMENSIONS:${target.dimensions}`);
+    }
     const stageStarted = performance.now();
     const searches = await Promise.all(
       resolved.targets.map(async (target) => {
-        if (target.dimensions !== 1_536) throw new Error(`UNSUPPORTED_RETRIEVAL_DIMENSIONS:${target.dimensions}`);
-        const receipt = await this.embeddings.embedOne({
-          vectorSpaceVersionId: target.vectorSpaceVersionId,
-          modelSlug: target.embeddingModel,
-          expectedDimensions: target.dimensions,
-          providerRoute: policy.providerRoute,
-          idempotencyKey: `${envelope.context.idempotencyKey}:query:${target.vectorSpaceVersionId}`,
-          input: {
-            projectionId: deterministicUuid(
-              "retrieval-query",
-              `${envelope.context.operationId}:${target.vectorSpaceVersionId}`,
-            ),
-            text: plan.query,
-          },
-        });
+        const receipt = await embedRankQuery(
+          this.embeddings,
+          target,
+          policy.providerRoute,
+          envelope.context,
+          plan.query,
+        );
         const hits = await this.database.hybridSearch({
           tenantId: envelope.context.tenantId,
           vectorSpaceVersionId: target.vectorSpaceVersionId,

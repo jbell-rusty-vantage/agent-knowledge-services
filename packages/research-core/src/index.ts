@@ -24,3 +24,4 @@ export type * from "./ports/custody.js";
 export * from "./ports/oracle.js";
 export type * from "./ports/seal.js";
 export * from "./authority/rules.js";
+export * from "./ports/domain.js";

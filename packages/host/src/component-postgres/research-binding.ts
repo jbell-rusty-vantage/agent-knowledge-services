@@ -105,11 +105,13 @@ const READER: BoundedRole = "knowledge_verification_reader";
 class PostgresCustody implements CustodyStore {
   constructor(
     private readonly db: ComponentDatabase,
+    private readonly checkScope: (scope: AuthScope) => void,
     private readonly external?: ExternalCustodyReader,
   ) {}
 
   /** Identical concurrent puts both succeed (`putArtifact` is idempotent over both unique keys since SV-07). */
   async put(scope: AuthScope, bytes: Uint8Array, mediaType: string): Promise<Ref<"artifact">> {
+    this.checkScope(scope);
     const digest = digestBytes(bytes);
     const id = `artifact-${digest.slice(7, 31)}`;
     await this.db.transaction({ tenantId: scope.tenant, role: WRITER }, (c) =>
@@ -120,6 +122,7 @@ class PostgresCustody implements CustodyStore {
 
   /** Inline custody only; an external (bucket/volume) placement refuses typed rather than returning nothing. */
   async get(scope: AuthScope, artifact: Ref<"artifact">): Promise<Uint8Array> {
+    this.checkScope(scope);
     if (artifact.tenant !== scope.tenant || artifact.binding !== scope.binding || !artifact.digest) {
       throw new ComponentError("ARTIFACT_SCOPE_MISMATCH", artifact.id);
     }
@@ -168,19 +171,36 @@ export class PostgresResearchBinding implements ResearchBinding {
   constructor(
     private readonly db: ComponentDatabase,
     binding: string,
-    options: { readonly sealVerifier?: SealVerifier; readonly externalCustody?: ExternalCustodyReader } = {},
+    options: {
+      readonly application?: string;
+      readonly sealVerifier?: SealVerifier;
+      readonly externalCustody?: ExternalCustodyReader;
+    } = {},
   ) {
     this.binding = binding;
-    this.custody = new PostgresCustody(db, options.externalCustody);
-    this.operations = new PostgresOperationStore(db);
+    this.checkScope = (scope) => {
+      if (
+        !binding ||
+        scope.binding !== binding ||
+        (options.application !== undefined && scope.application !== options.application) ||
+        scope.origin.tenantId !== scope.tenant ||
+        scope.origin.applicationId !== scope.application
+      )
+        throw new ComponentError("SCOPE_DENIED");
+    };
+    this.custody = new PostgresCustody(db, this.checkScope, options.externalCustody);
+    this.operations = new PostgresOperationStore(db, this.checkScope);
     this.sealVerifier = options.sealVerifier ?? null;
   }
 
+  private readonly checkScope: (scope: AuthScope) => void;
   private write<T>(scope: AuthScope, work: (client: SqlClient) => Promise<T>): Promise<T> {
+    this.checkScope(scope);
     return this.db.transaction({ tenantId: scope.tenant, role: WRITER }, work);
   }
 
   private read<T>(scope: AuthScope, work: (client: SqlClient) => Promise<T>): Promise<T> {
+    this.checkScope(scope);
     return this.db.transaction({ tenantId: scope.tenant, role: READER, readOnly: true }, work);
   }
 
@@ -256,6 +276,8 @@ export class PostgresResearchBinding implements ResearchBinding {
   }
 
   async loadFragments(scope: AuthScope, refs: readonly Ref<"fragment">[]): Promise<readonly EvidenceFragment[]> {
+    if (refs.some((ref) => ref.tenant !== scope.tenant || ref.binding !== scope.binding))
+      throw new ComponentError("SCOPE_DENIED");
     if (refs.length === 0) return [];
     const rows = await this.read(scope, (c) =>
       c.query<{ body: JsonValue }>(
@@ -284,6 +306,8 @@ export class PostgresResearchBinding implements ResearchBinding {
   }
 
   async loadAssertions(scope: AuthScope, refs: readonly Ref<"assertion">[]): Promise<readonly AssertionVersion[]> {
+    if (refs.some((ref) => ref.tenant !== scope.tenant || ref.binding !== scope.binding))
+      throw new ComponentError("SCOPE_DENIED");
     if (refs.length === 0) return [];
     const rows = await this.read(scope, (c) =>
       c.query<{ body: JsonValue }>(
@@ -759,6 +783,7 @@ export class PostgresResearchBinding implements ResearchBinding {
 
   /** Reviewer grants are written by the reviewer capability role (component grants). */
   grantReviewer(scope: AuthScope, grant: ReviewerGrantInput): Promise<string> {
+    this.checkScope(scope);
     return this.db.transaction({ tenantId: scope.tenant, role: REVIEWER }, (c) =>
       grantReviewer(c, scope.tenant, {
         reviewerId: grant.reviewerId,
@@ -770,6 +795,7 @@ export class PostgresResearchBinding implements ResearchBinding {
   }
 
   async revokeReviewerGrant(scope: AuthScope, input: { grantId: string; at: string }): Promise<void> {
+    this.checkScope(scope);
     await this.db.transaction({ tenantId: scope.tenant, role: REVIEWER }, (c) =>
       revokeReviewerGrant(c, scope.tenant, input.grantId, input.at),
     );
@@ -777,6 +803,7 @@ export class PostgresResearchBinding implements ResearchBinding {
 
   async recordAdjudication(scope: AuthScope, adjudication: Adjudication): Promise<Ref<"adjudication">> {
     const parsed = AdjudicationSchema.parse(adjudication);
+    this.checkScope(scope);
     await this.db.transaction({ tenantId: scope.tenant, role: REVIEWER }, (c) =>
       recordAdjudication(c, scope.tenant, {
         adjudicationId: parsed.id,
