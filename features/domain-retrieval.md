@@ -29,6 +29,10 @@ Use the applicable domain in every new knowledge proof. Shared behavior should e
 
 ## Checkpoint 4 groundwork
 
+The [six-form proof](evidence-companion.md) extends the historical preview below. Run `node --import tsx scripts/check-targeted-replay.mjs` for [90 requests twice](../fixtures/domain-retrieval/targeted.v1.json). Two fresh processes see question records and binding pins. The evaluator joins packets to 26 uses afterward. Lookups count one served query plus one raw open per distinct returned passage. Unsupported named requests have no served lookup. No provider price or duration is inferred.
+
+For WEAVE-7, exact lookup misses the SDK setting. A one-hop link finds it at rank 3 with five lookups versus three. The natural-language handoff instead needs text, which finds the runbook first and the retry rule fourth. For GM-BG, the link adds the compound at rank 2 for one extra lookup. The trial-gap text search still returns ten passages. None establishes the requested subgroup and endpoint together. This scripted check leaves the claim open.
+
 Run `node --import tsx scripts/domain-evidence.mjs` to replay the [two-form preview](../fixtures/domain-evidence/preview.json). The [script](../scripts/domain-evidence.mjs) reopens U37 packets under the same question and scope. It builds research-core fragment, assertion, support and occurrence records, preserving contrary passages and missing obligations. Capture locations count UTF-8 bytes. Report spans count UTF-16 code units per the existing contract. Each structured value also has a typed JSON field location. Body, ledger and selection are bound separately in each revision envelope.
 
 The fixtures reject an altered body, wrong tenant, unavailable capture, copied anchor, missing use or missing judgment. This is scripted coverage. The remaining E02 work includes independent occurrence discovery, circular and out-of-bounds cases, collection, file, code change and receipt vectors, non-claim and capacity controls, and the negotiated admission path. No actual judgment, product admission, storage or U36 qualification follows from this preview.
