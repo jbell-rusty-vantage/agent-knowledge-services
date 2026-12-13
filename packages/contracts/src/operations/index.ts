@@ -34,3 +34,4 @@ export {
 export { SKILL_CATALOG, type SkillSummary } from "./skill-catalog.generated.js";
 export * from "./registry.js";
 export * from "./surface.js";
+export * from "./schema.js";

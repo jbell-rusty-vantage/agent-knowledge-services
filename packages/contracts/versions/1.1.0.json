@@ -1,0 +1,531 @@
+{
+  "version": "1.1.0",
+  "status": "offline candidate delta",
+  "base": "sha256:406e9fb2e322403496f369df8267f7cc10b1008afe22fb4eb0e3b04d5fc5ef76",
+  "removed": [
+    "schema.materialize"
+  ],
+  "registryHash": "sha256:bc0ec247ecdc3f8c0ce46c65e825672e941694bf6c633a50498e0b5d7d822493",
+  "entryHashes": {
+    "schema.search": "sha256:b1d97786d0143f6a8fc08f5992f6e4ccc1850eaf56b8422d6dd385fc2e4c8352",
+    "schema.get": "sha256:a227b4baba7f64575ee617ac5bcc8992f8fa1c812fdae67756b644eae6001bdc",
+    "schema.slice": "sha256:28567a513e7e40378419773ce5b6bcaa77c99afed59f63103a1a8364bddb3232"
+  },
+  "upsert": [
+    {
+      "id": "schema.search",
+      "verb": "schema",
+      "class": "read",
+      "durable": false,
+      "kind": null,
+      "auth": "caller",
+      "action": "knowledge.read",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": null,
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/schema_search"
+          ],
+          "mcp": [
+            "knowledge_inspect"
+          ],
+          "cli": [
+            "ks schema search <query>"
+          ]
+        }
+      ],
+      "mcp": "knowledge_inspect",
+      "handler": "schema.search",
+      "bounds": "checked",
+      "since": "1.1.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "slicer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "kinds": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "schema",
+                "relation",
+                "column",
+                "function",
+                "query",
+                "type",
+                "node_type",
+                "relationship_type"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "application",
+          "slicer",
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schemaHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "items": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "schema",
+                    "relation",
+                    "column",
+                    "function",
+                    "query",
+                    "type",
+                    "node_type",
+                    "relationship_type"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "summary": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "title",
+                "summary"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "omitted": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 800000
+          }
+        },
+        "required": [
+          "schemaHead",
+          "items",
+          "counts",
+          "omitted",
+          "characters"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "schema.get",
+      "verb": "schema",
+      "class": "read",
+      "durable": false,
+      "kind": null,
+      "auth": "caller",
+      "action": "knowledge.read",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": null,
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/schema_get"
+          ],
+          "mcp": [
+            "knowledge_inspect"
+          ],
+          "cli": [
+            "ks schema get <id>"
+          ]
+        }
+      ],
+      "mcp": "knowledge_inspect",
+      "handler": "schema.get",
+      "bounds": "checked",
+      "since": "1.1.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "slicer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "maxCharacters": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 256000
+          }
+        },
+        "required": [
+          "application",
+          "slicer",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schemaHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schema",
+              "relation",
+              "column",
+              "function",
+              "query",
+              "type",
+              "node_type",
+              "relationship_type"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256000
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 800000
+          }
+        },
+        "required": [
+          "schemaHead",
+          "id",
+          "kind",
+          "text",
+          "truncated",
+          "characters"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "schema.slice",
+      "verb": "schema",
+      "class": "read",
+      "durable": false,
+      "kind": null,
+      "auth": "caller",
+      "action": "knowledge.read",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": null,
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/schema_slice"
+          ],
+          "mcp": [
+            "knowledge_inspect"
+          ],
+          "cli": [
+            "ks schema slice <slicer>"
+          ]
+        }
+      ],
+      "mcp": "knowledge_inspect",
+      "handler": "schema.slice",
+      "bounds": "checked",
+      "since": "1.1.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "slicer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "expectedSchemaHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "files"
+            ]
+          }
+        },
+        "required": [
+          "application",
+          "slicer"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "schemaHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "slicer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "slicerVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          },
+          "slicerHash": {
+            "type": "string",
+            "minLength": 71,
+            "maxLength": 71,
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "sliceHash": {
+            "type": "string",
+            "minLength": 71,
+            "maxLength": 71,
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "tokens": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200000
+          },
+          "tokenCeiling": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 200000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800000
+          },
+          "artifact": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "hash": {
+                "type": "string",
+                "minLength": 71,
+                "maxLength": 71,
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 800000
+              }
+            },
+            "required": [
+              "id",
+              "hash",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "stubs": {
+            "maxItems": 256,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "schema",
+                    "relation",
+                    "column",
+                    "function",
+                    "query",
+                    "type",
+                    "node_type",
+                    "relationship_type"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "linksOut": {
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "name",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 800000
+          }
+        },
+        "required": [
+          "schemaHead",
+          "slicer",
+          "slicerVersion",
+          "slicerHash",
+          "sliceHash",
+          "tokens",
+          "tokenCeiling",
+          "stubs",
+          "linksOut",
+          "characters"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

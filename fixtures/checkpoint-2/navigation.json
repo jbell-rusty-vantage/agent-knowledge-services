@@ -1,0 +1,1685 @@
+{
+  "candidate": "sha256:bc0ec247ecdc3f8c0ce46c65e825672e941694bf6c633a50498e0b5d7d822493",
+  "profile": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+  "producer": {
+    "initial": {
+      "prompt": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+      "application": "ai-engineer",
+      "slicer": "ingestion",
+      "instructions": "Identify where this belongs and how to verify it. No self-approval.",
+      "tools": [
+        {
+          "name": "knowledge_inspect",
+          "description": "Find a feature by purpose with schema.search. Follow its schema.slice link at the returned head. schema.get opens one object.",
+          "inputSchema": {
+            "type": "object",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "schema.search"
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "application",
+                      "slicer",
+                      "query"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation",
+                  "input"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "schema.get"
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "application",
+                      "slicer",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation",
+                  "input"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "schema.slice"
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "application",
+                      "slicer"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation",
+                  "input"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "first": {
+      "schemaHead": "20261120120000",
+      "items": [
+        {
+          "id": "feature:dated-fact",
+          "kind": "type",
+          "title": "Dated limit or version change",
+          "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+        }
+      ],
+      "counts": {
+        "items": 1
+      },
+      "omitted": {
+        "items": 0
+      },
+      "characters": 401
+    },
+    "second": {
+      "schemaHead": "20261120120000",
+      "slicer": "ingestion/dated-fact",
+      "slicerVersion": 1,
+      "slicerHash": "sha256:5f36ea1d7ae59f7806a4e317c2fe84d8db0fde84a98c19e39a0aea7884ffda67",
+      "sliceHash": "sha256:615b5a076f586313f44541af3bc55b331bb65228091f323738718e373d632e4c",
+      "tokens": 1266,
+      "tokenCeiling": 1800,
+      "text": "# ingestion/dated-fact @ 20261120120000\nDated limit or version change\n{\"feature\":\"dated-fact\",\"version\":1,\"schemaHead\":\"20261120120000\",\"profile\":\"ai-engineer@1.1.0-lab\",\"profileHash\":\"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3\",\"binding\":\"aiengineer-postgres@2.0.0\",\"sources\":[\"release note\",\"dated specification\"],\"decision\":\"Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.\",\"reads\":[\"entity.resolve\",\"entity.at\",\"facts.history_for_stream\",\"facts.locators\"],\"companions\":[\"exact UTF-8 capture digest and [start,end)\",\"claim and attribution\",\"knowledge sequence\"],\"warning\":\"History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.\",\"write\":{\"scopes\":[\"ingestion\",\"ingestion-author\"],\"intent\":\"fact.assert_state\",\"fn\":\"temporal.assert_state\",\"targets\":[\"temporal.segment\",\"temporal.stream\"],\"fields\":[\"kind\",\"subjectRef\",\"proposalId\",\"streamKind\",\"scopeKey\",\"worldInterval\",\"temporalBasis\",\"amount\",\"unit\",\"payload\",\"evidence\",\"belief\"],\"stream\":\"offering_limit\",\"unit\":\"rpm\",\"payloadKey\":\"limit_name\",\"limitName\":\"requests_per_minute\",\"subjectKinds\":[\"model_offering\",\"compute_offering\"]},\"proof\":\"scripted lab only\"}\ncatalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)\nevidence.locator(id:uuid, capture_id:uuid, media_type:text, selector:jsonb, selected_content_sha256:text?, normalized_value:text?, context_fingerprint:text?, extractor_name:text, extractor_version:text, extraction_params:jsonb, created_at:timestamp with time zone, tenant_id:uuid?, verification_contract_version:text?, representation_artifact_id:uuid?, selector_sha256:text?, selected_size_bytes:bigint?, occurrence_count:integer?, resolution_state:text?, normalization_policy:text?, resolution_version:text?, selector_kind:text, start_ms:integer?, end_ms:integer?, page_number:integer?)\nevidence.segment_support(id:uuid, tenant_id:uuid, segment_id:uuid?, event_occurrence_id:uuid?, claim_id:uuid, locator_id:uuid, role:text, k_from:bigint, k_to:bigint?)\ntemporal.segment(id:uuid, tenant_id:uuid, stream_id:uuid, valid_during:tstzrange, belief:text, temporal_basis:text, status:text?, amount:numeric(20,6)?, currency:character(3)?, unit:text?, ref_entity_id:uuid?, payload:jsonb, extent_id:uuid?, caused_by_event_id:uuid?, replaces_segment_id:uuid?, primary_claim_id:uuid?, k_from:bigint, k_to:bigint?, created_at:timestamp with time zone, revision_kind:text?, correction_reason:text?)\ntemporal.stream(id:uuid, tenant_id:uuid, kind:text, subject_entity_id:uuid?, subject_relationship_id:uuid?, scope_key:text, created_at:timestamp with time zone)\napi.entity_at(p_entity uuid, p_at timestamp with time zone = now(), p_k bigint = NULL::bigint) → TABLE(segment_id uuid, stream_kind text, scope_key text, valid_during tstzrange, status text, amount numeric, currency text, unit text, ref_entity_id uuid, ref_display_name text, payload jsonb, belief text, k_from bigint, k_to bigint)\napi.fact_locators(p_entity uuid, p_stream_kind text, p_scope_key text = NULL::text) → TABLE(segment_id uuid, scope_key text, amount numeric, currency text, unit text, status text, payload jsonb, valid_during tstzrange, claim_id uuid, claim_statement text, locator_id uuid, selector_kind text, selector jsonb, normalized_value text, capture_id uuid, captured_at timestamp with time zone, request_url text, source_url text, document_node_id uuid, unit_kind text, logical_key text)\napi.resolve_entity(p_text text) → TABLE(entity_id uuid, kind text, display_name text, score real)\ntemporal.assert_state(p_entity uuid, p_stream_kind text, p_valid_during tstzrange, p_scope_key text = ''::text, p_status text = NULL::text, p_amount numeric = NULL::numeric, p_currency text = NULL::text, p_unit text = NULL::text, p_ref_entity uuid = NULL::uuid, p_payload jsonb = '{}'::jsonb, p_extent uuid = NULL::uuid, p_claim uuid = NULL::uuid, p_temporal_basis text = 'explicit'::text, p_relationship uuid = NULL::uuid, p_belief text = 'accepted'::text, p_revision_kind text = NULL::text, p_correction_reason text = NULL::text, p_caused_by_event uuid = NULL::uuid) → uuid\nentity.at(entity_id:uuid, at:timestamptz, k?:bigint) — Facts for one entity at a world time as known at a knowledge seq\nentity.resolve(text:string) — Find entities by name, alias, or identifier\nfacts.history_for_stream(entity_id:uuid, stream_kind:string, scope_key?:string,null, limit?:integer, offset?:integer) — All segments on one entity stream slot, including closed history\nfacts.locators(entity_id:uuid, stream_kind:string, scope_key?:string,null) — A current fact with its claim, exact locator, capture and the typed unit it was read from\nWorkflow → Mission Control\nUser identity → Product service",
+      "stubs": [],
+      "linksOut": [
+        {
+          "name": "Workflow",
+          "to": "Mission Control"
+        },
+        {
+          "name": "User identity",
+          "to": "Product service"
+        }
+      ],
+      "characters": 5043
+    },
+    "budget": {
+      "initial": 260,
+      "fileIndex": 303,
+      "search": 126,
+      "card": 312,
+      "slice": 1266,
+      "reply": 1410
+    },
+    "refusals": [
+      "HEAD_MISMATCH",
+      "FORBIDDEN after revocation"
+    ]
+  },
+  "independent": {
+    "initial": {
+      "prompt": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+      "application": "ai-engineer",
+      "slicer": "research",
+      "instructions": "Identify where this belongs and how to verify it. No self-approval.",
+      "tools": [
+        {
+          "name": "knowledge_inspect",
+          "description": "Find a feature by purpose with schema.search. Follow its schema.slice link at the returned head. schema.get opens one object.",
+          "inputSchema": {
+            "type": "object",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "schema.search"
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "application",
+                      "slicer",
+                      "query"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation",
+                  "input"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "schema.get"
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "application",
+                      "slicer",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation",
+                  "input"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "schema.slice"
+                  },
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "application",
+                      "slicer"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation",
+                  "input"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "first": {
+      "schemaHead": "20261120120000",
+      "items": [
+        {
+          "id": "feature:dated-fact",
+          "kind": "type",
+          "title": "Dated limit or version change",
+          "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Read only. Next schema.slice research/dated-fact"
+        }
+      ],
+      "counts": {
+        "items": 1
+      },
+      "omitted": {
+        "items": 0
+      },
+      "characters": 375
+    },
+    "second": {
+      "schemaHead": "20261120120000",
+      "slicer": "research/dated-fact",
+      "slicerVersion": 1,
+      "slicerHash": "sha256:38657b774e154bb1faad468a45971b59eee37aa9bd43d0cca52b6b7e78107381",
+      "sliceHash": "sha256:5cc12b3855f84eb971eff5efa3d76edb60d4b27976b52552600326ff059dd3d7",
+      "tokens": 1010,
+      "tokenCeiling": 1800,
+      "text": "# research/dated-fact @ 20261120120000\nDated limit or version change\n{\"feature\":\"dated-fact\",\"version\":1,\"schemaHead\":\"20261120120000\",\"profile\":\"ai-engineer@1.1.0-lab\",\"profileHash\":\"sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3\",\"binding\":\"aiengineer-postgres@2.0.0\",\"sources\":[\"release note\",\"dated specification\"],\"decision\":\"Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.\",\"reads\":[\"entity.resolve\",\"entity.at\",\"facts.history_for_stream\",\"facts.locators\"],\"companions\":[\"exact UTF-8 capture digest and [start,end)\",\"claim and attribution\",\"knowledge sequence\"],\"warning\":\"History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.\",\"write\":null,\"proof\":\"scripted lab only\"}\ncatalog.entity(id:uuid, tenant_id:uuid, kind:text, display_name:text, slug:text, summary:text?, lifecycle:text, merged_into_id:uuid?, projection_knowledge_seq:bigint?, created_by_receipt_id:uuid, created_at:timestamp with time zone, updated_at:timestamp with time zone, attributes:jsonb)\nevidence.locator(id:uuid, capture_id:uuid, media_type:text, selector:jsonb, selected_content_sha256:text?, normalized_value:text?, context_fingerprint:text?, extractor_name:text, extractor_version:text, extraction_params:jsonb, created_at:timestamp with time zone, tenant_id:uuid?, verification_contract_version:text?, representation_artifact_id:uuid?, selector_sha256:text?, selected_size_bytes:bigint?, occurrence_count:integer?, resolution_state:text?, normalization_policy:text?, resolution_version:text?, selector_kind:text, start_ms:integer?, end_ms:integer?, page_number:integer?)\nevidence.segment_support(id:uuid, tenant_id:uuid, segment_id:uuid?, event_occurrence_id:uuid?, claim_id:uuid, locator_id:uuid, role:text, k_from:bigint, k_to:bigint?)\ntemporal.segment(id:uuid, tenant_id:uuid, stream_id:uuid, valid_during:tstzrange, belief:text, temporal_basis:text, status:text?, amount:numeric(20,6)?, currency:character(3)?, unit:text?, ref_entity_id:uuid?, payload:jsonb, extent_id:uuid?, caused_by_event_id:uuid?, replaces_segment_id:uuid?, primary_claim_id:uuid?, k_from:bigint, k_to:bigint?, created_at:timestamp with time zone, revision_kind:text?, correction_reason:text?)\ntemporal.stream(id:uuid, tenant_id:uuid, kind:text, subject_entity_id:uuid?, subject_relationship_id:uuid?, scope_key:text, created_at:timestamp with time zone)\napi.entity_at(p_entity uuid, p_at timestamp with time zone = now(), p_k bigint = NULL::bigint) → TABLE(segment_id uuid, stream_kind text, scope_key text, valid_during tstzrange, status text, amount numeric, currency text, unit text, ref_entity_id uuid, ref_display_name text, payload jsonb, belief text, k_from bigint, k_to bigint)\napi.fact_locators(p_entity uuid, p_stream_kind text, p_scope_key text = NULL::text) → TABLE(segment_id uuid, scope_key text, amount numeric, currency text, unit text, status text, payload jsonb, valid_during tstzrange, claim_id uuid, claim_statement text, locator_id uuid, selector_kind text, selector jsonb, normalized_value text, capture_id uuid, captured_at timestamp with time zone, request_url text, source_url text, document_node_id uuid, unit_kind text, logical_key text)\napi.resolve_entity(p_text text) → TABLE(entity_id uuid, kind text, display_name text, score real)\nentity.at(entity_id:uuid, at:timestamptz, k?:bigint) — Facts for one entity at a world time as known at a knowledge seq\nentity.resolve(text:string) — Find entities by name, alias, or identifier\nfacts.history_for_stream(entity_id:uuid, stream_kind:string, scope_key?:string,null, limit?:integer, offset?:integer) — All segments on one entity stream slot, including closed history\nfacts.locators(entity_id:uuid, stream_kind:string, scope_key?:string,null) — A current fact with its claim, exact locator, capture and the typed unit it was read from\nWorkflow → Mission Control\nUser identity → Product service",
+      "stubs": [],
+      "linksOut": [
+        {
+          "name": "Workflow",
+          "to": "Mission Control"
+        },
+        {
+          "name": "User identity",
+          "to": "Product service"
+        }
+      ],
+      "characters": 4022
+    },
+    "budget": {
+      "initial": 260,
+      "fileIndex": 295,
+      "search": 119,
+      "card": 201,
+      "slice": 1010,
+      "reply": 1137
+    },
+    "refusals": [
+      "HEAD_MISMATCH",
+      "FORBIDDEN after revocation"
+    ]
+  },
+  "diff": {
+    "preset": "sdk-jobs@1",
+    "before": {
+      "application": "ai-engineer",
+      "read": true,
+      "scopes": [
+        "ingestion"
+      ],
+      "preview": true
+    },
+    "after": {
+      "application": "ai-engineer",
+      "read": true,
+      "scopes": [
+        "ingestion"
+      ],
+      "preview": false
+    },
+    "removed": [
+      "fact.assert_state",
+      "temporal.assert_state",
+      "kind",
+      "subjectRef",
+      "proposalId",
+      "streamKind",
+      "scopeKey",
+      "worldInterval",
+      "temporalBasis",
+      "amount",
+      "unit",
+      "payload",
+      "evidence",
+      "belief"
+    ],
+    "retained": [
+      "entity.resolve",
+      "entity.at",
+      "facts.history_for_stream",
+      "facts.locators"
+    ],
+    "hashes": [
+      "sha256:615b5a076f586313f44541af3bc55b331bb65228091f323738718e373d632e4c",
+      "sha256:84b708ab8211bf7567daaf2116787bf76411af3e4ec21eb9875c889076b4fc2b"
+    ],
+    "tokens": [
+      1266,
+      1011
+    ]
+  },
+  "resolve": {
+    "name": "entity.resolve",
+    "params": {
+      "text": "SDK"
+    },
+    "fixtureRows": [
+      {
+        "entity_id": "00000000-0000-4000-8000-000000000042",
+        "kind": "compute_offering",
+        "display_name": "SDK"
+      }
+    ]
+  },
+  "example": {
+    "slice": "sha256:615b5a076f586313f44541af3bc55b331bb65228091f323738718e373d632e4c",
+    "subject": {
+      "ref": "sdk",
+      "mode": "resolved",
+      "entityId": "00000000-0000-4000-8000-000000000042",
+      "kind": "compute_offering"
+    },
+    "proposal": {
+      "proposalId": "limit-v2",
+      "belief": "disputed",
+      "evidence": [
+        {
+          "runId": "lab",
+          "claimId": "sdk-limit-v2",
+          "locatorRef": "sha256:0346853f4565f8489cefefb5de0e17fc061d0d5d5b979f4af143124d4ab1308e",
+          "role": "primary"
+        }
+      ],
+      "dependsOn": [],
+      "kind": "fact.assert_state",
+      "subjectRef": "sdk",
+      "streamKind": "offering_limit",
+      "scopeKey": "requests_per_minute|",
+      "worldInterval": {
+        "from": "2026-05-01T00:00:00Z",
+        "to": null,
+        "bounds": "[)"
+      },
+      "amount": 40,
+      "unit": "rpm",
+      "payload": {
+        "limit_name": "requests_per_minute"
+      },
+      "temporalBasis": "explicit"
+    },
+    "locator": {
+      "source": "release",
+      "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+      "start": 0,
+      "end": 75
+    },
+    "expectations": [
+      {
+        "at": "2026-05-02",
+        "k": 1,
+        "rpm": 20
+      },
+      {
+        "at": "2026-05-02",
+        "k": 2,
+        "rpm": 40
+      },
+      {
+        "at": "2026-05-04",
+        "k": 2,
+        "rpm": 40
+      }
+    ],
+    "previewDigest": "sha256:81f15b1acfcb39e097e1c5a0dbd36476440d3145c2d64d0e9300e8ff14c3da03",
+    "status": "proposal only",
+    "writes": 0
+  },
+  "research": {
+    "obligation": {
+      "id": "sdk-limit",
+      "description": "What changed, and what could a reader know on May 2 and May 4?",
+      "weight": 10000,
+      "required": true
+    },
+    "scope": {
+      "tenant": "A",
+      "application": "ai-engineer"
+    },
+    "accept": "Unique offering, dated primary passage, valid time and known sequence. Revisit on correction or a contrary primary note.",
+    "evidence": [
+      {
+        "locator": {
+          "source": "prior",
+          "digest": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9",
+          "start": 0,
+          "end": 38
+        },
+        "text": "The SDK allows 20 requests per minute.",
+        "effective": "2026-04-01",
+        "learned": "2026-04-01",
+        "role": "primary"
+      },
+      {
+        "locator": {
+          "source": "release",
+          "digest": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+          "start": 0,
+          "end": 75
+        },
+        "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+        "effective": "2026-05-01",
+        "learned": "2026-05-03",
+        "role": "primary"
+      },
+      {
+        "locator": {
+          "source": "summary",
+          "digest": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2",
+          "start": 0,
+          "end": 45
+        },
+        "text": "The SDK limit remains 20 requests per minute.",
+        "effective": "2026-05-01",
+        "learned": "2026-05-03",
+        "role": "contrary"
+      }
+    ],
+    "proposal": {
+      "author": "producer",
+      "basis": "Prefer the dated original over a secondary summary. Preserve both.",
+      "disposition": "awaiting independent assessment"
+    },
+    "gap": {
+      "question": "sdk-enterprise",
+      "parent": "sdk-limit",
+      "missing": "Explicit applicability to enterprise accounts",
+      "where": "Proposed scoped question / encounter ledger (U34), linked to this task obligation",
+      "action": "Withhold enterprise claim. A missing plan is not a negative finding.",
+      "status": "open, no durable write"
+    },
+    "pending": [
+      "U34 encounter and resume",
+      "E02 evidence bundle",
+      "U36 assessment tooling",
+      "U38 independent reuse"
+    ]
+  },
+  "failures": [
+    {
+      "reason": "unknown scope",
+      "code": "SLICER_UNKNOWN"
+    },
+    {
+      "reason": "reader escalates",
+      "code": "FORBIDDEN"
+    },
+    {
+      "reason": "foreign owner",
+      "code": "SLICE_OUTSIDE"
+    },
+    {
+      "reason": "unlisted object",
+      "code": "SLICE_OUTSIDE"
+    },
+    {
+      "reason": "unauthorized function",
+      "code": "SLICE_OUTSIDE"
+    },
+    {
+      "reason": "stale caller",
+      "code": "HEAD_MISMATCH"
+    },
+    {
+      "reason": "grant injection",
+      "code": "INVALID_CONTRACT"
+    },
+    {
+      "reason": "no custody",
+      "code": "CAPABILITY_NOT_ADMITTED"
+    },
+    {
+      "reason": "no truncation",
+      "code": "SLICE_OVER_CEILING"
+    },
+    {
+      "reason": "head first",
+      "code": "HEAD_MISMATCH"
+    },
+    {
+      "reason": "no preview",
+      "code": "FORBIDDEN"
+    },
+    {
+      "reason": "missing span",
+      "code": "LOCATOR_REQUIRED"
+    },
+    {
+      "reason": "tenant field",
+      "code": "FIELD_OUTSIDE"
+    },
+    {
+      "reason": "no identity",
+      "code": "ENTITY_UNRESOLVED"
+    },
+    {
+      "reason": "library is not an offering",
+      "code": "ENTITY_UNRESOLVED"
+    }
+  ],
+  "matrix": [
+    {
+      "slicer": "full",
+      "kind": "scope",
+      "tokens": 25739,
+      "ceiling": 30000,
+      "hash": "sha256:c0cd4a94c1210cbad0d210dba96af1fa90cad263464e8b0195c983bd66de68eb",
+      "definition": "sha256:1191f09632269c98ac95b1ae627769beb48464d508ebe3f6fc4424744d123dfe",
+      "stubs": 1,
+      "features": [
+        {
+          "feature": "dated-fact",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "release note",
+            "dated specification"
+          ],
+          "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+          "reads": [
+            "entity.resolve",
+            "entity.at",
+            "facts.history_for_stream",
+            "facts.locators"
+          ],
+          "companions": [
+            "exact UTF-8 capture digest and [start,end)",
+            "claim and attribution",
+            "knowledge sequence"
+          ],
+          "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "edge",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect a relationship",
+          "reads": [
+            "entity.relationships"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "claim",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Check claim support",
+          "reads": [
+            "evidence.claim_support"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": [
+        "content.document_digest",
+        "content.document_units",
+        "entity.at",
+        "entity.relationships",
+        "entity.resolve",
+        "evidence.claim_support",
+        "facts.history_for_stream",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "research",
+      "kind": "scope",
+      "tokens": 12228,
+      "ceiling": 15000,
+      "hash": "sha256:e131caf4bfa9fcf73f6139a9a660b368a1c1073b33185be35e515491735c9191",
+      "definition": "sha256:61bed4434db981a47bfbfad0741fc4695fb1e652e68c139024a9fb812f85953e",
+      "stubs": 27,
+      "features": [
+        {
+          "feature": "dated-fact",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "release note",
+            "dated specification"
+          ],
+          "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+          "reads": [
+            "entity.resolve",
+            "entity.at",
+            "facts.history_for_stream",
+            "facts.locators"
+          ],
+          "companions": [
+            "exact UTF-8 capture digest and [start,end)",
+            "claim and attribution",
+            "knowledge sequence"
+          ],
+          "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "edge",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect a relationship",
+          "reads": [
+            "entity.relationships"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "claim",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Check claim support",
+          "reads": [
+            "evidence.claim_support"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": [
+        "content.document_digest",
+        "content.document_units",
+        "entity.at",
+        "entity.relationships",
+        "entity.resolve",
+        "evidence.claim_support",
+        "facts.history_for_stream",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "db-aware-research",
+      "kind": "scope",
+      "tokens": 8839,
+      "ceiling": 11000,
+      "hash": "sha256:4c13b412d7fd89545854989a0294adbc766cd097b6b88ccf929d61611c8fe77e",
+      "definition": "sha256:b0fff44d54c7958fc2967c0cdaf28e0e6237bc1b502b23f381a554e70dd80aad",
+      "stubs": 16,
+      "features": [
+        {
+          "feature": "dated-fact",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "release note",
+            "dated specification"
+          ],
+          "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+          "reads": [
+            "entity.resolve",
+            "entity.at",
+            "facts.history_for_stream",
+            "facts.locators"
+          ],
+          "companions": [
+            "exact UTF-8 capture digest and [start,end)",
+            "claim and attribution",
+            "knowledge sequence"
+          ],
+          "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "edge",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect a relationship",
+          "reads": [
+            "entity.relationships"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "claim",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Check claim support",
+          "reads": [
+            "evidence.claim_support"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": [
+        "content.document_digest",
+        "content.document_units",
+        "entity.at",
+        "entity.relationships",
+        "entity.resolve",
+        "evidence.claim_support",
+        "facts.history_for_stream",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "ingestion",
+      "kind": "scope",
+      "tokens": 6149,
+      "ceiling": 8000,
+      "hash": "sha256:1d053a460df1c73555b648e97af2a32d41fb8f6fb2eb35c725a1cd375e313a76",
+      "definition": "sha256:139041b32bc07651e2fca3274ae7b06a35743e55bc2468f860aea7976bdcda6d",
+      "stubs": 12,
+      "features": [
+        {
+          "feature": "dated-fact",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "release note",
+            "dated specification"
+          ],
+          "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+          "reads": [
+            "entity.resolve",
+            "entity.at",
+            "facts.history_for_stream",
+            "facts.locators"
+          ],
+          "companions": [
+            "exact UTF-8 capture digest and [start,end)",
+            "claim and attribution",
+            "knowledge sequence"
+          ],
+          "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+          "write": {
+            "scopes": [
+              "ingestion",
+              "ingestion-author"
+            ],
+            "intent": "fact.assert_state",
+            "fn": "temporal.assert_state",
+            "targets": [
+              "temporal.segment",
+              "temporal.stream"
+            ],
+            "fields": [
+              "kind",
+              "subjectRef",
+              "proposalId",
+              "streamKind",
+              "scopeKey",
+              "worldInterval",
+              "temporalBasis",
+              "amount",
+              "unit",
+              "payload",
+              "evidence",
+              "belief"
+            ],
+            "stream": "offering_limit",
+            "unit": "rpm",
+            "payloadKey": "limit_name",
+            "limitName": "requests_per_minute",
+            "subjectKinds": [
+              "model_offering",
+              "compute_offering"
+            ]
+          },
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "edge",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect a relationship",
+          "reads": [
+            "entity.relationships"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "claim",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Check claim support",
+          "reads": [
+            "evidence.claim_support"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [
+        "rel:temporal.segment",
+        "rel:temporal.stream"
+      ],
+      "namedReads": [
+        "content.document_units",
+        "entity.at",
+        "entity.relationships",
+        "entity.resolve",
+        "evidence.claim_support",
+        "facts.history_for_stream",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "ingestion-author",
+      "kind": "scope",
+      "tokens": 5233,
+      "ceiling": 7000,
+      "hash": "sha256:0c452d30bf37d73d1d68915e10a586ce1ea270f46b1e22b75de7260abc991559",
+      "definition": "sha256:062ee5ff98ae5bf3899b958a8dcb503f8fd31f08d65d531f0cfb5e79c4cf1b78",
+      "stubs": 16,
+      "features": [
+        {
+          "feature": "dated-fact",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "release note",
+            "dated specification"
+          ],
+          "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+          "reads": [
+            "entity.resolve",
+            "entity.at",
+            "facts.history_for_stream",
+            "facts.locators"
+          ],
+          "companions": [
+            "exact UTF-8 capture digest and [start,end)",
+            "claim and attribution",
+            "knowledge sequence"
+          ],
+          "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+          "write": {
+            "scopes": [
+              "ingestion",
+              "ingestion-author"
+            ],
+            "intent": "fact.assert_state",
+            "fn": "temporal.assert_state",
+            "targets": [
+              "temporal.segment",
+              "temporal.stream"
+            ],
+            "fields": [
+              "kind",
+              "subjectRef",
+              "proposalId",
+              "streamKind",
+              "scopeKey",
+              "worldInterval",
+              "temporalBasis",
+              "amount",
+              "unit",
+              "payload",
+              "evidence",
+              "belief"
+            ],
+            "stream": "offering_limit",
+            "unit": "rpm",
+            "payloadKey": "limit_name",
+            "limitName": "requests_per_minute",
+            "subjectKinds": [
+              "model_offering",
+              "compute_offering"
+            ]
+          },
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "edge",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect a relationship",
+          "reads": [
+            "entity.relationships"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "claim",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Check claim support",
+          "reads": [
+            "evidence.claim_support"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [
+        "rel:temporal.segment",
+        "rel:temporal.stream"
+      ],
+      "namedReads": [
+        "entity.at",
+        "entity.relationships",
+        "entity.resolve",
+        "evidence.claim_support",
+        "facts.history_for_stream",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "course-authoring",
+      "kind": "scope",
+      "tokens": 6565,
+      "ceiling": 8500,
+      "hash": "sha256:b2530528c9387519f67e36d399c70466167c2b2c7f875f231ce12679b9e6ac0d",
+      "definition": "sha256:39d1385b9a269b510f402506f6f90906bf3713f2b7bd7bbd003146789782c800",
+      "stubs": 26,
+      "features": [
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": [
+        "content.document_units",
+        "entity.resolve"
+      ]
+    },
+    {
+      "slicer": "learner-assistant",
+      "kind": "scope",
+      "tokens": 4890,
+      "ceiling": 6000,
+      "hash": "sha256:027baf303b4bb2e754581320da18e2d2f0c738265af82c7bcad879fb26f2b91e",
+      "definition": "sha256:8ae32eec4b8cdd5e30af8bd1fb0bf894739e9ee6bf26e6422a7660b41b0d5236",
+      "stubs": 27,
+      "features": [],
+      "writeList": [],
+      "namedReads": [
+        "entity.resolve",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "report-writer",
+      "kind": "scope",
+      "tokens": 11346,
+      "ceiling": 14000,
+      "hash": "sha256:ff1ef3acec1ec73968405396a6bbb936a079d507695d8514773e0324145119df",
+      "definition": "sha256:06b9619e12a4908c604e7275ee244df273776f573256e84b516f5d5754a508f9",
+      "stubs": 27,
+      "features": [
+        {
+          "feature": "dated-fact",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "release note",
+            "dated specification"
+          ],
+          "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+          "reads": [
+            "entity.resolve",
+            "entity.at",
+            "facts.history_for_stream",
+            "facts.locators"
+          ],
+          "companions": [
+            "exact UTF-8 capture digest and [start,end)",
+            "claim and attribution",
+            "knowledge sequence"
+          ],
+          "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "entity",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Resolve an identifier",
+          "reads": [
+            "entity.resolve"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "claim",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Check claim support",
+          "reads": [
+            "evidence.claim_support"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": [
+        "content.document_digest",
+        "content.document_units",
+        "entity.at",
+        "entity.relationships",
+        "entity.resolve",
+        "evidence.claim_support",
+        "facts.history_for_stream",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "content-refresh",
+      "kind": "scope",
+      "tokens": 3975,
+      "ceiling": 5000,
+      "hash": "sha256:a578dd8f863f3e8bf624413d894073718f550bde7c6da22f29ca187f3a958d75",
+      "definition": "sha256:aa6e4494903385e73b2e89b7348ef789ad2e2ff5f6f0e8b7079242484545836a",
+      "stubs": 16,
+      "features": [
+        {
+          "feature": "unit",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Open a typed document unit",
+          "reads": [
+            "content.document_units"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        },
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": [
+        "content.document_digest",
+        "content.document_units",
+        "facts.locators"
+      ]
+    },
+    {
+      "slicer": "ours",
+      "kind": "lens",
+      "tokens": 3779,
+      "ceiling": 14000,
+      "hash": "sha256:15d661f728ba77052e2a08892273e75da12caeefaef3bca39acca753b659f24d",
+      "definition": "sha256:f26c833527190ea496b6993be5b743d4270e6d00d6c0503b615cb835b98e1e42",
+      "stubs": 0,
+      "features": [],
+      "writeList": [],
+      "namedReads": []
+    },
+    {
+      "slicer": "private",
+      "kind": "lens",
+      "tokens": 339,
+      "ceiling": 14000,
+      "hash": "sha256:fcce40a771b5809fa436c065afcc9917f9a168a0c6b5f34e382b57d876c3c069",
+      "definition": "sha256:a48b20c95edd82fb608608a28ba25ceca7ecb792862e9d86f011e75dcb480041",
+      "stubs": 0,
+      "features": [],
+      "writeList": [],
+      "namedReads": []
+    },
+    {
+      "slicer": "corpus",
+      "kind": "lens",
+      "tokens": 11596,
+      "ceiling": 14000,
+      "hash": "sha256:f1a57e2fc7268c7273da801a9bba70345c7fb5e4338f207507c4bcd24f9a40d5",
+      "definition": "sha256:9f29a6c66e117c5c8a0cee96d3bc73ced6b6f5e5e46602916b93ada52a95a395",
+      "stubs": 0,
+      "features": [
+        {
+          "feature": "digest",
+          "version": 1,
+          "schemaHead": "20261120120000",
+          "profile": "ai-engineer@1.1.0-lab",
+          "profileHash": "sha256:6a09f0cbd976ba86120bd82aa894bbb624cbe483c6612c4cbbcd3d4f6ddf92c3",
+          "binding": "aiengineer-postgres@2.0.0",
+          "sources": [
+            "document"
+          ],
+          "decision": "Inspect an anchored digest",
+          "reads": [
+            "content.document_digest"
+          ],
+          "companions": [
+            "capture and locator"
+          ],
+          "warning": "No placement recipe qualified.",
+          "write": null,
+          "proof": "scripted lab only"
+        }
+      ],
+      "writeList": [],
+      "namedReads": []
+    },
+    {
+      "slicer": "evidence",
+      "kind": "lens",
+      "tokens": 2243,
+      "ceiling": 14000,
+      "hash": "sha256:9a13c1629bc5394d73265f9e20e311698f66d44b1da8265f98b451382867917a",
+      "definition": "sha256:280257345eb5e4a30780d1cdd74e3a0d172458eb5b2a8a6e03c946427f2f88d9",
+      "stubs": 0,
+      "features": [],
+      "writeList": [],
+      "namedReads": []
+    },
+    {
+      "slicer": "machinery",
+      "kind": "lens",
+      "tokens": 7015,
+      "ceiling": 14000,
+      "hash": "sha256:fe3ff387fc31f511295d79a4b87ff75666edbde6fa627152f4c7fbd667d0ed5c",
+      "definition": "sha256:6a8f76d4c50793915d96464e4b4d211cbe83adba0f6c26dec1c30515a87fe64e",
+      "stubs": 0,
+      "features": [],
+      "writeList": [],
+      "namedReads": []
+    },
+    {
+      "slicer": "legacy",
+      "kind": "lens",
+      "tokens": 26,
+      "ceiling": 14000,
+      "hash": "sha256:2c778b8210f53ac354ca6ac3ee75e26ac8c330b82c127d79dd13e7e19b928be2",
+      "definition": "sha256:59f2e0c5279e9b2fed24423e6d2e4e0655469a77b4502ed72fd4dcdde4475dfc",
+      "stubs": 0,
+      "features": [],
+      "writeList": [],
+      "namedReads": []
+    }
+  ]
+}

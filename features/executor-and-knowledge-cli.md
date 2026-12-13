@@ -1,5 +1,24 @@
 # Verification executor and the knowledge CLI
 
+## Dated release note · K1 1.1.0 candidate
+
+After a workspace build run `node --import tsx scripts/check-schema.mjs`. Start with the
+[producer index](../fixtures/checkpoint-2/producer/index.json) or try the offline CLI
+`node --import tsx scripts/schema-lab.mjs producer schema search "Effective May 1, the SDK limit increases"`.
+Follow the returned selector with `node --import tsx scripts/schema-lab.mjs producer schema slice ingestion/dated-fact`.
+Change producer to reader on the second command for FORBIDDEN. Use research/dated-fact for its read-only view.
+
+The [candidate delta](../packages/contracts/versions/1.1.0.json) replaces materialize and reshapes search and get.
+It retains manifest. The [contract](../packages/contracts/src/operations/schema.ts), [scope projection](../packages/bindings/aiengineer-postgres/src/schema-projection.ts)
+and [head and size checks](../packages/knowledge-db/src/schema-workspace/slicer.ts) produce the
+[scoped receipts](../fixtures/checkpoint-2/navigation.json). Only profiled functions and named queries are exposed.
+The SDK accepts an offering identity in this lab. An ambiguous entity or missing locator stops the proposal.
+Token estimates round UTF-8 bytes divided by four up. Ceilings are lab settings.
+
+These are linked MCP, CLI adapter and file fixtures. The installed 1.0.0 routes, HTTP deployment, legacy materializer,
+database, production guidance and other owners’ generators are unchanged. Retire legacy wiring only after consumer
+parity and release coordination. Files here are static synthetic evidence. Recheck grants on every serving request.
+
 **What it does.** `@aiengineer/knowledge-verification-executor` (`apps/verification-executor`) is the process Mission
 Control and agents call for the AI Engineer knowledge database: the schema workspace, bounded reads, deterministic
 ingestion, the governed chain, source discovery and scoped checkpoints, plus the capture tools. It ships two binaries,

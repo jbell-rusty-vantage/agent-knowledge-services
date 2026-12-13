@@ -1,0 +1,226 @@
+{
+  "ref": "ai-engineer@1.1.0-lab",
+  "application": "ai-engineer",
+  "binding": "aiengineer-postgres@2.0.0",
+  "contentTypes": "content-types.json",
+  "schemaHead": "20261120120000",
+  "release": "0.12.0",
+  "fingerprint": "sha256:de0b4820cecdeddbd47ba0b505e320596d6eaef1d3a056fdb1e8fadfac25687c",
+  "scopes": {
+    "full": 30000,
+    "research": 15000,
+    "db-aware-research": 11000,
+    "ingestion": 8000,
+    "ingestion-author": 7000,
+    "course-authoring": 8500,
+    "learner-assistant": 6000,
+    "report-writer": 14000,
+    "content-refresh": 5000
+  },
+  "lensCeiling": 14000,
+  "featureCeiling": 1800,
+  "excludedSchemas": [
+    "access",
+    "auth",
+    "mission_control*"
+  ],
+  "linksOut": [
+    {
+      "name": "Workflow",
+      "to": "Mission Control"
+    },
+    {
+      "name": "User identity",
+      "to": "Product service"
+    }
+  ],
+  "features": [
+    {
+      "id": "dated-fact",
+      "title": "Dated limit or version change",
+      "sources": [
+        "release note",
+        "dated specification"
+      ],
+      "keywords": [
+        "limit",
+        "effective",
+        "increases",
+        "changed",
+        "history",
+        "known",
+        "rate"
+      ],
+      "decision": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries.",
+      "reads": [
+        "entity.resolve",
+        "entity.at",
+        "facts.history_for_stream",
+        "facts.locators"
+      ],
+      "relations": [
+        "catalog.entity",
+        "temporal.stream",
+        "temporal.segment",
+        "evidence.locator",
+        "evidence.segment_support"
+      ],
+      "functions": [
+        "api.resolve_entity",
+        "api.entity_at",
+        "api.fact_locators"
+      ],
+      "companions": [
+        "exact UTF-8 capture digest and [start,end)",
+        "claim and attribution",
+        "knowledge sequence"
+      ],
+      "warning": "History includes closed rows. Filter both clocks before disclosure. Current locators cannot prove historical support.",
+      "write": {
+        "scopes": [
+          "ingestion",
+          "ingestion-author"
+        ],
+        "intent": "fact.assert_state",
+        "fn": "temporal.assert_state",
+        "targets": [
+          "temporal.segment",
+          "temporal.stream"
+        ],
+        "fields": [
+          "kind",
+          "subjectRef",
+          "proposalId",
+          "streamKind",
+          "scopeKey",
+          "worldInterval",
+          "temporalBasis",
+          "amount",
+          "unit",
+          "payload",
+          "evidence",
+          "belief"
+        ],
+        "stream": "offering_limit",
+        "unit": "rpm",
+        "payloadKey": "limit_name",
+        "limitName": "requests_per_minute"
+      }
+    },
+    {
+      "id": "entity",
+      "title": "Resolve an identifier",
+      "sources": [
+        "document"
+      ],
+      "keywords": [
+        "identifier",
+        "alias"
+      ],
+      "decision": "Resolve an identifier",
+      "reads": [
+        "entity.resolve"
+      ],
+      "relations": [
+        "catalog.entity"
+      ],
+      "functions": [],
+      "companions": [
+        "capture and locator"
+      ],
+      "warning": "No placement recipe qualified."
+    },
+    {
+      "id": "edge",
+      "title": "Inspect a relationship",
+      "sources": [
+        "document"
+      ],
+      "keywords": [
+        "relationship",
+        "edge"
+      ],
+      "decision": "Inspect a relationship",
+      "reads": [
+        "entity.relationships"
+      ],
+      "relations": [
+        "catalog.relationship"
+      ],
+      "functions": [],
+      "companions": [
+        "capture and locator"
+      ],
+      "warning": "No placement recipe qualified."
+    },
+    {
+      "id": "unit",
+      "title": "Open a typed document unit",
+      "sources": [
+        "document"
+      ],
+      "keywords": [
+        "passage",
+        "unit"
+      ],
+      "decision": "Open a typed document unit",
+      "reads": [
+        "content.document_units"
+      ],
+      "relations": [
+        "content.document_node"
+      ],
+      "functions": [],
+      "companions": [
+        "capture and locator"
+      ],
+      "warning": "No placement recipe qualified."
+    },
+    {
+      "id": "digest",
+      "title": "Inspect an anchored digest",
+      "sources": [
+        "document"
+      ],
+      "keywords": [
+        "digest",
+        "anchor"
+      ],
+      "decision": "Inspect an anchored digest",
+      "reads": [
+        "content.document_digest"
+      ],
+      "relations": [
+        "content.document_digest"
+      ],
+      "functions": [],
+      "companions": [
+        "capture and locator"
+      ],
+      "warning": "No placement recipe qualified."
+    },
+    {
+      "id": "claim",
+      "title": "Check claim support",
+      "sources": [
+        "document"
+      ],
+      "keywords": [
+        "claim",
+        "support"
+      ],
+      "decision": "Check claim support",
+      "reads": [
+        "evidence.claim_support"
+      ],
+      "relations": [
+        "evidence.claim"
+      ],
+      "functions": [],
+      "companions": [
+        "capture and locator"
+      ],
+      "warning": "No placement recipe qualified."
+    }
+  ]
+}
