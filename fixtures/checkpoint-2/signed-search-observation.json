@@ -1,0 +1,33 @@
+{
+  "service": {
+    "project": "ai-engineer-services",
+    "path": "packages/application/src/knowledge/search-knowledge.ts",
+    "revision": "33492c5cbbc8660392b90b055ef7911f6848a168",
+    "digest": "c49c919fa604f1337c703cacce62e6a8a6727d9df840e3c642a4ef086bee2302"
+  },
+  "contract": {
+    "project": "agent-engineer-db-contract",
+    "path": "supabase/migrations/20261115130000_build08_d82_signed_in_knowledge_reads.sql",
+    "revision": "e7d42792cda12da0e8d15a9be96182961b7b4206",
+    "digest": "cad380205e3b602481e12dce808aea8b6fa15d1b85aeb780e00d40455015d7e0"
+  },
+  "rpc": "api.search_knowledge",
+  "arguments": [
+    "p_query: payload.query,",
+    "p_lenses: [...lenses],",
+    "...(payload.tiers ? { p_tiers: payload.tiers } : {}),",
+    "...(payload.spaces ? { p_space_slugs: payload.spaces } : {}),",
+    "...(payload.kinds ? { p_content_kinds: payload.kinds } : {}),",
+    "...(payload.as_of ? { p_as_of: payload.as_of } : {}),",
+    "p_limit: payload.limit ?? defaultLimit,",
+    "p_collapse: payload.collapse ?? true,"
+  ],
+  "optional": "p_query_embedding halfvec default null",
+  "supplied": false,
+  "allowedLenses": [
+    "corpus",
+    "evidence"
+  ],
+  "workspaceParameter": false,
+  "proof": "Source inspection only. Installed grants, indexes and returned channels unknown."
+}

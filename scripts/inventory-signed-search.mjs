@@ -45,8 +45,25 @@ const inventory = {
   workspaceParameter: false,
   proof: "Source inspection only. Installed grants, indexes and returned channels unknown.",
 };
-const file = "fixtures/checkpoint-2/signed-search.json",
+// The checkpoint records the reviewed source, including the HEAD at review time.
+// Verify both a new observation and the historical bytes, even during --write.
+const original = JSON.parse(readFileSync("fixtures/checkpoint-2/signed-search.json", "utf8"));
+for (const key of ["service", "contract"]) {
+  const { project, revision, path, digest } = original[key];
+  assert.match(revision, /^[0-9a-f]{40}$/);
+  assert.equal(project, inventory[key].project);
+  assert.equal(path, inventory[key].path);
+  const source = execFileSync("git", ["-C", `../../aiengineer/${project}`, "show", `${revision}:${path}`]);
+  assert.equal(createHash("sha256").update(source.toString("utf8").replaceAll("\r\n", "\n")).digest("hex"), digest);
+  assert.equal(inventory[key].digest, digest, "Changed signed search requires a new semantic review");
+}
+assert.deepEqual(inventory, {
+  ...original,
+  service: { ...original.service, revision: service.revision },
+  contract: { ...original.contract, revision: contract.revision },
+});
+const file = "fixtures/checkpoint-2/signed-search-observation.json",
   bytes = `${JSON.stringify(inventory, null, 2)}\n`;
 if (process.argv.includes("--write")) writeFileSync(file, bytes);
 assert.equal(readFileSync(file, "utf8").replaceAll("\r\n", "\n"), bytes);
-console.log(inventory.rpc, "omitted vector, corpus and evidence only. Source inventory passed.");
+console.log(inventory.rpc, "omitted vector, corpus and evidence only. Historical and current source checks passed.");
