@@ -79,7 +79,7 @@ export class BiotechOfficialReads {
 
   /** Official read of every graph Report of a frozen revision, each verified against that revision. */
   async report(
-    _scope: AuthScope,
+    scope: AuthScope,
     input: {
       readonly expected: FrozenReportBinding;
       readonly useName: string;
@@ -99,6 +99,11 @@ export class BiotechOfficialReads {
       use: { officialUse: true, useName: input.useName, audience: input.audience },
       operations: uids.map((reportUid, i) => ({ opId: `rep-${i}`, op: "report", reportUid })),
     });
+    if (!result.use.officialUse || result.use.useName !== input.useName || result.use.audience !== input.audience)
+      throw new BksExecutorError("BKS_RESPONSE_INVALID", "official read answered a different use or audience", 200);
+    const authority = result.eligibility?.authority;
+    if (authority?.available && (!scope.tenant || authority.tenantId !== scope.tenant))
+      throw new BksExecutorError("BKS_FORBIDDEN_SCOPE", "official authority does not match the selected tenant", 200);
     const reports = uids.map((uid, i) => judgeReport(result, uid, input.expected, `rep-${i}`));
     const state = STATE_ORDER.find((s) => reports.some((r) => r.state === s)) ?? "not_found";
     return { state, reports, resultDigest: result.digests.resultDigest };
@@ -116,17 +121,32 @@ export function judgeReport(
   if (el === null) return { ...base, state: "held", report: null, mismatches: ["NOT_OFFICIAL"] };
   if (el.state === "authority_unavailable" || !el.authority.available)
     return { ...base, state: "held", report: null, mismatches: [] };
-  const item = el.items.find((i) => i.opId === opId && i.recordUid === reportUid);
+  const items = el.items.filter((i) => i.opId === opId && i.recordUid === reportUid);
+  if (items.length > 1) return { ...base, state: "held", report: null, mismatches: ["AMBIGUOUS_ELIGIBILITY"] };
+  const item = items[0];
   if (item === undefined) return { ...base, state: "unadmitted", report: null, mismatches: ["NO_ELIGIBILITY_ITEM"] };
   if (item.state !== "eligible" || !item.served) {
     const state: OfficialReadState =
       item.state === "authority_unavailable" ? "held" : item.state === "eligible" ? "held" : item.state;
     return { ...base, state, report: null, mismatches: [] };
   }
-  const row = result.parts.find((p) => p.opId === opId)?.rows[0];
+  const parts = result.parts.filter((p) => p.opId === opId);
+  const part = parts[0];
+  if (
+    parts.length !== 1 ||
+    !part ||
+    part.op !== "report" ||
+    part.status !== "ok" ||
+    part.rows.length !== 1 ||
+    part.rowCount !== 1
+  )
+    return { ...base, state: "held", report: null, mismatches: ["REPORT_SHAPE"] };
+  const row = part.rows[0];
   const report = (row?.report ?? null) as Record<string, unknown> | null;
   if (report === null) return { ...base, state: "not_found", report: null, mismatches: [] };
   const want: Record<string, string> = {
+    uid: reportUid,
+    reportSchema: expected.reportSchema,
     reportKind: GRAPH_REPORT_KIND[expected.reportKind],
     reportKindRef: expected.reportKindRef,
     reportRevisionRef: expected.reportRevisionId,

@@ -72,3 +72,59 @@ for (const field of Object.keys(target)) {
 await assert.rejects(admit(undefined), { code: "REPORT_BINDING_MISMATCH" });
 await assert.rejects(admit(key, pin), { code: "GRAPH_RELEASE_MISMATCH" });
 console.log("Graph identity required before transaction. Four scope substitutions refused.");
+
+import { BiotechOfficialReads } from "../packages/bindings/biotech-graph/src/index.ts";
+const expected = {
+  reportRevisionId: "edition",
+  reportKind: "study_appraisal",
+  reportKindRef: "study_appraisal@1.0.0",
+  reportSchema: "research-report.v2",
+  bodyDigest: "body",
+  ledgerDigest: "ledger",
+  structuredBodyDigest: "structured",
+};
+const report = { ...expected, reportKind: "STUDY_APPRAISAL", uid: "graph-id", reportRevisionRef: "edition" };
+const item = { opId: "rep-0", recordUid: report.uid, state: "eligible", served: true };
+const use = { officialUse: true, useName: "official.publication", audience: "public" };
+const result = {
+  use,
+  eligibility: { authority: { available: true, tenantId: "A" }, state: "eligible", items: [item] },
+  parts: [{ op: "report", opId: "rep-0", status: "ok", rowCount: 1, rows: [{ report }] }],
+  digests: { resultDigest: "sample" },
+};
+function inspect(mutate) {
+  const changed = structuredClone(result);
+  mutate(changed);
+  const reads = new BiotechOfficialReads({ read: async () => ({ result: changed }) }, release);
+  return reads.report({ tenant: "A" }, { reportUids: [report.uid], expected, ...use });
+}
+assert.equal((await inspect(() => {})).state, "eligible");
+for (const field of ["officialUse", "useName", "audience"])
+  await assert.rejects(
+    inspect((r) => {
+      r.use[field] = false;
+    }),
+    { code: "BKS_RESPONSE_INVALID" },
+  );
+await assert.rejects(
+  inspect((r) => {
+    r.eligibility.authority.tenantId = "B";
+  }),
+  { code: "BKS_FORBIDDEN_SCOPE" },
+);
+for (const mutate of [
+  (r) => {
+    r.parts[0].rows[0].report.uid = "other";
+  },
+  (r) => {
+    r.parts[0].rows[0].report.reportSchema = "other";
+  },
+  (r) => r.parts.push(r.parts[0]),
+  (r) => r.eligibility.items.push(item),
+  (r) => r.parts[0].rows.push({ report }),
+  (r) => {
+    r.parts[0].status = "failed";
+  },
+])
+  assert.equal((await inspect(mutate)).reports[0].report, null);
+console.log("Official use, tenant, report identity, schema and ambiguity refusals passed.");

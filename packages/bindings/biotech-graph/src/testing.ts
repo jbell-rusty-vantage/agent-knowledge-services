@@ -51,6 +51,7 @@ export interface StubReport {
   reportRevisionRef: string;
   reportKind: string;
   reportKindRef: string;
+  reportSchema: string;
   bodyDigest: string;
   ledgerDigest: string;
   structuredBodyDigest: string;
@@ -308,6 +309,7 @@ export class StubBksExecutor {
         reportRevisionRef: String(publish.reportRevisionRef),
         reportKind: String(publish.reportKind),
         reportKindRef: String(publish.reportKindRef),
+        reportSchema: String(publish.reportSchema),
         bodyDigest: String(publish.bodyDigest),
         ledgerDigest: String(publish.ledgerDigest),
         structuredBodyDigest: String(publish.structuredBodyDigest),
