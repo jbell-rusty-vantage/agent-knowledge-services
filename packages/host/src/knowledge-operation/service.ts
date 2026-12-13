@@ -548,8 +548,12 @@ export class KnowledgeOperationService {
       );
     }
     const input = CandidateInput.parse(envelope.input?.inlinePayload);
-    if (Buffer.byteLength(input.body, "utf8") > 32768 || input.assertions.length > envelope.governors.maxItems) {
-      throw refusal("BUDGET_EXHAUSTED", "candidate exceeds its UTF-8 byte or assertion limit", correlation);
+    if (
+      Buffer.byteLength(input.body, "utf8") > 32768 ||
+      input.assertions.length > envelope.governors.maxItems ||
+      ("evidence" in input && input.evidence.length > envelope.governors.maxItems)
+    ) {
+      throw refusal("BUDGET_EXHAUSTED", "candidate exceeds its UTF-8 byte or item limit", correlation);
     }
     const existing = await this.bindEffect(scope, backend, envelope, correlation);
     if (existing) return existing;

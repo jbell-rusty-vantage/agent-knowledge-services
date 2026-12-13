@@ -10,22 +10,35 @@ export const ADMISSION_VERSION = "evidence-report-admission.v1";
 const Evidence = z.strictObject({ assertion: IdSchema, span: IdSchema });
 const CandidateFields = {
   outputRevision: z.uuid(),
-  body: z.string().min(1).max(32768),
+  body: z
+    .string()
+    .min(1)
+    .max(32768)
+    .refine((body) => Buffer.from(body, "utf8").toString("utf8") === body, "invalid UTF-8 text"),
   assertions: z.array(IdSchema).min(1).max(128),
 };
-export const CandidateInput = z.discriminatedUnion("contentType", [
-  z.strictObject({
-    ...CandidateFields,
-    contentType: z.literal("ai-engineer:evidence_report@1"),
-    facets: z.strictObject({ subject_entity: IdSchema }),
-  }),
-  z.strictObject({
-    ...CandidateFields,
-    contentType: z.literal("ai-engineer:evidence_report@2"),
-    facets: z.strictObject({ topic: IdSchema }),
-    evidence: z.array(Evidence).min(1).max(128),
-  }),
-]);
+export const CandidateInput = z
+  .discriminatedUnion("contentType", [
+    z.strictObject({
+      ...CandidateFields,
+      contentType: z.literal("ai-engineer:evidence_report@1"),
+      facets: z.strictObject({ subject_entity: IdSchema }),
+    }),
+    z.strictObject({
+      ...CandidateFields,
+      contentType: z.literal("ai-engineer:evidence_report@2"),
+      facets: z.strictObject({ topic: IdSchema }),
+      evidence: z.array(Evidence).min(1).max(128),
+    }),
+  ])
+  .superRefine((input, context) => {
+    if (input.contentType !== "ai-engineer:evidence_report@2") return;
+    const cited = new Set(input.assertions);
+    const covered = new Set(input.evidence.map(({ assertion }) => assertion));
+    if (cited.size !== covered.size || input.assertions.some((id) => !covered.has(id))) {
+      context.addIssue({ code: "custom", path: ["evidence"], message: "Cover every cited assertion and no others" });
+    }
+  });
 export const AdmissionInput = z.strictObject({
   outputRevision: z.uuid(),
   candidateRevision: z.uuid(),

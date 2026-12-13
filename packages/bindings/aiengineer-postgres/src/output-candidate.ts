@@ -3,6 +3,21 @@ import { canonicalJson, digestBytes } from "@aiengineer/knowledge-operation-prot
 import cards from "../../../../profiles/ai-engineer/content-types.json" with { type: "json" };
 import type { ComponentDatabase } from "./client.js";
 
+// One predicate for registration and admission. An existing fragment for another
+// assertion is not support. The immutable fragment digest must match the premise.
+const SUPPORTING_SPAN = `select 1 from knowledge_verification.support_set s
+  join knowledge_verification.fragment f on f.tenant_id=s.tenant_id and f.fragment_id=pair->>'span'
+  cross join lateral jsonb_array_elements(s.required) premise
+  cross join lateral jsonb_array_elements(premise->'evidence') fragment
+  where s.tenant_id=$1 and s.assertion_id=pair->>'assertion'
+    and fragment->>'id'=f.fragment_id and fragment->>'digest'=f.digest`;
+const UNSUPPORTED_CITATION = `or not exists (
+  select 1 from jsonb_array_elements($12::jsonb) pair where pair->>'assertion'=u.a
+) or exists (
+  select 1 from jsonb_array_elements($12::jsonb) pair
+  where pair->>'assertion'=u.a and not exists (${SUPPORTING_SPAN})
+)`;
+
 export function candidateStore(db: ComponentDatabase, admission: boolean): CandidateStore {
   return {
     async register(scope, origin, key, input) {
@@ -34,7 +49,7 @@ export function candidateStore(db: ComponentDatabase, admission: boolean): Candi
            select $1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11::text[],array(
              select a from unnest($11::text[]) with ordinality as u(a,n) where not exists (
                select 1 from knowledge_verification.assertion k where k.tenant_id=$1 and k.assertion_id=u.a
-             ) order by n)${reviewed ? ",$12::jsonb" : ""}
+             ) ${reviewed ? UNSUPPORTED_CITATION : ""} order by n)${reviewed ? ",$12::jsonb" : ""}
            on conflict do nothing`,
           [
             scope.tenant,
@@ -110,12 +125,7 @@ function admissionOperations(db: ComponentDatabase): Pick<CandidateStore, "admit
               and c.evidence=$4::jsonb and c.assertions @> $5::text[] and c.assertions <@ $5::text[]
               and not exists (
                 select 1 from jsonb_array_elements(c.evidence) pair where not exists (
-                  select 1 from knowledge_verification.support_set s
-                  join knowledge_verification.fragment f on f.tenant_id=s.tenant_id and f.fragment_id=pair->>'span'
-                  cross join lateral jsonb_array_elements(s.required) premise
-                  cross join lateral jsonb_array_elements(premise->'evidence') fragment
-                  where s.tenant_id=c.tenant_id and s.assertion_id=pair->>'assertion'
-                    and fragment->>'id'=f.fragment_id and fragment->>'digest'=f.digest))`,
+                  ${SUPPORTING_SPAN}))`,
           [scope.tenant, candidate, input.bodyDigest, JSON.stringify(input.evidence), refs],
         );
         if (!checked.rowCount)

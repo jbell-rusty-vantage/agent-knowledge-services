@@ -8,6 +8,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { install, loadComponent } from "../packages/knowledge-db-contract/src/index.ts";
 import { ComponentDatabase, bindInstallation } from "../packages/bindings/aiengineer-postgres/src/index.ts";
 
+import { checkSpans } from "./check-candidate-spans.mjs";
+
 const { Client } = createRequire(new URL("../packages/knowledge-db-contract/package.json", import.meta.url))("pg");
 const password = randomUUID();
 const docker = (...args) =>
@@ -70,6 +72,7 @@ try {
             dispatched++;
             assert.equal((await client.query("select current_user as role")).rows[0].role, scope.role);
           });
+        if (application === "ai-engineer") await checkSpans(owner, db, tenantId);
         await probe(read);
         await probe(write);
         await assert.rejects(probe({ ...read, tenantId: randomUUID() }), /SCOPE_DENIED/);
