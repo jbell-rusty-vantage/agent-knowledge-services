@@ -1,5 +1,11 @@
 # Checkpoint 3 · offline lab
 
+## Decide which descriptions to inspect
+
+Run `node --import tsx scripts/check-decisions.mjs`. The [proposed delta](../packages/contracts/versions/decision-lab.json) retains `jev decide`. [Generated handlers](../apps/mcp/src/tests/decision-candidate.mjs) use in-process HTTP Request/Response, CLI arguments and linked MCP. No deployed endpoint, installed command or worker is registered. [The host](../packages/jev/src/governed.mjs) permits only the exact approved payload. Each route requires compute, separate egress permission, version and model proof and one reservation. Request and require both fail closed. Responses requires an explicit comparison grant. Both existing CLI parsers now reject absent model evidence.
+
+Compare [normalized receipts and failures](../fixtures/checkpoint-3/decisions.json). Revocation hides the operation and blocks replay. Failed validation after dispatch still accounts for spend. A timing or charge ambiguity holds the key. Units, latency and usage in these doubles are synthetic. No probability is calibrated. Source classification needs labeled media types against header detection, duplicate triage needs labeled pairs against exact digest matches, and gap flags need adjudicated questions against missing required fields. All three baselines are unmeasured.
+
 ## Conversion and spend
 
 Run `node --import tsx scripts/check-routes.mjs`. Compare [before and after](../fixtures/checkpoint-3/routes.json). The guarded upload checks attestation, media type, digest and byte cap. The [policy](../packages/preparation/src/conversion/observed-route.mjs) compares the simulated, source-bound table observation with the deterministic text router. The observation loses styling. Without that route, plain text survives but cells do not. Requiring cells stops conversion. The [ledger](../packages/host/src/knowledge-operation/attempt-ledger.mjs) reserves synthetic micros, records usage even for rejected model proof and holds uncertain delivery until a matching settlement. Recovery of a failed attempt returns the failure. No new dispatch or refund is inferred. In-memory only. Real prices, external custody, process restart and other media remain untested.

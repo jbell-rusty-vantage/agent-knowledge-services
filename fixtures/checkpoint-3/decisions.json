@@ -1,0 +1,356 @@
+{
+  "success": [
+    {
+      "version": "schema-relevance@1",
+      "route": "jev",
+      "mode": "require",
+      "model": "jev-1.13.0",
+      "observed": "jev-1.13.0",
+      "attempt": 1,
+      "logicalKey": "53b5828524e8b50e18b42bdd73e96ef32bf542ed072a63d066004ed4d4e08a5b",
+      "inputDigest": "9b4d9c61ef16c66cee833ada1396e5630bc5c0d33c19bd31b32b71598e70a3f4",
+      "latencyMs": 2,
+      "usage": {
+        "input_tokens": 56,
+        "output_tokens": 8
+      },
+      "cost": 1,
+      "reason": "approved bounded relevance",
+      "authority": "suggestions only",
+      "results": [
+        {
+          "id": "dated_fact",
+          "questionDigest": "5ae230e0e7bba6000364bdd99859318c8366e6dd2bb0f8b3dfdbafebe1509d47",
+          "probability": 0.8
+        },
+        {
+          "id": "entity",
+          "questionDigest": "a4c6afc255fff22993043131880d33fb7a3851a86d86473435dde6ff636c9b05",
+          "probability": 0.8
+        }
+      ]
+    },
+    {
+      "version": "schema-relevance@1",
+      "route": "openai-decisions",
+      "mode": "require",
+      "model": "gpt-6-luna",
+      "observed": "gpt-6-luna",
+      "attempt": 1,
+      "logicalKey": "53b5828524e8b50e18b42bdd73e96ef32bf542ed072a63d066004ed4d4e08a5b",
+      "inputDigest": "9b4d9c61ef16c66cee833ada1396e5630bc5c0d33c19bd31b32b71598e70a3f4",
+      "latencyMs": 2,
+      "usage": {
+        "input_tokens": 56,
+        "output_tokens": 8
+      },
+      "cost": 1,
+      "reason": "approved bounded relevance",
+      "authority": "suggestions only",
+      "results": [
+        {
+          "id": "dated_fact",
+          "questionDigest": "5ae230e0e7bba6000364bdd99859318c8366e6dd2bb0f8b3dfdbafebe1509d47",
+          "probability": 0.8
+        },
+        {
+          "id": "entity",
+          "questionDigest": "a4c6afc255fff22993043131880d33fb7a3851a86d86473435dde6ff636c9b05",
+          "probability": 0.8
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "CANCELLED",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "SPEND_DENIED",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "COST_UNCERTAIN",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "RECONCILE_FIRST",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "COST_UNCERTAIN",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "TIMEOUT",
+      "dispatches": 1
+    },
+    {
+      "route": "jev",
+      "code": "RECONCILE_FIRST",
+      "dispatches": 0
+    },
+    {
+      "route": "jev",
+      "code": "CANCELLED",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "CANCELLED",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "SPEND_DENIED",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "FORBIDDEN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_CONTRACT",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "MODEL_UNVERIFIED",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "INVALID_OUTPUT",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "COST_UNCERTAIN",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "RECONCILE_FIRST",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "COST_UNCERTAIN",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "TIMEOUT",
+      "dispatches": 1
+    },
+    {
+      "route": "openai-decisions",
+      "code": "RECONCILE_FIRST",
+      "dispatches": 0
+    },
+    {
+      "route": "openai-decisions",
+      "code": "CANCELLED",
+      "dispatches": 1
+    }
+  ],
+  "unqualified": [
+    "source classification",
+    "duplicate triage",
+    "gap flags"
+  ]
+}

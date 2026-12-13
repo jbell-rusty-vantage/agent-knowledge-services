@@ -20,7 +20,7 @@ export const predicateInput = z
     "Question IDs must be unique",
   );
 type Input = z.infer<typeof predicateInput>;
-const models: Record<Arm, string> = {
+export const models: Readonly<Record<Arm, string>> = {
   jev: "jev-1.13.0",
   "openai-decisions": "gpt-6-luna",
   "openai-responses": "gpt-6.2-sol",
@@ -30,6 +30,20 @@ const usageSchema = z.object({
   output_tokens: z.number().int().nonnegative(),
 });
 const probability = z.number().finite().min(0).max(1);
+
+// Shared with the offline governed operation. Only returned model evidence counts.
+export function parseJevResult(raw: unknown) {
+  const result = z
+    .object({
+      returnedModel: z.string().min(1),
+      answers: z.record(z.string(), z.object({ type: z.literal("noul"), noul: probability })),
+    })
+    .parse(raw);
+  return {
+    model: result.returnedModel,
+    values: Object.fromEntries(Object.entries(result.answers).map(([id, a]) => [id, a.noul])),
+  };
+}
 
 async function jevDecisions(input: Input, service?: JevService) {
   if (!service) throw Error("Jev arm requires a worker service");
@@ -48,13 +62,7 @@ async function jevDecisions(input: Input, service?: JevService) {
     const current = service.get(job.id);
     if (current?.result) {
       const r = current.result;
-      const values = Object.fromEntries(
-        Object.entries(r.answers).map(([id, answer]) => {
-          if (answer.type !== "noul") throw Error("Unexpected decision type");
-          return [id, answer.noul];
-        }),
-      );
-      return { values, model: r.returnedModel ?? model, usage: r.usage };
+      return { ...parseJevResult(r), usage: r.usage };
     }
     if (current?.status === "failed" || current?.status === "cancelled")
       throw Error(current.error?.code ?? current.status);
@@ -96,6 +104,18 @@ async function openAiDecisions(input: Input, arm: Exclude<Arm, "jev">) {
   });
   if (!response.ok || !response.body) throw Error(`OpenAI decision HTTP ${response.status}`);
   const data = JSON.parse((await readBoundedBody(response.body, 512 * 1024)).toString("utf8"));
+  return parseOpenAiResult(data, specialist);
+}
+
+export function parseOpenAiResult(raw: unknown, specialist: boolean) {
+  const data = z
+    .object({
+      model: z.string().min(1),
+      usage: usageSchema,
+      answers: z.unknown().optional(),
+      output: z.unknown().optional(),
+    })
+    .parse(raw);
   const u = usageSchema.parse(data.usage);
   let values: Record<string, number | boolean>;
   if (specialist) {
@@ -111,7 +131,7 @@ async function openAiDecisions(input: Input, arm: Exclude<Arm, "jev">) {
   }
   return {
     values,
-    model: typeof data.model === "string" ? data.model : model,
+    model: data.model,
     usage: { inputTokens: u.input_tokens, outputTokens: u.output_tokens },
   };
 }

@@ -1,0 +1,146 @@
+{
+  "id": "transform.decide",
+  "legacyId": "jev.decide",
+  "verb": "transform",
+  "class": "compute",
+  "kind": null,
+  "durable": false,
+  "auth": "caller",
+  "action": "operation.submit",
+  "principals": [
+    "person",
+    "agent",
+    "service"
+  ],
+  "admission": "admitted",
+  "requires": null,
+  "bindings": [
+    {
+      "id": "jev.decide",
+      "api": [],
+      "mcp": [],
+      "cli": [
+        "jev decide"
+      ],
+      "host": "jev"
+    },
+    {
+      "host": "lab",
+      "id": "transform.decide",
+      "api": [
+        "POST /knowledge/transform_decide"
+      ],
+      "cli": [
+        "ks transform decide"
+      ],
+      "mcp": [
+        "knowledge_transform"
+      ]
+    }
+  ],
+  "mcp": "knowledge_transform",
+  "exclusion": null,
+  "contract": null,
+  "handler": "decisionOperation",
+  "bounds": "approved predicates only",
+  "since": "1.0.0",
+  "wire": [],
+  "shape": "bare",
+  "input": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "const": "schema-relevance@1"
+      },
+      "route": {
+        "enum": [
+          "jev",
+          "openai-decisions",
+          "openai-responses"
+        ]
+      },
+      "mode": {
+        "enum": [
+          "request",
+          "require"
+        ]
+      },
+      "budget": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "payload": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "questions": {
+            "minItems": 1,
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,35}$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "state",
+          "questions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "version",
+      "route",
+      "mode",
+      "budget",
+      "payload"
+    ],
+    "additionalProperties": false
+  },
+  "result": {
+    "type": "object",
+    "required": [
+      "version",
+      "route",
+      "model",
+      "observed",
+      "attempt",
+      "logicalKey",
+      "inputDigest",
+      "latencyMs",
+      "usage",
+      "cost",
+      "results",
+      "authority"
+    ]
+  },
+  "idempotency": null,
+  "base": "sha256:bc0ec247ecdc3f8c0ce46c65e825672e941694bf6c633a50498e0b5d7d822493",
+  "status": "lab proposal",
+  "routes": [
+    "jev",
+    "openai-decisions",
+    "openai-responses"
+  ]
+}
