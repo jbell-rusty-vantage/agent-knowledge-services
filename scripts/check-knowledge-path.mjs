@@ -13,7 +13,12 @@ import { createLocalIdentityResolver } from "../packages/host/dist/config.js";
 import { startExecutorServer } from "../apps/verification-executor/dist/index.js";
 
 const config = JSON.parse(readFileSync(0, "utf8"));
-const tenant = randomUUID();
+// Only a disposable AI lab can opt in to the single-tenant signed-in search projection.
+const tenant = config.searchProjection === true ? config.tenant : randomUUID();
+if (config.searchProjection) {
+  assert.equal(config.application, "ai-engineer");
+  assert.equal(tenant, "00000000-0000-7000-8000-000000000001");
+}
 const { application, installationId, binding, digest, root } = config;
 const ai = application === "ai-engineer";
 for (const url of [config.dsn, config.registrar]) assert.equal(new URL(url).hostname, "127.0.0.1");

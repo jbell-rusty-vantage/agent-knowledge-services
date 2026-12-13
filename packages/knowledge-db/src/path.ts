@@ -125,3 +125,4 @@ export async function dispatchPath(
   return value;
 }
 export * from "./ingestion/placement.js";
+export * from "./ingestion/lineage.js";
