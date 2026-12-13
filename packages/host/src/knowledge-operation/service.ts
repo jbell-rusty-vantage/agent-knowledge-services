@@ -246,13 +246,18 @@ export class KnowledgeOperationService {
    * K07 binding of the claims to this executor and the request, then DURABLE single use (component 2.3.0
    * `credential_use`): a replayed jti or a reused dispatch id refuses, also after an executor restart.
    */
-  private async admit(claims: CredentialClaims, request: Parameters<typeof authorize>[2]): Promise<AuthScope> {
+  private async admit(
+    claims: CredentialClaims,
+    request: Parameters<typeof authorize>[2],
+    beforeConsume?: (scope: AuthScope) => void,
+  ): Promise<AuthScope> {
     const scope = authorize(claims, this.options.installed, request);
     const backend = this.options.backends.find(
       (candidate) => candidate.application === scope.application && candidate.binding === scope.binding,
     );
     if (backend === undefined)
       throw refusal("SCOPE_DENIED", "binding not installed", { dispatchId: claims.dispatchId });
+    beforeConsume?.(scope);
     let outcome: Awaited<ReturnType<KnowledgeOperationBackend["credentials"]["consume"]>>;
     try {
       outcome = await backend.credentials.consume(scope, {
@@ -262,7 +267,8 @@ export class KnowledgeOperationService {
         expiresAt: new Date((claims.exp + this.options.verifier.skewSeconds) * 1000),
         now: new Date(this.options.verifier.now() * 1000),
       });
-    } catch {
+    } catch (error) {
+      if (error instanceof ProtocolRefusal) throw error;
       throw new CredentialRefusal("credential_store_unavailable");
     }
     if (outcome !== "consumed") throw new CredentialRefusal(outcome);
@@ -319,13 +325,15 @@ export class KnowledgeOperationService {
       effectKey: envelope.effect?.effectKey ?? null,
     };
     try {
-      const scope = await this.admit(claims, { operation: envelope.operation, envelope });
+      const scope = await this.admit(claims, { operation: envelope.operation, envelope }, (authorized) => {
+        if (!ROUTED.has(envelope.operation))
+          this.checkEnvelope(this.backendFor(authorized, correlation), envelope, correlation);
+      });
       this.options.dispatches.record(envelope.dispatchId, envelopeDigest(envelope));
       if (ROUTED.has(envelope.operation)) {
         throw refusal("INVALID_ENVELOPE", `${envelope.operation} is addressed through its own route`, correlation);
       }
       const backend = this.backendFor(scope, correlation);
-      this.checkEnvelope(backend, envelope, correlation);
       switch (envelope.operation) {
         case "report.register":
           if (envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name) {
@@ -801,7 +809,13 @@ export class KnowledgeOperationService {
   private drive(scope: AuthScope, backend: KnowledgeOperationBackend, handle: OperationHandle): void {
     const assessment = backend.capabilities.has("research") ? backend.research().assessment : null;
     if (!assessment) return;
-    const key = `${handle.tenant}/${handle.operationId}`;
+    const key = JSON.stringify([
+      scope.application,
+      scope.binding,
+      scope.origin.installationId,
+      handle.tenant,
+      handle.operationId,
+    ]);
     if (this.running.has(key)) return;
     const run = (async () => {
       await new Promise((resolve) => setImmediate(resolve));

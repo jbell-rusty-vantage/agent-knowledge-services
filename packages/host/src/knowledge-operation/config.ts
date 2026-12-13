@@ -120,6 +120,9 @@ export async function createKnowledgeOperationSurfaceFromEnv(
   }
   if (!bindingsJson) throw new Error("KS_KNOWLEDGE_BINDINGS_JSON_REQUIRED");
   const configs = z.array(BindingConfigSchema).min(1).max(16).parse(JSON.parse(bindingsJson));
+  // Reject ambiguous routes before resolving a DSN or opening any store.
+  const routes = new Set(configs.map(({ application, binding }) => JSON.stringify([application, binding])));
+  if (routes.size !== configs.length) throw new Error("DUPLICATE_INSTALLED_BINDING");
   const kinds = ReportKindCatalog.fromDirectory(env.KS_KNOWLEDGE_REPORT_KINDS_DIR?.trim() || defaultReportKindsDir());
   const authority = SourceAuthorityCatalog.fromDirectory(
     env.KS_KNOWLEDGE_SOURCE_AUTHORITY_DIR?.trim() || defaultSourceAuthorityDir(),

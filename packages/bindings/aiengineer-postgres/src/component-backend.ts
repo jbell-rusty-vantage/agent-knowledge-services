@@ -340,37 +340,75 @@ export interface InstalledComponent {
 
 /** Read the component release and installation rows; refuse a component older than {@link MIN_COMPONENT_VERSION}. */
 export async function inspectComponent(db: ComponentDatabase): Promise<InstalledComponent> {
-  return db.transaction({ tenantId: PROBE_TENANT, role: READER, readOnly: true }, async (c) => {
-    const installation = (
-      await c.query<{ installation_id: string; application_id: string; binding: string }>(
-        "select installation_id::text as installation_id, application_id, binding from knowledge_verification.installation",
-      )
-    ).rows[0];
-    const releases = (
-      await c.query<{ migration_key: string; sha256: string; component_version: string }>(
-        "select migration_key, sha256, component_version from knowledge_verification.component_release where component = 'knowledge_verification' order by migration_key",
-      )
-    ).rows;
-    if (installation === undefined || releases.length === 0) throw new Error("COMPONENT_NOT_INSTALLED");
-    const version = releases
-      .map((row) => row.component_version)
-      .sort(compareSemver)
-      .at(-1) as string;
-    if (compareSemver(version, MIN_COMPONENT_VERSION) < 0) {
-      throw new Error(
-        `COMPONENT_TOO_OLD: ${version} < ${MIN_COMPONENT_VERSION} (credential_use, protocol_receipt, effect_dispatch journal)`,
-      );
+  return db.transaction({ tenantId: PROBE_TENANT, role: READER, readOnly: true }, readComponent);
+}
+
+// Shared with the component installer. Hold through commit, so an upgrade cannot
+// interleave with a credential, resumed assessment, disclosure or effect.
+const INSTALLER_LOCK = 7_204_2026;
+
+async function readComponent(c: SqlClient): Promise<InstalledComponent> {
+  await c.query("select pg_advisory_xact_lock_shared($1)", [INSTALLER_LOCK]);
+  const installation = (
+    await c.query<{ installation_id: string; application_id: string; binding: string }>(
+      "select installation_id::text as installation_id, application_id, binding from knowledge_verification.installation",
+    )
+  ).rows[0];
+  const releases = (
+    await c.query<{ migration_key: string; sha256: string; component_version: string }>(
+      "select migration_key, sha256, component_version from knowledge_verification.component_release where component = 'knowledge_verification' order by migration_key",
+    )
+  ).rows;
+  if (installation === undefined || releases.length === 0) throw new Error("COMPONENT_NOT_INSTALLED");
+  const version = releases
+    .map((row) => row.component_version)
+    .sort(compareSemver)
+    .at(-1) as string;
+  if (compareSemver(version, MIN_COMPONENT_VERSION) < 0) {
+    throw new Error(
+      `COMPONENT_TOO_OLD: ${version} < ${MIN_COMPONENT_VERSION} (credential_use, protocol_receipt, effect_dispatch journal)`,
+    );
+  }
+  return {
+    installationId: installation.installation_id,
+    applicationId: installation.application_id,
+    binding: installation.binding,
+    componentVersion: version,
+    releaseDigest: digestCanonical(
+      releases.map((row) => ({ migration: row.migration_key, sha256: row.sha256 })) as unknown as JsonValue,
+    ),
+  };
+}
+
+// Independently reproduced from K09's ordered migration bytes. This is the
+// worker digest, distinct from the release-spec + migration manifest digest.
+const REVIEWED_270 = "sha256:89d41a14a0a5a544039c5b566a406de506a5e8008f7c283cdf2272dc3f44c340";
+
+export async function bindInstallation(
+  db: ComponentDatabase,
+  options: Pick<PostgresBackendOptions, "installationId" | "application" | "binding" | "tenants">,
+): Promise<InstalledComponent> {
+  const { installationId, application, binding } = options;
+  const tenants = options.tenants ? new Set(options.tenants) : null;
+  const boot = Object.freeze(await inspectComponent(db));
+  function verify(seen: InstalledComponent): void {
+    if (seen.installationId !== installationId || seen.applicationId !== application || seen.binding !== binding) {
+      throw refusal("SCOPE_DENIED", "COMPONENT_INSTALLATION_MISMATCH");
     }
-    return {
-      installationId: installation.installation_id,
-      applicationId: installation.application_id,
-      binding: installation.binding,
-      componentVersion: version,
-      releaseDigest: digestCanonical(
-        releases.map((row) => ({ migration: row.migration_key, sha256: row.sha256 })) as unknown as JsonValue,
-      ),
-    };
+    if (
+      (seen.componentVersion === "2.7.0" && seen.releaseDigest !== REVIEWED_270) ||
+      boot.componentVersion !== seen.componentVersion ||
+      boot.releaseDigest !== seen.releaseDigest
+    ) {
+      throw refusal("SCHEMA_UNSUPPORTED", "installed component changed");
+    }
+  }
+  verify(boot);
+  db.bindInstallation(async (client, tenant) => {
+    if (tenants && !tenants.has(tenant)) throw refusal("SCOPE_DENIED", "tenant is outside the installed binding");
+    verify(await readComponent(client));
   });
+  return boot;
 }
 
 function compareSemver(a: string, b: string): number {
@@ -384,6 +422,7 @@ function compareSemver(a: string, b: string): number {
 }
 
 export interface PostgresBackendOptions extends ResearchBackendOptions {
+  readonly tenants?: readonly string[];
   readonly connectionString: string;
   /** The installation id the executor pins for this binding; the database's installation row must equal it. */
   readonly installationId: string;
@@ -410,16 +449,7 @@ export async function createComponentBackend(
     applicationName: "knowledge-operation-executor",
   });
   try {
-    const component = await inspectComponent(db);
-    if (
-      component.installationId !== options.installationId ||
-      component.applicationId !== options.application ||
-      component.binding !== options.binding
-    ) {
-      throw new Error(
-        "COMPONENT_INSTALLATION_MISMATCH: the database installs another installation/application/binding",
-      );
-    }
+    const component = await bindInstallation(db, options);
     const store = shape.store(db);
     const ports: BackendPorts = {
       research: researchServices(store, options, new PostgresReportLocator(db)),

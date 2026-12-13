@@ -64,6 +64,13 @@ export interface ComponentDatabaseConfig {
 
 export class ComponentDatabase {
   readonly #pool: Pool;
+  #check?: (client: SqlClient, tenant: string) => Promise<void>;
+
+  /** Set once after the startup probe, before any port can use the pool. */
+  bindInstallation(check: (client: SqlClient, tenant: string) => Promise<void>): void {
+    if (this.#check) throw new Error("INSTALLATION_ALREADY_BOUND");
+    this.#check = check;
+  }
 
   constructor(config: ComponentDatabaseConfig) {
     const url = new URL(config.connectionString);
@@ -96,6 +103,7 @@ export class ComponentDatabase {
         await client.query(`set local statement_timeout = ${scope.statementTimeoutMs}`);
       }
       await client.query(`set local role ${scope.role}`);
+      await this.#check?.(client, scope.tenantId);
       const result = await work(client);
       await client.query("commit");
       return result;
