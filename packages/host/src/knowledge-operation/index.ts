@@ -29,3 +29,4 @@ export {
 } from "@aiengineer/knowledge-operation-protocol";
 export type { AuditorDiscovery } from "@aiengineer/knowledge-application";
 export { pathRequest, type PathService } from "./path-http.js";
+export * from "./workflow.js";

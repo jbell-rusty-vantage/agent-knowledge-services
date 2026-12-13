@@ -30,6 +30,7 @@ export const KNOWLEDGE_BACKENDS = new BackendRegistry([
 ]);
 
 export interface ServeOptions {
+  readonly workflowService?: import("@aiengineer/knowledge-host/knowledge-operation").WorkflowService;
   readonly pathService?: import("@aiengineer/knowledge-host/knowledge-operation").PathService;
   readonly port: number;
   readonly host: string;
@@ -79,6 +80,7 @@ export async function startExecutorServer(options: ServeOptions): Promise<Runnin
         : {}),
     });
     server = createHttpServer(executor, {
+      ...(options.workflowService ? { workflowService: options.workflowService } : {}),
       ...(options.pathService ? { pathService: options.pathService } : {}),
       identities: env.KNOWLEDGE_API_IDENTITIES ?? "",
       ...(options.token ? { token: options.token } : {}),

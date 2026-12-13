@@ -51,6 +51,7 @@ function json(response: ServerResponse, status: number, value: unknown): void {
 }
 
 export interface HttpServerOptions {
+  readonly workflowService?: import("@aiengineer/knowledge-host/knowledge-operation").WorkflowService;
   readonly pathService?: PathService;
   readonly identities?: string;
   readonly token?: string;
@@ -144,6 +145,12 @@ export function createHttpServer(executor: VerificationExecutor, options: HttpSe
     }
     try {
       if (request.method === "GET" && url.pathname === "/health") return json(response, 200, { status: "ok" });
+      if (options.workflowService && request.method === "POST" && url.pathname === "/knowledge-operation/v2/workflow") {
+        const reply = await options.workflowService.request(request.headers.authorization, () =>
+          readBody(request, 1600000),
+        );
+        return json(response, reply.status, reply.value);
+      }
       if (await handleKnowledgeOperation(request, response, url, options.knowledgeOperation)) return;
       // Explicit 1.2.0 host. No alternate legacy path may bypass its grant.
       if (options.pathService) {

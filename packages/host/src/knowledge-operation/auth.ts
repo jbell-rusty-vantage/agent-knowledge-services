@@ -2,6 +2,8 @@ import { type KeyObject, createPublicKey, verify as verifySignature } from "node
 import { readFile } from "node:fs/promises";
 import {
   CREDENTIAL_TOKEN_TYPE,
+  WorkflowClaims,
+  WORKFLOW_TOKEN_TYPE,
   type CredentialClaims,
   CredentialClaimsSchema,
   DEFAULT_CLOCK_SKEW_SECONDS,
@@ -259,6 +261,32 @@ export class KnowledgeCredentialVerifier {
 
   /** Verify one bearer credential; refuses with a reason code (fail closed). Consumes its `jti`. */
   async verify(token: string | null | undefined): Promise<CredentialClaims> {
+    const payload = await this.signed(token, CREDENTIAL_TOKEN_TYPE);
+    const now = this.now();
+    const parsed = CredentialClaimsSchema.safeParse(payload);
+    if (!parsed.success) throw new CredentialRefusal("claims_invalid");
+    const claims = parsed.data;
+    if (claims.iss !== this.config.issuer) throw new CredentialRefusal("wrong_issuer");
+    if (claims.aud !== this.config.audience) throw new CredentialRefusal("wrong_audience");
+    const window = credentialWindow(claims, now, this.skewSeconds);
+    if (!window.valid) throw new CredentialRefusal(window.reason);
+    this.consume(claims, now);
+    return claims;
+  }
+
+  async verifyWorkflow(token: string | null | undefined): Promise<WorkflowClaims> {
+    const parsed = WorkflowClaims.safeParse(await this.signed(token, WORKFLOW_TOKEN_TYPE));
+    if (!parsed.success) throw new CredentialRefusal("claims_invalid");
+    const claims = parsed.data;
+    if (claims.iss !== this.issuer) throw new CredentialRefusal("wrong_issuer");
+    if (claims.aud !== this.audience) throw new CredentialRefusal("wrong_audience");
+    const now = this.now();
+    if (now + this.skewSeconds < claims.nbf) throw new CredentialRefusal("not_yet_valid");
+    if (now - this.skewSeconds >= claims.exp) throw new CredentialRefusal("expired");
+    this.consume(claims, now);
+    return claims;
+  }
+  private async signed(token: string | null | undefined, tokenType: string): Promise<unknown> {
     if (!token) throw new CredentialRefusal("missing");
     const parts = token.split(".");
     if (parts.length !== 3 || !parts.every((part) => SEGMENT.test(part)) || token.length > 16_384) {
@@ -282,7 +310,7 @@ export class KnowledgeCredentialVerifier {
     if (!(ALLOWED_ALGORITHMS as readonly unknown[]).includes(fields.alg)) {
       throw new CredentialRefusal("algorithm_not_allowed");
     }
-    if (fields.typ !== CREDENTIAL_TOKEN_TYPE) throw new CredentialRefusal("wrong_token_type");
+    if (fields.typ !== tokenType) throw new CredentialRefusal("wrong_token_type");
     if (typeof fields.kid !== "string") throw new CredentialRefusal("unknown_kid");
     const key = await this.config.jwks.key(fields.kid);
     if (key === null) throw new CredentialRefusal("unknown_kid");
@@ -297,18 +325,10 @@ export class KnowledgeCredentialVerifier {
     if (!ok) throw new CredentialRefusal("bad_signature");
     const now = this.now();
     if (key.retireAt !== null && now - this.skewSeconds >= key.retireAt) throw new CredentialRefusal("key_retired");
-    const parsed = CredentialClaimsSchema.safeParse(payload);
-    if (!parsed.success) throw new CredentialRefusal("claims_invalid");
-    const claims = parsed.data;
-    if (claims.iss !== this.config.issuer) throw new CredentialRefusal("wrong_issuer");
-    if (claims.aud !== this.config.audience) throw new CredentialRefusal("wrong_audience");
-    const window = credentialWindow(claims, now, this.skewSeconds);
-    if (!window.valid) throw new CredentialRefusal(window.reason);
-    this.consume(claims, now);
-    return claims;
+    return payload;
   }
 
-  private consume(claims: CredentialClaims, now: number): void {
+  private consume(claims: Pick<CredentialClaims, "jti" | "exp">, now: number): void {
     for (const [jti, exp] of this.seen) if (exp + this.skewSeconds < now) this.seen.delete(jti);
     if (this.seen.has(claims.jti)) throw new CredentialRefusal("replay");
     if (this.seen.size >= (this.config.replayCacheSize ?? 100_000)) throw new CredentialRefusal("replay_cache_full");
