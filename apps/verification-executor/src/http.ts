@@ -1,3 +1,4 @@
+import { pathRequest, type PathService } from "@aiengineer/knowledge-host/knowledge-operation";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isKnowledgeError } from "@aiengineer/knowledge-db";
@@ -50,6 +51,7 @@ function json(response: ServerResponse, status: number, value: unknown): void {
 }
 
 export interface HttpServerOptions {
+  readonly pathService?: PathService;
   readonly identities?: string;
   readonly token?: string;
   readonly knowledge?: KnowledgeServices;
@@ -143,6 +145,11 @@ export function createHttpServer(executor: VerificationExecutor, options: HttpSe
     try {
       if (request.method === "GET" && url.pathname === "/health") return json(response, 200, { status: "ok" });
       if (await handleKnowledgeOperation(request, response, url, options.knowledgeOperation)) return;
+      // Explicit 1.2.0 host. No alternate legacy path may bypass its grant.
+      if (options.pathService) {
+        const reply = await pathRequest(options.pathService, request, url, () => readBody(request, 1000000));
+        return json(response, reply.status, reply.value);
+      }
       if ((options.identities?.trim() || url.pathname === "/knowledge/about") && !url.pathname.startsWith("/scoped/")) {
         if (!(await access(request, response))) return;
       } else if (options.token) {

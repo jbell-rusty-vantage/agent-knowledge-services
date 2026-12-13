@@ -5,13 +5,15 @@
   "type": "module",
   "description": "Loads schema workspaces, executes bounded knowledge reads, and applies deterministic ingestion intents.",
   "exports": {
+    "./statement": { "types": "./dist/ingestion/statement.d.ts", "import": "./dist/ingestion/statement.js" },
+    "./path": { "types": "./dist/path.d.ts", "import": "./dist/path.js" },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm && tsc --emitDeclarationOnly --rootDir src --outDir dist",
+    "build": "tsup src/index.ts src/path.ts src/ingestion/statement.ts --format esm && tsc --emitDeclarationOnly --rootDir src --outDir dist",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
