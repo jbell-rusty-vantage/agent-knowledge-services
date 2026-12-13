@@ -1,5 +1,9 @@
 # Checkpoint 3 · offline lab
 
+## Conversion and spend
+
+Run `node --import tsx scripts/check-routes.mjs`. Compare [before and after](../fixtures/checkpoint-3/routes.json). The guarded upload checks attestation, media type, digest and byte cap. The [policy](../packages/preparation/src/conversion/observed-route.mjs) compares the simulated, source-bound table observation with the deterministic text router. The observation loses styling. Without that route, plain text survives but cells do not. Requiring cells stops conversion. The [ledger](../packages/host/src/knowledge-operation/attempt-ledger.mjs) reserves synthetic micros, records usage even for rejected model proof and holds uncertain delivery until a matching settlement. Recovery of a failed attempt returns the failure. No new dispatch or refund is inferred. In-memory only. Real prices, external custody, process restart and other media remain untested.
+
 ## Search a scoped schema
 
 Run `node --import tsx scripts/check-directory.mjs` in built KS. Each printed folder is a separate one-hour synthetic snapshot under BellLabs temporary evidence. Use Node 24.2+ there with the printed issuer pin. Review the code hashes against the original trusted manifest before running copied code. Never trust a pin supplied by the copy.

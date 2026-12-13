@@ -1,0 +1,415 @@
+{
+  "contract": {
+    "version": "sdk-table@1",
+    "maximumBytes": 4096,
+    "maximumCells": 2,
+    "model": "observed-tool@1",
+    "timeoutMs": 1000,
+    "unit": "synthetic micros"
+  },
+  "notes": [
+    {
+      "id": "prior",
+      "hash": "sha256:5d983b2c1780d6ee5a69cef9a235fc176b0ab7c4762aea7b90736d09ac1526c9"
+    },
+    {
+      "id": "release",
+      "hash": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed"
+    },
+    {
+      "id": "summary",
+      "hash": "sha256:e33ce3b24520c83b790adf9b156a6a828bfff8552de4c4e213e32151e29efea2"
+    }
+  ],
+  "origin": [
+    {
+      "key": "path",
+      "value": "sdk.txt"
+    },
+    {
+      "key": "origin",
+      "value": "fixture:sdk"
+    },
+    {
+      "key": "acquired_at",
+      "value": "2026-05-03"
+    },
+    {
+      "key": "rights_context",
+      "value": "synthetic lab"
+    }
+  ],
+  "method": "manual-upload@1.0.0",
+  "before": {
+    "route": {
+      "candidates": [
+        {
+          "id": "observed-tool@1",
+          "loss": [
+            "cell styling"
+          ],
+          "price": 3,
+          "skip": null
+        },
+        {
+          "id": "deterministic-structural-text@1.0.0",
+          "loss": [
+            "cell styling",
+            "table layout"
+          ],
+          "price": 0,
+          "skip": null
+        }
+      ],
+      "selected": {
+        "id": "observed-tool@1",
+        "loss": [
+          "cell styling"
+        ],
+        "price": 3,
+        "skip": null
+      },
+      "refusal": null
+    },
+    "source": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+    "result": {
+      "cost": 3,
+      "usage": {
+        "pages": 1
+      },
+      "model": "observed-tool@1",
+      "source": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+      "cells": [
+        [
+          "SDK"
+        ],
+        [
+          "Effective May 1, the SDK limit increases from 20 to 40 requests per minute."
+        ]
+      ],
+      "representation": "sha256:91846dfe771ec4de26c64b47567b34810fab7c83c9c7c20e9138cc02699ac855",
+      "locator": {
+        "row": 1,
+        "column": 0
+      },
+      "use": "conversion only"
+    }
+  },
+  "after": {
+    "route": {
+      "candidates": [
+        {
+          "id": "observed-tool@1",
+          "loss": [
+            "cell styling"
+          ],
+          "price": 3,
+          "skip": "UNAVAILABLE"
+        },
+        {
+          "id": "deterministic-structural-text@1.0.0",
+          "loss": [
+            "cell styling",
+            "table layout"
+          ],
+          "price": 0,
+          "skip": null
+        }
+      ],
+      "selected": {
+        "id": "deterministic-structural-text@1.0.0",
+        "loss": [
+          "cell styling",
+          "table layout"
+        ],
+        "price": 0,
+        "skip": null
+      },
+      "refusal": null
+    },
+    "source": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+    "result": {
+      "cost": 0,
+      "model": "deterministic-structural-text@1.0.0",
+      "usage": {
+        "bytes": 82
+      },
+      "receipt": {
+        "requestDigest": "sha256:a61dd78e1bf0a9347ec66da3fa70f2e8b3628f4ac752f2cdbc0948f35b81274b",
+        "candidateRoute": [
+          "deterministic-structural-text@1.0.0"
+        ],
+        "attempts": [
+          {
+            "providerKey": "deterministic-structural-text",
+            "providerVersion": "1.0.0",
+            "ordinal": 0,
+            "outcome": "succeeded"
+          }
+        ],
+        "selectedProviderKey": "deterministic-structural-text",
+        "fallbackUsed": false,
+        "receiptDigest": "sha256:cb59bc40ef0a00902a1c58021a3c447cb29023dab78796431fa9d9299696bfb8"
+      },
+      "text": "SDK    Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+      "tables": 0,
+      "representation": "sha256:d9ac2c2bf1c421ca24a5359126fe5c4c87c76f458517ad60b42f967101afdf9c",
+      "locator": {
+        "start": 7,
+        "length": 75
+      },
+      "use": "conversion only"
+    }
+  },
+  "internal": {
+    "route": {
+      "candidates": [
+        {
+          "id": "observed-tool@1",
+          "loss": [
+            "cell styling"
+          ],
+          "price": 3,
+          "skip": "UNSUPPORTED"
+        },
+        {
+          "id": "deterministic-structural-text@1.0.0",
+          "loss": [],
+          "price": 0,
+          "skip": null
+        }
+      ],
+      "selected": {
+        "id": "deterministic-structural-text@1.0.0",
+        "loss": [],
+        "price": 0,
+        "skip": null
+      },
+      "refusal": null
+    },
+    "source": "sha256:e0f1dc30479fb99e6a72725b001a660bc4def3593fdf886218b5fa71b5ce79ed",
+    "result": {
+      "cost": 0,
+      "model": "deterministic-structural-text@1.0.0",
+      "usage": {
+        "bytes": 75
+      },
+      "receipt": {
+        "requestDigest": "sha256:7940712ade906644116cb06ed114c082a267a59f885da04571690b471da7fb88",
+        "candidateRoute": [
+          "deterministic-structural-text@1.0.0"
+        ],
+        "attempts": [
+          {
+            "providerKey": "deterministic-structural-text",
+            "providerVersion": "1.0.0",
+            "ordinal": 0,
+            "outcome": "succeeded"
+          }
+        ],
+        "selectedProviderKey": "deterministic-structural-text",
+        "fallbackUsed": false,
+        "receiptDigest": "sha256:83d275fa999c514c2ca7933a6d81f50631ec87c2ac1433317c951209480f56dd"
+      },
+      "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+      "tables": 0,
+      "representation": "sha256:7ef18bb9916b441d4503078d16b07d37a37f9c72edd5b9925218f90e5203addd",
+      "locator": {
+        "start": 0,
+        "length": 75
+      },
+      "use": "conversion only"
+    }
+  },
+  "refused": {
+    "route": {
+      "candidates": [
+        {
+          "id": "observed-tool@1",
+          "loss": [
+            "cell styling"
+          ],
+          "price": 3,
+          "skip": "UNAVAILABLE"
+        },
+        {
+          "id": "deterministic-structural-text@1.0.0",
+          "loss": [
+            "cell styling",
+            "table layout"
+          ],
+          "price": 0,
+          "skip": "QUALITY_REQUIRED"
+        }
+      ],
+      "selected": null,
+      "refusal": "QUALITY_REQUIRED"
+    },
+    "source": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+    "attempts": 0
+  },
+  "uncertain": {
+    "key": "lost",
+    "digest": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+    "attempt": 1,
+    "status": "uncertain",
+    "reserved": 3,
+    "cost": null,
+    "usage": null,
+    "failure": "DELIVERY_UNKNOWN"
+  },
+  "calls": 1,
+  "ledger": [
+    {
+      "key": "external",
+      "digest": "sha256:183f30a69094ad643a1b198abc9e54e6cd380c75bb767cb7b27cd13fbb91c0a0",
+      "attempt": 1,
+      "status": "settled",
+      "reserved": 3,
+      "cost": 3,
+      "usage": {
+        "pages": 1
+      },
+      "result": {
+        "cost": 3,
+        "usage": {
+          "pages": 1
+        },
+        "model": "observed-tool@1",
+        "source": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+        "cells": [
+          [
+            "SDK"
+          ],
+          [
+            "Effective May 1, the SDK limit increases from 20 to 40 requests per minute."
+          ]
+        ],
+        "representation": "sha256:91846dfe771ec4de26c64b47567b34810fab7c83c9c7c20e9138cc02699ac855",
+        "locator": {
+          "row": 1,
+          "column": 0
+        },
+        "use": "conversion only"
+      }
+    },
+    {
+      "key": "fallback",
+      "digest": "sha256:af4e8ca8cb1f5193494bb4e9157e88ec89362834a3d332b0653a2c7f187eba38",
+      "attempt": 1,
+      "status": "settled",
+      "reserved": 0,
+      "cost": 0,
+      "usage": {
+        "bytes": 82
+      },
+      "result": {
+        "cost": 0,
+        "model": "deterministic-structural-text@1.0.0",
+        "usage": {
+          "bytes": 82
+        },
+        "receipt": {
+          "requestDigest": "sha256:a61dd78e1bf0a9347ec66da3fa70f2e8b3628f4ac752f2cdbc0948f35b81274b",
+          "candidateRoute": [
+            "deterministic-structural-text@1.0.0"
+          ],
+          "attempts": [
+            {
+              "providerKey": "deterministic-structural-text",
+              "providerVersion": "1.0.0",
+              "ordinal": 0,
+              "outcome": "succeeded"
+            }
+          ],
+          "selectedProviderKey": "deterministic-structural-text",
+          "fallbackUsed": false,
+          "receiptDigest": "sha256:cb59bc40ef0a00902a1c58021a3c447cb29023dab78796431fa9d9299696bfb8"
+        },
+        "text": "SDK    Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+        "tables": 0,
+        "representation": "sha256:d9ac2c2bf1c421ca24a5359126fe5c4c87c76f458517ad60b42f967101afdf9c",
+        "locator": {
+          "start": 7,
+          "length": 75
+        },
+        "use": "conversion only"
+      }
+    },
+    {
+      "key": "plain",
+      "digest": "sha256:f47f032c2f3b34ebbc5db2dc6256204cb9ec754095b4ba9c26b2130fd826366f",
+      "attempt": 1,
+      "status": "settled",
+      "reserved": 0,
+      "cost": 0,
+      "usage": {
+        "bytes": 75
+      },
+      "result": {
+        "cost": 0,
+        "model": "deterministic-structural-text@1.0.0",
+        "usage": {
+          "bytes": 75
+        },
+        "receipt": {
+          "requestDigest": "sha256:7940712ade906644116cb06ed114c082a267a59f885da04571690b471da7fb88",
+          "candidateRoute": [
+            "deterministic-structural-text@1.0.0"
+          ],
+          "attempts": [
+            {
+              "providerKey": "deterministic-structural-text",
+              "providerVersion": "1.0.0",
+              "ordinal": 0,
+              "outcome": "succeeded"
+            }
+          ],
+          "selectedProviderKey": "deterministic-structural-text",
+          "fallbackUsed": false,
+          "receiptDigest": "sha256:83d275fa999c514c2ca7933a6d81f50631ec87c2ac1433317c951209480f56dd"
+        },
+        "text": "Effective May 1, the SDK limit increases from 20 to 40 requests per minute.",
+        "tables": 0,
+        "representation": "sha256:7ef18bb9916b441d4503078d16b07d37a37f9c72edd5b9925218f90e5203addd",
+        "locator": {
+          "start": 0,
+          "length": 75
+        },
+        "use": "conversion only"
+      }
+    },
+    {
+      "key": "lost",
+      "digest": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+      "attempt": 1,
+      "status": "settled",
+      "reserved": 3,
+      "cost": 3,
+      "usage": {
+        "pages": 1
+      },
+      "failure": "DELIVERY_UNKNOWN"
+    },
+    {
+      "key": "wrong",
+      "digest": "sha256:dc3c1b7a05a3c1ff7df9a2c35dc616a3744efa42285a390ce46dd4c7adb91ddf",
+      "attempt": 1,
+      "status": "settled",
+      "reserved": 3,
+      "cost": 3,
+      "usage": null,
+      "failure": "MODEL_UNVERIFIED"
+    }
+  ],
+  "untested": [
+    "live tools",
+    "PDF",
+    "audio",
+    "video",
+    "image",
+    "archive",
+    "repository",
+    "durable reconciliation"
+  ]
+}
