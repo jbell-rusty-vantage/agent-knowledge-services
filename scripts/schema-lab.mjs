@@ -68,7 +68,22 @@ export function preview(grant, slice, rows, proposal, source, expectations) {
     Object.keys(p.payload).length !== 1
   )
     throw Error("INVALID_LIMIT");
-  const locator = { source: source.id, digest: schemaHash(source.text), start: 0, end: Buffer.byteLength(source.text) };
+  const bytes = Buffer.from(source.text);
+  const { start, end } = source.span ?? { start: 0, end: bytes.length };
+  const selected = bytes.subarray(start, end);
+  if (
+    !Number.isSafeInteger(start) ||
+    !Number.isSafeInteger(end) ||
+    start < 0 ||
+    end > bytes.length ||
+    end <= start ||
+    (source.span &&
+      (schemaHash(selected) !== source.span.quoteDigest ||
+        bytes.indexOf(selected) !== start ||
+        bytes.lastIndexOf(selected) !== start))
+  )
+    throw Error("LOCATOR_REQUIRED");
+  const locator = { source: source.id, digest: schemaHash(source.text), start, end };
   if (p.evidence.length !== 1 || p.evidence[0].role !== "primary" || p.evidence[0].locatorRef !== digest(locator))
     throw Error("LOCATOR_REQUIRED");
   const plan = { slice: actual.sliceHash, subject, proposal: p, locator, expectations };

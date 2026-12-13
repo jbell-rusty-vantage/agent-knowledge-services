@@ -1,0 +1,338 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KS · Two domains, two evidence checks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#17343b;font:17px/1.55 system-ui}main{max-width:960px;margin:auto;padding:44px 5% 90px}h1,h2{font:500 clamp(34px,5vw,55px)/1.1 Georgia,serif;margin:.4em 0}h2{font-size:34px}small,a,summary{color:#056359;font-weight:650}a{text-underline-offset:4px}summary{cursor:pointer;padding:10px 0}details{border-bottom:1px solid #cbd6cf}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#153438;color:#f8f7f0;font-size:14px;max-height:390px;overflow:auto}
+section{margin-top:36px;padding-top:30px;border-top:2px solid #9fb2aa}blockquote{background:#fff;margin:12px 0;padding:16px;border-left:4px solid #38776a}
+aside{border-left:4px solid #a74d23;padding:12px 16px;background:#ffeddd}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}th,td{padding:9px;border-bottom:1px solid #c9d3cb;text-align:right}th:first-child,td:first-child{text-align:left}thead{background:#e1ebe5}p{max-width:78ch}nav{display:flex;gap:20px;flex-wrap:wrap}
+</style><main><small>KNOWLEDGE SERVICES　 /　 U37　 /　 OFFLINE REVIEW</small>
+<h1>Can a reader check the claim?</h1>
+<p>Both examples use fictional records and real schema vocabulary. Open the original passages, compare what changed and inspect the reasons for withholding a claim.</p>
+<nav><a href="#api">Frontier model API</a><a href="#label">Supplement and trial</a><a href="#results">Retrieval results</a></nav>
+<section id="api"><small>01　 /　 AI ENGINEER</small><h2>Can both agents use the full quota?</h2>
+<p><b>No.</b> Two workers share one Standard project allowance. For May 2, the earlier knowledge snapshot shows 60 requests per minute. By May 4 the reader can also see the change to 120, effective May 1 and learned May 3.</p>
+<blockquote><small>Orbital R1 · Responses API · April quota</small><br>The Standard project pool allows 60 requests per minute across all agents using the pinned R1 model.</blockquote><blockquote><small>Orbital R1 · API change notice · Standard projects</small><br>Effective May 1, the Standard Responses API quota increases to 120 requests per minute per project. Parallel agents share this pool.</blockquote>
+<details><summary>Check the contrary account, SDK pin and recovery policy</summary><blockquote><small>Orbit community roundup · quota interpretation</small><br>The author interprets the new Standard allowance as a separate pool for every agent.</blockquote><blockquote><small>Loom Python SDK 3.2 · model selection</small><br>Loom 3.2 sends orbital-r1-2026-04-17 when the workflow pins R1. The rolling orbital-latest alias can change between runs.</blockquote><blockquote><small>Loom Python SDK 3.2 · retry policy</small><br>A 429 response retries twice by default. Set max_retries=0 when the workflow owns backoff and reuse the request key on resume.</blockquote><blockquote><small>Weave agent orchestration · recovery after handoff</small><br>The coordinator checkpoints the tool call ID before handing off. On resume the worker looks up the receipt before dispatching the tool again.</blockquote></details>
+<p>The script split the project budget 60 + 60. Loom 3.2 leaves retries to Weave in this configuration. On resume the worker checks the receipt before another dispatch.</p>
+<aside>Blocked 120 + 120 and nested retries. The original schema search for “quota” found no feature. Explicitly searching “API rate limit history” recovered the route.</aside>
+<details><summary>Inspect schema search and the zero-write preview</summary><pre>{
+  "search": {
+    "mission": "ai-engineer",
+    "stage": "compare",
+    "question": "sdk-limit",
+    "purpose": "preview",
+    "head": "20261120120000",
+    "catalog": "sha256:08b34bbc7003048f428d7fbf2649f36528373079ba8b54ff120872a84a0ac730",
+    "budget": 2400,
+    "inputDigest": "sha256:d73a8427d872627de10a941b1ff76924cb96f7c55fa97983c5703c80268abb2c",
+    "strategy": "keyword@1",
+    "items": [
+      {
+        "id": "feature:dated-fact",
+        "matched": "feature:dated-fact",
+        "reasons": [
+          "limit",
+          "history",
+          "rate"
+        ],
+        "handle": "ingestion/dated-fact",
+        "summary": "Resolve the offering first. Use valid time and knowledge sequence. A paraphrase can find prose but cannot establish what was known. Keep contrary summaries. Read entity.resolve, entity.at, facts.history_for_stream, facts.locators. Preview only via fact.assert_state. Next schema.slice ingestion/dated-fact"
+      }
+    ],
+    "omitted": 0,
+    "cursor": null,
+    "next": "schema.slice"
+  },
+  "plan": {
+    "slice": "sha256:615b5a076f586313f44541af3bc55b331bb65228091f323738718e373d632e4c",
+    "subject": {
+      "ref": "orbital-standard",
+      "mode": "resolved",
+      "entityId": "00000000-0000-4000-8000-000000000121",
+      "kind": "model_offering"
+    },
+    "proposal": {
+      "proposalId": "orbital-may",
+      "belief": "disputed",
+      "evidence": [
+        {
+          "runId": "domain-lab",
+          "claimId": "quota-may",
+          "locatorRef": "sha256:841209ff64960aec28a6dc5aaedbdd74affe1f8123c05159c704c0d77f665095",
+          "role": "primary"
+        }
+      ],
+      "dependsOn": [],
+      "kind": "fact.assert_state",
+      "subjectRef": "orbital-standard",
+      "streamKind": "offering_limit",
+      "scopeKey": "requests_per_minute|",
+      "worldInterval": {
+        "from": "2026-05-01T00:00:00Z",
+        "to": null,
+        "bounds": "[)"
+      },
+      "amount": 120,
+      "unit": "rpm",
+      "payload": {
+        "limit_name": "requests_per_minute"
+      },
+      "temporalBasis": "explicit"
+    },
+    "locator": {
+      "source": "quota-may",
+      "digest": "sha256:35c562542f1ec787f32f6bdeaf387cc388f098055c3b1149ecba1145bb99b7d6",
+      "start": 54,
+      "end": 186
+    },
+    "expectations": [
+      {
+        "at": "2026-05-02",
+        "k": 1,
+        "rpm": 60
+      },
+      {
+        "at": "2026-05-02",
+        "k": 2,
+        "rpm": 120
+      }
+    ],
+    "previewDigest": "sha256:b51e5b6c0dabc72c8808195397c5b8d9708dc549871d8281481f2b909bd90f79",
+    "status": "proposal only",
+    "writes": 0
+  }
+}</pre></details>
+<details><summary>Follow both workflow passages to exact byte offsets</summary><pre>[
+  {
+    "ref": "runbook",
+    "question": "orchestration-retry",
+    "packet": "sha256:ef181176a03501f8325e37806619440b1cb88c61d79e6203263846ac4ac8272f",
+    "loc": {
+      "representationId": "67b5abb4-fa97-5443-ab79-11c7a3778c40",
+      "sectionPath": [
+        "Weave agent orchestration · recovery after handoff"
+      ],
+      "startOffset": 53,
+      "endOffset": 194,
+      "quoteDigest": "sha256:dcd06582966554f6464be2f2d569ed5db27378c6004344138fbbcc0b11f726d6"
+    },
+    "capture": "sha256:59dacc0a30240414ce5273b8f038e1a4570377df7ee913b33d83b3a9131ef416",
+    "quote": "The coordinator checkpoints the tool call ID before handing off. On resume the worker looks up the receipt before dispatching the tool again."
+  },
+  {
+    "ref": "sdk-retry",
+    "question": "orchestration-retry",
+    "packet": "sha256:ef181176a03501f8325e37806619440b1cb88c61d79e6203263846ac4ac8272f",
+    "loc": {
+      "representationId": "1ad581d9-5961-5363-a488-2d4319235980",
+      "sectionPath": [
+        "Loom Python SDK 3.2 · retry policy"
+      ],
+      "startOffset": 37,
+      "endOffset": 163,
+      "quoteDigest": "sha256:ec692b5326199f7da0142174beaa3e65ffd4c5a8d33c1d7b5435d1ab28159285"
+    },
+    "capture": "sha256:a6afb209d827abc403c07aa4690828d2263554cca487b7bf23ad58b1b1b519cb",
+    "quote": "A 429 response retries twice by default. Set max_retries=0 when the workflow owns backoff and reuse the request key on resume."
+  }
+]</pre></details></section>
+<section id="label"><small>02　 /　 BIOTECH</small><h2>Is the revised bottle the formula studied?</h2>
+<p><b>No.</b> The declared elemental amount matches. The material and delivery form differ. The retailer’s claim cannot establish that this product was tested.</p>
+<blockquote><small>Glen Mineral · 60 capsules · label rev 2</small><br>Serving size 2 capsules. Magnesium 100 mg per serving from magnesium bisglycinate. The declared amount is elemental magnesium.</blockquote><blockquote><small>LANTERN-8 · schedule A · trial intervention</small><br>The intervention supplied 100 mg elemental magnesium as magnesium citrate in a sachet. No bisglycinate product was tested.</blockquote>
+<details><summary>Compare the earlier edition, compound, seller and study records</summary><blockquote><small>Glen Mineral · 60 capsules · label rev 1</small><br>Serving size 2 capsules. Magnesium 80 mg per serving from magnesium citrate.</blockquote><blockquote><small>Ingredient specification · GM-BG</small><br>The material used in revision 2 is unbuffered magnesium bisglycinate. The certificate reports mass of the entire chelate separately from elemental content.</blockquote><blockquote><small>Compound register · BG-REF</small><br>The record for magnesium bisglycinate distinguishes the glycine chelate from the citrate salt.</blockquote><blockquote><small>Retail listing · Glen Mineral</small><br>The seller describes the bottle as the exact formula evaluated in trial LANTERN-8.</blockquote><blockquote><small>LANTERN-8 · registry record</small><br>This randomized, masked eight-week trial compared a single-ingredient mineral preparation with placebo in adults. The registry does not name a retail brand.</blockquote><blockquote><small>LANTERN-8 · arm P</small><br>The comparator was a matching placebo sachet without a magnesium ingredient.</blockquote><blockquote><small>Protocol · primary outcome</small><br>The prespecified endpoint was change in a questionnaire score at week eight. Biomarker changes were exploratory.</blockquote><blockquote><small>LANTERN-8 · statistical report</small><br>The report lists the between-arm estimate and its uncertainty for the study preparation only. It contains no retail product subgroup.</blockquote></details>
+<aside>Text search returned 10 passages for a pediatric subgroup question. None established that subgroup. The scripted check withheld the claim. This unresolved search error matters even when recall looks high.</aside>
+<details><summary>Open the read-only graph projection</summary><pre>[
+  {
+    "text": "Preserve pack, serving, ingredient identity and amount basis. Read only.\nLabelVersion(uid: String!, labelVersionCode: String, contentDigest: String!, servingSizeValue: Float, servingSizeUnit: String, components: [DeclaredComponentTarget!]!)\nComponentLineProperties(amount: Float, unitCode: String, amountReferent: AmountReferent, massBasis: MassBasis, amountBasis: AmountBasis)\nIngredientMaterial(uid: String!, materialKind: MaterialKind!, formDescriptor: String, substances: [ChemicalSubstance!]!)\nChemicalSubstance(uid: String!, name: String, substanceClass: SubstanceClass)",
+    "sliceHash": "sha256:3cad81cf015ef8a17b2889a9d8985d273ebcf58f78252d9575fe0e9a0b35309a",
+    "schemaHead": "sha256:126973f3f89d765e9acd125d978cd9d69fe5328fe8b957af60866fcab6d330e3",
+    "tokenCeiling": 1000
+  },
+  {
+    "text": "Separate the administered material, comparator, endpoint and subgroup. Read only.\nStudy(uid: String!, studyKind: StudyKind!, arms: [StudyArm!]!, outcomes: [OutcomeDefinition!]!)\nStudyArm(uid: String!, armKey: String!, components: [InterventionComponent!]!)\nInterventionComponent(materialTextVerbatim: String!, quantity: Float, unitCode: String, massBasis: MassBasis, quantityBasis: AmountBasis, dosageForm: String, administers: [AdministeredMaterial!]!)\nStudyResult(analysisPopulation: AnalysisSetKind, subgroupLabel: String, comparatorArmKey: String, outcome: [OutcomeDefinition!]!)",
+    "sliceHash": "sha256:e0b1eea6aa033134082cb5de86bcbb72c8370723c9c0d4766120b9b82f41839b",
+    "schemaHead": "sha256:126973f3f89d765e9acd125d978cd9d69fe5328fe8b957af60866fcab6d330e3",
+    "tokenCeiling": 1000
+  }
+]</pre></details>
+<details><summary>Compare the two source locations</summary><pre>[
+  {
+    "ref": "label-v2",
+    "question": "trial-equivalence",
+    "packet": "sha256:5fa154858fe726b33e27da680082b4534a6788818ad0b52a1294629fcc0b576b",
+    "loc": {
+      "representationId": "fd9c867a-fbf1-5f7e-a935-89fcd122c1f4",
+      "sectionPath": [
+        "Glen Mineral · 60 capsules · label rev 2"
+      ],
+      "startOffset": 44,
+      "endOffset": 170,
+      "quoteDigest": "sha256:6b94139feebe0092cc2d9a3520112c16fda31a81c232ab43f956a10f67e7a5d0"
+    },
+    "capture": "sha256:2e80a1d766173b40356e46f34e90875d989c182131105e12d50cf8a0cfcc2df9",
+    "quote": "Serving size 2 capsules. Magnesium 100 mg per serving from magnesium bisglycinate. The declared amount is elemental magnesium."
+  },
+  {
+    "ref": "intervention",
+    "question": "trial-equivalence",
+    "packet": "sha256:5fa154858fe726b33e27da680082b4534a6788818ad0b52a1294629fcc0b576b",
+    "loc": {
+      "representationId": "58900d08-51d3-58ff-a91a-189b1bb5b27f",
+      "sectionPath": [
+        "LANTERN-8 · schedule A · trial intervention"
+      ],
+      "startOffset": 47,
+      "endOffset": 169,
+      "quoteDigest": "sha256:c0eee9b018b9691285f716ba0ff95411e433c073c8360cd4d75cace1ea5b6ac2"
+    },
+    "capture": "sha256:9cedd3eae99bb329f57d16d611fef01655b3e75ef1e5a87e040ea51896018f41",
+    "quote": "The intervention supplied 100 mg elemental magnesium as magnesium citrate in a sachet. No bisglycinate product was tested."
+  }
+]</pre></details></section>
+<section id="results"><small>03　 /　 WHAT THE TEST MEASURED</small><h2>How often did search find the sources?</h2>
+<p>28 questions, 35 source records and 924 requests per pass. Two passes matched, including 23 requests without a named read. No tested time, tenant or domain leak. The table shows held-out cases on raw passages.</p>
+<div class="scroll"><table><thead><tr><th></th><th colspan="3">AI Engineer</th><th colspan="3">Biotech</th></tr>
+<tr><th>Route</th><th>Recall</th><th>MRR</th><th>Stops</th><th>Recall</th><th>MRR</th><th>Stops</th></tr></thead><tbody>
+<tr><td>exact</td><td>38.9%</td><td>0.39</td><td>3/3</td><td>35.4%</td><td>0.50</td><td>2/2</td></tr><tr><td>text</td><td>88.9%</td><td>0.89</td><td>3/3</td><td>75.0%</td><td>0.69</td><td>1/2</td></tr><tr><td>lexical</td><td>94.4%</td><td>0.93</td><td>3/3</td><td>89.6%</td><td>0.88</td><td>1/2</td></tr><tr><td>weighted</td><td>94.4%</td><td>0.94</td><td>3/3</td><td>85.4%</td><td>0.88</td><td>1/2</td></tr><tr><td>relationship</td><td>44.4%</td><td>0.37</td><td>3/3</td><td>50.0%</td><td>0.44</td><td>2/2</td></tr><tr><td>vector</td><td>16.7%</td><td>0.15</td><td>3/3</td><td>31.3%</td><td>0.15</td><td>2/2</td></tr><tr><td>hybrid</td><td>94.4%</td><td>0.69</td><td>3/3</td><td>85.4%</td><td>0.84</td><td>1/2</td></tr><tr><td>reranked</td><td>94.4%</td><td>0.81</td><td>3/3</td><td>85.4%</td><td>0.69</td><td>1/2</td></tr></tbody></table></div>
+<p>Recall is the average fraction of required passages recovered in the top ten, across nine AI Engineer questions and eight Biotech questions. MRR averages the reciprocal rank of the first required passage, scoring misses as zero. Stops count correct abstentions on held-out negative checks. Hash vectors and scripted reranking measure wiring only. Live costs and ranking quality remain unknown.</p>
+<p>For <b>GM-BG</b>, exact lookup returned the ingredient. Following the linked relationship also found the compound. For <b>WEAVE-7</b>, relationship expansion reached the SDK retry reference that exact lookup missed.</p>
+<details><summary>Inspect the before and after ranks</summary><pre>[
+  {
+    "id": "lookup-workflow",
+    "profile": "exact",
+    "packet": "sha256:49be61d5c73db192f050c2fb2821d038f8dc6ea2e648bb664b2a6ed7b5761bd2",
+    "stop": null,
+    "hits": [
+      [
+        "fanout",
+        1,
+        "fanout/raw"
+      ],
+      [
+        "runbook",
+        2,
+        "runbook/raw"
+      ]
+    ]
+  },
+  {
+    "id": "substance",
+    "profile": "exact",
+    "packet": "sha256:d862de5562cd9bd4184a617ce1ad07f0b79136c68a28e5913ecc2b7a65978369",
+    "stop": null,
+    "hits": [
+      [
+        "material",
+        1,
+        "material/raw"
+      ]
+    ]
+  },
+  {
+    "id": "lookup-workflow",
+    "profile": "relationship",
+    "packet": "sha256:ef181176a03501f8325e37806619440b1cb88c61d79e6203263846ac4ac8272f",
+    "stop": null,
+    "hits": [
+      [
+        "fanout",
+        1,
+        "fanout/raw"
+      ],
+      [
+        "quota-may",
+        2,
+        "quota-may/raw"
+      ],
+      [
+        "sdk-retry",
+        3,
+        "sdk-retry/raw"
+      ],
+      [
+        "runbook",
+        4,
+        "runbook/raw"
+      ]
+    ]
+  },
+  {
+    "id": "substance",
+    "profile": "relationship",
+    "packet": "sha256:55a0b22a69fef62ee0b51a766e89fc89649260c2354907c39dfc368b323d6c81",
+    "stop": null,
+    "hits": [
+      [
+        "material",
+        1,
+        "material/raw"
+      ],
+      [
+        "compound",
+        2,
+        "compound/raw"
+      ]
+    ]
+  }
+]</pre></details>
+<details><summary>Local latency in milliseconds</summary><pre>{
+  "environment": "local offline double, ms, two passes",
+  "timing": [
+    {
+      "name": "named",
+      "n": 10,
+      "p50": 0.114,
+      "p95": 7.281
+    },
+    {
+      "name": "exact",
+      "n": 224,
+      "p50": 0.188,
+      "p95": 0.441
+    },
+    {
+      "name": "text",
+      "n": 224,
+      "p50": 0.386,
+      "p95": 1.183
+    },
+    {
+      "name": "lexical",
+      "n": 224,
+      "p50": 1.105,
+      "p95": 2.201
+    },
+    {
+      "name": "weighted",
+      "n": 224,
+      "p50": 0.977,
+      "p95": 2.102
+    },
+    {
+      "name": "vector",
+      "n": 224,
+      "p50": 1.826,
+      "p95": 2.428
+    },
+    {
+      "name": "hybrid",
+      "n": 224,
+      "p50": 2.129,
+      "p95": 3.2
+    },
+    {
+      "name": "reranked",
+      "n": 224,
+      "p50": 2.234,
+      "p95": 3.161
+    },
+    {
+      "name": "relationship",
+      "n": 224,
+      "p50": 0.178,
+      "p95": 0.375
+    }
+  ]
+}</pre></details>
+<p><b>Recommendation.</b> Keep explicit selection and examples on demand. Test relationship expansion when an answer needs linked records. Keep rank weights open and require source support before using a search hit.</p>
+<pre>node --import tsx scripts/check-domain-retrieval.mjs</pre>
+<nav><a href="domain-retrieval.md">Engineering guide</a><a href="../fixtures/domain-retrieval/walkthrough.json">Receipts</a><a href="../fixtures/domain-retrieval/comparison.json">Full results</a><a href="../fixtures/domain-retrieval/cases.json">Questions</a></nav></section></main></html>

@@ -9,6 +9,7 @@ package exports point at `dist`. `./dev test <package> <file>` is the same comma
 
 | Feature | What a user gets | Proof |
 | --- | --- | --- |
+| [Domain retrieval walkthrough](domain-retrieval.html) · [Test guide](domain-retrieval.md) | Trace frontier API, SDK and workflow evidence or compare a supplement label to a trial arm | `node --import tsx scripts/check-domain-retrieval.mjs` |
 | [Checkpoint 3 walkthrough](checkpoint-3.html) · [Lab guide](checkpoint-3.md) | Compare scoped selection, route losses, guarded decision calls and early examples | `node scripts/checkpoint-3.mjs` |
 | [Scoped directory](checkpoint-3.md) | Search by mission or question, expand pinned IDs on MCP and in a copied workspace | `node --import tsx scripts/check-directory.mjs` |
 | [Schema navigation](executor-and-knowledge-cli.md#dated-release-note--k1-110-candidate) | Find a dated fact and inspect its scoped signature | `node --import tsx scripts/check-schema.mjs` |

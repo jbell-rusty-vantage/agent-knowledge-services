@@ -1,5 +1,7 @@
 # Evaluation
 
+For current domain testing, start with [frontier model and supplement fixtures](domain-retrieval.md). Run `node --import tsx scripts/check-domain-retrieval.mjs` from built KS with the sibling source checkouts.
+
 **What it does.** `packages/evaluation` holds immutable retrieval evaluation datasets (frozen relevance judgments,
 reviewed and unreviewed partitions), verification benchmark statistics and run comparisons, and human-review
 structures. `scripts/consumer-surface-eval.ts` composes the platform MCP, the API, `ks`, the executor MCP and the Jev
