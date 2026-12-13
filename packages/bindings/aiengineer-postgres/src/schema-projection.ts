@@ -151,6 +151,7 @@ export function postgresSchema(profile: NavigationProfile) {
         title,
         kind: "relation",
         summary: "Structure only. No direct writes.",
+        fields: r.columns.map(({ name, type }) => ({ name, type })),
         targets: r.foreign_keys
           .filter((f) => !matches(f.to.slice(4).split(".")[0]!, profile.excludedSchemas))
           .map((f) => f.to),
@@ -177,6 +178,7 @@ export function postgresSchema(profile: NavigationProfile) {
         title,
         kind: "function",
         summary: read ? "Named read dependency" : "Processor only",
+        fields: f.arguments.map(({ name, type }) => ({ name, type })),
         text:
           title +
           "(" +
@@ -193,6 +195,10 @@ export function postgresSchema(profile: NavigationProfile) {
         title: q.name,
         kind: "query",
         summary: q.summary,
+        fields: q.paramOrder.map((name) => ({
+          name,
+          type: String(q.params.properties[name]?.pgType ?? q.params.properties[name]?.type),
+        })),
         text:
           q.name +
           "(" +

@@ -3,20 +3,42 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprot
 import { schemaOffers } from "@aiengineer/knowledge-contracts";
 
 // A single scoped tool over a linked SDK transport. No installed gateway registrations.
-export function schemaCandidate(list: () => boolean, dispatch: (operation: string, input: unknown) => unknown) {
+export function schemaCandidate(
+  list: () => boolean,
+  dispatch: (operation: string, input: unknown) => unknown,
+  selection?: string,
+) {
   const server = new McpServer({ name: "schema-lab", version: "1.1.0" }, { capabilities: { tools: {} } });
   const tool = {
     name: "knowledge_inspect",
     description:
+      selection ??
       "Find a feature by purpose with schema.search. Follow its schema.slice link at the returned head. schema.get opens one object.",
     inputSchema: {
       type: "object",
-      oneOf: schemaOffers.map((row) => ({
-        type: "object",
-        properties: { operation: { const: row.id }, input: { type: "object", required: row.input.required } },
-        required: ["operation", "input"],
-        additionalProperties: false,
-      })),
+      oneOf: schemaOffers
+        .filter((row) => !selection || row.id !== "schema.get")
+        .map((row) => ({
+          type: "object",
+          properties: {
+            operation: { const: row.id },
+            input: {
+              type: "object",
+              required: selection
+                ? [
+                    "mission",
+                    "stage",
+                    "question",
+                    "query",
+                    "budget",
+                    ...(row.id === "schema.slice" ? ["catalog", "expectedSchemaHead", "ids"] : []),
+                  ]
+                : row.input.required,
+            },
+          },
+          required: ["operation", "input"],
+          additionalProperties: false,
+        })),
     },
   };
   server.server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: list() ? [tool] : [] }));

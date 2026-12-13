@@ -10,6 +10,7 @@ export type SchemaPage = {
   text: string;
   targets?: string[];
   keywords?: string[];
+  fields?: { name: string; type: string }[];
 };
 export type Slicer = {
   name: string;
@@ -27,7 +28,7 @@ export type Slicer = {
 export type SchemaGrant = { application: string; scopes: readonly string[]; preview: boolean; read: boolean };
 export type SchemaProjection = { slicer: Slicer; pages: SchemaPage[] };
 export const schemaHash = (text: string) => `sha256:${createHash("sha256").update(text).digest("hex")}`;
-const forbidden = (id: string) => /^(?:\w+:)?(?:auth|mission_control[^.]*)(?:\.|$)/i.test(id);
+const forbidden = (id: string) => /^(?:\w+:)?(?:access|auth|mission_control[^.]*)(?:\.|$)/i.test(id);
 const tokens = (text: string) => Math.ceil(Buffer.byteLength(text) / 4);
 
 // Host-owned callbacks recheck authority and the observed head on every read, including file opens.
