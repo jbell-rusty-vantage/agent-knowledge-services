@@ -138,14 +138,21 @@ export function projectReport(scope: Authority, catalog: readonly Installed[], r
 export function checkCandidateBytes(resolved: ReturnType<typeof projectReport>, raw: unknown) {
   const { projection: p } = resolved;
   if (digest(p) !== resolved.digest) throw Error("STALE_PROJECTION");
-  const input = CandidateInput.parse(raw);
+  const decoded = CandidateInput.safeParse(raw);
+  if (!decoded.success) {
+    const [issue] = decoded.error.issues;
+    if (
+      decoded.error.issues.length === 1 &&
+      issue?.code === "custom" &&
+      issue.params?.refusal === "INCOMPLETE_EVIDENCE"
+    ) {
+      throw Error("INCOMPLETE_EVIDENCE");
+    }
+    throw decoded.error;
+  }
+  const input = decoded.data;
   if (input.contentType !== p.key) throw Error("INCOMPATIBLE_PROFILE");
   if (!input.body.isWellFormed() || Buffer.byteLength(input.body, "utf8") > p.effective.max_bytes)
     throw Error("BUDGET_EXHAUSTED");
-  if ("evidence" in input) {
-    const ids = new Set(input.assertions);
-    const cited = new Set(input.evidence.map((pair) => pair.assertion));
-    if (ids.size !== cited.size || [...ids].some((id) => !cited.has(id))) throw Error("INCOMPLETE_EVIDENCE");
-  }
   return input;
 }

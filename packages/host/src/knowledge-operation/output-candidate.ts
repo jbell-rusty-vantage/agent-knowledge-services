@@ -36,7 +36,12 @@ export const CandidateInput = z
     const cited = new Set(input.assertions);
     const covered = new Set(input.evidence.map(({ assertion }) => assertion));
     if (cited.size !== covered.size || input.assertions.some((id) => !covered.has(id))) {
-      context.addIssue({ code: "custom", path: ["evidence"], message: "Cover every cited assertion and no others" });
+      context.addIssue({
+        code: "custom",
+        path: ["evidence"],
+        params: { refusal: "INCOMPLETE_EVIDENCE" },
+        message: "Cover every cited assertion and no others",
+      });
     }
   });
 export const AdmissionInput = z.strictObject({
