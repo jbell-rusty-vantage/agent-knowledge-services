@@ -34,7 +34,7 @@ const service = {
   origin: { ...scope.origin, subject: "synthetic-effect-worker" },
   grants: ["knowledge.apply", "receipt.get"],
 };
-const ports = ["officialRead", "recordedRead", "schemaWorkspace", "reportProjection", "rank", "apply"];
+import { ports, certifyBinding, fixtureIdentity } from "./certify-binding.mjs";
 const installed = { tenant, application, binding, release, schemaHead, ports };
 let active = installed;
 const selection = {
@@ -258,8 +258,21 @@ const calls = {
   rank,
   apply: { method: "preview", request },
 };
-const outcomes = {},
-  proofs = [];
+const proofs = [];
+const certified = await certifyBinding({
+  calls,
+  installed,
+  api,
+  authenticate: fixtureIdentity(scope),
+  install: (next) => {
+    active = next;
+  },
+  counters: () => [embeddingCalls, sqlCalls, effects.size],
+});
+const outcomes = certified.observations;
+assert.deepEqual(api.available({ ...scope, grants: [] }), []);
+assert.deepEqual(api.available(producer), ["apply"]);
+assert(!api.available(scope).includes("apply"));
 const denied = async (fn, reason) =>
   assert.rejects(
     async () => fn(),
@@ -267,22 +280,9 @@ const denied = async (fn, reason) =>
   );
 for (const port of ports) {
   const input = calls[port];
-  const caller = port === "apply" ? producer : scope;
-  const result = await api(caller, port, input);
-  outcomes[port] = result;
-  assert.deepEqual(await api(caller, port, input), result);
-  const before = [embeddingCalls, sqlCalls, effects.size];
-  await denied(() => api({ ...scope, application: "other" }, port, input), "SCOPE_DENIED");
-  await denied(() => api({ ...scope, tenant: "B" }, port, input), "SCOPE_DENIED");
-  await denied(() => api({ ...scope, binding: "other" }, port, input), "SCOPE_DENIED");
-  active = { ...installed, schemaHead: "changed" };
-  await denied(() => api(caller, port, input), "HEAD_MISMATCH");
-  active = { ...installed, release: "unpaired" };
-  await denied(() => api(caller, port, input), "RELEASE_MISMATCH");
-  active = { ...installed, ports: ports.filter((p) => p !== port) };
-  await denied(() => api(caller, port, input), "PORT_UNAVAILABLE");
-  active = installed;
-  assert.deepEqual([embeddingCalls, sqlCalls, effects.size], before);
+  const result = outcomes[port];
+  assert.equal(certified.matrix[port].length, 8);
+  await denied(() => api({ ...scope, grants: [] }, port, input), "SCOPE_DENIED");
   const evidence = {
     port,
     version: "lab@1",
@@ -379,6 +379,6 @@ const file = "fixtures/checkpoint-2/binding.json",
 if (process.argv.includes("--write")) writeFileSync(file, bytes);
 assert.equal(schemaHash(readFileSync(file, "utf8").replaceAll("\r\n", "\n")), schemaHash(bytes), "binding drift");
 console.log(
-  "Six ports replayed. 36 route refusals. May 2 → 20, May 4 → 40. One synthetic effect. Query adapter → history SQL double.",
+  "Six ports replayed. 48 route and 6 grant refusals. May 2 → 20, May 4 → 40. One synthetic effect. Query adapter → history SQL double.",
   digest(report),
 );

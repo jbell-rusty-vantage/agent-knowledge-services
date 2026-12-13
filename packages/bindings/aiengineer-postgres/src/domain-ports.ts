@@ -173,33 +173,48 @@ export function postgresDomainPorts(profile: NavigationProfile, deps: Dependenci
       candidates,
     };
   }
-  return bindDomain(pin, deps.access, {
-    apply(input: ApplyRequest, scope: AuthScope) {
-      const action = { preview: "knowledge.plan_preview", apply: "knowledge.apply", reconstruct: "receipt.get" }[
-        input.method
-      ];
-      if (!action || !scope.grants.includes(action)) throw Error("SCOPE_DENIED");
-      const native = deps.apply;
-      if (input.method === "preview" && native.preview) return native.preview(scope, input.request);
-      if (input.method === "reconstruct" && native.reconstruct) return native.reconstruct(scope, input.request);
-      if (input.method === "apply") return native.apply(scope, input.request);
-      throw Error("PORT_UNAVAILABLE");
+  return bindDomain(
+    pin,
+    deps.access,
+    {
+      apply(input: ApplyRequest, scope: AuthScope) {
+        const action = { preview: "knowledge.plan_preview", apply: "knowledge.apply", reconstruct: "receipt.get" }[
+          input.method
+        ];
+        if (!action || !scope.grants.includes(action)) throw Error("SCOPE_DENIED");
+        const native = deps.apply;
+        if (input.method === "preview" && native.preview) return native.preview(scope, input.request);
+        if (input.method === "reconstruct" && native.reconstruct) return native.reconstruct(scope, input.request);
+        if (input.method === "apply") return native.apply(scope, input.request);
+        throw Error("PORT_UNAVAILABLE");
+      },
+      officialRead,
+      recordedRead,
+      rank,
+      reportProjection(selection: Report[2], scope: AuthScope) {
+        const [authority, catalog] = deps.report(scope);
+        if (
+          authority.tenant !== scope.tenant ||
+          authority.application !== scope.application ||
+          authority.binding !== scope.binding
+        )
+          throw Error("SCOPE_DENIED");
+        return projectReport(authority, catalog, selection);
+      },
+      schemaWorkspace(
+        input: { op: Parameters<ReturnType<typeof schemaWorkspace>>[0]; args: unknown },
+        scope: AuthScope,
+      ) {
+        return workspaceFor(scope)(input.op, input.args);
+      },
     },
-    officialRead,
-    recordedRead,
-    rank,
-    reportProjection(selection: Report[2], scope: AuthScope) {
-      const [authority, catalog] = deps.report(scope);
-      if (
-        authority.tenant !== scope.tenant ||
-        authority.application !== scope.application ||
-        authority.binding !== scope.binding
-      )
-        throw Error("SCOPE_DENIED");
-      return projectReport(authority, catalog, selection);
+    (scope, port) => {
+      if (port !== "apply") return scope.grants.includes("knowledge.read");
+      return (
+        (scope.grants.includes("knowledge.apply") && typeof deps.apply.apply === "function") ||
+        (scope.grants.includes("knowledge.plan_preview") && typeof deps.apply.preview === "function") ||
+        (scope.grants.includes("receipt.get") && typeof deps.apply.reconstruct === "function")
+      );
     },
-    schemaWorkspace(input: { op: Parameters<ReturnType<typeof schemaWorkspace>>[0]; args: unknown }, scope: AuthScope) {
-      return workspaceFor(scope)(input.op, input.args);
-    },
-  });
+  );
 }

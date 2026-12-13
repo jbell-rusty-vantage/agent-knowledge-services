@@ -95,7 +95,7 @@ export async function checkAuthority({ owner, connectionString, expected, pin, d
     mission: null,
     recoveryAuthorityRef: null,
     invocationId: randomUUID(),
-    authenticatedAt: new Date().toISOString(),
+    authenticatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
   };
   function credential(delta = {}) {
     const now = Math.floor(Date.now() / 1000);

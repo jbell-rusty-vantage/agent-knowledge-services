@@ -35,9 +35,11 @@ try {
   await assert.rejects(store.loadAssertions(actor, [{ tenant: "B", binding: pin.binding }]), /SCOPE_DENIED/);
   await assert.rejects(store.loadFragments(actor, [{ tenant: "A", binding: "foreign" }]), /SCOPE_DENIED/);
   assert.equal(reads, 1);
+  const { certifyBinding, ports, fixtureIdentity } = await import("./certify-binding.mjs");
   const records = new Map();
   const handlers = {
     apply: ({ id, temperature }) => {
+      if (records.has(id) && records.get(id) !== temperature) throw Error("CONTENT_CONFLICT");
       records.set(id, temperature);
       return id;
     },
@@ -47,7 +49,9 @@ try {
     schemaWorkspace: () => ["temperature"],
     rank: () => [...records.keys()],
   };
-  const call = bindDomain(pin, () => ({ ...pin, tenant: "A", ports: Object.keys(handlers) }), handlers);
+  const installed = { ...pin, tenant: "A", ports };
+  let active = installed;
+  const call = bindDomain(pin, () => active, handlers);
   const id = call(scope, "apply", { id: "day-1", temperature: 12 });
   assert.equal(call(scope, "officialRead", id), 12);
   assert.equal(call(scope, "recordedRead", { id, at: 1 }), 12);
@@ -55,7 +59,30 @@ try {
   assert.deepEqual(call(scope, "schemaWorkspace", {}), ["temperature"]);
   assert.deepEqual(call(scope, "rank", {}), [id]);
   assert.throws(() => call({ ...scope, application: "other" }, "officialRead", id), /SCOPE_DENIED/);
-  console.log("Neutral weather binding loaded without named imports. Six calls passed.");
+  const unsupported = bindDomain(pin, () => active, { officialRead: handlers.officialRead });
+  assert.deepEqual(unsupported.available(scope), ["officialRead"]);
+  assert.throws(() => unsupported(scope, "rank", {}), /PORT_UNAVAILABLE/);
+  const calls = {
+    apply: { id, temperature: 12 },
+    officialRead: id,
+    recordedRead: { id, at: 1 },
+    reportProjection: id,
+    schemaWorkspace: {},
+    rank: {},
+  };
+  await certifyBinding({
+    calls,
+    installed,
+    api: call,
+    authenticate: fixtureIdentity(scope),
+    install: (next) => {
+      active = next;
+    },
+    counters: () => [reads, ...records.entries()],
+  });
+  assert.throws(() => call(scope, "apply", { id, temperature: 14 }), /CONTENT_CONFLICT/);
+  assert.equal(records.size, 1);
+  console.log("Neutral weather binding loaded without named imports. Six ports certified with one fixture record.");
 } finally {
   guard.deregister();
 }
