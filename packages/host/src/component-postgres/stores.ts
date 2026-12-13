@@ -9,7 +9,7 @@ import {
   originIdentity,
 } from "@aiengineer/knowledge-operation-protocol";
 import { evaluateExactUse } from "@aiengineer/knowledge-db";
-import type { QueryResultRow } from "pg";
+import type { KnowledgeSqlRow as QueryResultRow } from "@aiengineer/knowledge-db";
 import type { SqlClient } from "./client.js";
 
 /**

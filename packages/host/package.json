@@ -16,6 +16,10 @@
       "types": "./dist/local/index.d.ts",
       "import": "./dist/local.js"
     },
+    "./component-postgres": {
+      "types": "./dist/component-postgres/index.d.ts",
+      "import": "./dist/component-postgres.js"
+    },
     "./knowledge-operation": {
       "types": "./dist/knowledge-operation/index.d.ts",
       "import": "./dist/knowledge-operation.js"
@@ -26,7 +30,7 @@
     }
   },
   "scripts": {
-    "build": "tsup --entry.index=src/index.ts --entry.config=src/config/index.ts --entry.local=src/local/index.ts --entry.knowledge-operation=src/knowledge-operation/index.ts --entry.knowledge-operation-conformance=src/tests/conformance/backends/suite.ts --format esm && tsc --emitDeclarationOnly --rootDir src --outDir dist",
+    "build": "tsup --entry.component-postgres=src/component-postgres/index.ts --entry.index=src/index.ts --entry.config=src/config/index.ts --entry.local=src/local/index.ts --entry.knowledge-operation=src/knowledge-operation/index.ts --entry.knowledge-operation-conformance=src/tests/conformance/backends/suite.ts --format esm && tsc --emitDeclarationOnly --rootDir src --outDir dist",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

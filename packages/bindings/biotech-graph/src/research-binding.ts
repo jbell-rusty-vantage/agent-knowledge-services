@@ -1,4 +1,7 @@
-import { type ComponentDatabase, PostgresResearchBinding } from "@aiengineer/knowledge-binding-aiengineer-postgres";
+import {
+  type ComponentTransactions as ComponentDatabase,
+  PostgresResearchBinding,
+} from "@aiengineer/knowledge-host/component-postgres";
 import { TARGET_BINDING } from "./contracts.js";
 
 /**

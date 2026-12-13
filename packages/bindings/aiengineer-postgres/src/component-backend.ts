@@ -43,7 +43,7 @@ import {
   currentRevocationEpoch,
   recordEffectReceipt,
   registerOrigin,
-} from "./stores.js";
+} from "@aiengineer/knowledge-host/component-postgres";
 
 interface JournalRow {
   readonly effect_key: string;
