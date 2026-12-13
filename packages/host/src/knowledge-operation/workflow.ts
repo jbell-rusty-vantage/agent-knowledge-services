@@ -28,8 +28,8 @@ const inputs = z
   .array(WorkflowInput)
   .max(32)
   .refine((rows) => new Set(rows.map((r) => r.binding)).size === rows.length);
-const prepare = z.strictObject({ inputs });
 const seal = z.strictObject({ packetId: z.uuid(), head: key, watermark: key, digest: sha });
+const prepare = z.strictObject({ inputs, previous: seal.optional() });
 const execution = z.strictObject({
   snapshot: seal,
   params: WorkflowInput.shape.params,
@@ -332,15 +332,34 @@ export class WorkflowService {
     }
     return this.transaction(i, g, c.logicalKey, async (j) => {
       if (c.action === "prepare") {
-        const { inputs } = prepare.parse(body);
+        const { inputs, previous } = prepare.parse(body);
         for (const input of inputs) {
           const offer = this.offer(input.offer, "input", i.route, g);
           checkParams(offer, input.params);
         }
         return j.once(
           "workflow.prepare",
-          { i, inputs },
+          previous ? { i, inputs, previous } : { i, inputs },
           async (packetId) => {
+            if (previous) {
+              const prior = await j.find(previous.packetId, "workflow.prepare");
+              const original = z.object({ attempt: z.int(), generation: z.int() }).parse(prior.data.i);
+              const snapshot = await this.packet(j, prior, i, g);
+              if (
+                original.attempt >= i.attempt ||
+                original.generation !== i.generation ||
+                hash(inputs) !== hash(prior.data.inputs) ||
+                snapshot.head !== previous.head ||
+                snapshot.watermark !== previous.watermark ||
+                hash(snapshot) !== previous.digest
+              )
+                stop("HEAD_MISMATCH", "prior_packet");
+              return {
+                subject: previous.packetId,
+                data: { i, inputs, scope: visible(i, g), previous },
+                reply: prior.response,
+              };
+            }
             const snapshot = checkSnapshot(await p.snapshot(j, inputs), inputs);
             for (const item of Object.values(snapshot.items))
               if (item.state === "held") bytesMatch(item.file, await this.profile.files.get(i, item.file));
@@ -357,7 +376,18 @@ export class WorkflowService {
         );
       }
       if (c.action === "submit" || c.action === "read") return this.submit(j, i, g, execution.parse(body), c.action);
-      const { operationId } = handle.parse(body);
+      // Fence a delayed dispatch even when cancellation wins the race with submit.
+      let operationId: string;
+      if (c.action === "cancel" && z.strictObject({ byKey: z.literal(true) }).safeParse(body).success) {
+        const [held] = await j.query("and actor=$3 and request_id=$4", [i.principal, c.logicalKey]);
+        if (!held || held.operation === "workflow.fence")
+          return j.once("workflow.fence", { i }, async (id) => ({
+            subject: id,
+            data: {},
+            reply: { state: "cancelled" },
+          }));
+        operationId = held.event_id;
+      } else ({ operationId } = handle.parse(body));
       const original = await j.find(operationId, "workflow.submit");
       if (
         original.data.scope !== visible(i, g) ||
@@ -367,8 +397,8 @@ export class WorkflowService {
         stop("NOT_FOUND", "operation");
       const events = await j.history(operationId);
       const terminal = events.find((e) => e.operation === "workflow.finish" || e.operation === "workflow.cancel");
-      if (c.action === "usage") return { usage: terminal?.data.usage ?? null, settled: Boolean(terminal) };
       if (hash(original.data.identity) !== hash(i)) stop("SCOPE_DENIED", "consumer");
+      if (c.action === "usage") return { usage: terminal?.data.usage ?? null, settled: Boolean(terminal) };
       if (terminal) {
         if (terminal.response.state === "completed" && c.action === "status") {
           const file = WorkflowFile.parse(terminal.response.file);
