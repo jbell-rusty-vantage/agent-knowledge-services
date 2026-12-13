@@ -17,6 +17,7 @@ export {
 export * from "./payloads.js";
 export * from "./output-candidate.js";
 export * from "./registry.js";
+export * from "./route-authority.js";
 export type * from "./ports.js";
 export * from "./service.js";
 // The protocol and application values the transport adapters need, re-exported so apps never import them directly.

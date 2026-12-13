@@ -133,6 +133,7 @@ import { RegistrationPayloadSchema, assertRecordsInScope } from "./payloads.js";
  *  - `operation.get` / `operation.cancel` / `receipt.get` / `knowledge.describe` -> their own routes.
  */
 export interface KnowledgeOperationServiceOptions {
+  readonly routesPolicy?: import("./route-authority.js").RouteAuthority;
   readonly verifier: KnowledgeCredentialVerifier;
   readonly backends: readonly KnowledgeOperationBackend[];
   readonly installed: readonly InstalledBinding[];
@@ -246,18 +247,33 @@ export class KnowledgeOperationService {
    * K07 binding of the claims to this executor and the request, then DURABLE single use (component 2.3.0
    * `credential_use`): a replayed jti or a reused dispatch id refuses, also after an executor restart.
    */
-  private async admit(
+  private async authorized<T>(
     claims: CredentialClaims,
-    request: Parameters<typeof authorize>[2],
-    beforeConsume?: (scope: AuthScope) => void,
-  ): Promise<AuthScope> {
+    request: Parameters<typeof authorize>[2] & { envelope: OperationEnvelope | null },
+    work: (scope: AuthScope) => Promise<T>,
+  ): Promise<T> {
     const scope = authorize(claims, this.options.installed, request);
     const backend = this.options.backends.find(
       (candidate) => candidate.application === scope.application && candidate.binding === scope.binding,
     );
     if (backend === undefined)
       throw refusal("SCOPE_DENIED", "binding not installed", { dispatchId: claims.dispatchId });
-    beforeConsume?.(scope);
+    const serve = async () => {
+      if (request.envelope && !ROUTED.has(request.operation)) {
+        this.checkEnvelope(this.backendFor(scope, { dispatchId: claims.dispatchId }), request.envelope, {
+          dispatchId: claims.dispatchId,
+          effectKey: request.envelope.effect?.effectKey ?? null,
+        });
+      }
+      await this.consume(backend, claims, scope);
+      return work(scope);
+    };
+    return this.options.routesPolicy
+      ? this.options.routesPolicy.run(scope, request.operation, request.envelope, backend.pinnedSchema, serve)
+      : serve();
+  }
+
+  private async consume(backend: KnowledgeOperationBackend, claims: CredentialClaims, scope: AuthScope): Promise<void> {
     let outcome: Awaited<ReturnType<KnowledgeOperationBackend["credentials"]["consume"]>>;
     try {
       outcome = await backend.credentials.consume(scope, {
@@ -272,7 +288,6 @@ export class KnowledgeOperationService {
       throw new CredentialRefusal("credential_store_unavailable");
     }
     if (outcome !== "consumed") throw new CredentialRefusal(outcome);
-    return scope;
   }
 
   private backendFor(scope: AuthScope, correlation: Correlation = {}): KnowledgeOperationBackend {
@@ -325,48 +340,50 @@ export class KnowledgeOperationService {
       effectKey: envelope.effect?.effectKey ?? null,
     };
     try {
-      const scope = await this.admit(claims, { operation: envelope.operation, envelope }, (authorized) => {
-        if (!ROUTED.has(envelope.operation))
-          this.checkEnvelope(this.backendFor(authorized, correlation), envelope, correlation);
-      });
-      this.options.dispatches.record(envelope.dispatchId, envelopeDigest(envelope));
-      if (ROUTED.has(envelope.operation)) {
-        throw refusal("INVALID_ENVELOPE", `${envelope.operation} is addressed through its own route`, correlation);
-      }
-      const backend = this.backendFor(scope, correlation);
-      switch (envelope.operation) {
-        case "report.register":
-          if (envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name) {
-            return await this.registerCandidate(scope, backend, envelope, correlation);
-          }
-          return await this.registerReport(scope, backend, envelope, correlation);
-        case "report.assess":
-          return await this.startAssessment(scope, backend, envelope, correlation);
-        case "knowledge.read":
-          // OVE-169: the independent evaluator's context read is a trusted (grant-scoped) operation.
-          if (envelope.input?.nativeContract.name === EVALUATION_CONTEXT_CONTRACT.name) {
+      return await this.authorized(claims, { operation: envelope.operation, envelope }, async (scope) => {
+        this.options.dispatches.record(envelope.dispatchId, envelopeDigest(envelope));
+        if (ROUTED.has(envelope.operation)) {
+          throw refusal("INVALID_ENVELOPE", `${envelope.operation} is addressed through its own route`, correlation);
+        }
+        const backend = this.backendFor(scope, correlation);
+        switch (envelope.operation) {
+          case "report.register":
+            if (envelope.input?.nativeContract.name === CANDIDATE_CONTRACT.name) {
+              return await this.registerCandidate(scope, backend, envelope, correlation);
+            }
+            return await this.registerReport(scope, backend, envelope, correlation);
+          case "report.assess":
+            return await this.startAssessment(scope, backend, envelope, correlation);
+          case "knowledge.read":
+            // OVE-169: the independent evaluator's context read is a trusted (grant-scoped) operation.
+            if (envelope.input?.nativeContract.name === EVALUATION_CONTEXT_CONTRACT.name) {
+              return await this.assess(claims, scope, backend, envelope, correlation);
+            }
+            return await this.read(scope, backend, envelope, correlation);
+          case "knowledge.apply":
+            if (envelope.input?.nativeContract.name === ADMISSION_CONTRACT.name)
+              return await this.admitCandidate(scope, backend, envelope, correlation);
+            return await this.apply(scope, backend, envelope, correlation);
+          case "knowledge.plan_preview":
+            return await this.planPreview(scope, backend, envelope, correlation);
+          case "knowledge.read_intent":
+            return await this.readIntent(scope, backend, envelope, correlation);
+          case "report.derive":
+            return await this.derive(scope, backend, envelope, correlation);
+          case "report.observe":
+          case "report.seal":
+          case "report.decide":
+          case "report.review":
+          case "decision.resolve":
             return await this.assess(claims, scope, backend, envelope, correlation);
-          }
-          return await this.read(scope, backend, envelope, correlation);
-        case "knowledge.apply":
-          if (envelope.input?.nativeContract.name === ADMISSION_CONTRACT.name)
-            return await this.admitCandidate(scope, backend, envelope, correlation);
-          return await this.apply(scope, backend, envelope, correlation);
-        case "knowledge.plan_preview":
-          return await this.planPreview(scope, backend, envelope, correlation);
-        case "knowledge.read_intent":
-          return await this.readIntent(scope, backend, envelope, correlation);
-        case "report.derive":
-          return await this.derive(scope, backend, envelope, correlation);
-        case "report.observe":
-        case "report.seal":
-        case "report.decide":
-        case "report.review":
-        case "decision.resolve":
-          return await this.assess(claims, scope, backend, envelope, correlation);
-        default:
-          throw refusal("SCHEMA_UNSUPPORTED", `${envelope.operation} is not served by ${backend.binding}`, correlation);
-      }
+          default:
+            throw refusal(
+              "SCHEMA_UNSUPPORTED",
+              `${envelope.operation} is not served by ${backend.binding}`,
+              correlation,
+            );
+        }
+      });
     } catch (error) {
       // A knowledge.apply refused before `apply` ran (credential, admission, envelope checks) sent nothing natively.
       if (envelope.operation === "knowledge.apply") throw withDispatchState(error, "not_journaled", correlation);
@@ -804,25 +821,35 @@ export class KnowledgeOperationService {
     const runId = await research.locator.runOf(scope, report);
     if (runId === null)
       throw refusal("EXACT_REVISION_UNAVAILABLE", "the exact report revision is unknown", correlation);
-    const handle = await research.assessment.start(scope, { runId, reportRef: report, requestId: envelope.requestId });
+    const handle = await research.assessment.start(scope, {
+      runId,
+      reportRef: report,
+      requestId: envelope.requestId,
+      ...(this.options.routesPolicy ? { routeStamp: this.options.routesPolicy.stamp() } : {}),
+    });
     this.drive(scope, backend, handle);
     return handle;
   }
 
-  /** Run (or resume) an assessment in process; idempotent (the store's compare-and-set arbitrates across processes). */
-  private drive(scope: AuthScope, backend: KnowledgeOperationBackend, handle: OperationHandle): void {
-    const assessment = backend.capabilities.has("research") ? backend.research().assessment : null;
-    if (!assessment) return;
-    const key = JSON.stringify([
+  private runnerKey(scope: AuthScope, handle: OperationHandle): string {
+    return JSON.stringify([
       scope.application,
       scope.binding,
       scope.origin.installationId,
       handle.tenant,
       handle.operationId,
     ]);
+  }
+
+  /** Run (or resume) an assessment in process; idempotent (the store's compare-and-set arbitrates across processes). */
+  private drive(scope: AuthScope, backend: KnowledgeOperationBackend, handle: OperationHandle): void {
+    const assessment = backend.capabilities.has("research") ? backend.research().assessment : null;
+    if (!assessment) return;
+    const key = this.runnerKey(scope, handle);
     if (this.running.has(key)) return;
     const run = (async () => {
       await new Promise((resolve) => setImmediate(resolve));
+      this.options.routesPolicy?.recheck();
       return assessment.run(scope, handle);
     })()
       .catch((error: unknown) => this.options.onBackgroundError?.(error))
@@ -1543,17 +1570,25 @@ export class KnowledgeOperationService {
     const claims = await this.authenticate(token);
     const correlation: Correlation = { operationId, dispatchId: claims.dispatchId };
     try {
-      const scope = await this.admit(claims, { operation: "operation.get", envelope: null });
-      const backend = this.backendFor(scope, correlation);
-      const research = this.research(backend, correlation);
-      const record = await research.operations.get(scope, operationId);
-      if (record === null || !sameHandle(record.status.handle, this.handleOf(scope, operationId))) {
-        throw refusal("NOT_FOUND", "unknown operation handle", correlation);
-      }
-      if (record.operation === "report.assess" && !isTerminal(record.status.state)) {
-        this.drive(scope, backend, record.status.handle);
-      }
-      return record.status;
+      return await this.authorized(claims, { operation: "operation.get", envelope: null }, async (scope) => {
+        const backend = this.backendFor(scope, correlation);
+        const research = this.research(backend, correlation);
+        const record = await research.operations.get(scope, operationId);
+        if (record === null || !sameHandle(record.status.handle, this.handleOf(scope, operationId))) {
+          throw refusal("NOT_FOUND", "unknown operation handle", correlation);
+        }
+        // A status credential alone cannot cause model work. A policy-bound worker
+        // resumes via a fresh report.assess with the same request, caller and grant.
+        if (
+          !this.options.routesPolicy &&
+          scope.grants.includes("report.assess") &&
+          record.operation === "report.assess" &&
+          !isTerminal(record.status.state)
+        ) {
+          this.drive(scope, backend, record.status.handle);
+        }
+        return record.status;
+      });
     } catch (error) {
       throw new ProtocolRefusal(toProtocolError(error, correlation));
     }
@@ -1563,22 +1598,23 @@ export class KnowledgeOperationService {
     const claims = await this.authenticate(token);
     const correlation: Correlation = { operationId, dispatchId: claims.dispatchId };
     try {
-      const scope = await this.admit(claims, { operation: "operation.cancel", envelope: null });
-      const { cancelRequestId } = CancelBodySchema.parse(body);
-      this.options.dispatches.record(claims.dispatchId, digestCanonical({ cancel: operationId, cancelRequestId }));
-      const backend = this.backendFor(scope, correlation);
-      const research = this.research(backend, correlation);
-      const record = await research.operations.get(scope, operationId);
-      if (record === null || !sameHandle(record.status.handle, this.handleOf(scope, operationId))) {
-        throw refusal("NOT_FOUND", "unknown operation handle", correlation);
-      }
-      const cancelled = await research.operations.cancel(scope, { operationId, cancelRequestId, at: this.clock() });
-      if (record.operation === "report.assess" && cancelled.status.state === "cancelling" && research.assessment) {
-        // Native cancellation: the runner settles `cancelling -> cancelled` at its next boundary; settle now if idle.
-        const key = `${scope.tenant}/${operationId}`;
-        if (!this.running.has(key)) return await research.assessment.run(scope, cancelled.status.handle);
-      }
-      return cancelled.status;
+      return await this.authorized(claims, { operation: "operation.cancel", envelope: null }, async (scope) => {
+        const { cancelRequestId } = CancelBodySchema.parse(body);
+        this.options.dispatches.record(claims.dispatchId, digestCanonical({ cancel: operationId, cancelRequestId }));
+        const backend = this.backendFor(scope, correlation);
+        const research = this.research(backend, correlation);
+        const record = await research.operations.get(scope, operationId);
+        if (record === null || !sameHandle(record.status.handle, this.handleOf(scope, operationId))) {
+          throw refusal("NOT_FOUND", "unknown operation handle", correlation);
+        }
+        const cancelled = await research.operations.cancel(scope, { operationId, cancelRequestId, at: this.clock() });
+        if (record.operation === "report.assess" && cancelled.status.state === "cancelling" && research.assessment) {
+          // Native cancellation: the runner settles `cancelling -> cancelled` at its next boundary; settle now if idle.
+          const key = this.runnerKey(scope, cancelled.status.handle);
+          if (!this.running.has(key)) return await research.assessment.run(scope, cancelled.status.handle);
+        }
+        return cancelled.status;
+      });
     } catch (error) {
       throw new ProtocolRefusal(toProtocolError(error, correlation));
     }
@@ -1588,51 +1624,61 @@ export class KnowledgeOperationService {
     const claims = await this.authenticate(token);
     const correlation: Correlation = { effectKey, dispatchId: claims.dispatchId };
     try {
-      const scope = await this.admit(claims, {
-        operation: "receipt.get",
-        envelope: null,
-        effectKey,
-      });
-      const backend = this.backendFor(scope, correlation);
-      const effects = this.effects(backend);
-      if (effects === null) throw refusal("SCHEMA_UNSUPPORTED", "this binding records no effects", correlation);
-      let found: Awaited<ReturnType<EffectLedger["lookup"]>>;
-      try {
-        found = await effects.lookup(scope, effectKey);
-      } catch (error) {
-        return ReceiptLookupSchema.parse({
-          disposition: "unresolved",
-          error: toProtocolError(error, correlation),
-        });
-      }
-      if (found === null) return { disposition: "not_found", checkedAt: this.clock() };
-      if (found.state === "native_only") {
-        // WI-05: reconcile the committed native effect into its original protocol receipt (read-back only; nothing is
-        // applied). What cannot be reconstructed stays `unresolved`.
-        try {
-          found = { state: "found", receipt: await this.recoverNative(scope, backend, effectKey, found, correlation) };
-        } catch (error) {
-          return ReceiptLookupSchema.parse({ disposition: "unresolved", error: toProtocolError(error, correlation) });
-        }
-      }
-      if (found.receipt.nativeReceiptRef.version === CANDIDATE_VERSION) {
-        const grant = claims.effect ?? claims.recovery;
-        if (grant?.effectKey !== effectKey || grant.boundEffectDigest !== found.receipt.effect.boundEffectDigest) {
-          throw refusal("SCOPE_DENIED", "candidate receipt requires its exact registration grant", correlation);
-        }
-      }
-      // A `pending_dispatch` receipt is immutable; its delivery state is composed now from the outbox acknowledgment.
-      // The host settles the effect only on delivery `applied` (verified acknowledgment) or `revoked`.
-      if (found.receipt.outcome === "pending_dispatch" && backend.capabilities.has("delivery")) {
-        try {
-          const delivery = await backend.delivery().delivery(scope, found.receipt);
-          if (delivery !== null)
-            return ReceiptLookupSchema.parse({ disposition: "found", receipt: found.receipt, delivery });
-        } catch (error) {
-          return ReceiptLookupSchema.parse({ disposition: "unresolved", error: toProtocolError(error, correlation) });
-        }
-      }
-      return { disposition: "found", receipt: found.receipt };
+      return await this.authorized<ReceiptLookup>(
+        claims,
+        { operation: "receipt.get", envelope: null, effectKey },
+        async (scope) => {
+          const backend = this.backendFor(scope, correlation);
+          const effects = this.effects(backend);
+          if (effects === null) throw refusal("SCHEMA_UNSUPPORTED", "this binding records no effects", correlation);
+          let found: Awaited<ReturnType<EffectLedger["lookup"]>>;
+          try {
+            found = await effects.lookup(scope, effectKey);
+          } catch (error) {
+            return ReceiptLookupSchema.parse({
+              disposition: "unresolved",
+              error: toProtocolError(error, correlation),
+            });
+          }
+          if (found === null) return { disposition: "not_found", checkedAt: this.clock() };
+          if (found.state === "native_only") {
+            // WI-05: reconcile the committed native effect into its original protocol receipt (read-back only; nothing is
+            // applied). What cannot be reconstructed stays `unresolved`.
+            try {
+              found = {
+                state: "found",
+                receipt: await this.recoverNative(scope, backend, effectKey, found, correlation),
+              };
+            } catch (error) {
+              return ReceiptLookupSchema.parse({
+                disposition: "unresolved",
+                error: toProtocolError(error, correlation),
+              });
+            }
+          }
+          if (found.receipt.nativeReceiptRef.version === CANDIDATE_VERSION) {
+            const grant = claims.effect ?? claims.recovery;
+            if (grant?.effectKey !== effectKey || grant.boundEffectDigest !== found.receipt.effect.boundEffectDigest) {
+              throw refusal("SCOPE_DENIED", "candidate receipt requires its exact registration grant", correlation);
+            }
+          }
+          // A `pending_dispatch` receipt is immutable; its delivery state is composed now from the outbox acknowledgment.
+          // The host settles the effect only on delivery `applied` (verified acknowledgment) or `revoked`.
+          if (found.receipt.outcome === "pending_dispatch" && backend.capabilities.has("delivery")) {
+            try {
+              const delivery = await backend.delivery().delivery(scope, found.receipt);
+              if (delivery !== null)
+                return ReceiptLookupSchema.parse({ disposition: "found", receipt: found.receipt, delivery });
+            } catch (error) {
+              return ReceiptLookupSchema.parse({
+                disposition: "unresolved",
+                error: toProtocolError(error, correlation),
+              });
+            }
+          }
+          return { disposition: "found", receipt: found.receipt };
+        },
+      );
     } catch (error) {
       throw new ProtocolRefusal(toProtocolError(error, correlation));
     }
@@ -1642,12 +1688,13 @@ export class KnowledgeOperationService {
     const claims = await this.authenticate(token);
     const correlation: Correlation = { dispatchId: claims.dispatchId };
     try {
-      const scope = await this.admit(claims, { operation: "knowledge.describe", envelope: null });
-      const backend = this.options.backends.find(
-        (candidate) => candidate.application === scope.application && candidate.binding === scope.binding,
-      );
-      if (backend === undefined) throw refusal("SCOPE_DENIED", "binding not installed", correlation);
-      return this.descriptorFor(backend);
+      return await this.authorized(claims, { operation: "knowledge.describe", envelope: null }, async (scope) => {
+        const backend = this.options.backends.find(
+          (candidate) => candidate.application === scope.application && candidate.binding === scope.binding,
+        );
+        if (backend === undefined) throw refusal("SCOPE_DENIED", "binding not installed", correlation);
+        return this.descriptorFor(backend);
+      });
     } catch (error) {
       throw new ProtocolRefusal(toProtocolError(error, correlation));
     }
@@ -1666,45 +1713,50 @@ export class KnowledgeOperationService {
     const claims = await this.authenticate(token);
     const correlation: Correlation = { dispatchId: claims.dispatchId };
     try {
-      const scope = await this.admit(claims, { operation: "knowledge.read", envelope: null });
-      const backend = this.backendFor(scope, correlation);
-      const research = this.research(backend, correlation);
-      const capture = /^(capture|claims)-([a-f0-9-]{36})$/i.exec(artifactId);
-      if (capture && backend.candidates?.readCapture) {
-        const bytes = await backend.candidates.readCapture(scope, capture[2]!, capture[1] === "claims");
-        if (!bytes || digestBytes(bytes) !== digest)
-          throw refusal("EXACT_REVISION_UNAVAILABLE", "capture or requested digest unavailable", correlation);
-        return { bytes, digest };
-      }
-      if (/^candidate-[a-f0-9-]{36}$/i.test(artifactId) && backend.candidates) {
-        const grant = claims.evaluation;
-        if (!grant || grant.role !== "judge") {
-          throw refusal("SCOPE_DENIED", "candidate requires a named judge grant", correlation);
+      return await this.authorized(claims, { operation: "knowledge.read", envelope: null }, async (scope) => {
+        const backend = this.backendFor(scope, correlation);
+        const research = this.research(backend, correlation);
+        const capture = /^(capture|claims)-([a-f0-9-]{36})$/i.exec(artifactId);
+        if (capture && backend.candidates?.readCapture) {
+          const bytes = await backend.candidates.readCapture(scope, capture[2]!, capture[1] === "claims");
+          if (!bytes || digestBytes(bytes) !== digest)
+            throw refusal("EXACT_REVISION_UNAVAILABLE", "capture or requested digest unavailable", correlation);
+          return { bytes, digest };
         }
-        const bytes = await backend.candidates.open(scope, artifactId, grant.credentialRef);
-        if (bytes === null) throw refusal("SCOPE_DENIED", "candidate unavailable under this grant", correlation);
-        if (digestBytes(bytes) !== digest)
-          throw refusal("EXACT_REVISION_UNAVAILABLE", "candidate digest mismatch", correlation);
+        if (/^candidate-[a-f0-9-]{36}$/i.test(artifactId) && backend.candidates) {
+          const grant = claims.evaluation;
+          if (!grant || grant.role !== "judge") {
+            throw refusal("SCOPE_DENIED", "candidate requires a named judge grant", correlation);
+          }
+          const bytes = await backend.candidates.open(scope, artifactId, grant.credentialRef);
+          if (bytes === null) throw refusal("SCOPE_DENIED", "candidate unavailable under this grant", correlation);
+          if (digestBytes(bytes) !== digest)
+            throw refusal("EXACT_REVISION_UNAVAILABLE", "candidate digest mismatch", correlation);
+          return { bytes, digest };
+        }
+        const ref = RefSchema.parse({
+          kind: "artifact",
+          id: artifactId,
+          version: "artifact.v1",
+          digest,
+          tenant: scope.tenant,
+          binding: scope.binding,
+        }) as Ref<"artifact">;
+        let bytes: Uint8Array;
+        try {
+          bytes = await research.binding.custody.get(scope, ref);
+        } catch {
+          throw refusal("EXACT_REVISION_UNAVAILABLE", "no artifact with that id in this scope", correlation);
+        }
+        if (digestBytes(bytes) !== digest) {
+          throw refusal(
+            "EXACT_REVISION_UNAVAILABLE",
+            "the artifact bytes do not have the requested digest",
+            correlation,
+          );
+        }
         return { bytes, digest };
-      }
-      const ref = RefSchema.parse({
-        kind: "artifact",
-        id: artifactId,
-        version: "artifact.v1",
-        digest,
-        tenant: scope.tenant,
-        binding: scope.binding,
-      }) as Ref<"artifact">;
-      let bytes: Uint8Array;
-      try {
-        bytes = await research.binding.custody.get(scope, ref);
-      } catch {
-        throw refusal("EXACT_REVISION_UNAVAILABLE", "no artifact with that id in this scope", correlation);
-      }
-      if (digestBytes(bytes) !== digest) {
-        throw refusal("EXACT_REVISION_UNAVAILABLE", "the artifact bytes do not have the requested digest", correlation);
-      }
-      return { bytes, digest };
+      });
     } catch (error) {
       throw new ProtocolRefusal(toProtocolError(error, correlation));
     }

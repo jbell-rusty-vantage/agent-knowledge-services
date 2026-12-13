@@ -64,10 +64,10 @@ export interface ComponentDatabaseConfig {
 
 export class ComponentDatabase {
   readonly #pool: Pool;
-  #check?: (client: SqlClient, tenant: string) => Promise<void>;
+  #check?: (client: SqlClient, tenant: string) => Promise<undefined | (() => void)>;
 
   /** Set once after the startup probe, before any port can use the pool. */
-  bindInstallation(check: (client: SqlClient, tenant: string) => Promise<void>): void {
+  bindInstallation(check: (client: SqlClient, tenant: string) => Promise<undefined | (() => void)>): void {
     if (this.#check) throw new Error("INSTALLATION_ALREADY_BOUND");
     this.#check = check;
   }
@@ -103,8 +103,9 @@ export class ComponentDatabase {
         await client.query(`set local statement_timeout = ${scope.statementTimeoutMs}`);
       }
       await client.query(`set local role ${scope.role}`);
-      await this.#check?.(client, scope.tenantId);
+      const beforeCommit = await this.#check?.(client, scope.tenantId);
       const result = await work(client);
+      beforeCommit?.();
       await client.query("commit");
       return result;
     } catch (error) {

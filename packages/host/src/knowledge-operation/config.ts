@@ -24,6 +24,7 @@ import {
   KnowledgeCredentialVerifier,
   loadKnowledgeAuthConfig,
 } from "./auth.js";
+import { RouteAuthority } from "./route-authority.js";
 import { type SealKeys, sealKeysFromFile } from "./backends.js";
 import type { KnowledgeApplyPort, KnowledgeOperationBackend, KnowledgeReadIntentPort } from "./ports.js";
 import type { BackendRegistration, BackendRegistry } from "./registry.js";
@@ -119,6 +120,7 @@ export async function createKnowledgeOperationSurfaceFromEnv(
     return undefined;
   }
   if (!bindingsJson) throw new Error("KS_KNOWLEDGE_BINDINGS_JSON_REQUIRED");
+  const routesPolicy = RouteAuthority.fromEnv(env);
   const configs = z.array(BindingConfigSchema).min(1).max(16).parse(JSON.parse(bindingsJson));
   // Reject ambiguous routes before resolving a DSN or opening any store.
   const routes = new Set(configs.map(({ application, binding }) => JSON.stringify([application, binding])));
@@ -167,6 +169,9 @@ export async function createKnowledgeOperationSurfaceFromEnv(
     for (const [config, registration] of registrations) {
       backends.push(
         await registration.create(config, {
+          ...(routesPolicy
+            ? { transactionGuard: routesPolicy.guardFor({ ...config, tenants: config.tenants ?? null }) }
+            : {}),
           kinds,
           auditor,
           seal,
@@ -198,6 +203,7 @@ export async function createKnowledgeOperationSurfaceFromEnv(
     backends,
     installed,
     dispatches: new DispatchRegistry(),
+    ...(routesPolicy ? { routesPolicy } : {}),
     signingIssuer: env.KS_KNOWLEDGE_SEAL_ISSUER?.trim() || "knowledge-services",
     qualification,
     onBackgroundError: (error) =>

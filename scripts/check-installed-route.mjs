@@ -42,10 +42,10 @@ try {
       ["ai-engineer", "aiengineer-postgres"],
       ["biotech", "biotech-graph"],
     ]) {
-      const name = "lab_" + randomUUID().replaceAll("-", "");
-      await admin.query("create database " + name);
+      const name = `lab_${randomUUID().replaceAll("-", "")}`;
+      await admin.query(`create database ${name}`);
       const url = new URL(adminDsn);
-      url.pathname = "/" + name;
+      url.pathname = `/${name}`;
       const owner = new Client({ connectionString: url.href });
       await owner.connect();
       const installationId = randomUUID(),
@@ -55,7 +55,7 @@ try {
       const first = await install(component, target);
       assert.equal(first.applied.length, component.migrations.length);
       assert.deepEqual((await install(component, target)).applied, []);
-      const login = "worker_" + name;
+      const login = `worker_${name}`;
       const secret = randomUUID();
       await owner.query(`create role ${login} login noinherit password '${secret}'`);
       await owner.query(`grant knowledge_verification_reader,knowledge_verification_writer to ${login}`);
@@ -64,6 +64,10 @@ try {
       const db = new ComponentDatabase({ connectionString: url.href });
       try {
         const pin = await bindInstallation(db, expected);
+        if (process.argv.includes("--policy")) {
+          const { checkAuthority } = await import("./check-route-authority.mjs");
+          await checkAuthority({ owner, connectionString: url.href, expected, pin, database: name });
+        }
         const read = { tenantId, role: "knowledge_verification_reader", readOnly: true };
         const write = { tenantId, role: "knowledge_verification_writer" };
         let dispatched = 0;

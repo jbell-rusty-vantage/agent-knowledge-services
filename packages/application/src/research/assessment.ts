@@ -69,13 +69,18 @@ export class ReportAssessmentService {
 
   async start(
     scope: AuthScope,
-    input: { runId: string; reportRef: Ref<"report">; requestId: string },
+    input: { runId: string; reportRef: Ref<"report">; requestId: string; routeStamp?: string },
   ): Promise<OperationHandle> {
     const context = await this.deps.binding.loadRunContext(scope, input.runId);
     if (context.report === null || !sameRef(recordRef("report", context.report.revision), input.reportRef)) {
       throw new ReportAssessmentError("REPORT_MISMATCH", `run ${input.runId} does not hold ${input.reportRef.id}`);
     }
-    const request = { operation: REPORT_ASSESS_OPERATION, runId: input.runId, report: input.reportRef };
+    const request = {
+      operation: REPORT_ASSESS_OPERATION,
+      runId: input.runId,
+      report: input.reportRef,
+      ...(input.routeStamp ? { routeStamp: input.routeStamp } : {}),
+    };
     const operationId = `op-assess-${digestCanonical({
       tenant: scope.tenant,
       application: scope.application,

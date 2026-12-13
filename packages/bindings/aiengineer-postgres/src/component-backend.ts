@@ -330,6 +330,7 @@ export class PostgresReportLocator implements ReportLocator {
 }
 
 export interface InstalledComponent {
+  readonly database: string;
   readonly installationId: string;
   readonly applicationId: string;
   readonly binding: string;
@@ -350,8 +351,8 @@ const INSTALLER_LOCK = 7_204_2026;
 async function readComponent(c: SqlClient): Promise<InstalledComponent> {
   await c.query("select pg_advisory_xact_lock_shared($1)", [INSTALLER_LOCK]);
   const installation = (
-    await c.query<{ installation_id: string; application_id: string; binding: string }>(
-      "select installation_id::text as installation_id, application_id, binding from knowledge_verification.installation",
+    await c.query<{ db: string; installation_id: string; application_id: string; binding: string }>(
+      "select current_database() as db, installation_id::text as installation_id, application_id, binding from knowledge_verification.installation",
     )
   ).rows[0];
   const releases = (
@@ -370,6 +371,7 @@ async function readComponent(c: SqlClient): Promise<InstalledComponent> {
     );
   }
   return {
+    database: installation.db,
     installationId: installation.installation_id,
     applicationId: installation.application_id,
     binding: installation.binding,
@@ -386,13 +388,18 @@ const REVIEWED_270 = "sha256:89d41a14a0a5a544039c5b566a406de506a5e8008f7c283cdf2
 
 export async function bindInstallation(
   db: ComponentDatabase,
-  options: Pick<PostgresBackendOptions, "installationId" | "application" | "binding" | "tenants">,
+  options: Pick<PostgresBackendOptions, "installationId" | "application" | "binding" | "tenants" | "transactionGuard">,
 ): Promise<InstalledComponent> {
   const { installationId, application, binding } = options;
   const tenants = options.tenants ? new Set(options.tenants) : null;
   const boot = Object.freeze(await inspectComponent(db));
   function verify(seen: InstalledComponent): void {
-    if (seen.installationId !== installationId || seen.applicationId !== application || seen.binding !== binding) {
+    if (
+      seen.database !== boot.database ||
+      seen.installationId !== installationId ||
+      seen.applicationId !== application ||
+      seen.binding !== binding
+    ) {
       throw refusal("SCOPE_DENIED", "COMPONENT_INSTALLATION_MISMATCH");
     }
     if (
@@ -404,9 +411,18 @@ export async function bindInstallation(
     }
   }
   verify(boot);
+  options.transactionGuard?.startup(boot.database, boot.componentVersion, boot.releaseDigest);
   db.bindInstallation(async (client, tenant) => {
     if (tenants && !tenants.has(tenant)) throw refusal("SCOPE_DENIED", "tenant is outside the installed binding");
-    verify(await readComponent(client));
+    const seen = await readComponent(client);
+    verify(seen);
+    const guard = options.transactionGuard;
+    if (guard) {
+      const check = () => guard(tenant, seen.database, seen.componentVersion, seen.releaseDigest);
+      check();
+      return check;
+    }
+    return undefined;
   });
   return boot;
 }
@@ -423,6 +439,7 @@ function compareSemver(a: string, b: string): number {
 
 export interface PostgresBackendOptions extends ResearchBackendOptions {
   readonly tenants?: readonly string[];
+  readonly transactionGuard?: import("@aiengineer/knowledge-host/knowledge-operation").TransactionGuard;
   readonly connectionString: string;
   /** The installation id the executor pins for this binding; the database's installation row must equal it. */
   readonly installationId: string;

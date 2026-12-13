@@ -82,6 +82,7 @@ export const BACKEND: BackendRegistration = {
       binding: config.binding,
       installationId: config.installationId,
       ...(config.tenants ? { tenants: config.tenants } : {}),
+      ...(injection.transactionGuard ? { transactionGuard: injection.transactionGuard } : {}),
       connectionString,
       kinds: injection.kinds,
       auditor: injection.auditor,

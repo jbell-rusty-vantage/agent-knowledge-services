@@ -109,6 +109,7 @@ export function expectedCapabilities(
 
 /** Trusted, host-owned inputs a backend factory receives (never resolved from a request). */
 export interface HostInjection {
+  readonly transactionGuard?: import("./route-authority.js").TransactionGuard;
   readonly externalCustody?: ExternalCustodyReader;
   readonly kinds: ReportKindCatalog;
   readonly auditor: AuditorDiscovery | null;

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { candidateStore } from "../packages/bindings/aiengineer-postgres/src/output-candidate.ts";
 
-const hash = (text) => "sha256:" + createHash("sha256").update(text).digest("hex");
+const hash = (text) => `sha256:${createHash("sha256").update(text).digest("hex")}`;
 
 export async function checkSpans(owner, db, tenant) {
   const storage = candidateStore(db, true);
@@ -70,7 +70,7 @@ export async function checkSpans(owner, db, tenant) {
     assert.deepEqual(await storage.register(scope, scope.origin, span, input), receipt);
     const ok = span === "exact";
     assert.deepEqual(receipt.postconditions, [{ name: "uses_cite_assertions", ok, missing: ok ? [] : ["fact"] }]);
-    const key = "apply-" + span;
+    const key = `apply-${span}`;
     await effect(key);
     const applied = {
       outputRevision: randomUUID(),
