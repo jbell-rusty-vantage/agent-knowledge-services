@@ -1,4 +1,5 @@
 // Host and independent worker for the section 23 acceptance walk. No supplier credentials.
+import { createPrivateKey } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
@@ -9,6 +10,7 @@ import {
 } from "../packages/bindings/aiengineer-postgres/dist/index.js";
 import {
   WorkflowService,
+  signWorkflowWake,
   KnowledgeCredentialVerifier,
   JwksCache,
   staticJwksSource,
@@ -34,11 +36,13 @@ const {
   audience,
   payer,
 } = config;
+let componentPin;
 const database = async (connectionString) => {
   if (new URL(connectionString).hostname !== "127.0.0.1") throw Error("LOOPBACK");
   const db = new ComponentDatabase({ connectionString });
   const installed = await bindInstallation(db, { application, binding, installationId, tenants: [tenant] });
   if (installed.database !== config.database || installed.componentVersion !== "2.7.0") throw Error("INSTALLATION");
+  if (connectionString === config.registrar) componentPin = installed;
   return db;
 };
 const store = await database(config.dsn);
@@ -197,6 +201,34 @@ const profileService = {
     return { state: "completed", file, level: "exact" };
   },
 };
+if (config.wake && config.mode === "worker") {
+  const { url, key, audience } = config.wake;
+  if (!/^http:\/\/127\.0\.0\.1:\d+\/v1\/knowledge-wake$/.test(url)) throw Error("LOOPBACK");
+  const privateKey = createPrivateKey({ key, format: "jwk" });
+  profileService.wake = async (message) => {
+    const envelope = signWorkflowWake(message, { issuer, audience, key: privateKey, kid: key.kid });
+    const send = async (value) =>
+      (
+        await fetch(url, {
+          method: "POST",
+          body: value,
+          redirect: "error",
+          signal: AbortSignal.timeout(2500),
+        })
+      ).status;
+    try {
+      const rejected = await send(`${envelope.slice(0, -8)}invalid!`);
+      const accepted = await send(envelope);
+      const replay = await send(envelope);
+      writeFileSync(
+        join(dir, `wake-${message.operation}.json`),
+        JSON.stringify({ event: message.event, rejected, accepted, replay }),
+      );
+    } catch {
+      writeFileSync(join(dir, `wake-${message.operation}.json`), JSON.stringify({ unavailable: true }));
+    }
+  };
+}
 const service = new WorkflowService(profileService);
 const worker = {
   tenant,
@@ -208,13 +240,88 @@ const worker = {
   origin: { asserted: false },
   kind: "service",
 };
+// Acknowledgement fault after commit. The fixture supervisor can now restart
+// the scheduler while the worker holds no plan or result.
+if (config.mode === "server" && config.dropPreparation) {
+  const request = service.request.bind(service);
+  const lost = join(dir, "prepared-without-reply.json");
+  service.request = async (...args) => {
+    const reply = await request(...args);
+    if (reply.status === 200 && reply.value?.packetId && !existsSync(lost)) {
+      writeFileSync(lost, JSON.stringify(reply.value), { flag: "wx" });
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      return { status: 503, value: { code: "KS_UNAVAILABLE" } };
+    }
+    return reply;
+  };
+}
+
+import { fileURLToPath } from "node:url";
+async function candidateEnv() {
+  if (!config.candidate) return {};
+  if (application !== "ai-engineer" || binding !== "aiengineer-postgres") throw Error("CANDIDATE_BINDING");
+  const target = { application, binding, installationId, tenants: [tenant] };
+  const pin = componentPin;
+  const save = (name, obj) => {
+    const file = join(dir, name);
+    writeFileSync(file, JSON.stringify(obj));
+    return { file, digest: digestBytes(readFileSync(file)) };
+  };
+  const adapter = new URL("../packages/bindings/aiengineer-postgres/dist/index.js", import.meta.url);
+  const route = {
+    tenant,
+    application,
+    binding,
+    installationId,
+    database: pin.database,
+    protocol: "ks.knowledge_operation.v2",
+    adapter: { file: fileURLToPath(adapter), digest: digestBytes(readFileSync(adapter)) },
+    profile: save("candidate-profile.json", { profile, application, binding, project, principal }),
+    component: {
+      name: `knowledge-verification-${pin.componentVersion}`,
+      version: "knowledge-verification.v2",
+      digest: pin.releaseDigest,
+    },
+    grants: [
+      ["receipt.get", null],
+      ["report.register", "research-report/v2"],
+      ["report.register", "evidence-report-candidate/v1"],
+      ["receipt.get", null, "mc-publisher"],
+      ["knowledge.apply", "evidence-report-admission/v1", "mc-publisher"],
+      ["knowledge.read", null, "independent-reader"],
+    ].map(([operation, native, subject], index) => ({
+      id: `case-${index}`,
+      subject: subject ?? actor,
+      issuer,
+      kind: "mission_invocation",
+      operation,
+      purpose: operation,
+      native,
+      expiresAt: new Date(Date.now() + 900000).toISOString(),
+    })),
+  };
+  save("candidate-schema.json", route.component);
+  if (!existsSync(join(dir, "revoked.json"))) save("revoked.json", []);
+  const policy = save("candidate-policy.json", { version: 1, revoked: "revoked.json", routes: [route] });
+  return {
+    KS_KNOWLEDGE_ISSUER: issuer,
+    KS_KNOWLEDGE_AUDIENCE: audience,
+    KS_KNOWLEDGE_JWKS_FILE: save("candidate-public.json", config.jwks).file,
+    KS_KNOWLEDGE_BINDINGS_JSON: JSON.stringify([{ ...target, databaseUrlEnv: "KS_AIENG_DB_COMPONENT_DSN" }]),
+    KS_KNOWLEDGE_ROUTE_FILE: policy.file,
+    KS_KNOWLEDGE_ROUTE_DIGEST: policy.digest,
+    KS_AIENG_DB_COMPONENT_DSN: config.registrar,
+    AIENG_DB_RELEASE_CHECK: "enforce",
+  };
+}
+
 let server;
 if (config.mode === "server")
   server = await startExecutorServer({
     host: "127.0.0.1",
     port: config.port ?? 0,
     token: config.privateToken,
-    env: { VERIFY_STORE_DIR: join(dir, "executor") },
+    env: { VERIFY_STORE_DIR: join(dir, "executor"), ...(await candidateEnv()) },
     workflowService: service,
   });
 const emit = (value) => process.stdout.write(`${JSON.stringify(value)}\n`);

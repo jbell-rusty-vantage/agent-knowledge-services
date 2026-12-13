@@ -1,3 +1,4 @@
+import { sign, type KeyObject } from "node:crypto";
 import { z } from "zod";
 import {
   WorkflowCatalog,
@@ -77,7 +78,41 @@ export interface WorkflowAccess {
   readonly routes: readonly string[];
   active(): boolean;
 }
+export interface WorkflowWake {
+  schema: "ks.wake.v1";
+  tenant: string;
+  application: string;
+  binding: string;
+  installation: string;
+  project: string;
+  run: string;
+  address: string;
+  attempt: number;
+  request: string;
+  operation: string;
+  event: string;
+}
+/** Sign a hint with a dedicated installation key. The consumer must still recover
+ * the durable disposition through the authenticated status route. */
+export function signWorkflowWake(
+  message: WorkflowWake,
+  signer: { key: KeyObject; kid: string; issuer: string; audience: string },
+) {
+  if (signer.key.asymmetricKeyType !== "ed25519" || signer.key.type !== "private") throw Error("WAKE_SIGNER");
+  const encode = (obj: object) => Buffer.from(JSON.stringify(obj)).toString("base64url");
+  const header = encode({ alg: "EdDSA", typ: "ks-wake+jwt", kid: signer.kid });
+  const payload = encode({
+    ...message,
+    issuer: signer.issuer,
+    audience: signer.audience,
+    issued: Math.floor(Date.now() / 1000),
+  });
+  const data = `${header}.${payload}`;
+  return `${data}.${sign(null, Buffer.from(data), signer.key).toString("base64url")}`;
+}
 export interface WorkflowProfile {
+  // An installed transport only. No caller-supplied address. Timeout reconciliation is authoritative.
+  readonly wake?: (message: WorkflowWake) => Promise<void>;
   readonly catalog: WorkflowCatalog;
   readonly runtime: PathRuntime;
   readonly verifier: KnowledgeCredentialVerifier;
@@ -489,7 +524,7 @@ export class WorkflowService {
       !active()
     )
       stop("SCOPE_DENIED", "worker");
-    return p.runtime.transaction(async (db) => {
+    const notice = await p.runtime.transaction(async (db) => {
       await db.query("set local role ks_path_writer");
       await db.query("select set_config('ks.project',$1,true)", [worker.project]);
       const queue = new PathJournal(db, worker, "queue");
@@ -567,8 +602,25 @@ export class WorkflowService {
         };
       });
       if (!active()) stop("SCOPE_DENIED", "worker");
-      return true;
+      return {
+        schema: "ks.wake.v1",
+        tenant: i.tenant,
+        application: i.application,
+        binding: i.binding,
+        installation: p.runtime.installationId,
+        project: i.project,
+        run: i.run,
+        address: i.address,
+        attempt: i.attempt,
+        request: key.parse(job.data.logicalKey),
+        operation: operationId,
+        event: journal.requestId,
+      } satisfies WorkflowWake;
     });
+    if (!notice) return false;
+    // Send only after the disposition is durable. An unavailable receiver must never rerun work.
+    if (p.wake && active()) await p.wake(notice);
+    return true;
   }
 }
 
