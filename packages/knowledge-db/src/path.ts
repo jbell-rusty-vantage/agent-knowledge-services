@@ -124,3 +124,4 @@ export async function dispatchPath(
   if ("code" in value && value.code === "INTENT_STATE") throw new PathError("INTENT_STATE", "changed_since_preview");
   return value;
 }
+export * from "./ingestion/placement.js";

@@ -1,4 +1,5 @@
 // Called with ephemeral local connection settings on stdin by Design's mission_lab/path_lab.py.
+import { timingControls } from "./placement-timing.mjs";
 import assert from "node:assert/strict";
 import { randomUUID, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -242,6 +243,15 @@ try {
   await call("producer", "chain_write", {}, key(), 404);
   const input = { application, subject: { url: current.url } };
   const id = key();
+  runtime.transaction = async () => {
+    throw Object.assign(new Error("unrelated failure"), { code: "INVALID_CONTRACT", reason: "anchor" });
+  };
+  assert.deepEqual(await call("producer", "retrieve.preflight", input, key(), 503), {
+    code: "CAPABILITY_UNAVAILABLE",
+    reason: "transaction",
+  });
+  runtime.transaction = transaction;
+  await call("reader", "ingest.submit", {}, key(), 403);
   const initial = await call("producer", "retrieve.preflight", input, id);
   console.log("before", initial.head, initial.encounterWatermark);
   const registration = ai ? await register(source) : null;
@@ -408,6 +418,17 @@ try {
       serves: { contentType: "ai-claim", outputRevision: revision },
       idempotencyKey: key(),
     };
+    const timing = await timingControls({
+      call,
+      caller: grants[0].grant.caller,
+      head: seen.head,
+      anchor,
+      submit,
+      statement,
+      source,
+      literal,
+    });
+    console.log("placement preview", timing.digest);
     const receiptCount = () =>
       transaction(async (db) => {
         await db.query("set local role ks_path_writer");
@@ -541,6 +562,27 @@ try {
     await call("reader", "retrieve.query", { ...query, name: "evidence.claim_triage" }, key(), 409);
     await call("reader", "retrieve.query", { ...query, name: "unknown" }, key(), 409);
     assert.equal(await countClaims(), 1);
+    const bundle = {
+      tenant,
+      project,
+      application,
+      installed,
+      pin,
+      timing,
+      claimId,
+      query,
+      head: found.head,
+      receipt: effect.receipt,
+      revision,
+      proof: determination,
+      source: { id: source.id, locator: exact.span },
+      contrary: { id: objection.id, locator: span(objection, contrary.encounterId) },
+      readbackFailures: 0,
+      context: prefix,
+      authored,
+    };
+    writeFileSync(join(root, project + "-placement.json"), JSON.stringify(bundle, null, 2), { flag: "wx" });
+    console.log("frozen placement", project, hash(bundle));
     console.log("fresh reader proposed", claimId, found.head);
     console.log("committed", effect.receipt);
   }
