@@ -1,0 +1,2350 @@
+{
+  "version": "1.2.0",
+  "status": "local candidate delta",
+  "base": "sha256:bc0ec247ecdc3f8c0ce46c65e825672e941694bf6c633a50498e0b5d7d822493",
+  "removed": [
+    "ingest.plan",
+    "assert.chain"
+  ],
+  "registryHash": "sha256:1f5580e212e18a09c44b2f063ebbc335defc63e33cdf43927326c347b5377881",
+  "entryHashes": {
+    "retrieve.query": "sha256:7d6a8038fe84b7b90d7ceabb539f7664435ab0a14fdd8784898c10bb39be9c1c",
+    "retrieve.preflight": "sha256:94722a6c69f559c1a1115078a48c3b9e1934e5f31b9034d3f1d8cf61ef805488",
+    "discover.search": "sha256:9ec16370b68ce823b7c6c5ad5f9d5921f4410e9aaa6f6844b713e5d82afbf9cc",
+    "discover.import": "sha256:712fd8bd642c865551fd4d097016ac7632340e2899c73eda1ef13b3956a4a4cf",
+    "discover.select": "sha256:9f478818efb322414a0d906b58bb7a56606945ff2165e96319c21dc5e9612e13",
+    "inspect.capture_source": "sha256:f45b875b3ad060e08dc583170427f195a8eefaf80b304d6c2b0650efc1d3d4ab",
+    "verify.exact": "sha256:f123fa9d20f4c1097e8f37a9a6fe18b3c9d7e8d175afc54b195e2de2099aeb1b",
+    "evaluate.judge": "sha256:097ddd3c8b2300f1c69af42f40523e281854f07a749c3f865b431535c0e47ddf",
+    "ingest.submit": "sha256:cd09f39f3bb170c3585c901fddeca13c6276b7147ff52ddb98140e3fb9aa197a",
+    "ingest.preview": "sha256:744100d2db28c652a38e187cdc0414201de0995f2b1c7c23928ef73a8c0b5a71",
+    "ingest.approve": "sha256:6064a0f735a7eca236b9b5c23bddbc1e06ab57f8b2b2d6664666a6404b2100c7",
+    "ingest.apply": "sha256:2f41f68a8bd1ecafe52dbbcb377f9a5ab264f29806a8a9d4cefe88ed1df237f4",
+    "ingest.receipt": "sha256:ee24dc76535cc3641333c4665e6e2ccd56403c9befdc67aa165c8ec53a71d9cd",
+    "transform.decide": "sha256:c902458138455cdb072f870d24f06557ab0004a0a152bd16486a81fcbde97a67"
+  },
+  "upsert": [
+    {
+      "id": "retrieve.query",
+      "verb": "retrieve",
+      "class": "read",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "knowledge.read",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/db_read_intent"
+          ],
+          "mcp": [
+            "knowledge_retrieve"
+          ],
+          "cli": [
+            "ks retrieve query <name>"
+          ]
+        }
+      ],
+      "mcp": "knowledge_retrieve",
+      "exclusion": null,
+      "handler": "retrieve.query",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "params": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "head": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "encounterWatermark": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "limit": {
+            "default": 100,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "application",
+          "name",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "head": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "encounterWatermark": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "columns": {
+            "maxItems": 128,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "rows": {
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "maxItems": 128,
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "omitted": {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "name",
+          "head",
+          "encounterWatermark",
+          "columns",
+          "rows",
+          "counts",
+          "omitted",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "retrieve.preflight",
+      "verb": "retrieve",
+      "class": "read",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "knowledge.read",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/retrieve_preflight"
+          ],
+          "mcp": [
+            "knowledge_retrieve"
+          ],
+          "cli": [
+            "ks retrieve preflight"
+          ]
+        }
+      ],
+      "mcp": "knowledge_retrieve",
+      "exclusion": null,
+      "handler": "retrieve.preflight",
+      "bounds": "checked",
+      "since": "1.2.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "subject": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "entity": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "outputs": {
+                "maxItems": 32,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "head": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "encounterWatermark": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "only": {
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        },
+        "required": [
+          "application",
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "packetId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "head": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "encounterWatermark": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "reads": {
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "held": {
+                  "type": "boolean"
+                },
+                "columns": {
+                  "maxItems": 128,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "rows": {
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "maxItems": 128,
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "counts": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                },
+                "omitted": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "purpose",
+                "query",
+                "held",
+                "columns",
+                "rows",
+                "counts",
+                "omitted"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "packetId",
+          "head",
+          "encounterWatermark",
+          "at",
+          "reads",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "discover.search",
+      "verb": "discover",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/source_discover"
+          ],
+          "mcp": [
+            "knowledge_discover"
+          ],
+          "cli": [
+            "ks discover search"
+          ]
+        }
+      ],
+      "mcp": "knowledge_discover",
+      "exclusion": null,
+      "handler": "discover.search",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "results": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "url",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "question",
+          "observedAt",
+          "query",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "encounterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "encounterId",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "discover.import",
+      "verb": "discover",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/source_import"
+          ],
+          "mcp": [
+            "knowledge_discover"
+          ],
+          "cli": [
+            "ks discover import"
+          ]
+        }
+      ],
+      "mcp": "knowledge_discover",
+      "exclusion": null,
+      "handler": "discover.import",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "results": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "url",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "question",
+          "observedAt",
+          "query",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "encounterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "encounterId",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "discover.select",
+      "verb": "discover",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/source_select"
+          ],
+          "mcp": [
+            "knowledge_discover"
+          ],
+          "cli": [
+            "ks discover select"
+          ]
+        }
+      ],
+      "mcp": "knowledge_discover",
+      "exclusion": null,
+      "handler": "discover.select",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "search": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "choices": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 49
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "reject",
+                    "contrary"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "index",
+                "action",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "question",
+          "observedAt",
+          "search",
+          "choices"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "encounterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "encounterId",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "inspect.capture_source",
+      "verb": "inspect",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/capture_source"
+          ],
+          "mcp": [
+            "knowledge_inspect"
+          ],
+          "cli": [
+            "ks inspect capture_source"
+          ]
+        }
+      ],
+      "mcp": "knowledge_inspect",
+      "exclusion": null,
+      "handler": "inspect.capture_source",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "selection": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 49
+          },
+          "effectiveAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "rights": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "mediaType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "losses": {
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        },
+        "required": [
+          "question",
+          "observedAt",
+          "selection",
+          "index",
+          "effectiveAt",
+          "rights",
+          "ref",
+          "edition",
+          "mediaType",
+          "losses"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "encounterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "encounterId",
+          "characters",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "verify.exact",
+      "verb": "verify",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/verify_exact"
+          ],
+          "mcp": [
+            "knowledge_evaluate"
+          ],
+          "cli": [
+            "ks verify exact"
+          ]
+        }
+      ],
+      "mcp": "knowledge_evaluate",
+      "exclusion": null,
+      "handler": "verify.exact",
+      "bounds": "checked",
+      "since": "1.2.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "span": {
+            "type": "object",
+            "properties": {
+              "capture": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "end": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "capture",
+              "digest",
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "metrics": {
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        },
+        "required": [
+          "question",
+          "span",
+          "quote",
+          "version",
+          "metrics"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "verificationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "contrary": {
+            "type": "boolean"
+          },
+          "semanticEligibility": {
+            "type": "boolean"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "verificationId",
+          "ok",
+          "contrary",
+          "semanticEligibility",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "evaluate.judge",
+      "verb": "evaluate",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/evaluate_judge"
+          ],
+          "mcp": [
+            "knowledge_evaluate"
+          ],
+          "cli": [
+            "ks evaluate judge"
+          ]
+        }
+      ],
+      "mcp": "knowledge_evaluate",
+      "exclusion": null,
+      "handler": "evaluate.judge",
+      "bounds": "checked",
+      "since": "1.2.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "verificationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "proposition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "question",
+          "verificationId",
+          "proposition",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "judgmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "judge": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "producerFamily": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "sameFamily": {
+            "type": "boolean"
+          },
+          "support": {
+            "type": "boolean"
+          },
+          "attribution": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "costMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "judgmentId",
+          "judge",
+          "revision",
+          "producerFamily",
+          "family",
+          "sameFamily",
+          "support",
+          "attribution",
+          "explanation",
+          "costMicros",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "ingest.submit",
+      "verb": "ingest",
+      "class": "propose",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/ingest_submit"
+          ],
+          "mcp": [
+            "knowledge_ingest"
+          ],
+          "cli": [
+            "ks ingest submit"
+          ]
+        }
+      ],
+      "mcp": "knowledge_ingest",
+      "exclusion": null,
+      "handler": "ingest.submit",
+      "bounds": "checked",
+      "since": "1.2.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "sql",
+              "cypher"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200000
+          },
+          "additionalPurpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "serves": {
+            "type": "object",
+            "properties": {
+              "contentType": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "outputRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "contentType"
+            ],
+            "additionalProperties": false
+          },
+          "slicer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "application",
+          "language",
+          "statement",
+          "slicer",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "object",
+            "properties": {
+              "application": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "language": {
+                "type": "string",
+                "enum": [
+                  "sql",
+                  "cypher"
+                ]
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200000
+              },
+              "serves": {
+                "type": "object",
+                "properties": {
+                  "contentType": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "outputRevision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "contentType"
+                ],
+                "additionalProperties": false
+              },
+              "slicer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "intentId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "statementHash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "purpose": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "origin": {
+                "type": "object",
+                "properties": {
+                  "runId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "unitAddress": {
+                    "type": "string",
+                    "maxLength": 900
+                  },
+                  "attempt": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "asserted": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "asserted"
+                ],
+                "additionalProperties": false
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "submitted",
+                  "refused"
+                ]
+              }
+            },
+            "required": [
+              "application",
+              "language",
+              "statement",
+              "slicer",
+              "intentId",
+              "statementHash",
+              "purpose",
+              "origin",
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          "findings": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rule": {
+                  "type": "string",
+                  "enum": [
+                    "parse",
+                    "schema_change",
+                    "outside_write_list",
+                    "other_owner",
+                    "verification_state",
+                    "outside_effect"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "what": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "rule",
+                "at",
+                "what"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "intent",
+          "findings",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "idempotencyKey"
+    },
+    {
+      "id": "ingest.preview",
+      "verb": "ingest",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/ingest_preview"
+          ],
+          "mcp": [
+            "knowledge_ingest"
+          ],
+          "cli": [
+            "ks ingest preview <intentId>"
+          ]
+        }
+      ],
+      "mcp": "knowledge_ingest",
+      "exclusion": null,
+      "handler": "ingest.preview",
+      "bounds": "checked",
+      "since": "1.2.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "expectedHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "intentId"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "changeSet": {
+            "type": "object",
+            "properties": {
+              "hash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "head": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "relations": {
+                "maxItems": 64,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "inserted": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "updated": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "deleted": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "rows": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "enum": [
+                              "insert",
+                              "update",
+                              "delete"
+                            ]
+                          },
+                          "before": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 2000
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "boolean"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "after": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 2000
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "boolean"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "before",
+                          "after"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "inserted",
+                    "updated",
+                    "deleted",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "counts": {
+                "type": "object",
+                "properties": {
+                  "rows": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "rows"
+                ],
+                "additionalProperties": false
+              },
+              "omitted": {
+                "type": "object",
+                "properties": {
+                  "rows": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "rows"
+                ],
+                "additionalProperties": false
+              },
+              "characters": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "hash",
+              "head",
+              "relations",
+              "counts",
+              "omitted",
+              "characters"
+            ],
+            "additionalProperties": false
+          },
+          "rowChecks": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rule": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "rowKey": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "path": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "outcome": {
+                  "type": "boolean"
+                },
+                "evidenceRef": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "rule",
+                "id",
+                "rowKey",
+                "path",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "rowCheckCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "omittedRowChecks": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "rowCheckManifestHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "postconditions": {
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "what": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "name",
+                "ok",
+                "what"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "intentId",
+          "changeSet",
+          "rowChecks",
+          "rowCheckCount",
+          "omittedRowChecks",
+          "rowCheckManifestHash",
+          "postconditions",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "ingest.approve",
+      "verb": "ingest",
+      "class": "person-only",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "decision.record",
+      "principals": [
+        "person"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/ingest_approve"
+          ],
+          "mcp": [],
+          "cli": [
+            "ks ingest approve <intentId>"
+          ]
+        }
+      ],
+      "mcp": null,
+      "exclusion": "person_only",
+      "handler": "ingest.approve",
+      "bounds": "checked",
+      "since": "1.2.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "changeSetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "intentId",
+          "changeSetHash",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "approvedBy": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "human"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "changeSetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "intentId",
+          "approvedBy",
+          "approvedAt",
+          "changeSetHash",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "idempotencyKey"
+    },
+    {
+      "id": "ingest.apply",
+      "verb": "ingest",
+      "class": "write",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "intent.apply",
+      "principals": [
+        "person",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/ingest_apply"
+          ],
+          "mcp": [],
+          "cli": [
+            "ks ingest apply"
+          ]
+        }
+      ],
+      "mcp": null,
+      "exclusion": "people_and_services",
+      "handler": "ingest.apply",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expectedHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "intentId",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "object",
+            "properties": {
+              "intentId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "receiptId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "statementHash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "changeSetHash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "head": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "appliedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "outputRevision": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "uses": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "intentId",
+              "receiptId",
+              "statementHash",
+              "changeSetHash",
+              "head",
+              "appliedAt",
+              "outputRevision",
+              "uses"
+            ],
+            "additionalProperties": false
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "receipt",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "idempotencyKey"
+    },
+    {
+      "id": "ingest.receipt",
+      "verb": "ingest",
+      "class": "read",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "knowledge.read",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": "path@1.2.0",
+      "bindings": [
+        {
+          "host": "executor",
+          "api": [
+            "POST /knowledge/ingest_receipt"
+          ],
+          "mcp": [
+            "knowledge_ingest"
+          ],
+          "cli": [
+            "ks ingest receipt"
+          ]
+        }
+      ],
+      "mcp": "knowledge_ingest",
+      "exclusion": null,
+      "handler": "ingest.receipt",
+      "bounds": "checked",
+      "since": "1.0.0",
+      "shape": "bare",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "receiptId"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "object",
+            "properties": {
+              "intentId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "receiptId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "statementHash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "changeSetHash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "head": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "appliedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "outputRevision": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "uses": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "intentId",
+              "receiptId",
+              "statementHash",
+              "changeSetHash",
+              "head",
+              "appliedAt",
+              "outputRevision",
+              "uses"
+            ],
+            "additionalProperties": false
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "receipt",
+          "characters"
+        ],
+        "additionalProperties": false
+      },
+      "idempotency": "requestId"
+    },
+    {
+      "id": "transform.decide",
+      "legacyId": "jev.decide",
+      "verb": "transform",
+      "class": "compute",
+      "kind": null,
+      "durable": false,
+      "auth": "caller",
+      "action": "operation.submit",
+      "principals": [
+        "person",
+        "agent",
+        "service"
+      ],
+      "admission": "admitted",
+      "requires": null,
+      "bindings": [
+        {
+          "id": "jev.decide",
+          "api": [],
+          "mcp": [],
+          "cli": [
+            "jev decide"
+          ],
+          "host": "jev"
+        },
+        {
+          "host": "lab",
+          "id": "transform.decide",
+          "api": [
+            "POST /knowledge/transform_decide"
+          ],
+          "cli": [
+            "ks transform decide"
+          ],
+          "mcp": [
+            "knowledge_transform"
+          ]
+        }
+      ],
+      "mcp": "knowledge_transform",
+      "exclusion": null,
+      "contract": null,
+      "handler": "decisionOperation",
+      "bounds": "approved predicates only",
+      "since": "1.0.0",
+      "wire": [],
+      "shape": "bare",
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": "schema-relevance@1"
+          },
+          "route": {
+            "enum": [
+              "jev",
+              "openai-decisions",
+              "openai-responses"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "request",
+              "require"
+            ]
+          },
+          "budget": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "questions": {
+                "minItems": 1,
+                "maxItems": 32,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]{0,35}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "state",
+              "questions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "version",
+          "route",
+          "mode",
+          "budget",
+          "payload"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "version",
+          "route",
+          "model",
+          "observed",
+          "attempt",
+          "logicalKey",
+          "inputDigest",
+          "latencyMs",
+          "usage",
+          "cost",
+          "results",
+          "authority"
+        ]
+      },
+      "idempotency": null,
+      "base": "sha256:bc0ec247ecdc3f8c0ce46c65e825672e941694bf6c633a50498e0b5d7d822493",
+      "status": "bounded decision candidate",
+      "routes": [
+        "jev",
+        "openai-decisions",
+        "openai-responses"
+      ]
+    }
+  ]
+}

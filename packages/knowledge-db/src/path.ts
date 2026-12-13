@@ -1,3 +1,5 @@
+import { contracts } from "./ingestion/path-contracts.js";
+export { contracts };
 import { Admission, type StatementPort } from "./ingestion/admission.js";
 import { Investigation, type InvestigationProfile, type Judge, type NamedReads } from "./ingestion/investigation.js";
 import { key, PathError, PathJournal, sha, stop, type PathSql, type PathCaller } from "./ingestion/path-journal.js";
@@ -114,6 +116,7 @@ export async function dispatchPath(
     if (rows.length !== 1) stop("SCOPE_DENIED", "path_installation");
     check();
     const result = await invoke(j, runtime, grant, op, input);
+    if (!("code" in result && result.code === "INTENT_STATE")) contracts[op][1].parse(result);
     check();
     return result;
   });
