@@ -31,3 +31,20 @@ An assessment carries a digest of the original caller, policy and grant in its i
 ## Restricted candidate checks
 
 The v1 content type accepts the subject entity facet. The v2 content type requires topic plus explicit assertion and span pairs. The host checks exact citation coverage, valid UTF-8, the 32,768 byte maximum and both item counts. Registration freezes a failed assertion or unsupported span for scoped review. Admission rechecks the assertion, exact fragment digest and support link. A missing, stale or unrelated fragment prevents reuse. The test retries one accepted capture and requires one stored row. It does not make a human decision.
+
+## Publish a report through the scoped Biotech binding
+
+Use the existing v2.2.0 descriptor when reopening historical records. For a new v2.4.0 installation select `BIOTECH_SCHEMA_RELEASE_V2_4_0` explicitly in the descriptor and admission options. Set `KS_BIOTECH_SCHEMA_RELEASE_DIGEST` to that exact digest for the service. Match the compiled pin, installed graph marker and executor before enabling a drain. The default stays v2.2.0. The executor checks the graph at the native boundary. A delivery also checks the served release before triggering its tenant. A mismatched v3 read cannot settle a dispatch.
+
+Choose the effect key and immutable revision before requesting approval. Use the trusted route for the installation and tenant. For the report proposal supply the returned fields before computing the decision digest.
+
+```ts
+const uidSegment = reportUidSegment({
+  installationId, tenantId, reportRevisionId: frozen.reportRevisionId, effectKey,
+})
+const proposal = { ...draft, ...reportPublishFields(frozen), uidSegment }
+```
+
+Identical text can have different evidence, authority and custody. In the absence of an explicit segment the native writer derives a report ID from kind and body alone. A v2.4.0 report without this scoped identity fails before admission. Do not rewrite a signed intent or retrofit a previous decision. Create a new revision with a new review when necessary.
+
+Run `node --import tsx scripts/check-graph-release.mjs` in KS. A positive admission leaves a pending receipt. Acknowledgment means that the marker and dispatch agree. For reuse require a separate eligible read for the expected revision, digest and use, then reopen the exact evidence bytes. A revoked decision can leave a valid historical marker. Hold the result if the authority, evidence or expected revision is missing.

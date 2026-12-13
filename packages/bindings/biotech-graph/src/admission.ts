@@ -28,7 +28,14 @@ import {
   TARGET_BINDING,
 } from "./contracts.js";
 import { jcs, sha256Bytes } from "./jcs.js";
-import { type FrozenReportBinding, assertReportBinding, biotechReportKind } from "./report.js";
+import {
+  type FrozenReportBinding,
+  assertReportBinding,
+  biotechReportKind,
+  reportUidSegment,
+  ReportBindingError,
+} from "./report.js";
+import { BIOTECH_SCHEMA_RELEASE_V2_2_0, BIOTECH_SCHEMA_RELEASE_V2_4_0 } from "./descriptor.js";
 
 /**
  * K06 exact-use admission (design section 7, Biotech): in ONE PostgreSQL transaction of the Biotech application
@@ -308,12 +315,37 @@ async function loadSealHead(
 export class BiotechGraphAdmission {
   constructor(
     private readonly db: ComponentDatabase,
-    private readonly installation: { readonly installationId: string; readonly applicationId?: string },
+    private readonly installation: {
+      readonly installationId: string;
+      readonly applicationId?: string;
+      readonly schemaReleaseDigest?: string;
+    },
   ) {}
 
   /** Admit the exact effect and enqueue its dispatch in ONE transaction; held/rejected writes no effect or dispatch. */
   async admitExactUse(scope: AuthScope, request: BiotechEffectRequest): Promise<AdmissionResult> {
     const origin = request.originatingOrigin ?? scope.origin;
+    const release = this.installation.schemaReleaseDigest ?? BIOTECH_SCHEMA_RELEASE_V2_2_0;
+    if ((request.intent.pins as { schemaReleaseDigest?: unknown } | undefined)?.schemaReleaseDigest !== release)
+      throw new BiotechAdmissionError("GRAPH_RELEASE_MISMATCH", "intent does not match the installed graph release");
+    if (release === BIOTECH_SCHEMA_RELEASE_V2_4_0) {
+      const proposals = request.intent.proposals;
+      for (const proposal of Array.isArray(proposals) ? proposals : []) {
+        if (proposal?.kind !== "report.publish") continue;
+        const uid = reportUidSegment({
+          installationId: this.installation.installationId,
+          tenantId: scope.tenant,
+          reportRevisionId: proposal.reportRevisionRef,
+          effectKey: request.effectKey,
+        });
+        if (uid !== proposal.uidSegment)
+          throw new ReportBindingError(
+            "REPORT_BINDING_MISMATCH",
+            "report identity does not bind this tenant, revision and effect",
+            ["uidSegment"],
+          );
+      }
+    }
     const effect = biotechEffect(request.intent, origin);
     try {
       return await this.db.transaction({ tenantId: scope.tenant, role: WRITER }, async (c) => {

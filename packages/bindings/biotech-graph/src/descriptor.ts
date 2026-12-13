@@ -7,6 +7,8 @@ import { BIOTECH_REPORT_KINDS, INTENT_V2, TARGET_BINDING } from "./contracts.js"
 
 /** BKS biotech-schema-v2.2.0 release digest (BKS `GET /describe`; pinned on 2026-10-25 by SV-11). */
 export const BIOTECH_SCHEMA_RELEASE_V2_2_0 = "sha256:2df9d3bc0548b92d317fc27ee1e3283fb6326a15709f199457423b6d9b025a74";
+/** Explicit opt-in. The historical descriptor and its evidence keep their previous pin. */
+export const BIOTECH_SCHEMA_RELEASE_V2_4_0 = "sha256:126973f3f89d765e9acd125d978cd9d69fe5328fe8b957af60866fcab6d330e3";
 
 /**
  * What the Biotech graph binding advertises (K01 `BindingDescriptor`): outbox delivery (`marker_plus_outbox`: the graph

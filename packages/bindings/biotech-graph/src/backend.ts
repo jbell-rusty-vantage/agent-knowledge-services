@@ -13,7 +13,8 @@ import {
 import { BiotechGraphAdmission, biotechEffect } from "./admission.js";
 import { BIOTECH_APPLY_CONTRACT, createBiotechApplyPort } from "./apply-port.js";
 import { TARGET_BINDING } from "./contracts.js";
-import { createDispatchDrain } from "./drain.js";
+import { createDispatchDrain, SCHEMA_RELEASE_ENV } from "./drain.js";
+import { BIOTECH_SCHEMA_RELEASE_V2_2_0 } from "./descriptor.js";
 import { PostgresOutboxDelivery } from "./outbox-delivery.js";
 import { biotechResearchBinding } from "./research-binding.js";
 
@@ -46,7 +47,11 @@ export async function createBiotechGraphPostgresBackend(
       }),
     apply: (db) =>
       createBiotechApplyPort(
-        new BiotechGraphAdmission(db, { installationId: options.installationId, applicationId: options.application }),
+        new BiotechGraphAdmission(db, {
+          installationId: options.installationId,
+          applicationId: options.application,
+          schemaReleaseDigest: drain?.env[SCHEMA_RELEASE_ENV]?.trim() || BIOTECH_SCHEMA_RELEASE_V2_2_0,
+        }),
         (intent, origin) => biotechEffect(intent, origin).boundEffectDigest,
       ),
     delivery: (db) => {

@@ -1,4 +1,21 @@
 import { BIOTECH_REPORT_KINDS, type BiotechReportKind, GRAPH_REPORT_KIND } from "./contracts.js";
+import { jcsDigest } from "./jcs.js";
+
+/** Compute before sealing the intent. A native default hashes only kind and body, which may be shared
+ * across tenants and revisions. The effect key is chosen by the caller before the payload is bound. */
+export function reportUidSegment(input: {
+  readonly installationId: string;
+  readonly tenantId: string;
+  readonly reportRevisionId: string;
+  readonly effectKey: string;
+}): string {
+  const { installationId, tenantId, reportRevisionId, effectKey } = input;
+  if (
+    ![installationId, tenantId, reportRevisionId, effectKey].every((value) => typeof value === "string" && value.trim())
+  )
+    throw new ReportBindingError("REPORT_BINDING_MISMATCH", "report identity is incomplete", ["uidSegment"]);
+  return `ks-${jcsDigest({ format: "ks.graph-report.v1", installationId, tenantId, reportRevisionId, effectKey }).slice(7)}`;
+}
 
 /**
  * Report kinds the Biotech graph binding materializes (K08 catalogue ids; BKS `ReportKind` values in
