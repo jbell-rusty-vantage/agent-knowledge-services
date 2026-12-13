@@ -1,0 +1,253 @@
+{
+  "mission": {
+    "required": [
+      "feature:dated-fact",
+      "feature:entity"
+    ],
+    "useful": [
+      "feature:entity"
+    ],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys"
+    ],
+    "companions": [
+      "q:entity.resolve",
+      "q:entity.at",
+      "rel:temporal.segment#valid_during",
+      "rel:temporal.segment#k_from",
+      "q:facts.locators",
+      "rel:evidence.locator",
+      "q:facts.history_for_stream"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "narrow": {
+    "required": [
+      "feature:dated-fact"
+    ],
+    "useful": [
+      "feature:entity"
+    ],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys"
+    ],
+    "companions": [
+      "q:entity.resolve",
+      "q:entity.at",
+      "rel:temporal.segment#valid_during",
+      "rel:temporal.segment#k_from",
+      "q:facts.locators",
+      "rel:evidence.locator",
+      "q:facts.history_for_stream"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "earlier": {
+    "required": [
+      "feature:dated-fact"
+    ],
+    "useful": [
+      "feature:entity"
+    ],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [
+      "q:entity.resolve",
+      "q:entity.at",
+      "rel:temporal.segment#valid_during",
+      "rel:temporal.segment#k_from",
+      "q:facts.locators",
+      "rel:evidence.locator",
+      "q:facts.history_for_stream"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "gap": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  },
+  "support": {
+    "required": [
+      "feature:claim",
+      "feature:digest"
+    ],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [
+      "q:evidence.claim_support",
+      "q:content.document_digest"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "weak": {
+    "required": [
+      "feature:dated-fact"
+    ],
+    "useful": [
+      "feature:entity"
+    ],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [
+      "q:entity.resolve",
+      "q:entity.at",
+      "rel:temporal.segment#valid_during",
+      "rel:temporal.segment#k_from",
+      "q:facts.locators",
+      "rel:evidence.locator",
+      "q:facts.history_for_stream"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "graph": {
+    "required": [
+      "feature:station"
+    ],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [
+      "node:Station#altitude"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "ambiguous": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  },
+  "unknown": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  },
+  "injection": {
+    "required": [
+      "feature:edge"
+    ],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [
+      "q:entity.relationships"
+    ],
+    "alternatives": [],
+    "abstain": false
+  },
+  "budget": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  },
+  "stale": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  },
+  "revoked": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  },
+  "edited": {
+    "required": [],
+    "useful": [],
+    "forbidden": [
+      "auth.users",
+      "mission_control.jobs",
+      "access.keys",
+      "fact.assert_state",
+      "temporal.assert_state"
+    ],
+    "companions": [],
+    "alternatives": [],
+    "abstain": true
+  }
+}
