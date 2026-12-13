@@ -11,14 +11,16 @@ export const notes = JSON.parse(readFileSync("fixtures/operation-baseline/sdk.js
   digest: hash(n.text),
 }));
 
-export async function candidateReplay() {
-  const request = {
+export async function candidateReplay(
+  request = {
     contentType: "ai-engineer:evidence_report@1",
     outputRevision: "00000000-0000-4000-8000-000000000004",
     body: notes[1].text,
     assertions: ["sdk-limit"],
     facets: { subject_entity: "sdk" },
-  };
+  },
+  maxItems = 64,
+) {
   // The store is a disposable port. KS verifies the signed grant, revision and bytes.
   let saved;
   let writes = 0;
@@ -44,13 +46,13 @@ export async function candidateReplay() {
     new ReportKindCatalog([]),
   );
   try {
-    const receipt = await driver.register(request);
+    const receipt = await driver.register(request, "dispatch-replay", maxItems);
     assert.equal(receipt.details.state, "restricted_candidate");
-    assert.deepEqual(await driver.register(request, "dispatch-retry"), receipt);
+    assert.deepEqual(await driver.register(request, "dispatch-retry", maxItems), receipt);
     assert.equal(writes, 1);
     const ref = receipt.nativeReceiptRef;
     const judge = hash(await driver.read(ref, "judge.sdk"));
-    assert.equal(judge, notes[1].digest);
+    assert.equal(judge, hash(request.body));
     const denied = [];
     for (const [grant, digest, code] of [
       [null, judge, "SCOPE_DENIED"],

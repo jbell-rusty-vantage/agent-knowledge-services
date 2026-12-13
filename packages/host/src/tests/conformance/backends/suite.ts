@@ -322,6 +322,7 @@ function envelopeFor(
   input: {
     readonly operation: OperationName;
     readonly payload: JsonValue;
+    readonly maxItems?: number;
     readonly effectKey?: string;
     readonly boundEffectDigest?: string;
     readonly nativeContract?: { readonly name: string; readonly version: string };
@@ -362,7 +363,7 @@ function envelopeFor(
       : null,
     governors: {
       deadline: "2099-01-01T00:00:00Z",
-      maxItems: 64,
+      maxItems: input.maxItems ?? 64,
       partialResults: "forbid",
       budget: { calls: 0, tokens: 0, costUsd: "0" },
     },
@@ -1704,9 +1705,10 @@ export async function candidateReplayDriver(entry: BackendConformance, kinds: Re
   const session = new Session(entry, store, kinds, true, origin);
   const driver = new Driver(session, await session.create(), () => "2026-05-04T00:00:00Z");
   return {
-    register(payload: JsonValue, dispatchId = "dispatch-replay") {
+    register(payload: JsonValue, dispatchId = "dispatch-replay", maxItems = 64) {
       const envelope = envelopeFor(session, {
         operation: "report.register",
+        maxItems,
         payload,
         requestId: "request-replay",
         effectKey: "effect-replay",
