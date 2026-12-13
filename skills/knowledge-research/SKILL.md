@@ -14,6 +14,8 @@ It holds judgment only. Facts live elsewhere:
 - **What exists today:** the one "Availability" section at the end of each file.
 - **What your domain adds:** its charter (source examples, how deep to ingest a repository or a paper).
 
+Use the effective job's tool list and budget for this turn. For a [single lookup or split investigation](references/method.md#scoped-work), start with the narrowest authorized read. Follow [the revision checklist](references/handback.md#revision-checklist) before submission. If a required tool is missing, stop the affected branch and hand back the exact gap. A method page grants no access.
+
 ## Five words
 
 | Word | Meaning |

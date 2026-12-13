@@ -119,6 +119,15 @@ Keep a candidate only when it is:
 
 List the rejected candidates with the reason for each, so the choice can be reviewed.
 
+<a id="scoped-work"></a>
+## Single lookup or split investigation
+
+1. Inspect the active grant and available operations. Set a question ID, project, purpose, valid time, knowledge cutoff and lookup ceiling. Save the head and encounter watermark separately. Recheck them on resume. A later capture can change the watermark without changing the admitted knowledge head.
+2. For one known release, use the offered history query. Open the dated passage behind the result. Check the offering, edition, unit and allocation basis. If the task ends there, hand back the exact revision and locator. A lookup needs no ingestion tool.
+3. For an orchestration question, split the shared quota, client retries and workflow recovery into separate obligations. Start with the authorized directory. After a miss on quota, search for rate limit history. Preserve both queries, rejected interpretations and why the second search changed. A search result is a lead. Capture and locate before citing. Preserve a contrary account of the allocation alongside the primary notice.
+4. Count each lookup and retry. If the budget expires before enterprise terms are found, record a gap for that branch. If capture is withheld, return the lead as unverified and leave its locator empty. Never switch to an unadvertised writer.
+5. Resume by reading the retained question, selected encounters and receipt for any uncertain effect. Reopen the same raw bytes using a fresh session grant. Ask for the target's placement card only after resolving a single destination under the current profile. An example cannot supply your source, amount, rights or approval.
+
 <a id="availability"></a>
 ## Availability, checked 2026-11-15
 

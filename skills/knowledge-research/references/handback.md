@@ -71,6 +71,14 @@ Good cost line: "Tavily 6 searches, 2 advanced; Firecrawl 3 scrapes, credits unk
 - If you edited a registered file, register it again. The handle follows the bytes.
 - Repeat nothing a reader can open: link the capture, quote only the located span.
 
+<a id="revision-checklist"></a>
+## Revision checklist
+
+- Freeze one packet or state an explicit abstention. Keep the question, both clocks, ordered source and encounter IDs, rejected leads, gaps and scope. Cite the exact capture digest, byte range and quote. Keep the raw partner for each derived passage.
+- For each factual use, identify the assertion, support set, contrary spans, and the text range, item or structured field where the assertion occurs. A locator points into a specific revision. A changed file or collection needs a new revision and a fresh coverage check. Identify any documented non-claim exception.
+- Submit the declared output and its required facets. Link the returned revision and restricted registration receipt. Separate the producer's proposal from the independent judgment and the signed admission decision. A proposal may remain pending after a successful write.
+- Ask a fresh reader to find the result without producer notes. Preserve a failed readback with the original receipt and hold release. List dependent reports or lessons when a source changes and keep the old revision available under its original access policy.
+
 <a id="availability"></a>
 ## Availability, checked 2026-11-15
 

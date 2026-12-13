@@ -541,7 +541,8 @@ try {
   console.log("One HTTP gateway over platform, executor and Jev.", report.mounted);
   const base = load("fixtures/checkpoint-0/effective-jobs.json");
   assert.equal(base.registryHash, entry.registryHash);
-  const method = readFileSync("skills/knowledge-retrieval-and-evidence/SKILL.md", "utf8").replaceAll("\r\n", "\n");
+  const method = readFileSync("fixtures/checkpoint-1/retrieval-method.txt", "utf8").replaceAll("\r\n", "\n");
+  assert.equal(hash(method), "sha256:97b8ef77ada1b9c69e43aa538221839358e1955976576e88eedeb8a900fa09b3");
   function preview(job, route) {
     const { initial, onDemand } = job;
     const ids = route ? report.vector[route].tools : initial.tools.map((t) => t.id);

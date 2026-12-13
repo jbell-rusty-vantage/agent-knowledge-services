@@ -38,8 +38,14 @@ const isolate = (notes) =>
   notes.map(({ id, text, digest, effective, learned }) => ({ id, text, digest, effective, learned }));
 
 function compose(job, { caps = harness, actual = grants, head = domain.head, enabled = true } = {}) {
-  const skill = manifest.skills.find((s) => s.id === job.skill);
+  const skill = { ...manifest.skills.find((s) => s.id === job.skill) };
   const text = skillText(skill.path);
+  // Replay only. The checkpoint recorded a catalog label newer than the embedded body.
+  if (skill.id === "knowledge-retrieval-and-evidence") {
+    skill.version = "1.3.0";
+    assert.equal(hash(text), "sha256:0571ff8ef1407b32a465cc5879d82bb8eeac92d064f64113564a86887d9e28d9");
+    assert.match(text, /version: "1\.2\.0"/);
+  }
   const at = text.indexOf(job.method);
   assert.ok(at >= 0);
   const method = text.slice(at).split(/\n## /)[0].trim().split("\n").slice(0, 7).join("\n");

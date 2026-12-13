@@ -15,7 +15,7 @@ export interface SkillSummary {
 export const SKILL_CATALOG: readonly SkillSummary[] = [
   {
     "name": "knowledge-research",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Research method and verification for a knowledge base, loaded before a task searches for sources, captures evidence, states or checks a claim, or hands research back.",
     "surfaces": [
       "executor-cli",
@@ -146,7 +146,7 @@ export const SKILL_CATALOG: readonly SkillSummary[] = [
   },
   {
     "name": "knowledge-retrieval-and-evidence",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "Use when planning scoped knowledge retrieval, inspecting retrieval explanations, or building immutable evidence packets.",
     "surfaces": [
       "platform-cli",

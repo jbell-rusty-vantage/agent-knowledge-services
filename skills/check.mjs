@@ -11,7 +11,7 @@
  *   executor operations  apps/verification-executor/src/knowledge/operations.ts (SV-17 retired the recovery and content-link operations)
  *   executor MCP tools   apps/verification-executor/src/mcp.ts  (verify_* tools and knowledge_guide), the K01 tools of
  *                        src/knowledge-operation/mcp-tools.ts, and the operations above
- *   platform CLI (ks)    apps/cli/src/ks-commands.ts KS_COMMANDS; remote status from apps/cli/src/commands.ts CLI_COMMANDS
+ *   platform CLI (ks)    apps/cli/src/catalog.ts and ks-commands.ts; remote status from apps/cli/src/commands.ts CLI_COMMANDS
  *   platform MCP tools   apps/mcp/src/catalog.ts and tools/verify.ts
  *   Jev MCP / CLI        apps/jev/src/{mcp,index}.ts
  * When apps/verification-executor/dist/knowledge.js exists, its `ops` output is compared against the
@@ -94,21 +94,27 @@ function platformCommands() {
   return commands;
 }
 
-function platformMcpTools() {
+async function platformMcpTools() {
+  // The compatibility table and the grouped gateway share one operation source.
   const catalog = read(join(repoRoot, "apps/mcp/src/catalog.ts"));
-  const catalogEnd = catalog.indexOf("export type McpToolName");
-  const systemStart = catalog.indexOf("export const SYSTEM_MCP_TOOL_NAMES");
-  const systemEnd = catalog.indexOf("export const FORBIDDEN_MCP_CAPABILITIES");
-  if (catalogEnd < 0 || systemStart < 0 || systemEnd < 0) die("platform MCP catalog markers changed");
-  const bounded = catalog.slice(catalog.indexOf("export const MCP_TOOL_CATALOG"), catalogEnd);
-  const verification = catalog.slice(catalog.indexOf("export const VERIFICATION_MCP_TOOL_NAMES"), systemStart);
-  // The tools that read no tenant data (knowledge_describe).
-  const system = catalog.slice(systemStart, systemEnd);
+  if (!catalog.includes("MCP_TOOL_CATALOG = knowledgeToolKinds") ||
+      !catalog.includes("VERIFICATION_MCP_TOOL_NAMES = verificationSubmitTools")) die("platform MCP registry wiring changed");
+  const { tsImport } = await import("tsx/esm/api");
+  const { knowledgeToolKinds, verificationSubmitTools, registry } = await tsImport("../packages/contracts/src/operations/registry.ts", import.meta.url);
+  const { commandName } = await tsImport("../packages/contracts/src/operations/surface.ts", import.meta.url);
+  const cli = read(join(repoRoot, "apps/cli/src/catalog.ts"));
+  if (!cli.includes("registry.flatMap") || !cli.includes("commandName(r)")) die("platform CLI registry wiring changed");
+  for (const row of registry) {
+    const name = commandName(row);
+    if (name && !platform.has(name.slice(3))) platform.set(name.slice(3), "admitted");
+  }
+  const groups = registry.map(row => row.mcp).filter(Boolean);
+  const system = catalog.slice(catalog.indexOf("export const SYSTEM_MCP_TOOL_NAMES"), catalog.indexOf("export const FORBIDDEN_MCP_CAPABILITIES"));
   const group = read(join(repoRoot, "apps/mcp/src/tools/verify.ts"));
+  const names = [...system.matchAll(/"([a-z][a-z0-9_]*)"/g)].map(match => match[1]);
+  if (!names.length || !names.every(n => groups.includes(n)) || !verificationSubmitTools.length || !Object.keys(knowledgeToolKinds).length) die("platform MCP coverage incomplete");
   return new Set([
-    ...[...bounded.matchAll(/^\s*"?([a-z][a-z0-9_]*)"?:/gm)].map((match) => match[1]),
-    ...[...verification.matchAll(/"([a-z][a-z0-9_]*)"/g)].map((match) => match[1]),
-    ...[...system.matchAll(/"([a-z][a-z0-9_]*)"/g)].map((match) => match[1]),
+    ...Object.keys(knowledgeToolKinds), ...verificationSubmitTools, ...groups,
     ...[...group.matchAll(/"(verify_[a-z0-9_]+)"/g)].map((match) => match[1]),
   ]);
 }
@@ -125,7 +131,7 @@ const ksCommand = (words) => {
   return undefined;
 };
 const platform = platformCommands();
-const platformTools = platformMcpTools();
+const platformTools = await platformMcpTools().catch(error => die(error.message));
 const jevSource = read(join(repoRoot, "apps/jev/src/mcp.ts"));
 const jevTools = new Set([...jevSource.matchAll(/registerTool\(\s*"(jev_[a-z0-9_]+)"/g)].map(match => match[1]));
 const jevCliSource = read(join(repoRoot, "apps/jev/src/index.ts"));

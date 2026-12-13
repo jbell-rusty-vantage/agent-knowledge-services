@@ -3,7 +3,7 @@ name: knowledge-retrieval-and-evidence
 description: Use when planning scoped knowledge retrieval, inspecting retrieval explanations, or building immutable evidence packets.
 license: Proprietary
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   contract: "knowledge-service/v1"
 ---
 
@@ -29,3 +29,9 @@ For “How often can I call the SDK?” use the question as `plan.query`. Inspec
 2. Poll `ks operation status --operation-id <uuid>` or call `knowledge_operation` with `operation.status`. When complete, inspect `retrieve.run_status` and `retrieve.packet` with the returned identifiers. An accepted submission proves no result yet.
 3. Compare channel ranks and missing evidence with `retrieve.explain`. Follow summary or context hits back to authorized original passages. Count repeated variants of the same passage once. Keep supporting and contrary evidence distinct.
 4. If `retrieve.replay` is available, use only the retained packet ID. Verify the digest and exact locator. Never provide substitute bytes or a storage address. Abstain when evidence is missing, revoked, ambiguous or outside scope. Never infer inaccessible counts or publish a result.
+
+## Reopen before answering
+
+An ID names a record. Use the delivered path for a file, the advertised reader for a reference, and the named section or JSON pointer within the correct revision. An index, digest or preview is insufficient. Read continuations to the end of the relevant passage. Check exact subject, edition, unit, basis, valid time and observation cutoff against the question. Cite the raw source and location for each material assertion. Separate the author's claim from what the evidence demonstrates.
+
+If a supplemental lookup fails, keep the passages you actually opened and state what remains unresolved. Missing required bytes, a broken raw partner or a revoked read blocks that use. Avoid turning a scoped gap into a statement of absence. A conclusion must agree with the cited evidence, including contrary findings and limits on transfer to another subject.
