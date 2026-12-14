@@ -463,6 +463,15 @@ try {
       serves: { contentType: "ai-claim", outputRevision: revision },
       idempotencyKey: key(),
     };
+    if (config.readback) {
+      assert.equal(config.searchProjection, true);
+      runtime.statements.readback = {
+        version: "placement-readback@1",
+        policy: hash(config.readback),
+        source: exact.span,
+        questions: config.readback.questions,
+      };
+    }
     const timing = await timingControls({
       call,
       caller: grants[0].grant.caller,
@@ -539,6 +548,12 @@ try {
     const approve = { intentId, changeSetHash: preview.changeSet.hash, idempotencyKey: key() };
     await call("producer", "ingest.approve", approve, key(), 403);
     await call("person", "ingest.approve", { ...approve, changeSetHash: hash("obsolete") }, key(), 409);
+    if (config.readback) {
+      const plan = runtime.statements.readback;
+      runtime.statements.readback = { ...plan, policy: hash("other") };
+      await call("person", "ingest.approve", { ...approve, idempotencyKey: key() }, key(), 403);
+      runtime.statements.readback = plan;
+    }
     const accepted = await call("person", "ingest.approve", approve);
     assert.equal(accepted.approvedBy.id, identities.person.actor.id);
     const second = await call("producer", "ingest.preview", { intentId });
@@ -586,6 +601,13 @@ try {
       idempotencyKey: key(),
     });
     apply.idempotencyKey = key();
+    if (config.readback) {
+      const plan = runtime.statements.readback;
+      delete runtime.statements.readback;
+      await call("worker", "ingest.apply", { ...apply, idempotencyKey: key() }, key(), 403);
+      assert.equal(await countClaims(), 0);
+      runtime.statements.readback = plan;
+    }
     const effect = await call("worker", "ingest.apply", apply);
     assert.equal(await countClaims(), 1);
     await server.close();

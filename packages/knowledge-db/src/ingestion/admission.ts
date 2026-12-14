@@ -1,5 +1,6 @@
 import { digestBytes } from "@aiengineer/knowledge-operation-protocol";
 import { z } from "zod";
+import { ReadbackPlan } from "./readback.js";
 import {
   hash,
   key,
@@ -70,6 +71,8 @@ export interface StatementPort {
   bindingHash: string;
   checksHash: string;
   usesRelation?: string;
+  /** Optional binding-owned placement checklist. Included in the approved change digest. */
+  readback?: ReadbackPlan;
   head(db: PathSql): Promise<string>;
   lockHead(db: PathSql, head: string): Promise<void>;
   inspect(input: Proposal): Promise<z.infer<typeof Finding>[]>;
@@ -126,6 +129,8 @@ export class Admission {
       stop("SCOPE_DENIED", "binding");
     const purpose = [caller.purpose, input.additionalPurpose].filter(Boolean).join(" / ");
     if (purpose.length > 500) stop("INVALID_CONTRACT", "purpose");
+    const checklist =
+      this.binding.readback === undefined ? {} : { readback: ReadbackPlan.parse(this.binding.readback) };
     return j.once("ingest.submit", input, async (intentId) => {
       const findings = z
         .array(Finding)
@@ -145,7 +150,7 @@ export class Admission {
         origin: caller.origin,
         state: findings.length ? "refused" : "submitted",
       };
-      return { subject: intentId, data: { input, statementHash }, reply: { intent, findings } };
+      return { subject: intentId, data: { input, statementHash, ...checklist }, reply: { intent, findings } };
     });
   }
   private async load(intentId: string) {
@@ -160,8 +165,15 @@ export class Admission {
     const approved = events.find((e) => e.operation === "ingest.approve" && preview && e.seq > preview.seq);
     return { first, input, preview, approved, applied };
   }
+  private checklist(first: StoredEvent) {
+    const digest = (plan: unknown) => (plan === undefined ? undefined : hash(ReadbackPlan.parse(plan)));
+    const readbackHash = digest(first.data.readback);
+    if (readbackHash !== digest(this.binding.readback)) stop("SCOPE_DENIED", "readback_pin");
+    return readbackHash === undefined ? {} : { readbackHash };
+  }
   private async compute(first: StoredEvent, input: Proposal, expected?: string) {
     const j = this.journal;
+    const checklist = this.checklist(first);
     const current = key.parse(await this.binding.head(j.db));
     if (expected !== undefined && current !== expected) stop("HEAD_MISMATCH", "knowledge");
     await j.db.query("savepoint ks_preview");
@@ -187,6 +199,7 @@ export class Admission {
       changes,
       postconditions,
       rowCheckManifestHash,
+      ...checklist,
     });
     const changeSet = measured({ hash: digest, head: current, ...project(changes) });
     const reply = {
@@ -200,6 +213,7 @@ export class Admission {
     };
     const data = {
       hash: digest,
+      ...checklist,
       head: current,
       changes,
       rowChecks,
@@ -232,6 +246,7 @@ export class Admission {
       if (first.actor === id) stop("FORBIDDEN", "self_approval");
       if (applied) stop("INTENT_STATE", "applied");
       if (!preview) stop("INTENT_STATE", "not_previewed");
+      if (preview.data.readbackHash !== this.checklist(first).readbackHash) stop("SCOPE_DENIED", "readback_pin");
       if (preview.data.hash !== input.changeSetHash) stop("INTENT_STATE", "stale_preview");
       if (!preview.data.passed) stop("POSTCONDITION_FAILED", "preview");
       if (preview.data.head !== (await this.binding.head(j.db))) stop("HEAD_MISMATCH", "knowledge");
@@ -279,7 +294,16 @@ export class Admission {
         outputRevision: intent.input.serves?.outputRevision ?? null,
         uses,
       };
-      return { subject, data: { committed: true, reference, approval: intent.approved.event_id }, reply: { receipt } };
+      return {
+        subject,
+        data: {
+          committed: true,
+          reference,
+          approval: intent.approved.event_id,
+          ...(data.readbackHash ? { readbackHash: data.readbackHash } : {}),
+        },
+        reply: { receipt },
+      };
     });
   }
   async receipt(raw: unknown) {
