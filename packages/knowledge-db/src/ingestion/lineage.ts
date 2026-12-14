@@ -46,6 +46,9 @@ const correction = "lineage.correct";
 export interface LineageAccess {
   // All checks derive from active authority in the host, never the supplied envelope.
   permits(action: "record" | "correct" | "read" | "history", ref: string): boolean;
+  // Final synchronous source check must use current grants, including rights
+  // on captures other than the requested one. bytes also enforces custody.
+  permitsSource(source: SourceTrace): boolean;
   verify(value: IndexedRevision): Promise<boolean>;
   acceptsReplacement(fragment: string, replacement: IndexedRevision): Promise<boolean>;
   bytes(source: SourceTrace): Promise<Uint8Array>;
@@ -68,11 +71,16 @@ export class Lineage {
   private async lookup(id: string) {
     this.authorize("read", id);
     const found = (await this.j.history(id)).filter((e) => e.operation === registration);
-    if (found.length !== 1) stop("NOT_FOUND", "revision");
-    return this.check(found[0]!);
+    const [row] = found;
+    if (!row || found.length !== 1) stop("NOT_FOUND", "revision");
+    return this.check(row);
+  }
+  private authorizeSource(span: SourceTrace) {
+    if (!this.access.permitsSource(structuredClone(span))) stop("SCOPE_DENIED", "source");
   }
   private async trace(s: SourceTrace) {
-    const bytes = await this.access.bytes(s);
+    this.authorizeSource(s);
+    const bytes = await this.access.bytes(structuredClone(s));
     if (
       digestBytes(bytes) !== s.capture ||
       s.end > bytes.byteLength ||
@@ -85,7 +93,9 @@ export class Lineage {
     const rows = await this.j.query("and operation=$3 and data->'affected' ? $4 limit 1", [correction, id]);
     return rows.length !== 0;
   }
-  private async authorizeTree(root: IndexedRevision, history: boolean) {
+  private async authorizeTree(root: IndexedRevision, history: boolean, selected?: SourceTrace) {
+    let snapshot: Uint8Array | undefined;
+    const checked: IndexedRevision[] = [];
     const queue = [root],
       seen = new Set<string>();
     for (const entry of queue) {
@@ -94,13 +104,24 @@ export class Lineage {
       if (seen.size > 512) stop("INVALID_CONTRACT", "dependency_limit");
       if (history) this.authorize("history", entry.id);
       else if (await this.held(entry.id)) stop("INCOMPLETE_EVIDENCE", "correction");
-      for (const link of entry.uses) for (const span of link.sources) await this.trace(span);
+      checked.push(entry);
+      for (const link of entry.uses) {
+        for (const span of link.sources) {
+          const bytes = await this.trace(span);
+          if (selected === span) snapshot = Uint8Array.from(bytes);
+        }
+      }
       for (const id of entry.dependsOn) if (!seen.has(id)) queue.push(await this.lookup(id));
     }
-    for (const id of seen) {
-      this.authorize("read", id);
-      if (history) this.authorize("history", id);
-    }
+    // No further asynchronous reads between rechecking this set and delivery.
+    const recheck = () => {
+      for (const entry of checked) {
+        this.authorize("read", entry.id);
+        if (history) this.authorize("history", entry.id);
+        for (const link of entry.uses) for (const span of link.sources) this.authorizeSource(span);
+      }
+    };
+    return { recheck, snapshot };
   }
   async record(input: IndexedRevision) {
     const entry = revision.parse(input);
@@ -113,37 +134,59 @@ export class Lineage {
       stop("INVALID_CONTRACT", "duplicate");
     await this.j.lock();
     if (!(await this.access.verify(structuredClone(entry)))) stop("INCOMPLETE_EVIDENCE", "verification");
-    await this.authorizeTree(entry, false);
+    const { recheck } = await this.authorizeTree(entry, false);
     const blocked = await this.j.query("and operation=$3 and subject=any($4::text[]) limit 1", [
       correction,
       entry.uses.flatMap((u) => u.sources.map((s) => s.fragmentDigest)),
     ]);
     if (blocked.length) stop("INCOMPLETE_EVIDENCE", "superseded");
-    this.authorize("record", entry.id);
-    return this.j.once(registration, entry, async (id) => {
-      if ((await this.j.history(entry.id)).some((e) => e.operation === registration))
-        stop("CONFLICT", "immutable_revision");
-      return {
-        subject: entry.id,
-        data: entry,
-        reply: { id, digest: hash(entry), status: "restricted", uses: entry.uses.length },
-      };
-    });
+    const confirm = () => {
+      this.authorize("record", entry.id);
+      recheck();
+    };
+    confirm();
+    const reply = await this.j.once(
+      registration,
+      entry,
+      async (id) => {
+        if ((await this.j.history(entry.id)).some((e) => e.operation === registration))
+          stop("CONFLICT", "immutable_revision");
+        confirm();
+        return {
+          subject: entry.id,
+          data: entry,
+          reply: { id, digest: hash(entry), status: "restricted", uses: entry.uses.length },
+        };
+      },
+      confirm,
+    );
+    confirm();
+    return reply;
   }
-  async read(id: string, historical = false) {
+  private async resolve(id: string, historical: boolean) {
     await this.j.lock();
     const entry = await this.lookup(id);
-    await this.authorizeTree(entry, historical);
-    return { entry, held: await this.held(id) };
+    const held = historical && (await this.held(id));
+    const { recheck } = await this.authorizeTree(entry, historical);
+    return { entry, held, recheck };
+  }
+  async read(id: string, historical = false) {
+    const { entry, held, recheck } = await this.resolve(id, historical);
+    recheck();
+    return { entry, held };
   }
   async open(id: string, occurrence: string, fragmentDigest: string, historical = false) {
-    const { entry, held } = await this.read(id, historical);
+    await this.j.lock();
+    const entry = await this.lookup(id);
     const link = entry.uses.find((u) => u.id === occurrence);
-    const span = link?.sources.find((s) => s.fragmentDigest === fragmentDigest);
-    if (!span) stop("NOT_FOUND", "use");
-    const bytes = await this.trace(span);
-    this.authorize("read", id);
-    return { span, bytes, held };
+    const matches = link?.sources.filter((s) => s.fragmentDigest === fragmentDigest) ?? [];
+    const held = historical && (await this.held(id));
+    const [span] = matches;
+    const { snapshot, recheck } = await this.authorizeTree(entry, historical, span);
+    recheck();
+    if (!span || !snapshot) stop("NOT_FOUND", "use");
+    if (matches.length !== 1) stop("INCOMPLETE_EVIDENCE", "ambiguous_source");
+    return { span, bytes: snapshot, held };
   }
   async affected(fragmentDigest: string) {
     sha.parse(fragmentDigest);
@@ -163,12 +206,14 @@ export class Lineage {
         affected.add(e.id);
       }
     }
+    this.authorize("read", fragmentDigest);
     return [...affected];
   }
   async correct(fragmentDigest: string, replacement: string) {
     await this.j.lock();
     this.authorize("correct", fragmentDigest);
-    const next = await this.read(replacement);
+    const next = await this.resolve(replacement, false);
+    next.recheck();
     if (next.entry.uses.some((u) => u.sources.some((s) => s.fragmentDigest === fragmentDigest)))
       stop("INVALID_CONTRACT", "same_premise");
     if (!(await this.access.acceptsReplacement(fragmentDigest, structuredClone(next.entry))))
@@ -176,11 +221,29 @@ export class Lineage {
     const input = { fragmentDigest, replacement, digest: hash(next.entry) };
     const affected = await this.affected(fragmentDigest);
     if (!affected.length || affected.includes(replacement)) stop("INVALID_CONTRACT", "correction_target");
-    this.authorize("correct", fragmentDigest);
-    return this.j.once(correction, input, async (id) => {
-      if ((await this.j.history(fragmentDigest)).some((e) => e.operation === correction))
-        stop("CONFLICT", "already_corrected");
-      return { subject: fragmentDigest, data: { ...input, affected }, reply: { id, affected, disposition: "recheck" } };
-    });
+    const confirm = () => {
+      this.authorize("correct", fragmentDigest);
+      this.authorize("read", fragmentDigest);
+      for (const id of affected) this.authorize("read", id);
+      next.recheck();
+    };
+    confirm();
+    const reply = await this.j.once(
+      correction,
+      input,
+      async (id) => {
+        if ((await this.j.history(fragmentDigest)).some((e) => e.operation === correction))
+          stop("CONFLICT", "already_corrected");
+        confirm();
+        return {
+          subject: fragmentDigest,
+          data: { ...input, affected },
+          reply: { id, affected, disposition: "recheck" },
+        };
+      },
+      confirm,
+    );
+    confirm();
+    return reply;
   }
 }

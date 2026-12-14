@@ -52,7 +52,7 @@ const identity = (id, kind = "service") => ({
 });
 const writer = identity(project);
 const person = identity(installationId, "human");
-const auth = { revoked: false, missing: false, changed: false };
+const auth = { race: null, revoked: false, missing: false, changed: false };
 const files = join(root, "files");
 mkdirSync(files, { recursive: true });
 const filename = (digest) => {
@@ -156,9 +156,14 @@ function retrieve(entry) {
 function lineage(sql, caller, requestId) {
   const journal = new PathJournal(sql, caller, requestId);
   return new Lineage(journal, {
-    permits: (action) =>
+    permits: (action, id) =>
+      !(auth.race?.closed && auth.race.action === action && id === past.id) &&
       !auth.revoked &&
       (action === "record" ? caller.id === writer.id : action === "correct" ? caller.id === person.id : true),
+    permitsSource: (span) =>
+      !auth.revoked &&
+      span.rights === "fixture" &&
+      !(auth.race?.closed && auth.race.action === "source" && span.fragmentDigest === superseded),
     async verify(entry) {
       const expected = editions.get(entry.id);
       if (!expected || hash(expected.entry) !== hash(entry)) stop("INCOMPLETE_EVIDENCE", "revision");
@@ -175,6 +180,7 @@ function lineage(sql, caller, requestId) {
     async bytes(span) {
       if (auth.revoked || span.rights !== "fixture") stop("SCOPE_DENIED", "source");
       if (auth.missing && span.fragment === source) stop("INCOMPLETE_EVIDENCE", "partner");
+      if (auth.race && ++auth.race.count === auth.race.last) auth.race.closed = true;
       return auth.changed && span.fragment === source ? Buffer.from("wrong bytes") : get(span.capture);
     },
   });
@@ -201,10 +207,35 @@ const index = (entry) =>
     return result;
   });
 const review = () => session(person, "correction/1", (api) => api.correct(superseded, text.id));
-const store = await buildStore(
-  sources,
-  JSON.parse(readFileSync("fixtures/domain-retrieval/comparison.json", "utf8")).bindings,
-);
+const { bindings } = JSON.parse(readFileSync("fixtures/domain-retrieval/comparison.json", "utf8"));
+function visibleDocs(entry, question, corpus) {
+  // Restrict before indexing. Invisible documents must not affect scores, rank,
+  // graph traversal, packet digest or the choice to abstain.
+  const visible = new Set(entry.uses.flatMap((u) => u.sources.map((s) => s.fragment)));
+  const docs = corpus.filter(
+    (d) =>
+      visible.has(d.id) &&
+      d.tenant === question.tenant &&
+      d.domain === question.domain &&
+      d.partition === question.partition &&
+      d.learned <= question.known &&
+      d.effective <= question.at,
+  );
+  const ids = new Set(docs.map((d) => d.id));
+  for (const doc of docs) {
+    const pins = entry.uses.flatMap((u) => u.sources.filter((s) => s.fragment === doc.id));
+    if (
+      pins.some(
+        (s) =>
+          s.capture !== digestBytes(Buffer.from(doc.capture)) ||
+          s.known !== doc.learned ||
+          s.effective !== doc.effective,
+      )
+    )
+      stop("INCOMPLETE_EVIDENCE", "rank_input");
+  }
+  return docs.map((d) => ({ ...d, links: (d.links ?? []).filter(([, target]) => ids.has(target)) }));
+}
 const questions = cases.filter((q) => q.domain === application && q.tenant === "A");
 const routes = ["review.bundle", "review.source", "review.impact", "review.find"];
 function reads(caller) {
@@ -249,27 +280,22 @@ function reads(caller) {
       const channel = profiles.find((p) => p.name === params.channel);
       if (!q || !channel) stop("SCOPE_DENIED", "question");
       const { entry } = await api.read(params.revision, history);
-      const visible = new Set(entry.uses.flatMap((u) => u.sources.map((s) => s.fragment)));
-      const result = await runQuery(
-        store,
-        sources,
-        q,
-        channel,
-        params.derived ? ["raw", "context", "authored"] : ["raw"],
-      );
+      const docs = visibleDocs(entry, q, sources);
+      if (!docs.length) return [];
+      const store = await buildStore(docs, { [application]: bindings[application] });
+      const result = await runQuery(store, docs, q, channel, params.derived ? ["raw", "context", "authored"] : ["raw"]);
       if (result.unsupported) stop("QUERY_NOT_ALLOWED", "channel");
-      return result.packet.ranked
-        .filter((h) => visible.has(h.source))
-        .map((h) => ({
-          source: h.source,
-          rank: h.rank,
-          variant: h.projection,
-          packet: result.digest,
-          at: q.at,
-          known: q.known,
-          channel: channel.name,
-          locator: h.quoteDigest,
-        }));
+      await api.read(params.revision, history);
+      return result.packet.ranked.map((h) => ({
+        source: h.source,
+        rank: h.rank,
+        variant: h.projection,
+        packet: result.digest,
+        at: q.at,
+        known: q.known,
+        channel: channel.name,
+        locator: h.quoteDigest,
+      }));
     },
   };
 }
@@ -430,6 +456,15 @@ try {
     },
     find(ai ? "old-label" : "quota-before", "named"),
   ];
+  const trial = questions.find((q) => q.id === (ai ? "quota-after" : "new-label"));
+  const isolated = visibleDocs(text, trial, sources);
+  const primary = isolated.find((d) => d.id === source);
+  assert(primary && !isolated.some((d) => d.id === oldSource));
+  assert.deepEqual(
+    visibleDocs(text, trial, [...sources, { ...primary, id: "invisible", capture: "unrelated" }]),
+    isolated,
+  );
+  assert.throws(() => visibleDocs(text, trial, [{ ...primary, capture: "substitution" }]), /rank_input/);
   const results = await fresh(attempts);
   const [a, b, old, dependent, hold, impacts, before, after, snapshot, retry, variants, substitution, misroute] =
     results.answers;
@@ -466,6 +501,27 @@ try {
     controls.push({ state, code });
     auth[state] = false;
   }
+  // Withdraw one specific permission as the final dependent source resolves.
+  // The lesson itself stays readable. Neither its history nor its bytes may leak.
+  const races = [];
+  const last = [lesson, past].flatMap((e) => e.uses.flatMap((u) => u.sources)).length;
+  for (const action of ["history", "read", "source"]) {
+    for (const method of ["open", "read"]) {
+      auth.race = { action, last, count: 0, closed: false };
+      try {
+        await assert.rejects(
+          session(person, uuid(), (api) =>
+            method === "read" ? api.read(lesson.id, true) : api.open(lesson.id, lesson.uses[0].id, superseded, true),
+          ),
+          /SCOPE_DENIED/,
+        );
+        assert(auth.race.closed);
+        races.push({ method, action, code: "SCOPE_DENIED" });
+      } finally {
+        auth.race = null;
+      }
+    }
+  }
   const replay = await fresh([attempts[0], attempts[1]]);
   assert.deepEqual(replay.answers, [a, b]);
   const report = {
@@ -479,6 +535,7 @@ try {
     selection: hash(current),
     held: corrected,
     controls,
+    races,
     revisions: [...editions.values()].map(({ entry, census, ref }) => ({ entry, census, ref })),
     placement: placement
       ? {
