@@ -10,12 +10,11 @@ import {
 import { CREDENTIAL_TOKEN_TYPE, CredentialClaimsSchema } from "../packages/knowledge-operation-protocol/src/index.ts";
 const encode = (x) => Buffer.from(JSON.stringify(x)).toString("base64url");
 
-export function fixtureIdentity({ tenant, application, binding }) {
+export function fixtureIdentity({ tenant, application, binding, installationId = randomUUID() }, exactEffect = null) {
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");
   const kid = randomUUID(),
     issuer = "fixture",
-    audience = "certification",
-    installationId = randomUUID();
+    audience = "certification";
   const verifier = new KnowledgeCredentialVerifier({
     issuer,
     audience,
@@ -51,8 +50,8 @@ export function fixtureIdentity({ tenant, application, binding }) {
       application,
       binding,
       origin,
-      operations: [port === "apply" ? "knowledge.plan_preview" : "knowledge.read"],
-      effect: null,
+      operations: [port === "apply" ? (exactEffect ? "knowledge.apply" : "knowledge.plan_preview") : "knowledge.read"],
+      effect: port === "apply" ? exactEffect : null,
       dispatchId: randomUUID(),
       recovery: null,
     };
@@ -67,6 +66,7 @@ export function fixtureIdentity({ tenant, application, binding }) {
       binding: verified.binding,
       origin: verified.origin,
       grants: verified.operations,
+      effect: verified.effect,
     };
   };
 }

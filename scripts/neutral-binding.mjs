@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { registerHooks } from "node:module";
 // Fail if the neutral exercise starts depending on a named profile or adapter.
 const guard = registerHooks({
@@ -37,8 +38,23 @@ try {
   assert.equal(reads, 1);
   const { certifyBinding, ports, fixtureIdentity } = await import("./certify-binding.mjs");
   const records = new Map();
+  // The fixture signs a single fixed-shape proposal. Production uses the v2 native effect digest.
+  function exact({ id, temperature }) {
+    assert.equal(typeof id, "string");
+    assert(Number.isSafeInteger(temperature));
+    const body = JSON.stringify([scope.tenant, pin, id, temperature]);
+    return { effectKey: id, boundEffectDigest: `sha256:${createHash("sha256").update(body).digest("hex")}` };
+  }
+  const proposal = { id: "day-1", temperature: 12 };
+  const signFor = (input) => fixtureIdentity(scope, exact(input));
+  const authenticate = signFor(proposal);
+  const permit = (actor, port) => actor.grants.includes(port === "apply" ? "knowledge.apply" : "knowledge.read");
   const handlers = {
-    apply: ({ id, temperature }) => {
+    apply: (input, actor) => {
+      const { id, temperature } = input;
+      const wanted = exact(input);
+      if (actor.effect?.effectKey !== wanted.effectKey || actor.effect.boundEffectDigest !== wanted.boundEffectDigest)
+        throw Error("EFFECT_MISMATCH");
       if (records.has(id) && records.get(id) !== temperature) throw Error("CONTENT_CONFLICT");
       records.set(id, temperature);
       return id;
@@ -51,17 +67,28 @@ try {
   };
   const installed = { ...pin, tenant: "A", ports };
   let active = installed;
-  const call = bindDomain(pin, () => active, handlers);
-  const id = call(scope, "apply", { id: "day-1", temperature: 12 });
-  assert.equal(call(scope, "officialRead", id), 12);
-  assert.equal(call(scope, "recordedRead", { id, at: 1 }), 12);
-  assert.deepEqual(call(scope, "reportProjection", id), { ref: id });
-  assert.deepEqual(call(scope, "schemaWorkspace", {}), ["temperature"]);
-  assert.deepEqual(call(scope, "rank", {}), [id]);
-  assert.throws(() => call({ ...scope, application: "other" }, "officialRead", id), /SCOPE_DENIED/);
-  const unsupported = bindDomain(pin, () => active, { officialRead: handlers.officialRead });
-  assert.deepEqual(unsupported.available(scope), ["officialRead"]);
-  assert.throws(() => unsupported(scope, "rank", {}), /PORT_UNAVAILABLE/);
+  const call = bindDomain(pin, () => active, handlers, permit);
+  const reader = await authenticate("officialRead");
+  const preview = await fixtureIdentity(scope)("apply");
+  for (const identity of [reader, preview]) {
+    assert(!call.available(identity).includes("apply"));
+    assert.throws(() => call(identity, "apply", proposal), /SCOPE_DENIED/);
+  }
+  const changed = { ...proposal, temperature: 14 };
+  const first = await authenticate("apply");
+  assert.deepEqual(call.available(first), ["apply"]);
+  assert.throws(() => call(first, "apply", changed), /EFFECT_MISMATCH/);
+  assert.equal(records.size, 0);
+  const id = call(await authenticate("apply"), "apply", proposal);
+  assert.equal(call(reader, "officialRead", id), 12);
+  assert.equal(call(reader, "recordedRead", { id, at: 1 }), 12);
+  assert.deepEqual(call(reader, "reportProjection", id), { ref: id });
+  assert.deepEqual(call(reader, "schemaWorkspace", {}), ["temperature"]);
+  assert.deepEqual(call(reader, "rank", {}), [id]);
+  assert.throws(() => call({ ...reader, application: "other" }, "officialRead", id), /SCOPE_DENIED/);
+  const unsupported = bindDomain(pin, () => active, { officialRead: handlers.officialRead }, permit);
+  assert.deepEqual(unsupported.available(reader), ["officialRead"]);
+  assert.throws(() => unsupported(reader, "rank", {}), /PORT_UNAVAILABLE/);
   const calls = {
     apply: { id, temperature: 12 },
     officialRead: id,
@@ -74,13 +101,15 @@ try {
     calls,
     installed,
     api: call,
-    authenticate: fixtureIdentity(scope),
+    authenticate,
     install: (next) => {
       active = next;
     },
     counters: () => [reads, ...records.entries()],
   });
-  assert.throws(() => call(scope, "apply", { id, temperature: 14 }), /CONTENT_CONFLICT/);
+  const another = await signFor(changed)("apply");
+  assert.throws(() => call(another, "apply", changed), /CONTENT_CONFLICT/);
+  assert.equal(call(reader, "officialRead", id), 12);
   assert.equal(records.size, 1);
   console.log("Neutral weather binding loaded without named imports. Six ports certified with one fixture record.");
 } finally {

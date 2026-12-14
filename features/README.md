@@ -9,6 +9,7 @@ package exports point at `dist`. `./dev test <package> <file>` is the same comma
 
 | Feature | What a user gets | Proof |
 | --- | --- | --- |
+| [Add a domain](add-domain.md) | Try a neutral profile, change its grants and compare six ports on AI Engineer and Biotech | `node --import tsx scripts/check-binding.mjs` |
 | [Checkpoint 4 walkthrough](checkpoint-4.html) · [Guide](checkpoint-4.md) | Compare three jobs, change a capability and reopen evidence across corrected revisions | `node --import tsx scripts/checkpoint-4.mjs` |
 | [Checkpoint 4 groundwork](domain-retrieval.html#outputs) | Reopen two scoped evidence selections across four output revisions | `node --import tsx scripts/domain-evidence.mjs` |
 | [Domain retrieval walkthrough](domain-retrieval.html) · [Test guide](domain-retrieval.md) | Trace frontier API, SDK and workflow evidence or compare a supplement label to a trial arm | `node --import tsx scripts/check-domain-retrieval.mjs` |
