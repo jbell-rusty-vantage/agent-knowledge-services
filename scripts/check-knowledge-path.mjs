@@ -31,6 +31,28 @@ const custody = new ComponentDatabase({ connectionString: config.registrar });
 const installed = await bindInstallation(db, { application, binding, installationId, tenants: [tenant] });
 assert.equal(installed.database, config.database);
 assert.equal(installed.componentVersion, "2.7.0");
+let selected;
+let recheck;
+if (Object.hasOwn(config, "selection")) {
+  assert(config.searchProjection === true && config.readback && config.selection);
+  const { selectedCapture } = await import("./selected-capture.mjs");
+  const read = (selector) => selectedCapture(custody, { application, tenant, installationId }, source, selector);
+  selected = await read(config.selection);
+  for (const key of [
+    "question",
+    "run",
+    "revision",
+    "claimsRevision",
+    "effectKey",
+    "bodyDigest",
+    "claimsDigest",
+    "sourceDigest",
+  ]) {
+    await assert.rejects(read({ ...config.selection, [key]: randomUUID() }), { code: "ERR_ASSERTION" });
+  }
+  recheck = async () => assert.deepEqual(await read(config.selection), selected);
+  console.log("selected capture", selected.question, selected.run, selected.revision);
+}
 const transaction = (work) =>
   db.transaction({ role: "knowledge_verification_reader", tenantId: tenant, statementTimeoutMs: 6000 }, work);
 const files = join(root, "files");
@@ -185,6 +207,7 @@ const runtime = {
     ? {
         statements: claimStatements(investigation, async (_j, producer, anchor) => {
           const target = proof.get(hash(anchor));
+          if (recheck && target?.producer === producer) await recheck();
           return target?.producer === producer ? target : undefined;
         }),
       }
@@ -262,7 +285,7 @@ try {
   const registration = ai ? await register(source) : null;
   if (ai) console.log("registration", registration.anchors[0].status, registration.replayed);
   const scenario = ai ? ["quota-may", "blog", "batch"] : ["label-v2", "listing", "variant"];
-  const question = key();
+  const question = selected?.question ?? key();
   const matches = scenario.map((id) => manifest.find((m) => m.id === id));
   const search = {
     question,
@@ -442,7 +465,7 @@ try {
   if (ai) {
     const anchor = registration.anchors[0].anchor;
     assert(anchor);
-    const revision = key();
+    const revision = selected?.revision ?? key();
     proof.set(hash(anchor), {
       producer: identities.producer.actor.id,
       verificationId: valid.verificationId,
@@ -641,6 +664,7 @@ try {
       head: found.head,
       receipt: effect.receipt,
       revision,
+      ...(selected ? { selected } : {}),
       proof: determination,
       source: { id: source.id, locator: exact.span },
       contrary: { id: objection.id, locator: span(objection, contrary.encounterId) },
