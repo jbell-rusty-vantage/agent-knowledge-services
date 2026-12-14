@@ -140,7 +140,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: 'catalog:'
-        version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.2)(tsx@4.23.13))
+        version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.27.7)(tsx@4.23.13))
 
   apps/cli:
     dependencies:
@@ -177,13 +177,10 @@ importers:
         version: 7.0.2
       vitest:
         specifier: 'catalog:'
-        version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.27.7)(tsx@4.23.13))
+        version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.2)(tsx@4.23.13))
 
   apps/jev:
     dependencies:
-      '@aiengineer/knowledge-host':
-        specifier: workspace:*
-        version: link:../../packages/host
       '@aiengineer/knowledge-application':
         specifier: workspace:*
         version: link:../../packages/application
@@ -193,6 +190,9 @@ importers:
       '@aiengineer/knowledge-contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@aiengineer/knowledge-host':
+        specifier: workspace:*
+        version: link:../../packages/host
       '@modelcontextprotocol/sdk':
         specifier: 'catalog:'
         version: 1.30.0(zod@4.5.4)
@@ -212,12 +212,12 @@ importers:
 
   apps/mcp:
     dependencies:
-      '@aiengineer/knowledge-client':
-        specifier: workspace:*
-        version: link:../../packages/client
       '@aiengineer/knowledge-application':
         specifier: workspace:*
         version: link:../../packages/application
+      '@aiengineer/knowledge-client':
+        specifier: workspace:*
+        version: link:../../packages/client
       '@aiengineer/knowledge-contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -253,8 +253,8 @@ importers:
   apps/verification-executor:
     dependencies:
       '@aiengineer/database-contract':
-        specifier: file:../../vendor/aiengineer-database-contract-0.12.0.tgz
-        version: file:vendor/aiengineer-database-contract-0.12.0.tgz
+        specifier: file:../../vendor/aiengineer-database-contract-0.15.0.tgz
+        version: file:vendor/aiengineer-database-contract-0.15.0.tgz
       '@aiengineer/knowledge-application':
         specifier: workspace:*
         version: link:../../packages/application
@@ -660,8 +660,8 @@ importers:
   packages/knowledge-db:
     dependencies:
       '@aiengineer/database-contract':
-        specifier: file:../../vendor/aiengineer-database-contract-0.12.0.tgz
-        version: file:vendor/aiengineer-database-contract-0.12.0.tgz
+        specifier: file:../../vendor/aiengineer-database-contract-0.15.0.tgz
+        version: file:vendor/aiengineer-database-contract-0.15.0.tgz
       '@aiengineer/knowledge-contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -741,8 +741,8 @@ importers:
   packages/persistence:
     dependencies:
       '@aiengineer/database-contract':
-        specifier: file:../../vendor/aiengineer-database-contract-0.12.0.tgz
-        version: file:vendor/aiengineer-database-contract-0.12.0.tgz
+        specifier: file:../../vendor/aiengineer-database-contract-0.15.0.tgz
+        version: file:vendor/aiengineer-database-contract-0.15.0.tgz
       '@aiengineer/knowledge-application':
         specifier: workspace:*
         version: link:../application
@@ -907,9 +907,9 @@ packages:
     resolution: {integrity: sha512-oGMAgGoQdBXbZqNG0Ze56CHjDZ1IDYOwGYxYjO5KLSlz5HiNQ9udIXsPZ61VWaHGZ5XW/jyjmr6t2xz2jGVwbQ==}
     engines: {node: '>=18'}
 
-  '@aiengineer/database-contract@file:vendor/aiengineer-database-contract-0.12.0.tgz':
-    resolution: {integrity: sha512-srjeR1YBbdY1jEp2b8JS+Ujq3CSuHTPfMIVguw28bHz7PRdIFU5SKStoj9KnKa8Ujbc0dUeuan2Z96MEWhPkBg==, tarball: file:vendor/aiengineer-database-contract-0.12.0.tgz}
-    version: 0.12.0
+  '@aiengineer/database-contract@file:vendor/aiengineer-database-contract-0.15.0.tgz':
+    resolution: {integrity: sha512-ucHwTTKATGvTy+cDov0PVRcKZGf4b529xtRqArUM276YCgrehkGBy9E9OrBDD0sWeg/64rtyXEpNsW0huxLQNw==, tarball: file:vendor/aiengineer-database-contract-0.15.0.tgz}
+    version: 0.15.0
     engines: {node: '>=20'}
 
   '@biomejs/biome@2.5.14':
@@ -2954,7 +2954,7 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@aiengineer/database-contract@file:vendor/aiengineer-database-contract-0.12.0.tgz': {}
+  '@aiengineer/database-contract@file:vendor/aiengineer-database-contract-0.15.0.tgz': {}
 
   '@biomejs/biome@2.5.14':
     optionalDependencies:
