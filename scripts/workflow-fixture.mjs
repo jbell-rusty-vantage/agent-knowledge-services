@@ -201,6 +201,80 @@ const profileService = {
     return { state: "completed", file, level: "exact" };
   },
 };
+// Optional lab corpus. Keep object credentials in a separate, loopback-only
+// custody process. Readers receive a signed workflow identity, never a URL.
+if (config.edition) {
+  const { endpoint, secret, run, plan, files: inventory, readers } = config.edition;
+  if (
+    !/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}$/.test(endpoint) ||
+    !/^[0-9a-f]{64}$/.test(secret) ||
+    !/^sha256:[0-9a-f]{64}$/.test(plan) ||
+    !run ||
+    !inventory.length ||
+    !readers.length ||
+    new Set([principal, ...readers.map((r) => r.principal)]).size !== readers.length + 1 ||
+    new Set([actor, ...readers.map((r) => r.subject)]).size !== readers.length + 1
+  )
+    throw Error("INVALID_EDITION");
+  const scope = (i) =>
+    allow({ ...i, principal, sub: actor }) &&
+    i.run === run &&
+    i.plan === plan &&
+    i.address === "research" &&
+    i.attempt === 1 &&
+    i.generation === 1 &&
+    i.revision === null &&
+    i.route === "free_only" &&
+    i.operation === "notes";
+  const reader = (i) => readers.find((r) => r.principal === i.principal && r.subject === i.sub);
+  const access = (i) => {
+    if (!scope(i)) return;
+    const owner = allow(i);
+    const r = reader(i);
+    if (!owner && !r) return;
+    return {
+      payer,
+      scope: hash([project, run, plan, i.principal, i.sub, inventory, r?.digests ?? []]),
+      actions: owner ? ["download", "upload"] : ["download"],
+      routes: ["free_only"],
+      operations: ["notes"],
+      placements: ["tool"],
+      active: () => active() && !existsSync(join(dir, "revoked-" + hash(i.principal).slice(7))),
+    };
+  };
+  async function transfer(i, file, body) {
+    const action = body === undefined ? "download" : "upload";
+    const g = access(i);
+    if (
+      !g?.active() ||
+      !g.actions.includes(action) ||
+      !inventory.some((item) => hash(item) === hash(file)) ||
+      (!allow(i) && !reader(i)?.digests.includes(file.digest)) ||
+      (body !== undefined && (digestBytes(body) !== file.digest || body.length !== file.bytes))
+    )
+      stop("SCOPE_DENIED", "edition");
+    const reply = await fetch(endpoint + "/" + file.digest.slice(7), {
+      method: body === undefined ? "GET" : "PUT",
+      headers: { authorization: "Bearer " + secret },
+      body,
+      redirect: "error",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!reply.ok || reply.headers.get("content-length") !== String(file.bytes))
+      stop("INPUT_LOST", "edition");
+    const bytes = Buffer.from(await reply.arrayBuffer());
+    if (bytes.length !== file.bytes || digestBytes(bytes) !== file.digest) stop("INPUT_LOST", "edition");
+    if (!g.active()) stop("SCOPE_DENIED", "revoked");
+    return bytes;
+  }
+  profileService.grant = access;
+  profileService.files = {
+    put: async (i, file, body) => {
+      await transfer(i, file, body);
+    },
+    get: (i, file) => transfer(i, file),
+  };
+}
 if (config.wake && config.mode === "worker") {
   const { url, key, audience } = config.wake;
   if (!/^http:\/\/127\.0\.0\.1:\d+\/v1\/knowledge-wake$/.test(url)) throw Error("LOOPBACK");
