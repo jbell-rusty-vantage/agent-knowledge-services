@@ -227,8 +227,11 @@ export class BksExecutorClient {
         "consume report does not match biotech-knowledge-admission-consume.v1",
         200,
       );
-    if (parsed.data.tenantId !== tenantId)
+    const { results, claimed } = parsed.data;
+    if (parsed.data.tenantId !== tenantId || results.some((ack) => ack.tenantId !== tenantId))
       throw new BksExecutorError("BKS_RESPONSE_INVALID", "consume report names another tenant", 200);
+    if (claimed > limit || claimed !== results.length || new Set(results.map((ack) => ack.dispatchId)).size !== claimed)
+      throw new BksExecutorError("BKS_RESPONSE_INVALID", "consume report has inconsistent dispatches", 200);
     return parsed.data;
   }
 

@@ -95,7 +95,7 @@ export const AcknowledgmentSchema = z.object({
     markerKey: z.string().nullable(),
   }),
   appliedAt: z.string().nullable(),
-  componentState: z.enum(["pending", "dispatched", "acknowledged", "failed", "revoked"]).nullable(),
+  componentState: z.enum(["pending", "dispatched", "acknowledged", "failed", "revoked", "refused"]).nullable(),
   acknowledged: z.boolean(),
   reason: z.object({ code: z.string(), message: z.string() }).nullable(),
   retryAfterSeconds: z.number().int().nullable(),

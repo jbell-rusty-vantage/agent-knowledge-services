@@ -1,6 +1,8 @@
 // One reused delivery instance must survive a rollout without consuming on a different release.
 import assert from "node:assert/strict";
 import {
+  ADMISSION_ACK_V1,
+  ADMISSION_CONSUME_REPORT_V1,
   BiotechGraphAdmission,
   reportUidSegment,
   BIOTECH_SCHEMA_RELEASE_V2_4_0 as release,
@@ -128,3 +130,50 @@ for (const mutate of [
 ])
   assert.equal((await inspect(mutate)).reports[0].report, null);
 console.log("Official use, tenant, report identity, schema and ambiguity refusals passed.");
+
+// A permanent refusal is a valid BKS response. It carries no acknowledgment of an applied effect.
+const now = "2026-12-13T00:00:00Z";
+const refusal = {
+  schemaVersion: ADMISSION_ACK_V1,
+  tenantId: scope.tenant,
+  dispatchId: "dispatch-a",
+  effectKey: "effect-a",
+  outcome: "refused",
+  markerDigest: null,
+  payloadDigest: null,
+  planDigest: null,
+  receiptId: null,
+  graph: { bookmark: null, graphRevision: null, markerKey: null },
+  appliedAt: null,
+  componentState: "refused",
+  acknowledged: false,
+  reason: { code: "BOUND_EFFECT_UNVERIFIED", message: "Different origin identity" },
+  retryAfterSeconds: null,
+  processedAt: now,
+};
+function consume(results, claimed = results.length) {
+  const client = new BksExecutorClient({
+    baseUrl: "http://127.0.0.1",
+    token: "stub-service-token",
+    fetch: async () =>
+      Response.json({
+        schemaVersion: ADMISSION_CONSUME_REPORT_V1,
+        tenantId: scope.tenant,
+        claimed,
+        results,
+        startedAt: now,
+        finishedAt: now,
+      }),
+  });
+  return client.consume(scope.tenant, 2);
+}
+assert.deepEqual((await consume([refusal])).results, [refusal]);
+for (const invalid of [
+  [{ ...refusal, componentState: "unknown" }],
+  [{ ...refusal, tenantId: "other" }],
+  [refusal, refusal],
+]) {
+  await assert.rejects(consume(invalid), { code: "BKS_RESPONSE_INVALID" });
+}
+await assert.rejects(consume([refusal], 2), { code: "BKS_RESPONSE_INVALID" });
+console.log("BKS refusal preserved. Unknown state, tenant substitution, duplicate and truncated batch denied.");
