@@ -3,7 +3,7 @@ import { directoryFor } from "../packages/knowledge-db/src/schema-workspace/dire
 import { hash } from "../packages/knowledge-db/src/schema-workspace/selection.mjs";
 // Reviewed against the 0.12.0 archive. A future head needs a new description review.
 const head = "20261120120000";
-const descriptions = {
+export const descriptions = {
   head,
   areas: [
     { id: "time", description: "Dated limit history and effective changes" },
