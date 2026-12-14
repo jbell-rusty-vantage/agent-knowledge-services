@@ -631,10 +631,30 @@ try {
       assert.equal(await countClaims(), 0);
       runtime.statements.readback = plan;
     }
+    let grantTrial;
+    if (config.grantTrial === true) {
+      const { exerciseGrantChange } = await import("./placement-grant.mjs");
+      const options = { apply, call, countClaims, key, native, pin, receiptCount, revoked, runtime, tenant };
+      const changed = await exerciseGrantChange({ ...options, boundary: "binding", otherPin: hash("other") });
+      const trial = await exerciseGrantChange(options);
+      await server.close();
+      server = await start();
+      const restart = await call("worker", "ingest.apply", apply, key(), 403);
+      assert(!Object.hasOwn(restart, "receipt"));
+      assert.equal(await countClaims(), 0);
+      assert.equal(await receiptCount(), 0);
+      grantTrial = { changed, trial, restart };
+      writeFileSync(join(root, `${project}-revoked.json`), JSON.stringify(grantTrial, null, 2), { flag: "wx" });
+      revoked.delete("worker");
+    }
     const effect = await call("worker", "ingest.apply", apply);
     assert.equal(await countClaims(), 1);
     await server.close();
     server = await start();
+    if (grantTrial) {
+      const { checkBlockedReplay } = await import("./placement-grant.mjs");
+      grantTrial.replay = await checkBlockedReplay({ apply, call, countClaims, key, receiptCount, revoked, effect });
+    }
     const recovered = await call("worker", "ingest.apply", apply);
     assert.deepEqual(recovered, effect);
     assert.deepEqual(await call("worker", "ingest.apply", { ...apply, idempotencyKey: key() }), effect);
@@ -669,6 +689,7 @@ try {
       source: { id: source.id, locator: exact.span },
       contrary: { id: objection.id, locator: span(objection, contrary.encounterId) },
       readbackFailures: 0,
+      ...(grantTrial ? { grantTrial } : {}),
       context: prefix,
       authored,
     };
