@@ -8,23 +8,8 @@ unless they are links.
 <a id="orientation"></a>
 ## Orientation and history
 
-- Owner reporting: follow the [BellLabs owner goal and reporting directive](../../../../AGENTS.md#owner-goal-and-reporting-directive-2026-10-29).
-  Explain changes through the workflow and agent-configuration gap they close for the Deep Agents-focused Mission
-  Control path, keep shared contracts provider-neutral, and keep implementation, test and qualification distinct.
-- Canonical checkout: `BellLabs/platform/agent-knowledge-services`; the `@aiengineer/*` package names and the pinned schema
-  binding remain. Ownership against platform and domain neighbours: [service boundaries](../../knowledge/service-boundaries.md#purpose)
-  and [neighbor systems](../../README.md#neighbor-systems). The retired `ai-engineer-mission-control` and
-  `research_ingestion_systems_agent` are not entrypoints; do not recreate or repoint them.
-- Sprint V finished and is archived in Mission Control: [repositories, database roles and claim
-  order](../../../mission-control/docs/specs/archive/provider-consolidation-2026-10/sprint-v/START-HERE.md#start-here).
-  Current Mission Control work starts at the [Sprint OC board](../../../mission-control/docs/specs/provider-consolidation-2026-10/sprint-oc/NEXT-SESSION.md#sprint-oc-control-board).
-  The accepted full refactor changes shared operational schema ownership through one explicit cutover; the current
-  binding and the target component are distinguished there.
-- Current state (2026-11-15): read the [Knowledge Services state card](../../../../docs/state/2026-11-15/KNOWLEDGE-SERVICES.md#identity)
-  first. Live work is driven from the AI Engineer schema units
-  ([start](../../../ai-engineer-research-2026-11-02/schema-units/README.md#start)) and the
-  accepted, not started [binding relocation plan](../specs/binding-relocation-2026-11/PLAN.md). The generated task route
-  below that calls `NEXT-PACKAGE-CLEANUP.md` the current handoff is historical (last integrated 2026-10-24).
+- Start with [the repository guide](../../AGENTS.md) for the sprint index, neighbours, store selection and offline checks.
+- [Service boundaries](../../knowledge/service-boundaries.md) describe ownership. The November state card, Sprint V, Sprint OC and the package cleanup handoff are historical.
 - GitHub: public [`jbell-rusty-vantage/agent-knowledge-services`](https://github.com/jbell-rusty-vantage/agent-knowledge-services),
   `main` only. History starts at the 2026-11-06 clean-slate baseline, so commit ids and
   `Overton77/ai-engineer-knowledge-services` links in older documents do not resolve here ([repository
@@ -132,7 +117,7 @@ Read `docs/agents/CODE-MAP.md` for source entrypoints, interfaces, dependencies,
 
 ### Task routes
 
-- [reference] Current handoff and experiment milestone: `docs/operations/package-cleanup/NEXT-PACKAGE-CLEANUP.md`
+- [reference] Historical package cleanup handoff and experiment milestone: `docs/operations/package-cleanup/NEXT-PACKAGE-CLEANUP.md`
 - [accepted] Accepted cleanup layout and sequence: `docs/operations/package-cleanup/FINAL-LAYOUT.md`
 - [accepted] Runtime, transport, and deployment changes: `docs/architecture/0001-runtime-and-deployment.md`
 - [accepted] Preparation pipeline: `docs/architecture/0002-deterministic-preparation.md`

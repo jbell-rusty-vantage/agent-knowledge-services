@@ -70,7 +70,7 @@ and `checkedAt`; the database is asked once, at startup. The verdict is one of t
 - `./dev status`: `contract.database_release` (the range, the mode in this shell). It asks no database;
   `./dev db query --plane <plane> --sql "select api.database_release()"` reads one read-only.
 
-**Tests.** `packages/persistence/src/database-release.test.ts` (every shared case, the range, the read, the three
+**Historical tests (removed, do not run).** `packages/persistence/src/database-release.test.ts` (every shared case, the range, the read, the three
 modes, and `not_applicable`: nothing is refused and the function is never called); `packages/persistence/src/role-transaction.test.ts` (the pool probe);
 `packages/host/src/config/database.test.ts` (the variable, the registry and `.env.example`);
 `packages/host/src/config/database-release.test.ts`; `packages/host/src/tests/composition.test.ts` (API, MCP and
@@ -79,9 +79,7 @@ worker refuse, warn and skip; Biotech is never asked);
 `apps/verification-executor/src/database-release.test.ts` and `reviewer-grant.test.ts`;
 `apps/api/src/tests/server.test.ts`; `apps/mcp/src/tests/host-lifecycle.test.ts`.
 
-**Prove it.** `./dev test persistence src/database-release.test.ts` (offline: the shared cases from the vendored
-package, the range read from its `contract.version.json`). Startup refusal with the repository's persistence double:
-`./dev test host src/tests/composition.test.ts`.
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only.
 
 **Gotchas.**
 - A database that holds only the Knowledge Services verification component (a disposable PostgreSQL the component

@@ -9,7 +9,7 @@ Concept: [Jev decisions and workers](../knowledge/jev-decisions-and-workers.md#c
 **Code.** `apps/jev/src/{index,config,http,mcp,errors}.ts`; `packages/jev/src/{service,store,worker,provider,inputs,contracts}.ts`;
 `packages/client/src/jev.ts`.
 
-**Tests.** `apps/jev/src/http.test.ts`; `packages/jev/src/service.test.ts` (a fake provider on a loopback server,
+**Historical tests (removed, do not run).** `apps/jev/src/http.test.ts`; `packages/jev/src/service.test.ts` (a fake provider on a loopback server,
 real child processes); `packages/client/src/jev.test.ts`.
 
 **Reach it.**
@@ -21,7 +21,7 @@ real child processes); `packages/client/src/jev.test.ts`.
 - Root scripts: `corepack pnpm jev:build`, `corepack pnpm jev <command>`, `corepack pnpm jev:serve`,
   `corepack pnpm jev:test`.
 
-**Prove it.** `./dev test apps/jev src/http.test.ts`. Also `./dev test packages/jev src/service.test.ts`.
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only.
 
 **Gotchas.**
 - `JEV_SERVICE_TOKEN` is required when the service binds outside loopback; the client defaults to

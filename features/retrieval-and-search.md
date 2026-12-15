@@ -41,7 +41,7 @@ evidence](../knowledge/retrieval-and-evidence.md#retrieval-and-evidence).
 `packages/application/src/knowledge/retrieval/canonical-retrieval-executor.ts`;
 `packages/policy/src/retrieval-policy.ts`; `apps/api/src/routes/retrieval.ts`.
 
-**Tests.** `packages/retrieval/src/search/retrieve.test.ts` and
+**Historical tests (removed, do not run).** `packages/retrieval/src/search/retrieve.test.ts` and
 `src/search/{plan,lexical,semantic,rerank,graph,spaces}/*.test.ts`;
 `src/vector-backends/backends/{in-memory-exact,postgres}.test.ts` (the PostgreSQL one uses mocks);
 `packages/application/src/knowledge/retrieval/canonical-retrieval-executor.test.ts`.
@@ -55,7 +55,7 @@ evidence](../knowledge/retrieval-and-evidence.md#retrieval-and-evidence).
   `GET /v1/evidence-packets/:id[/citations]`, and A2A `POST /v1/a2a/tasks`. Each binding is a row in
   `packages/application/src/operations/catalog.ts`.
 
-**Prove it.** `./dev test retrieval src/search/retrieve.test.ts`.
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only.
 
 **Gotchas.**
 - Inside the executor's bounded read intent (`knowledge db read-intent`), a `retrieval` operation is always

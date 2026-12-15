@@ -31,8 +31,8 @@ HTTP. Concepts: [schema, reads and ingestion](../knowledge/schema-read-and-inges
 `src/tool-catalog.ts`, `src/http.ts`, `src/knowledge-operation/http.ts`; the database surfaces in
 `packages/knowledge-db`.
 
-**Tests.** `apps/verification-executor/src/knowledge/cli.test.ts`, `src/tool-list.test.ts`, `src/serve.test.ts`,
-`src/scoped-host.test.ts`. Run single files: `report-source-foundation.integration.test.ts` fails, never skips, without a
+**Historical tests (removed, do not run).** `apps/verification-executor/src/knowledge/cli.test.ts`, `src/tool-list.test.ts`, `src/serve.test.ts`,
+`src/scoped-host.test.ts`. Former limitation: `report-source-foundation.integration.test.ts` fails, never skips, without a
 loopback `KS_AIENG_DB_ADMIN_DSN`, so the package's whole `test` script fails on a machine without the disposable
 database.
 
@@ -50,8 +50,7 @@ database.
   capture tools; the knowledge operations only when a database is configured; the `knowledge_operation_*` tools only
   when K01 is configured.
 
-**Prove it.** `./dev test verification-executor src/knowledge/cli.test.ts src/tool-list.test.ts`. Offline by hand:
-`node apps/verification-executor/dist/knowledge.js ops` lists every operation with its CLI shape and MCP tool name.
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only. From a built checkout, `node apps/verification-executor/dist/knowledge.js ops` lists every operation with its CLI shape and MCP tool name.
 
 **Gotchas.**
 - Exit codes: 0 success (skipped read operations included), 1 domain or gate outcome, 2 infrastructure or usage.

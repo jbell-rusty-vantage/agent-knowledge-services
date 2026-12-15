@@ -13,7 +13,7 @@ custody](../knowledge/capture-conversion-and-custody.md#from-source-bytes-to-ins
 (`CaptureRegistrar`) and `units.ts`. The platform's durable capture is the catalog row `knowledge.capture` in
 `packages/application/src/operations/catalog.ts`.
 
-**Tests.** `packages/knowledge-db/src/capture/register.test.ts`, `units.test.ts`;
+**Historical tests (removed, do not run).** `packages/knowledge-db/src/capture/register.test.ts`, `units.test.ts`;
 `apps/verification-executor/src/knowledge/capture-registration.test.ts`, `src/capture.test.ts`, `src/locate.test.ts`.
 `apps/verification-executor/src/knowledge/capture-chain.integration.test.ts` needs a disposable database and skips
 without one.
@@ -32,9 +32,7 @@ without one.
 - `ks verify capture source|file|list|read|search|locate|media-types` and `ks verify artifact register|get` (local
   profile, `apps/cli/src/ks-commands.ts`); platform MCP `knowledge_source_fetch`, HTTP `POST /v1/captures`.
 
-**Prove it.** `./dev test knowledge-db src/capture/register.test.ts` (a fake SQL client: one `executor_service`
-transaction, the receipt once the intent type is declared, refusals before any transaction). Second proof:
-`./dev test verification-executor src/knowledge/capture-registration.test.ts` (a temporary file store).
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only.
 
 **Gotchas.**
 - Only text, Markdown, HTML and JSON register; anything else is `CAPTURE_MEDIA_TYPE_UNSUPPORTED`.

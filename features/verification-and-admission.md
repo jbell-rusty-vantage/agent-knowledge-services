@@ -15,7 +15,7 @@ admission](../knowledge/verification-and-admission.md#verification-and-admission
 `packages/knowledge-operation-protocol`, `packages/host/src/knowledge-operation/`;
 `apps/verification-executor/src/knowledge-operation/{http.ts,mcp-tools.ts}`.
 
-**Tests.** `packages/verification/examples/01-…06-*.test.ts`; `packages/policy/src/verification-policy.test.ts`;
+**Historical tests (removed, do not run).** `packages/verification/examples/01-…06-*.test.ts`; `packages/policy/src/verification-policy.test.ts`;
 `packages/knowledge-db/src/chain/chain.test.ts`; `packages/contracts/src/verification-chain.test.ts`;
 `apps/verification-executor/src/knowledge-operation/conformance.test.ts` (in-memory backend). The
 `*.integration.test.ts` suites need a loopback `KS_AIENG_DB_ADMIN_DSN`.
@@ -32,9 +32,7 @@ admission](../knowledge/verification-and-admission.md#verification-and-admission
   `verify_reconciliation_show|apply`; the matching `ks verify ...` commands; HTTP `/v1/verification/...`
   (`apps/api/src/routes/verification.ts`).
 
-**Prove it.** `./dev test verification examples/05-semantic-recorded-judge.test.ts`: a corrupted bundle closes with
-`MECHANICAL_GATE_CLOSED` and the judge is never called. Also `./dev test policy src/verification-policy.test.ts`
-(semantic or override state never reverses a mechanical failure) and `corepack pnpm examples:verification`.
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only.
 
 **Gotchas.**
 - Retired `knowledge-verify` commands (`verify-claims`, `verify-extraction`, `judge`, `policy`, `seal`,

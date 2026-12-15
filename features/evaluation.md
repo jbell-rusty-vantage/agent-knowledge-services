@@ -12,7 +12,7 @@ gates](../knowledge/evaluation-and-publication-gates.md#evaluation-informs-publi
 **Code.** `packages/evaluation/src/{index,human-review,verification-*}.ts`; `scripts/consumer-surface-eval.ts`; the
 evaluation rows in `packages/application/src/operations/catalog.ts`.
 
-**Tests.** `packages/evaluation/src/index.test.ts`, `verification-benchmark*.test.ts`,
+**Historical tests (removed, do not run).** `packages/evaluation/src/index.test.ts`, `verification-benchmark*.test.ts`,
 `verification-statistics.test.ts`, `verification-human-review.test.ts`.
 
 **Reach it.**
@@ -23,8 +23,7 @@ evaluation rows in `packages/application/src/operations/catalog.ts`.
   review decisions are HTTP-only.
 - Root scripts: `corepack pnpm eval:consumer-surface [--out <dir>]` and `corepack pnpm examples:verification`.
 
-**Prove it.** `./dev test evaluation src/index.test.ts`. The consumer-surface scorecard is also offline (its header:
-no database, no network, no model call): `corepack pnpm eval:consumer-surface`.
+**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only. The offline scorecard is `corepack pnpm eval:consumer-surface`.
 
 **Gotchas.**
 - The scorecard writes `dist/consumer-surface-eval/scorecard.{md,json}` by default; it imports `apps/*/src` directly but
