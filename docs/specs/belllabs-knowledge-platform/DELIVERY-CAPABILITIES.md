@@ -1,6 +1,6 @@
 # Delivery, capability registration and release qualification
 
-Status: implementation specification for the BellLabs Knowledge Platform planning packet. This document defines required future behavior; source observations below do not certify a deployment. Linear publication and issue identifiers are supplied by the packet owner. No runtime, database, seed, provider, deployment or fixture operation is authorized by this document alone.
+Status: implementation specification for the BellLabs Knowledge Platform planning packet. This document defines required future behavior; source observations below do not certify a deployment. GitHub publication and issue identifiers are supplied by the packet owner. No runtime, database, seed, provider, deployment or fixture operation is authorized by this document alone.
 
 ## Problem and outcome
 
@@ -121,7 +121,7 @@ None is a suitable integration checkout for the new platform specification. The 
 
 ## Vertical delivery tickets
 
-The packet owner incorporates these slices into the full project dependency graph and creates Linear native blocking relations. IDs below are local planning references, not claimed tracker IDs. Each slice must deliver caller-visible behavior through its necessary schema, application, transport, CLI/MCP/dashboard inspection and meaningful tests in one context-sized change. Large mechanical extraction uses expand/migrate/contract exceptions; it is not disguised as a stack of horizontal infrastructure tickets.
+The packet owner incorporates these slices into the full project dependency graph and creates GitHub native blocking relations. IDs below are local planning references, not claimed tracker IDs. Each slice must deliver caller-visible behavior through its necessary schema, application, transport, CLI/MCP/dashboard inspection and meaningful tests in one context-sized change. Large mechanical extraction uses expand/migrate/contract exceptions; it is not disguised as a stack of horizontal infrastructure tickets.
 
 | Slice | What to build and independently verifiable acceptance | Genuine blockers |
 | --- | --- | --- |
@@ -136,11 +136,11 @@ The packet owner incorporates these slices into the full project dependency grap
 | CAP-9 — Qualify both application deployments independently | An operator can inspect truthful catalog/custody/grant/worker/provider readiness and receipts for each application release. Reconcile live release/lock drift through owner plans; no missing mandatory capability, crossed authority, unqualified required host or incompatible worker remains. | CAP-6, CAP-7, CAP-8; every remaining platform/domain/product implementation slice. |
 | FINAL-FIXTURE — Accept complete workflows through fresh consumers | Execute the final domain workflow fixtures, including asynchronous/recovery/authority boundaries, only after the hard implementation gate below. Report failures and domain acceptance separately from operation/mission completion. | ALL implementation/product/capability/maintenance/deployment slices, including CAP-1 through CAP-9; explicit fixture target, input/gold and budget readiness. |
 
-CAP-3 and CAP-4 are useful read tracer bullets, not permission to claim all domain operations implemented. If complete assemblies or provider matrices are too large for one context, split by a complete domain job/operation family with the same caller-to-receipt path; make CAP-5/CAP-9 depend on every resulting sibling. No required capability may be left as an unowned backlog footnote. Tracking readiness may be `ready-for-agent` while blocked; blockers remain native Linear edges and status never certifies runtime readiness.
+CAP-3 and CAP-4 are useful read tracer bullets, not permission to claim all domain operations implemented. If complete assemblies or provider matrices are too large for one context, split by a complete domain job/operation family with the same caller-to-receipt path; make CAP-5/CAP-9 depend on every resulting sibling. No required capability may be left as an unowned backlog footnote. Tracking readiness may be `ready-for-agent` while blocked; blockers remain native GitHub edges and status never certifies runtime readiness.
 
 ## Hard gates and evidence semantics
 
-1. **Planning published:** final spec, decisions and all implementation/qualification tickets exist in the official Linear project with provenance, ownership, acceptance criteria and native dependencies. This proves planning only.
+1. **Planning published:** final spec, decisions and all implementation/qualification tickets exist in the official GitHub project with provenance, ownership, acceptance criteria and native dependencies. This proves planning only.
 2. **Implementation complete:** every feature, shared-core/domain adapter, product consumer, schema compatibility, skill consolidation, capability registration, worker and maintenance slice required by the packet is integrated. Required lower-level unit, contract, installed-package and isolated integration checks have run; no known failed assertion is relabeled green. Final fixtures cannot start while any such implementation ticket is open, blocked or merely proposed.
 3. **Release qualified:** each application's exact release manifest, complete assembly and required host/provider/storage/runtime prerequisites pass independently. Deployment configuration and service readiness have attributable operator evidence. Required assets have custody, admission, grants and worker availability; proposed assets cannot satisfy a required capability. Existing historical replay receipt failure remains an explicit failed gate until the original evidence is recovered with provenance or a separately approved owning contract decision changes the requirement; never manufacture/reseal a substitute.
 4. **Final fixture ready:** only after gates 2 and 3, pin disposable/non-production targets, released consumer binaries, fixture inputs and gold, schema/provider/model versions, ceilings, permitted effects and restoration procedures. Freeze acceptance criteria before observing results. Ensure every implementation dependency is a hard native blocker, not just prose on this ticket.

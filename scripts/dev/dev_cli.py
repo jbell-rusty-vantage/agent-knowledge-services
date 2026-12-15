@@ -14,7 +14,7 @@ library only, so ``./dev status`` and ``./dev doctor`` work before ``pnpm instal
   ./dev doctor                          read-only readiness (JSON); each failure prints its fix
   ./dev check [--full]                  the fast gate (each step named below), or --full: what CI
                                         runs (pnpm verify + the fast gate)
-  ./dev trace show|build|check|linear|sources   the provenance chain (docs/tools/trace.py)
+  ./dev trace show|build|check|github|sources   the provenance chain (docs/tools/trace.py)
   ./dev planes list|show P|check        the data-plane registry config/planes.toml (no network)
   ./dev db status|schema|query --plane P   read-only database sessions (scripts/dev/planes.py,
                                         copied from Mission Control); --plane is always required
@@ -198,7 +198,7 @@ def status() -> int:
     porcelain = [line for line in git("status", "--porcelain").splitlines() if line]
     hooks = hooks_path()
     commit_msg = bool(hooks and (hooks / "commit-msg").is_file())
-    snapshot = ROOT / ".sdlc" / "trace" / "linear-snapshot.json"
+    snapshot = ROOT / ".sdlc" / "trace" / "github-snapshot.json"
     fetched = None
     if snapshot.is_file():
         try:
@@ -220,7 +220,7 @@ def status() -> int:
             "refuse a database of another release (features/database-release-check.md)"
         )
     if fetched is None:
-        hints.append("no Linear snapshot: `./dev trace linear pull` (LINEAR_API_KEY in the environment)")
+        hints.append("no GitHub snapshot: `./dev trace github pull` (authenticate with gh)")
     emit(
         {
             "repo": "knowledge-services",
@@ -530,7 +530,7 @@ def main() -> int:
     p_check.add_argument("--full", action="store_true", help="pnpm verify + trace range")
     sub.add_parser(
         "trace",
-        help="the provenance chain: show ID | build | check | linear pull | sources",
+        help="the provenance chain: show ID | build | check | github pull | sources",
         description="Examples: ./dev trace show OVE-243   ./dev trace check   ./dev trace sources",
         add_help=False,
     )

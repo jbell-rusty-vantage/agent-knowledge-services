@@ -862,16 +862,16 @@
       "path": "docs/tools",
       "kind": "tooling",
       "state": "implemented",
-      "summary": "trace.py: the provenance chain (answers, decisions, specs, OVE issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts.",
+      "summary": "trace.py: the provenance chain (answers, decisions, specs, GitHub issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts.",
       "entrypoints": [
         "docs/tools/trace.py"
       ],
       "interface": [
-        "python -X utf8 docs/tools/trace.py show, build, check, linear pull, sources; ./dev trace ..."
+        "python -X utf8 docs/tools/trace.py show, build, check, github pull, sources; ./dev trace ..."
       ],
       "tests": [],
       "constraints": [
-        "Warn-only until SDLC_TRACE=block; .sdlc/trace/ is git-ignored; LINEAR_API_KEY from the environment only."
+        "Warn-only until SDLC_TRACE=block; .sdlc/trace/ is git-ignored; use authenticated gh for the private tracker."
       ],
       "uses": []
     },

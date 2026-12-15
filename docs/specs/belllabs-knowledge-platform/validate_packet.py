@@ -6,6 +6,21 @@ import re
 from pathlib import Path
 
 
+def validate_tracker(packet: Path, issues: list, ids: set) -> list:
+    tracker = json.loads((packet / 'GITHUB.json').read_text(encoding='utf-8'))
+    assert tracker['repository'] == 'jbell-rusty-vantage/belllabs-design'
+    assert set(tracker['issues']) == ids
+    records = [tracker['parent'], *tracker['issues'].values()]
+    assert len({item['number'] for item in records}) == len(records)
+    for record in records:
+        assert record['url'] == f"https://github.com/{tracker['repository']}/issues/{record['number']}"
+    for item in issues:
+        path = packet / 'issues' / f"{item['order']:02d}-{item['id'].lower()}.md"
+        assert tracker['issues'][item['id']]['url'] in path.read_text(encoding='utf-8')
+
+    return records
+
+
 def validate() -> dict:
     packet = Path(__file__).resolve().parent
     root = packet.parents[2]
@@ -64,6 +79,7 @@ def validate() -> dict:
         skill = root / '.agents/skills' / name / 'SKILL.md'
         assert skill.is_file() and f'name: {name}' in skill.read_text(encoding='utf-8')
 
+    records = validate_tracker(packet, issues, ids)
     linear_file = packet / 'LINEAR.json'
     if linear_file.exists():
         linear = json.loads(linear_file.read_text(encoding='utf-8'))
@@ -71,7 +87,7 @@ def validate() -> dict:
         assert len(linear['documents']) == 9 and len(linear['milestones']) == 7
         assert linear['dependencyCount'] == sum(len(item['depends']) for item in issues)
         assert all(record['url'].startswith('https://linear.app/overtonbell/') for record in linear['issues'].values())
-    return {'issues':len(issues), 'adrs':len(adrs), 'dependency_edges':sum(len(item['depends']) for item in issues), 'final_direct_blockers':len(final['depends']), 'markdown_files':len(files), 'local_links':links, 'skills':4, 'linear_register_present':linear_file.exists(), 'application_fixtures_run':False}
+    return {'issues':len(issues), 'adrs':len(adrs), 'dependency_edges':sum(len(item['depends']) for item in issues), 'final_direct_blockers':len(final['depends']), 'markdown_files':len(files), 'local_links':links, 'skills':4, 'github_issues':len(records), 'legacy_register_present':linear_file.exists(), 'application_fixtures_run':False}
 
 
 if __name__ == '__main__':

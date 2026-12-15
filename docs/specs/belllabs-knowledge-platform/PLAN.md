@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: owner-authorized plan, amended 2026-10-10 with explicit schema, agent and retrieval decision gates. The issues are specified, not implemented. Linear owns execution status after publication.
+Status: owner-authorized plan, amended 2026-10-10 with explicit schema, agent and retrieval decision gates. The issues are specified, not implemented. GitHub owns execution status after publication.
 
 ## Delivery model
 
@@ -101,7 +101,7 @@ V01–V14 implement the mandatory verification annex. R/C/J/P/A slices implement
 
 ## Verification and publication register
 
-See [Linear](LINEAR.md) for actual IDs and [validation](VALIDATION.md) for the checks run on this packet. `issues.json` and local per-issue Markdown are retained publication snapshots; do not edit local status instead of Linear after promotion.
+See [GitHub](GITHUB.md) for actual IDs and [validation](VALIDATION.md) for the checks run on this packet. `issues.json` and local per-issue Markdown are retained publication snapshots; do not edit local status instead of GitHub after promotion.
 
 ## Amendment and interviews
 

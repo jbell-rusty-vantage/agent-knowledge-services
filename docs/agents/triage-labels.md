@@ -1,10 +1,10 @@
 # Triage labels
 
-Reuse the existing `OVE` labels; do not create duplicates.
+Reuse the existing belllabs-design GitHub labels; do not create duplicates.
 
-| Role | Linear label |
+| Role | GitHub label |
 | --- | --- |
-| bug | Bug |
+| bug | bug |
 | enhancement | Feature |
 | needs-triage | needs-triage |
 | needs-info | needs-info |

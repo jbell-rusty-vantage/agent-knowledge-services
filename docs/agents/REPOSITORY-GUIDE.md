@@ -49,7 +49,7 @@ check](../../features/database-release-check.md#database-release-check)).
 <a id="planning"></a>
 ## Engineering planning and delivery
 
-Use the installed Matt Pocock planning skills in `.agents/skills/` and the configured [Linear tracker](issue-tracker.md),
+Use the installed Matt Pocock planning skills in `.agents/skills/` and the configured [GitHub tracker](issue-tracker.md),
 [triage labels](triage-labels.md) and [domain documentation](domain.md). The [BellLabs Knowledge Platform
 specification](../specs/belllabs-knowledge-platform/SPECIFICATION.md) and ADRs 0005-0015 are the authorized
 implementation direction; their existence does not certify delivered behavior. The [Knowledge Machine and Content
@@ -57,7 +57,7 @@ Machine direction](../specs/knowledge-machine-2026-11/DIRECTION.md) (2026-11-02,
 open) refines that specification with a feature-by-feature current-state cross-reference; read it before the Knowledge
 Services truth pass. The packet's `CURRENT-STATE.md` is a 2026-10-10 snapshot that predates Sprint V and Sprint OC; use
 [current architecture](../architecture/current-state.md) and live source for present state. Read the
-[glossary](../../GLOSSARY.md) and work the native Linear dependency frontier. Preserve existing migration authority until
+[glossary](../../GLOSSARY.md) and work the native GitHub dependencies. Preserve existing migration authority until
 its explicit transition gate. Do not run the complete AI Engineer or Biotech application fixture before every
 prerequisite of the final acceptance issue passes; component checks remain required during implementation.
 
@@ -65,13 +65,13 @@ prerequisite of the final acceptance issue passes; component checks remain requi
 ## Provenance
 
 Work starts in a committed answers file (`<FAM>-S<n>`; Mission Control's `AS` sittings, the AI Engineer review
-workspace's `B08-S<n>`), then a spec, then a Linear `OVE` issue with `Goal:` and a `## Provenance` block
-([SPEC-02](../../../mission-control/docs/specs/agentic-sdlc-2026-11/SPEC-02-PROVENANCE-CHAIN.md#chain)). Every commit
-ends with `Refs:` (`OVE-n`, `<FAM>-S<n>`, `<FAM>-D<n>`, `ADR-NNNN`, or `none <reason>`) and, when they apply,
+workspace's `B08-S<n>`), then a spec, then a private GitHub issue in `jbell-rusty-vantage/belllabs-design` with `Goal:` and a `## Provenance` block
+([SPEC-02](https://github.com/jbell-rusty-vantage/agentic-mission-control/blob/e2e188347703db5e9b554bd2faa99d3ee9265593/docs/specs/agentic-sdlc-2026-11/SPEC-02-PROVENANCE-CHAIN.md#chain)). Every commit
+ends with `Refs:` (`GH-n`, `<FAM>-S<n>`, `<FAM>-D<n>`, `ADR-NNNN`, or `none <reason>`) and, when they apply,
 `Decisions:` and `Docs:`. `docs/tools/trace.py` (`./dev trace ...`) resolves ids here, in Mission Control's answers and
 in the review workspace when those checkouts exist, and reports absent ones as notes. The commit-msg hook
 (`node tools/maintenance/cli.mjs install-hooks`) and the `Provenance` workflow warn only until the owner sets
-`SDLC_TRACE=block`. The Linear snapshot (`./dev trace linear pull`, `LINEAR_API_KEY` from the environment) lands in the
+`SDLC_TRACE=block`. The GitHub snapshot (`./dev trace github pull`, `gh auth login`) lands in the
 git-ignored `.sdlc/trace/`.
 
 <!-- BEGIN GENERATED: agent-docs -->

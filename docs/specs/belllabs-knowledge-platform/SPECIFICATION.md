@@ -2,7 +2,7 @@
 
 Status: owner-authorized implementation direction, amended 2026-10-10. Consumer boundaries are settled; schema adoption, native artifact details, corpus/index design and first-client access have explicit owner decision gates. This is a target contract, not a claim that implementation, database installation, or production qualification is complete.
 
-Tracker: see [Linear publication](LINEAR.md). Linear is the delivery-status authority after promotion; this versioned specification and its ADRs are the architecture authority. A tracker change that changes architecture must amend this packet in the same delivery.
+Tracker: see [GitHub publication](GITHUB.md). GitHub is the delivery-status authority after promotion; this versioned specification and its ADRs are the architecture authority. A tracker change that changes architecture must amend this packet in the same delivery.
 
 ## Problem Statement
 
@@ -108,7 +108,7 @@ Release manifests pin service/client contracts, native schemas, query catalogs, 
 
 Test the highest useful seam: an authorized published operation through HTTP/MCP/CLI and its application handler, with the real native executor for adapter integration checks. Prior art includes API/MCP parity, no-HTTP-shim, registered verification replay, bounded reads, deterministic ingestion and Neo4j intent-marker recovery. Extend those seams rather than create algorithm-mirroring test suites.
 
-Unit, contract, disposable-database integration, schema/skill parser conformance, replay and frozen labeled evaluation checks run during each implementation slice. These are not the final application fixtures. Do not run the complete AI Engineer or Biotech research-to-content-to-knowledge-to-consumer fixture until all implementation issues, required quality evaluations, capability installations and release-readiness gates are complete. The final fixture ticket must be natively blocked by that complete set in Linear. Failures reopen their owning slice and require targeted validation before a final rerun.
+Unit, contract, disposable-database integration, schema/skill parser conformance, replay and frozen labeled evaluation checks run during each implementation slice. These are not the final application fixtures. Do not run the complete AI Engineer or Biotech research-to-content-to-knowledge-to-consumer fixture until all implementation issues, required quality evaluations, capability installations and release-readiness gates are complete. The final fixture ticket must be natively blocked by that complete set in GitHub. Failures reopen their owning slice and require targeted validation before a final rerun.
 
 Final fixture evidence must demonstrate both native stores, scoped catalog discovery, installed skills/MCP/CLI, product retrieval, direct and escalated agent behavior, content creation, evidence verification, Jev uncertainty, review, duplicate delivery/recovery and publication/readback. A plan, EXPLAIN, mock or skipped integration test is not proof of a deployed behavior. All evidence states passed/failed/blocked/unrun explicitly.
 

@@ -12,7 +12,7 @@ the amendment is labelled and listed in section 8 for owner review.
 | Verification annex of the BellLabs Knowledge Platform packet, with issues V01–V15 and ADRs 0007/0009/0011 | [`docs/specs/belllabs-knowledge-platform/VERIFICATION.md`](../../specs/belllabs-knowledge-platform/VERIFICATION.md), [issues](../../specs/belllabs-knowledge-platform/issues/) | Owner-authorized implementation direction (2026-10-10). Every V-issue is "implementation not started". V07 is `needs-info` behind Q01. |
 | Research-and-reports note: sources, research loop, Jev placement | [`BellLabs/docs/research/2026-10-17-research-and-reports-sources-strategy-jev.md`](../../../../../docs/research/2026-10-17-research-and-reports-sources-strategy-jev.md) | Discussion note (2026-10-17). Section 4 of this document maps it onto the annex. |
 
-The architecture authority remains the 2026-10-10 packet and ADRs 0005–0015; Linear owns delivery
+The architecture authority remains the 2026-10-10 packet and ADRs 0005–0015; GitHub Issues owns delivery
 status after promotion. This document is the integrating layer that answers three questions the
 packet does not answer in one place: what the whole system is end to end, where the research loop and
 Jev attach to it, and whether Biotech and AI Engineer have different verification flows.
@@ -341,7 +341,7 @@ change remote tracker status, certify schema deployment, or approve scientific a
 2. [`VERIFICATION.md`](../../specs/belllabs-knowledge-platform/VERIFICATION.md) sections 3, 4, 5, 8 for the contract, routing, projections and gates.
 3. This document for the end-to-end stage table, the research-loop mapping, the domain comparison and the amendments.
 4. The research note for sources, the run layout and the Jev question catalogue.
-5. The V-issues for acceptance criteria; Linear for status.
+5. The V-issues for acceptance criteria; GitHub Issues for status.
 6. The [content services proposal](../content-services-20261017/README.md) for what happens after
    verification: the report catalogue, derivation into entity and content ingestion, preparation,
    embedding, and retrieval-strategy promotion.

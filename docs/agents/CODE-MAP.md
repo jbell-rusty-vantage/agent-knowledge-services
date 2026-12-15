@@ -52,7 +52,7 @@ Paths below are repository-relative. Use the task routes, then search the module
 | [parser](#parser) | services/parser | Isolated native PDF geometry and HTML DOM parser (folder renamed from services/verification-parser; image tags unchanged); separate from Docling and OCR. | implemented |
 | [script-experiments](#script-experiments) | scripts/experiments | Curated model-card verification experiments; run results are not canonical architecture. | partial |
 | [dev-runners](#dev-runners) | scripts/dev | ./dev: the agent front door (status, doctor, check, test, trace; db is a stub) copied from Mission Control (SPEC-03 K2). Standard-library Python. | implemented |
-| [provenance-trace](#provenance-trace) | docs/tools | trace.py: the provenance chain (answers, decisions, specs, OVE issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts. | implemented |
+| [provenance-trace](#provenance-trace) | docs/tools | trace.py: the provenance chain (answers, decisions, specs, GitHub issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts. | implemented |
 | [skill-knowledge-research](#skill-knowledge-research) | skills/knowledge-research | Research method and verification procedure: orient in the knowledge base, frame questions, find leads with external tools, capture and locate quotes, state and check claims, hand back; one playbook per external tool; served to agents without a filesystem by the guide. | implemented |
 | [skill-schema-explore](#skill-schema-explore) | skills/schema-explore | Progressive-disclosure procedure for navigating the pinned schema workspace without querying the database. | implemented |
 | [skill-knowledge-db](#skill-knowledge-db) | skills/knowledge-db | Procedure for catalog reads and reproducible knowledge-read snapshots that an ingestion intent can cite. | implemented |
@@ -859,17 +859,17 @@ No module-specific architecture document registered. Do not infer a design decis
 
 **docs/tools** · tooling · implemented
 
-trace.py: the provenance chain (answers, decisions, specs, OVE issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts.
+trace.py: the provenance chain (answers, decisions, specs, GitHub issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts.
 
 **Enter:** [`docs/tools/trace.py`](../../docs/tools/trace.py)
-**Interface:** python -X utf8 docs/tools/trace.py show, build, check, linear pull, sources; ./dev trace ...
+**Interface:** python -X utf8 docs/tools/trace.py show, build, check, github pull, sources; ./dev trace ...
 **Package:** not a standalone package
 **Export subpaths:** none declared. Declared metadata; build outputs are not read.
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
 **Checks:** No specific test anchor registered.
-- Warn-only until SDLC_TRACE=block; .sdlc/trace/ is git-ignored; LINEAR_API_KEY from the environment only.
+- Warn-only until SDLC_TRACE=block; .sdlc/trace/ is git-ignored; use authenticated gh for the private tracker.
 
 **Architecture and detailed docs:**
 

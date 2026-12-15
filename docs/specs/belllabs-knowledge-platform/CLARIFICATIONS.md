@@ -14,7 +14,7 @@ Revision: 2026-10-10 owner clarification. The architecture boundaries are author
 
 ## Interview register
 
-Each gate produces a short owner-reviewed decision record, selected alternatives, explicit deferred scope, and amendments to its dependent issue acceptance criteria. Completing a research report alone cannot close an owner decision. Unanswered choices remain visible in Linear.
+Each gate produces a short owner-reviewed decision record, selected alternatives, explicit deferred scope, and amendments to its dependent issue acceptance criteria. Completing a research report alone cannot close an owner decision. Unanswered choices remain visible in GitHub.
 
 | Gate | Interview / decision needed | Evidence to bring | What it blocks |
 | --- | --- | --- | --- |
