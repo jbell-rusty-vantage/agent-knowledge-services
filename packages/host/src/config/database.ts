@@ -47,7 +47,7 @@ export const KS_APPLICATION_VARIABLE = "KS_APPLICATION";
 
 /**
  * How a process checks the release of the AI Engineer database before it starts (VER-S1): `enforce` (default),
- * `warn` or `off`. The name is the contract's, shared with the AI Engineer service and Mission Control, so it carries
+ * `warn` or `off`. The name is the contract's, shared with the AI Engineer service, so it carries
  * no `KS_` prefix. It applies to the AIENG plane only; the Biotech database has no release check.
  */
 export const AIENG_DB_RELEASE_CHECK_VARIABLE = DATABASE_RELEASE_CHECK_VARIABLE;

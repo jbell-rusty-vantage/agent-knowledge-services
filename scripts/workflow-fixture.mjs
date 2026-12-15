@@ -239,7 +239,7 @@ if (config.edition) {
       routes: ["free_only"],
       operations: ["notes"],
       placements: ["tool"],
-      active: () => active() && !existsSync(join(dir, "revoked-" + hash(i.principal).slice(7))),
+      active: () => active() && !existsSync(join(dir, `revoked-${hash(i.principal).slice(7)}`)),
     };
   };
   async function transfer(i, file, body) {
@@ -253,15 +253,14 @@ if (config.edition) {
       (body !== undefined && (digestBytes(body) !== file.digest || body.length !== file.bytes))
     )
       stop("SCOPE_DENIED", "edition");
-    const reply = await fetch(endpoint + "/" + file.digest.slice(7), {
+    const reply = await fetch(`${endpoint}/${file.digest.slice(7)}`, {
       method: body === undefined ? "GET" : "PUT",
-      headers: { authorization: "Bearer " + secret },
+      headers: { authorization: `Bearer ${secret}` },
       body,
       redirect: "error",
       signal: AbortSignal.timeout(5000),
     });
-    if (!reply.ok || reply.headers.get("content-length") !== String(file.bytes))
-      stop("INPUT_LOST", "edition");
+    if (!reply.ok || reply.headers.get("content-length") !== String(file.bytes)) stop("INPUT_LOST", "edition");
     const bytes = Buffer.from(await reply.arrayBuffer());
     if (bytes.length !== file.bytes || digestBytes(bytes) !== file.digest) stop("INPUT_LOST", "edition");
     if (!g.active()) stop("SCOPE_DENIED", "revoked");

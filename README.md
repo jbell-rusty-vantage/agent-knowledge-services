@@ -1,6 +1,8 @@
 # Shared Knowledge Services
 
-> The automated test suite (every `*.test.*` file, the `test` scripts, `./dev test` and the testkit package) was removed ahead of the rebuild (FV-D175). Proof commands and test references below describe the removed suite; ignore them until tests are reintroduced.
+For an isolated AI Engineer task in Claude Code or Codex, start with the [KS cloud runbook](docs/CLOUD.md) and [agent skill](.agents/skills/ks-cloud/SKILL.md). Both use the same signed workflow, two source editions and independent reader.
+
+> FV-D175 retired the original test suite, testkit and `./dev test`. The cloud checks use `node --test scripts/cloud/cloud.test.mjs` after the build. Earlier testkit commands below remain historical.
 
 Canonical checkout: `BellLabs/platform/agent-knowledge-services`. This is the shared modular service foundation; existing `@aiengineer/*` package identities and the pinned AI Engineer database binding remain in place. Biotech's native domain service is a separate repository at [`../../biotech/biotech-knowledge-services`](../../biotech/biotech-knowledge-services). See [service boundaries](knowledge/service-boundaries.md) for the implemented surfaces and the accepted direction for separating platform, domain and product responsibilities.
 

@@ -1,5 +1,6 @@
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { checkPairedLocalRelease } from "@aiengineer/knowledge-host/config";
 import { loadExecutorConfig, VerificationExecutor } from "./executor.js";
 import { createHttpServer } from "./http.js";
 import type { ScopedExecutorAccess } from "./access.js";
@@ -30,6 +31,8 @@ export const KNOWLEDGE_BACKENDS = new BackendRegistry([
 ]);
 
 export interface ServeOptions {
+  /** Disposable same-database lab only. The component login has no API schema membership. */
+  readonly pairedLocalRelease?: boolean;
   readonly workflowService?: import("@aiengineer/knowledge-host/knowledge-operation").WorkflowService;
   readonly pathService?: import("@aiengineer/knowledge-host/knowledge-operation").PathService;
   readonly port: number;
@@ -69,6 +72,7 @@ export async function startExecutorServer(options: ServeOptions): Promise<Runnin
   try {
     knowledgeOperation = await createKnowledgeOperationSurfaceFromEnv(env, {
       registry: KNOWLEDGE_BACKENDS,
+      ...(options.pairedLocalRelease ? { checkDatabaseRelease: checkPairedLocalRelease } : {}),
       externalCustody: createCaptureCustodyReader(executor.store),
       ...(options.knowledgeOperationAuditor ? { auditor: options.knowledgeOperationAuditor } : {}),
       ...(knowledge

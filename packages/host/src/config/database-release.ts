@@ -33,6 +33,38 @@ export interface DatabaseReleaseProbe {
 /** The component login of the AI Engineer plane: a binding that names it works in the AI Engineer database. */
 export const AIENG_COMPONENT_DSN_VARIABLE = ksDbVariable("AIENG", "COMPONENT_DSN");
 
+/**
+ * A disposable lab's NOINHERIT component login can only SET ROLE inside
+ * bounded transactions. Use the separate release reader on the same direct
+ * Postgres endpoint. Query options could redirect pg to a different server.
+ */
+export async function checkPairedLocalRelease(componentDsn: string, environment: KsDatabaseEnvironment) {
+  const db = loadKsDatabaseConfig(environment);
+  if (db.application || !db.runtimeDsn || db.componentDsn !== componentDsn || db.releaseCheck !== "enforce")
+    throw new Error("PAIRED_LOCAL_RELEASE_CONFIGURATION");
+  const component = new URL(componentDsn);
+  const runtime = new URL(db.runtimeDsn);
+  if (
+    [runtime, component].some(
+      (url) =>
+        url.hostname !== "127.0.0.1" ||
+        !url.port ||
+        url.pathname !== "/postgres" ||
+        !url.username ||
+        !url.password ||
+        url.search ||
+        url.hash,
+    ) ||
+    component.port !== runtime.port ||
+    component.username === runtime.username
+  )
+    throw new Error("PAIRED_LOCAL_RELEASE_TARGET");
+  const report = await startOnAiEngineerDatabaseAt(db.runtimeDsn, environment);
+  if (report.verdict !== "ok" || report.state !== "current" || report.warning)
+    throw new Error("PAIRED_LOCAL_RELEASE_MISMATCH");
+  return report;
+}
+
 /** What a process that has not asked yet can say: the range it works with and the mode it would check in. */
 export function databaseReleaseExpectation(environment: KsDatabaseEnvironment): {
   readonly range: string;

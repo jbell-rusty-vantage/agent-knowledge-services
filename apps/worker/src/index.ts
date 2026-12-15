@@ -124,6 +124,8 @@ export function runWorkerScope(
  */
 export interface WorkerHostDependencies {
   readonly promotionSelection?: PromotionSelectionConfiguration;
+  /** Supervisors may replace the default diagnostic with a redacted failure signal. */
+  readonly onActivityError?: () => void;
 }
 
 export async function startWorker(
@@ -152,11 +154,13 @@ export async function startWorker(
   const loop = startPollingLoop({
     pollMs: composed.pollMs,
     runOnce: composed.operations.runOnce,
-    onError: (error) =>
-      process.stderr.write(
-        `${JSON.stringify({ event: "knowledge.worker.activity_failed", error: error instanceof Error ? error.message : "unknown" })}
+    onError:
+      host.onActivityError ??
+      ((error) =>
+        process.stderr.write(
+          `${JSON.stringify({ event: "knowledge.worker.activity_failed", error: error instanceof Error ? error.message : "unknown" })}
 `,
-      ),
+        )),
   });
   let stopping: Promise<void> | undefined;
   return {

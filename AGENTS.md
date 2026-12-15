@@ -1,5 +1,7 @@
 # Knowledge Services
 
+For a four-checkout Claude Code or Codex task, use the [AI Engineer cloud skill](.agents/skills/ks-cloud/SKILL.md) and [KS runbook](docs/CLOUD.md). Start from the shared launcher in the Design checkout. Keep the human launch decision, scoped credentials and publication separate.
+
 Use [private GitHub Issues](https://github.com/jbell-rusty-vantage/belllabs-design/issues) for internal work. All skills use the [configured tracker](docs/agents/issue-tracker.md) and [triage labels](docs/agents/triage-labels.md). Preserve this configuration during setup. Never infer the tracker from the implementation remote.
 
 [KS sprint entry](../../belllabs-design/platform/sprints/units/U30.md) · [Unit index](../../belllabs-design/platform/sprints/UNITS.md) · [Pins](../../belllabs-design/platform/sprints/PINS.md) · [Output evidence](../../belllabs-design/platform/sprints/OUTPUTS.md). Make the path from source to assertion, placement and independent readback easy to explain. Use the [shared goals](../../belllabs-design/platform/sprints/README.md) to resolve reversible gaps. Reserve real deep missions for F01–02.

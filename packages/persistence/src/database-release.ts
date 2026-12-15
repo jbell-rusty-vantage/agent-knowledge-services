@@ -9,14 +9,13 @@ import type { ApiDatabaseReleaseState, ApiReleaseVerdict } from "@aiengineer/dat
  * One release number covers the whole AI Engineer database: the contract version. The database states it through
  * `api.database_release()`; a service states the releases it works with (its range) and refuses to start on any
  * other. The rule here is a port of the contract repository's `scripts/database-release.mjs` (`inRange`,
- * `releaseVerdict`, `checkMode`, `readDatabaseRelease`); the AI Engineer service and Mission Control apply the same
- * rule, and all three run the cases the contract package ships as `release-check.cases.json`.
+ * `releaseVerdict`, `checkMode`, `readDatabaseRelease`). The contract package ships `release-check.cases.json`.
  *
  * This service's range is the `version` of the vendored `@aiengineer/database-contract` package, read from its
  * `contract.version.json` ({@link serviceReleaseRange}). Until 1.0.0 a range is that exact version. It applies to
  * the AI Engineer database only, never to the Biotech database.
  *
- * One outcome is this consumer's own and precedes the shared rule, as in Mission Control: a database without the
+ * One outcome is this consumer's own and precedes the shared rule. A database without the
  * `api` schema does not hold the AI Engineer contract at all (a disposable database with only the verification
  * component, for example). There is no release to check, so the verdict is `not_applicable` and the process starts.
  * A database that has the `api` schema but no `api.database_release()` is an AI Engineer database that states no
