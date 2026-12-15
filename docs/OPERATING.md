@@ -7,6 +7,7 @@ Shared knowledge machinery for BellLabs: capture and custody, preparation, retri
 - `./dev check` is the fast gate (about 30 s: format, lint ratchet, boundaries, docs, retrieval benchmark, trace); `./dev check --full` adds the package verify script, trace range, registry, replay, report projection, SDK jobs and surface checks. See [CI](../.github/workflows/verify.yml) for the separate hosted commands. The automated test suite was removed ahead of the rebuild (FV-D175); there is no `test` command.
 - `./dev trace check` before finishing. Every commit ends with `Refs: GH-n | <FAM>-S<n>` and, when they apply, `Decisions:` and `Docs:`; `./dev trace show <id>` prints the chain ([provenance](../docs/agents/REPOSITORY-GUIDE.md#provenance)). The hook and CI warn only.
 - Work lands on `main`; commit explicit paths; preserve dirty work (`.git/maintenance/jobs/` worktrees are not the source). Build and edit this repository only.
+- [Quality gates](../tools/quality/README.md) explains native line endings for package verification. Check the final `gate` and all step results. An offline replay can pass while the full gate fails.
 - What each feature does and the command that proves it: [features](../features/README.md#knowledge-services-feature-map). Orientation, history, environment and planning detail: [repository guide](../docs/agents/REPOSITORY-GUIDE.md#orientation).
 
 ## Boundaries and what enforces them

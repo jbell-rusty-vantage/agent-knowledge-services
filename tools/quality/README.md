@@ -1,7 +1,7 @@
 # Quality gates
 
 Mechanical gates that keep the code base from getting worse. They run in `pnpm verify` and CI, in this order:
-`format:check`, `lint`, `typecheck`, `test`, `build`, `boundaries`, `examples:verification`.
+`format:check`, `lint`, `typecheck`, `build`, `boundaries`, `examples:verification`.
 
 | Command | What it does |
 |---|---|
@@ -10,12 +10,15 @@ Mechanical gates that keep the code base from getting worse. They run in `pnpm v
 | `pnpm lint` | Runs Biome lint through `lint-ratchet.mjs` and compares per-rule counts with `lint-baseline.json`. |
 | `pnpm boundaries` | Runs dependency-cruiser (`.dependency-cruiser.cjs`) and ignores the violations in `boundaries-baseline.json`. Run it after `pnpm build`: workspace packages export `dist/`, so their edges resolve to `packages/<name>/dist/...` only once built. |
 
-## Store-backed tests
+## Local gates
 
-The turbo `test` task forwards (and hashes) `KS_AIENG_DB_ADMIN_DSN`, `KS_TEST_DATABASE_URL`,
-`KS_TEST_PROJECT_DIR`, `KS_REQUIRE_CONFORMANCE_STORE` and `CI`, so `pnpm verify` runs the disposable-database suites when
-they are set. Without the DSN the knowledge backend conformance checks that need a store are visible skips; with `CI` or
-`KS_REQUIRE_CONFORMANCE_STORE=1` they fail.
+`./dev check` accepts a file formatted with either LF or CRLF. It checks the complete Biome diagnostics.
+`./dev check --full` additionally runs the package verify script and surface checks. The package format check
+uses the operating system's native line endings. On Windows use a fresh isolated checkout with Git's
+`core.autocrlf=true` for that check. Never reformat shared work to correct a checkout mismatch.
+
+There is no turbo test task. Use [offline replay](../../AGENTS.md#run) for evidence and placement fixtures.
+Store-backed verification requires separate disposable bindings.
 
 ## Scope
 

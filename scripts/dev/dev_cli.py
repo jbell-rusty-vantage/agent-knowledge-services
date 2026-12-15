@@ -18,8 +18,7 @@ library only, so ``./dev status`` and ``./dev doctor`` work before ``pnpm instal
   ./dev db status|schema|query --plane P   read-only database sessions (scripts/dev/planes.py,
                                         copied from Mission Control); --plane is always required
 
-Fast gate (``./dev check``), in order: format (biome format ., EOL-only differences re-checked
-the way the pre-commit hook does), lint (tools/quality/lint-ratchet.mjs), boundaries
+Fast gate (``./dev check``), in order: format (Biome on every file, LF or CRLF), lint (tools/quality/lint-ratchet.mjs), boundaries
 (dependency-cruiser), docs (.agent-docs check), retrieval (the retrieval benchmark on the live
 knowledge bundle), trace (a warn-only trace check). Not in the fast gate: typecheck, build and the
 verification examples (minutes, not seconds); ``--full`` runs them. The automated test suite was
@@ -407,42 +406,33 @@ def doctor() -> int:
 
 
 def format_step(manager: list[str]) -> int:
-    """biome format . ; on Windows a checkout mixes CRLF and LF working copies, so a file the
-    formatter flags is re-checked through stdin with line endings normalized (the pre-commit rule)."""
-
-    command = [*manager, "exec", "biome", "format", "."]
-    print(f"$ {' '.join(command)}   # format", file=sys.stderr, flush=True)
-    done = subprocess.run(
-        command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
-    )
-    if done.returncode == 0:
-        return 0
-    flagged = sorted(
-        set(re.findall(r"^(\S+\.(?:ts|tsx|mts|cts|js|mjs|cjs)) format ", done.stdout + done.stderr, re.M))
-    )
-    if not flagged:
-        print(done.stdout[-4000:] + done.stderr[-2000:], file=sys.stderr)
-        return 1
-    real: list[str] = []
-    for path in flagged:
-        source = (ROOT / path).read_bytes().decode("utf-8")
-        formatted = subprocess.run(
-            [*manager, "exec", "biome", "format", f"--stdin-file-path={path}"],
-            cwd=ROOT,
-            input=source,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        ).stdout
-        if formatted.replace("\r\n", "\n") != source.replace("\r\n", "\n"):
-            real.append(path)
-    if real:
-        print("dev: needs formatting (`corepack pnpm exec biome format --write <path>`):", file=sys.stderr)
-        for path in real:
-            print(f"  {path}", file=sys.stderr)
-        return 1
-    print(f"dev: format ok ({len(flagged)} file(s) differ only in line endings)", file=sys.stderr)
-    return 0
+    """Check every file. On mixed checkouts, accept a file only if a full LF or CRLF pass accepts it."""
+    command = [*manager, "exec", "biome", "format", "--reporter=json", "--max-diagnostics=none"]
+    failures: set[str] | None = None
+    for ending in ("lf", "crlf"):
+        args = [*command, f"--line-ending={ending}", "."]
+        print(f"$ {' '.join(args)}", file=sys.stderr, flush=True)
+        done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        try:
+            report = json.loads(done.stdout)
+            diagnostics = report["diagnostics"]
+            summary = report["summary"]
+            if (
+                summary["diagnosticsNotPrinted"] or summary["errors"] != len(diagnostics)
+                or bool(done.returncode) != bool(diagnostics)
+                or any(d["category"] != "format" or d["severity"] != "error" for d in diagnostics)
+            ):
+                raise ValueError("incomplete or unexpected diagnostics")
+            paths = {d["location"]["path"] for d in diagnostics}
+        except (KeyError, TypeError, ValueError) as exc:
+            return fail(f"Biome format failed ({exc})", "inspect corepack pnpm format:check", 1)
+        failures = paths if failures is None else failures & paths
+        if not failures:
+            return 0
+    print("dev: needs formatting (corepack pnpm exec biome format --write <path>):", file=sys.stderr)
+    for path in sorted(failures):
+        print(f"  {path}", file=sys.stderr)
+    return 1
 
 
 def retrieval_step() -> int:
@@ -476,7 +466,7 @@ def retrieval_step() -> int:
     return code or (1 if critical else 0)
 
 
-def fast_gate() -> int:
+def check(full: bool) -> int:
     manager = pnpm()
     if manager is None or not node():
         return fail("node or pnpm is not on PATH", "run `./dev doctor`", 3)
@@ -493,16 +483,14 @@ def fast_gate() -> int:
     results["diagnostics"] = run([sys.executable, "-B", "scripts/dev/test_offline.py"], "offline diagnostics")
     results["context"] = run([sys.executable, "-B", "scripts/dev/context_index.py"], "operation and environment index")
     results["trace"] = run([sys.executable, "-X", "utf8", str(TRACE), "check"], "provenance, warn-only")
-    print(
-        json.dumps(
-            {
-                "gate": "fast",
-                "seconds": round(time.monotonic() - started, 1),
-                "steps": {k: "passed" if v == 0 else "failed" for k, v in results.items()},
-                "not_run": ["typecheck", "build", "examples:verification"],
-            }
-        )
-    )
+    if full:
+        full_checks(manager, results)
+    print(json.dumps({
+        "gate": "full" if full else "fast",
+        "seconds": round(time.monotonic() - started, 1),
+        "steps": {k: "passed" if v == 0 else "failed" for k, v in results.items()},
+        **({} if full else {"not_run": ["typecheck", "build", "examples:verification"]}),
+    }), flush=True)
     return 1 if any(results.values()) else 0
 
 
@@ -520,23 +508,18 @@ def replay(mismatch: bool = False) -> int:
     )
 
 
-def check(full: bool) -> int:
-    code = fast_gate()
-    if not full or code == 3:
-        return code
-    manager = pnpm() or ["pnpm"]
-    full_code = run([*manager, "verify"], "pnpm verify (format, lint, typecheck, build, boundaries, examples)")
+def full_checks(manager: list[str], results: dict[str, int]) -> None:
+    results["pnpm verify"] = run([*manager, "verify"], "pnpm verify (format, lint, typecheck, build, boundaries, examples)")
     upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
-    trace_code = run(
+    results["trace range"] = run(
         [sys.executable, "-X", "utf8", str(TRACE), "check", "--range", f"{upstream}..HEAD" if upstream else "HEAD~1..HEAD"],
         "provenance of unpushed commits, warn-only",
     )
-    registry = run(["node", "--import", "tsx", "scripts/check-operation-registry.mjs"], "registry")
-    replay_code = replay()
-    profiles = run(["node", "--import", "tsx", "scripts/check-report-projection.mjs"], "report contracts")
-    preview = run(["node", "--import", "tsx", "scripts/preview-sdk-jobs.mjs"], "SDK jobs")
-    surface = run(["node", "--import", "tsx", "scripts/checkpoint-1.mjs"], "K1 surface parity")
-    return 1 if (code or full_code or trace_code or registry or replay_code or profiles or preview or surface) else 0
+    results["registry"] = run(["node", "--import", "tsx", "scripts/check-operation-registry.mjs"], "registry")
+    results["replay"] = replay()
+    results["report contracts"] = run(["node", "--import", "tsx", "scripts/check-report-projection.mjs"], "report contracts")
+    results["SDK jobs"] = run(["node", "--import", "tsx", "scripts/preview-sdk-jobs.mjs"], "SDK jobs")
+    results["surface parity"] = run(["node", "--import", "tsx", "scripts/checkpoint-1.mjs"], "K1 surface parity")
 
 
 def trace(args: list[str]) -> int:

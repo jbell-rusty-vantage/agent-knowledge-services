@@ -9,6 +9,7 @@ import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import dev_cli as dev
@@ -71,6 +72,43 @@ class Contracts(unittest.TestCase):
     def test_bare_clone_replay_refuses_without_spawning(self):
         with patch.object(dev, "run", side_effect=AssertionError), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(dev.replay(), 3)
+
+
+class Gate(unittest.TestCase):
+    def test_format_checks_all_diagnostics_even_on_mixed_checkouts(self):
+        def result(paths, withheld=0):
+            report = {
+                "summary": {"diagnosticsNotPrinted": withheld, "errors": len(paths)},
+                "diagnostics": [
+                    {"category": "format", "severity": "error", "location": {"path": p}} for p in paths
+                ],
+            }
+            return SimpleNamespace(returncode=int(bool(paths)), stdout=json.dumps(report))
+
+        windows = [f"{n}.ts" for n in range(25)]
+        for first, second, expected in [
+            (result(windows), result(["lf.ts"]), 0),
+            (result(windows), result(["lf.ts", "24.ts"]), 1),
+            (result(windows, 1), result([]), 1),
+        ]:
+            with patch.object(dev.subprocess, "run", side_effect=[first, second]), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(dev.format_step(["pnpm"]), expected)
+
+    def test_full_summary_keeps_a_failed_verify_even_if_surface_parity_passes(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.ExitStack() as stack:
+            Path(folder, "node_modules").mkdir()
+            stack.enter_context(patch.object(dev, "DOCS_CLI", Path(folder, ".agent-docs/cli.mjs")))
+            for key, value in {"ROOT": Path(folder), "pnpm": lambda: ["pnpm"], "node": lambda: "node",
+                               "run": lambda cmd, label: int("verify" in cmd), "git": lambda *args: "",
+                               "replay": lambda: 0, "retrieval_step": lambda: 0, "format_step": lambda manager: 0}.items():
+                stack.enter_context(patch.object(dev, key, value))
+            out = stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            self.assertEqual(dev.check(True), 1)
+            summary = json.loads(out.getvalue())
+            self.assertEqual(summary["gate"], "full")
+            self.assertNotIn("not_run", summary)
+            self.assertEqual(summary["steps"]["pnpm verify"], "failed")
+            self.assertEqual(summary["steps"]["surface parity"], "passed")
 
 
 class Trace(unittest.TestCase):
