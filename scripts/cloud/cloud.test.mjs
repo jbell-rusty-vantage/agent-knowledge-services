@@ -146,11 +146,14 @@ test("explicit candidate and admission grants are distinct, and expired grants s
   config.task.nativeProfile = "candidate";
   const catalog = quotaCatalog(config.task);
   const file = localRoute(config, catalog).env.KS_KNOWLEDGE_ROUTE_FILE;
-  const native = read(file).routes[0].grants.filter(({ native }) => native);
+  const grants = read(file).routes[0].grants;
   assert.deepEqual(
-    native.map(({ subject, operation, native }) => [subject, operation, native]),
+    grants.map(({ subject, operation, native }) => [subject, operation, native]),
     [
+      ["mc-worker", "knowledge.describe", null],
+      ["mc-worker", "receipt.get", null],
       ["mc-worker", "report.register", "evidence-report-candidate/v1"],
+      ["mc-publisher", "receipt.get", null],
       ["mc-publisher", "knowledge.apply", "evidence-report-admission/v1"],
     ],
   );

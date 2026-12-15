@@ -195,7 +195,6 @@ export function localRoute({ task, dir, issuer }, catalog) {
       ["report.register", "evidence-report-candidate/v1", issuer.actor],
       ["receipt.get", null, "mc-publisher"],
       ["knowledge.apply", "evidence-report-admission/v1", "mc-publisher"],
-      ["knowledge.read", null, "independent-reader"],
     );
   }
   const expiresAt = retained(join(dir, "expires.json"), new Date(Date.now() + 24 * 3600000).toISOString());
