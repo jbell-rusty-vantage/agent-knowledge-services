@@ -7,6 +7,8 @@ it, one command that proves it, and its gotchas. Facts come from live source on 
 offline: no database, no network, no model call. Run it from the repository root after `corepack pnpm build`, because
 package exports point at `dist`. `./dev test <package> <file>` is the same command through the front door.
 
+> **Archived:** the Checkpoint 2, 3 and 4 replays and the profile-dependent schema checks are bound to release 0.12.0. They are kept as records, not gates. See [fixtures/ARCHIVED-CHECKPOINTS.md](../fixtures/ARCHIVED-CHECKPOINTS.md).
+
 | Feature | What a user gets | Proof |
 | --- | --- | --- |
 | [Add a domain](add-domain.md) | Try a neutral profile, change its grants and compare six ports on AI Engineer and Biotech | `node --import tsx scripts/check-binding.mjs` |
