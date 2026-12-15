@@ -2,6 +2,8 @@
 
 One Knowledge Services deployment accepts a versioned JSON contract per mission. Vercel Eve 1.3.0 supplies durable sessions, delegation, connections, skills and sandboxes. Mission Control can call the HTTP API using the Python client. The adapter into a Mission Control execution lane is still open. [Python client](clients/python/eve_missions.py) · [Framework findings](docs/DYNAMIC-CONTRACT-RESEARCH.md#runtime-boundary)
 
+The [biotech trial-screen fixture and offline handoff](docs/BKS-FIRST-SCREEN.md#review-the-contract-locally) show how to compose a parent and three scoped subagents from first-party PubMed and ClinicalTrials.gov skills, a frozen candidate set and an OpenAI Decisions rubric.
+
 ## How a mission runs
 
 Submit an authenticated contract to `POST /missions`. The channel validates the contract and saves a SHA-256-addressed revision in private Blob storage. Each delivery carries the mission ID and revision in its authenticated attributes. Local children inherit that identity. The agent resolves capabilities from that revision on ordinary model calls. A new mission ID starts a separate conversation.
