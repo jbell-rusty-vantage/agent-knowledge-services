@@ -103,7 +103,7 @@ Read `docs/agents/CODE-MAP.md` for source entrypoints, interfaces, dependencies,
 - `packages/verification/src/AGENTS.md`: Internal verification algorithm seams.
 - `services/AGENTS.md`: Separately deployed conversion and native parser boundaries.
 - `docs/tools/AGENTS.md`: Provenance trace tool (SPEC-02) and its tests; standard-library Python.
-- `scripts/AGENTS.md`: Experiment commands and the consumer-surface evaluation (`corepack pnpm eval:consumer-surface`); the proof and reconciliation scripts are not in the tree and have no root command.
+- `scripts/AGENTS.md`: Run ./dev replay for offline fixtures and ./dev check for the fast gate. Other proof scripts may require a disposable installation. Check each before use.
 - `skills/AGENTS.md`: Agent skills for schema navigation, bounded reads, and ingestion.
 - `tools/AGENTS.md`: Repository quality and Git-driven maintenance tooling.
 - Change an HTTP/MCP/CLI verification surface: contracts → application → api → mcp → cli
@@ -132,7 +132,7 @@ Read `docs/agents/CODE-MAP.md` for source entrypoints, interfaces, dependencies,
 
 Run from this repository root; choose checks relevant to the change. Commands are documented here, never executed by the documentation updater.
 
-- `./dev check (fast gate) and ./dev check --full (what CI runs)`
+- `./dev status --offline (pins and installed records), ./dev check (fast gate), ./dev replay (offline fixtures) and ./dev check --full (verify and surface checks)`
 - `corepack pnpm verify (format, lint, typecheck, build, boundaries, examples; the test suite was removed ahead of the rebuild)`
 - `Gates: tools/quality/README.md`
 

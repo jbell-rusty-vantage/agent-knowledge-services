@@ -164,11 +164,13 @@ export class RetrievalCitationReplay {
     if (
       !(loaded.bytes instanceof Uint8Array) ||
       loaded.bytes.byteLength !== size ||
-      loaded.mediaType !== metadata.media_type ||
-      hash(loaded.bytes) !== actualDigest
+      loaded.mediaType !== metadata.media_type
     )
       throw new Error("RETRIEVAL_ARTIFACT_BYTES_MISMATCH");
-    const result = { bytes: loaded.bytes.slice(), mediaType: loaded.mediaType, digest: actualDigest };
+    // Buffer.slice() would share adapter memory. Verify and retain a detached copy.
+    const bytes = new Uint8Array(loaded.bytes);
+    if (hash(bytes) !== actualDigest) throw new Error("RETRIEVAL_ARTIFACT_BYTES_MISMATCH");
+    const result = { bytes, mediaType: loaded.mediaType, digest: actualDigest };
     this.artifacts.set(key, result);
     return result;
   }

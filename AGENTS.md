@@ -9,24 +9,24 @@ Check completed Design issues and pushed source before using the sprint index fo
 
 ## Run
 
-Start here with Python 3.12+, Node, pinned pnpm and built workspace dependencies. PowerShell uses `./dev.ps1` for `./dev`. A bare clone lacks dependencies.
+Start with Python 3.12+. PowerShell uses `./dev.ps1` for `./dev`. For a fresh isolated clone use Node 24+, pnpm 10.34.5, `corepack pnpm install --frozen-lockfile` then `corepack pnpm build`. Preserve shared installations. A bare clone can inspect status. Check and replay need dependencies (exit 3 if missing).
 
 | Task | Command or boundary |
 |---|---|
 | Up | No dev up verb. Infrastructure needs an isolated task stack. Shared startup is excluded. |
 | Run | Service launch is blocked without isolated bindings. See package.json scripts dev:api, dev:worker and dev:mcp. |
-| Check | `./dev check` covers formatting, lint, boundaries, docs, retrieval and provenance. No dev test verb. |
-| Offline replay | `node --import tsx scripts/replay-operation-baseline.mjs` compares retained replies, matrix and candidate. Append `--mismatch` to expect failure on line 1. Never refresh on mismatch. |
-| Status | `./dev status` reports checkout pins and release policy. It cannot attest to a running database. |
+| Check | `./dev check` covers formatting, lint, boundaries, docs, diagnostics, retrieval, planes and provenance. No dev test verb. `./dev check --full` adds build, typecheck, examples, replay and surface checks including loopback fixtures. |
+| Offline replay | `./dev replay` runs `node --import tsx scripts/replay-operation-baseline.mjs` (137 retained replies, matrix and candidate including SCOPE_DENIED), then evidence and placement tests. `./dev replay --mismatch` must fail on line 1. Never refresh on mismatch. |
+| Status | `./dev status --offline` separates pinned and installed versions without sockets. Plain `./dev status` also probes local TCP ports. Neither confirms database identity, liveness, readiness or live release. `./dev doctor` checks local prerequisites including hooks. |
 
 ## Database and stack
 
 The plane comes from host configuration. In BellLabs see `../../_local-launchers/DATABASES.md` and `../../_local-launchers/research-ks.ps1`. The canonical staged executor on 18998 targets aieng-local (55822), with expected release 0.15.0. The research corpus uses 55722. Check live identity separately.
-Compare vendor and lockfile declarations with the installed @aiengineer/database-contract package.json under each node_modules in packages/knowledge-db, packages/persistence and apps/verification-executor. Follow package links. A staged build can differ from this checkout.
+Compare `contract.database_release.range` (vendor) and `contract.installed` (package and contract records at the three workspace links). Persistence uses the installed contract version for its startup range. Stop qualification on drift. Check [environment and release evidence](docs/ENVIRONMENT.md) for the difference between the checkout, pushed main, installed dependencies, staged build, selected store and a dated observation.
 
 ## Find
 
-Use features/ for behavior and proof, knowledge/ for concepts, docs/agents/ for source locations and skills/ for consumer procedures.
+Use [features](features/README.md) for behavior and proof, [knowledge](knowledge/index.md) for concepts, [implementation paths](docs/CODE-MAP.md), [module locations](docs/agents/CODE-MAP.md) and [states](docs/VOCABULARY.md) for engineering, and [skills](skills/) for consumer procedures. Look up [operation IDs and bindings](docs/REFERENCE.md#operations) before choosing a client.
 For capture identity, admission time and historical visibility start with [retrieval and evidence](knowledge/retrieval-and-evidence.md) and the [support resolver](packages/persistence/src/retrieval-evidence.ts).
 
 ## Read

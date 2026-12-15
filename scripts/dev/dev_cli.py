@@ -8,12 +8,11 @@ Control's ``scripts/dev/dev_cli.py`` (SPEC-03 K2): every input is a flag, ``--he
 JSON on stdout where a result is data, typed exit codes, and an error names the fix. Standard
 library only, so ``./dev status`` and ``./dev doctor`` work before ``pnpm install``.
 
-  ./dev status                          orient in one call (JSON): branch, ahead/behind, dirty
-                                        files, contract pin and the database release range it
-                                        sets, hooks, which local services answer
+  ./dev status [--offline]              checkout, pins and installed records. Skip loopback
+                                        TCP probes with --offline. Neither mode queries a DB.
+  ./dev replay [--mismatch]             retained operation replies and offline evidence checks
   ./dev doctor                          read-only readiness (JSON); each failure prints its fix
-  ./dev check [--full]                  the fast gate (each step named below), or --full: what CI
-                                        runs (pnpm verify + the fast gate)
+  ./dev check [--full]                  fast gate or add pnpm verify and local registry/replay checks
   ./dev trace show|build|check|github|sources   the provenance chain (docs/tools/trace.py)
   ./dev planes list|show P|check        the data-plane registry config/planes.toml (no network)
   ./dev db status|schema|query --plane P   read-only database sessions (scripts/dev/planes.py,
@@ -52,7 +51,8 @@ ENTRYPOINTS = [
     "AGENTS.md",
     "features/README.md",
     "docs/ENVIRONMENT.md",
-    "../agentic-mission-control/docs/specs/agentic-sdlc-2026-11/SPEC-03-REPO-KIT.md",
+    "docs/CODE-MAP.md",
+    "docs/VOCABULARY.md",
 ]
 # Local services an agent might expect (name, port). Probed on 127.0.0.1 only, never a remote host.
 SERVICES = [
@@ -78,7 +78,7 @@ def git(*args: str) -> str:
         errors="replace",
         check=False,
     )
-    return done.stdout.strip() if done.returncode == 0 else ""
+    return done.stdout.rstrip("\r\n") if done.returncode == 0 else ""
 
 
 def emit(data: object) -> None:
@@ -124,6 +124,28 @@ def hooks_path() -> Path | None:
     return path if path.is_absolute() else ROOT / path
 
 
+CONTRACT = "@aiengineer/database-contract"
+
+
+def installed_record(consumer: str, expected: str | None) -> dict[str, object]:
+    """Inspect the workspace link and both version records, without importing any code."""
+    folder = ROOT / consumer / "node_modules" / CONTRACT
+    try:
+        package = json.loads((folder / "package.json").read_text(encoding="utf-8"))
+        record = json.loads((folder / "contract.version.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {"status": "missing"}
+    except (OSError, ValueError):
+        return {"status": "unreadable"}
+    if not isinstance(package, dict) or package.get("name") != CONTRACT or not isinstance(record, dict):
+        return {"status": "invalid"}
+    versions = {"package": package.get("version"), "contract": record.get("version")}
+    if not all(isinstance(v, str) and re.fullmatch(r"\d+\.\d+\.\d+", v) for v in versions.values()):
+        return {"status": "invalid"}
+    match = all(v == expected for v in versions.values())
+    return {**versions, "status": ("match" if match else "mismatch") if expected else "unverified"}
+
+
 def contract_pin() -> dict[str, object]:
     tarballs = sorted(p.name for p in (ROOT / "vendor").glob("aiengineer-database-contract-*.tgz"))
     pins: dict[str, str] = {}
@@ -135,18 +157,27 @@ def contract_pin() -> dict[str, object]:
         except (OSError, json.JSONDecodeError):
             continue
         for group in ("dependencies", "devDependencies"):
-            spec = (data.get(group) or {}).get("@aiengineer/database-contract")
+            spec = (data.get(group) or {}).get(CONTRACT)
             if spec:
                 pins[manifest.parent.relative_to(ROOT).as_posix()] = spec
-    versions = sorted({m.group(1) for s in pins.values() if (m := re.search(r"-(\d+\.\d+\.\d+)\.tgz", s))})
-    consistent = len(versions) == 1 and any(versions[0] in t for t in tarballs)
+    versions = sorted({m.group(1) for s in pins.values() if (m := re.search(r"-(\d+\.\d+\.\d+)\.tgz$", s))})
+    version = versions[0] if len(versions) == 1 else None
+    archive = ROOT / "vendor" / f"aiengineer-database-contract-{version}.tgz"
+    release = database_release(version)
+    consistent = bool(version and release["range"] == version and all(
+        spec.startswith("file:") and (ROOT / name / spec[5:]).resolve() == archive.resolve()
+        for name, spec in pins.items()
+    ))
+    installed = {name: installed_record(name, version if consistent else None) for name in sorted(pins)}
     return {
-        "package": "@aiengineer/database-contract",
+        "package": CONTRACT,
         "vendored": tarballs,
         "versions_pinned": versions,
         "consistent": consistent,
         "pinned_by": sorted(pins),
-        "database_release": database_release(versions[0] if consistent else None),
+        "database_release": release,
+        "installed": installed,
+        "installed_matches_pin": consistent and all(v["status"] == "match" for v in installed.values()),
     }
 
 
@@ -165,8 +196,9 @@ def database_release(pinned: str | None) -> dict[str, object]:
         try:
             with tarfile.open(tarball, "r:gz") as archive:
                 member = archive.extractfile("package/contract.version.json")
-                record = json.loads(member.read().decode("utf-8")) if member else {}
-        except (OSError, KeyError, tarfile.TarError, json.JSONDecodeError):
+                value = json.loads(member.read().decode("utf-8")) if member else {}
+                record = value if isinstance(value, dict) else {}
+        except (OSError, KeyError, tarfile.TarError, ValueError, EOFError):
             record = {}
     raw = os.environ.get(RELEASE_CHECK_VARIABLE)
     mode = "enforce" if raw is None else raw.strip().lower()
@@ -174,7 +206,9 @@ def database_release(pinned: str | None) -> dict[str, object]:
         "range": record.get("version"),
         "migration_head": record.get("migration_head"),
         "check_variable": RELEASE_CHECK_VARIABLE,
-        "check": mode if mode in {"enforce", "warn", "off"} else f"invalid ({raw!r}): processes refuse to load",
+        "check": mode if mode in {"enforce", "warn", "off"} else "invalid",
+        "source": "package/contract.version.json inside the pinned vendor archive",
+        "observed": False,
         "read_a_plane": './dev db query --plane <plane> --sql "select api.database_release()"',
         "feature": "features/database-release-check.md",
     }
@@ -188,7 +222,7 @@ def answers(port: int) -> bool:
         return False
 
 
-def status() -> int:
+def status(offline: bool = False) -> int:
     upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     ahead = behind = None
     if upstream:
@@ -213,8 +247,12 @@ def status() -> int:
         hints.append("the commit-msg hook is missing: `node tools/maintenance/cli.mjs install-hooks`")
     if not pin["consistent"]:
         hints.append("the database-contract pin is not one vendored version; see features/README.md")
+    if not pin["installed_matches_pin"]:
+        hints.append("Review contract.installed before qualification. Do not change shared dependencies or relax enforcement.")
     release = pin["database_release"]
-    if isinstance(release, dict) and release.get("check") != "enforce":
+    if isinstance(release, dict) and release.get("check") == "invalid":
+        hints.append(f"Invalid {RELEASE_CHECK_VARIABLE}. AIENG startup refuses this setting.")
+    elif isinstance(release, dict) and release.get("check") != "enforce":
         hints.append(
             f"{RELEASE_CHECK_VARIABLE} is {release.get('check')} in this shell: processes started here do not "
             "refuse a database of another release (features/database-release-check.md)"
@@ -237,7 +275,7 @@ def status() -> int:
                 "commit-msg": commit_msg,
                 "pre-commit": bool(hooks and (hooks / "pre-commit").is_file()),
             },
-            "local_services": {name: answers(port) for name, port in SERVICES},
+            "local_services": None if offline else {name: answers(port) for name, port in SERVICES},
             "application": "KS_APPLICATION set (remote plane allowed)"
             if os.environ.get("KS_APPLICATION", "").strip()
             else "unset: loopback only (local by default)",
@@ -310,6 +348,13 @@ def doctor() -> int:
         "corepack pnpm install --frozen-lockfile",
     )
     dist = ROOT / "packages" / "host" / "dist"
+    pin = contract_pin()
+    record(
+        "installed contract versions",
+        bool(pin["installed_matches_pin"]),
+        json.dumps(pin["installed"]),
+        "Compare ./dev status --offline with a clean frozen build before qualification. Preserve shared installs.",
+    )
     record(
         "built dist",
         dist.is_dir(),
@@ -445,6 +490,8 @@ def fast_gate() -> int:
     results["docs"] = run(["node", str(DOCS_CLI.relative_to(ROOT)), "check", "--repo", "."], "docs")
     results["retrieval"] = retrieval_step()
     results["planes"] = run([sys.executable, "-X", "utf8", str(PLANES), "planes", "check"], "data-plane registry")
+    results["diagnostics"] = run([sys.executable, "-B", "scripts/dev/test_offline.py"], "offline diagnostics")
+    results["context"] = run([sys.executable, "-B", "scripts/dev/context_index.py"], "operation and environment index")
     results["trace"] = run([sys.executable, "-X", "utf8", str(TRACE), "check"], "provenance, warn-only")
     print(
         json.dumps(
@@ -459,6 +506,20 @@ def fast_gate() -> int:
     return 1 if any(results.values()) else 0
 
 
+def replay(mismatch: bool = False) -> int:
+    if not node() or not (ROOT / "node_modules/tsx/package.json").is_file():
+        return fail("Node or tsx missing", "use a prepared checkout (./dev doctor)", 3)
+    if not (ROOT / "packages/application/dist/index.js").is_file():
+        return fail("application build missing", "use a built workspace (./dev doctor)", 3)
+    baseline = ["node", "--import", "tsx", "scripts/replay-operation-baseline.mjs"]
+    if mismatch:
+        return run([*baseline, "--mismatch"], "intentional failure on line 1")
+    return run(baseline, "retained replies") or run(
+        ["node", "--import", "tsx", "--test", "scripts/test-placement-readback.mjs", "scripts/test-evidence.mjs"],
+        "offline readback and evidence",
+    )
+
+
 def check(full: bool) -> int:
     code = fast_gate()
     if not full or code == 3:
@@ -471,11 +532,11 @@ def check(full: bool) -> int:
         "provenance of unpushed commits, warn-only",
     )
     registry = run(["node", "--import", "tsx", "scripts/check-operation-registry.mjs"], "registry")
-    replay = run(["node", "--import", "tsx", "scripts/replay-operation-baseline.mjs"], "retained replies")
+    replay_code = replay()
     profiles = run(["node", "--import", "tsx", "scripts/check-report-projection.mjs"], "report contracts")
     preview = run(["node", "--import", "tsx", "scripts/preview-sdk-jobs.mjs"], "SDK jobs")
     surface = run(["node", "--import", "tsx", "scripts/checkpoint-1.mjs"], "K1 surface parity")
-    return 1 if (code or full_code or trace_code or registry or replay or profiles or preview or surface) else 0
+    return 1 if (code or full_code or trace_code or registry or replay_code or profiles or preview or surface) else 0
 
 
 def trace(args: list[str]) -> int:
@@ -516,7 +577,10 @@ def main() -> int:
         prog="./dev", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     sub = parser.add_subparsers(dest="command", metavar="COMMAND")
-    sub.add_parser("status", help="orient in one call (JSON)", description="Example: ./dev status")
+    p_status = sub.add_parser("status", help="orient in one call (JSON)", description="Example: ./dev status")
+    p_status.add_argument("--offline", action="store_true", help="skip local TCP probes")
+    p_replay = sub.add_parser("replay", help="offline operation and evidence regression checks")
+    p_replay.add_argument("--mismatch", action="store_true", help="expect nonzero on deliberate line 1 drift")
     sub.add_parser(
         "doctor",
         help="read-only readiness (JSON); each failure names its fix",
@@ -524,7 +588,7 @@ def main() -> int:
     )
     p_check = sub.add_parser(
         "check",
-        help="the fast gate, or --full for what CI runs",
+        help="the fast gate, or --full for verify and surface checks",
         description="Examples: ./dev check   ./dev check --full",
     )
     p_check.add_argument("--full", action="store_true", help="pnpm verify + trace range")
@@ -546,7 +610,9 @@ def main() -> int:
         parser.print_help()
         return 2
     if args.command == "status":
-        return status()
+        return status(args.offline)
+    if args.command == "replay":
+        return replay(args.mismatch)
     if args.command == "doctor":
         return doctor()
     if args.command == "check":

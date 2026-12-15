@@ -8,7 +8,8 @@ only, so it runs before ``pnpm install``. Copied from Mission Control's canonica
 ``docs/tools/trace.py`` (AS-D65, AS-D67, SPEC-03 K1) for Knowledge Services; the differences are
 marked "Knowledge Services:" below. Ids recorded outside this repository (Mission Control's ``AS``
 answers, the AI Engineer review workspace's ``B08-S<n>``) resolve against the sibling checkout
-when it exists and are reported as notes, never as gaps, when it does not.
+when it exists and are reported as notes when it does not. FV references require the named
+Mission Control interview in BellLabs Design. A missing source leaves FV unresolved.
 
 Usage:
   python -X utf8 docs/tools/trace.py show GH-10       # the chain around any id
@@ -20,7 +21,8 @@ Usage:
   python -X utf8 docs/tools/trace.py github pull        # snapshot via GitHub CLI (gh auth login)
   python -X utf8 docs/tools/trace.py sources            # which external record sources are present
 
-Ids: GH-n (belllabs-design issue), OVE-n (historical), <FAM>-S<n> (session), <FAM>-D<n> (decision), ADR-NNNN, ID-n (idea), a commit
+Ids: GH-n (belllabs-design issue), OVE-n (historical), MCB-n (unique build title prefix in a complete snapshot),
+<FAM>-S<n> (session), <FAM>-D<n> (decision), ADR-NNNN, ID-n (idea), a commit
 SHA or a path. ``check`` reports and exits 0 under SDLC_TRACE=warn (the default) and exits 1 on a
 problem under SDLC_TRACE=block.
 Exit codes: 0 ok, 1 problems (block mode), 2 usage, 3 id not found, 4 GitHub unreachable or no key.
@@ -57,7 +59,8 @@ DECISION = re.compile(r"^[A-Z][A-Z0-9]*-D\d+$")
 ADR = re.compile(r"^ADR-\d{4}$")
 IDEA = re.compile(r"^ID-\d+$")
 SHA = re.compile(r"^[0-9a-f]{7,40}$")
-ANY_ID = re.compile(r"(?<![\w-])(?:(?:GH|OVE)-\d+|ADR-\d{4}|ID-\d+|[A-Z][A-Z0-9]*-[SD]\d+)(?![\w-])")
+ANY_ID = re.compile(r"(?<![\w-])(?:(?:GH|OVE|MCB)-\d+|ADR-\d{4}|ID-\d+|[A-Z][A-Z0-9]*-[SD]\d+)(?![\w-])")
+BUILD_PREFIX = re.compile(r"^(MCB-\d+)(?=\s|$)")
 SUBJECT_ISSUE = re.compile(r"\(((?:GH|OVE)-\d+)\)\s*$")
 TRAILER = re.compile(r"^([A-Za-z][A-Za-z0-9-]*):\s*(.*)$")
 TABLE_DECISION = re.compile(r"^\|\s*\**([A-Z][A-Z0-9]*-D\d+)\**\s*\|")
@@ -74,6 +77,13 @@ CHAIN_ORDER = ("idea", "session", "decision", "spec", "adr", "issue", "commit", 
 # Knowledge Services: records that live outside this repository (SPEC-03 §3). Each source names
 # the id families it answers for; `None` means "any family not defined here".
 EXTERNAL_SOURCES: tuple[dict[str, Any], ...] = (
+    {
+        # FV numbers recur across domains. Only index the MC session named in KS build issues.
+        "name": "design-mc-fv",
+        "root": Path("../../belllabs-design/platform/mission-control/interviews/sessions"),
+        "answers_glob": "FV-S1/ANSWERS.md",
+        "families": re.compile(r"^FV$"),
+    },
     {
         "name": "mission-control",
         "root": Path("..") / "agentic-mission-control",
@@ -136,6 +146,7 @@ class Graph:
         self.goals_known = False
         self.external: dict[str, dict[str, Any]] = {}
         self.notes: list[str] = []
+        self.aliases: dict[str, str] = {}
 
     def node(self, ident: str, kind: str, **attrs: Any) -> dict[str, Any]:
         current = self.nodes.get(ident)
@@ -161,6 +172,8 @@ class Graph:
         return ident in self.nodes and not self.nodes[ident].get("stub")
 
     def resolves(self, ident: str) -> bool:
+        if BUILD_PREFIX.fullmatch(ident):
+            return ident in self.aliases
         kind = kind_of(ident)
         if kind == "idea":
             return True  # ideas lived outside this repository (agentic-sdlc, deleted 2026-11-17)
@@ -181,7 +194,7 @@ class Graph:
             )
             if note not in self.notes:
                 self.notes.append(note)
-            return True  # unverifiable here is a note, never a gap (SPEC-03 §3)
+            return source["name"] != "design-mc-fv"  # preserve unresolved FV gaps without Design
         return ident in source["ids"]
 
 
@@ -380,6 +393,8 @@ def collect_external(graph: Graph) -> None:
                 text = path.read_text(encoding="utf-8", errors="replace")
                 meta = frontmatter(text)
                 if meta.get("type") != "Interview Answers":
+                    continue
+                if spec["name"] == "design-mc-fv" and meta.get("id") != "FV-S1":
                     continue
                 if SESSION.match(str(meta.get("id", ""))):
                     entry["ids"].add(meta["id"])
@@ -722,19 +737,32 @@ def write_snapshot(issues: list[dict[str, Any]], source: str, complete: bool) ->
 # ------------------------------------------------------------------------------------- build
 
 
+def resolve_aliases(graph: Graph) -> None:
+    """Retain trailer text. Only a unique title prefix links a build to a GitHub number."""
+    candidates: dict[str, set[str]] = defaultdict(set)
+    for ident, node in graph.nodes.items():
+        if node.get("kind") != "issue" or node.get("stub"):
+            continue
+        if node.get("legacy"):
+            candidates[node["legacy"]].add(ident)
+        if graph.snapshot and graph.snapshot.get("complete") and ident.startswith("GH-"):
+            match = BUILD_PREFIX.match(node.get("title", ""))
+            if match:
+                candidates[match[1]].add(ident)
+    graph.aliases = {key: next(iter(ids)) for key, ids in candidates.items() if len(ids) == 1}
+    graph.edges = list(dict.fromkeys((src, kind, graph.aliases.get(dst, dst)) for src, kind, dst in graph.edges))
+    for alias in graph.aliases:
+        if graph.nodes.get(alias, {}).get("stub"):
+            del graph.nodes[alias]
+
+
 def load(revision: str = "HEAD") -> Graph:
     graph = Graph()
     collect_markdown(graph)
     collect_external(graph)
     collect_commits(graph, revision)
     collect_github(graph)
-    # Retain original trailer text but count each issue once.
-    aliases = {node["legacy"]: ident for ident, node in graph.nodes.items()
-               if node.get("kind") == "issue" and node.get("legacy")}
-    graph.edges = list(dict.fromkeys((src, kind, aliases.get(dst, dst)) for src, kind, dst in graph.edges))
-    for alias in aliases:
-        if graph.nodes.get(alias, {}).get("stub"):
-            del graph.nodes[alias]
+    resolve_aliases(graph)
     return graph
 
 
@@ -881,6 +909,8 @@ def check_refs(graph: Graph, where: str, info: dict[str, Any]) -> list[str]:
 
 
 def resolve_hint(ident: str) -> str:
+    if BUILD_PREFIX.fullmatch(ident):
+        return "need one matching build title in a complete GitHub snapshot, or use the verified GH-n"
     kind = kind_of(ident)
     if kind == "issue":
         return "not in the GitHub snapshot; `./dev trace github pull` refreshes it"
@@ -1088,8 +1118,7 @@ def describe(ident: str, node: dict[str, Any]) -> list[str]:
 
 def show(ident: str, as_json: bool) -> int:
     graph = load()
-    canonical = next((key for key, node in graph.nodes.items()
-                      if node.get("kind") == "issue" and node.get("legacy") == ident), ident)
+    canonical = graph.aliases.get(ident, ident)
     start = resolve_start(graph, canonical)
     if start is None:
         print(

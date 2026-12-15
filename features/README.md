@@ -1,6 +1,25 @@
 # Knowledge Services feature map
 
-Run `node --import tsx scripts/replay-operation-baseline.mjs` from a built checkout to compare transport replies, matrix and candidate fixtures offline. Add `--mismatch` to demonstrate rejection. This does not replace the removed per-feature tests. See [Run](../AGENTS.md#run) for the repository check.
+Start with [the request and evidence path](../docs/CODE-MAP.md), [state and recovery rules](../docs/VOCABULARY.md) or the [operation index](../docs/REFERENCE.md#operations). Look up a K1 ID there to find host, wire route, CLI spelling and retained call count. The [version manifest](../packages/contracts/versions/1.0.0.json) adds exact principals, required action, capabilities, schemas and public MCP group. A registered operation can still refuse the caller.
+
+## Current proof from a built checkout
+
+- `./dev replay` compares 137 retained transport replies, the matrix and candidate. Then it checks independent readback, citation bytes, release refusals and the K01 budget error. `./dev replay --mismatch` must fail on line 1. Keep the original evidence.
+- `node --import tsx scripts/check-operation-registry.mjs` checks the registry against handlers, contract and baseline. `node --import tsx scripts/checkpoint-1.mjs` tests catalog parity with disposable loopback listeners. `corepack pnpm examples:verification` tests captured bytes, deterministic verification and a recorded judge offline.
+- [Repository gate and prerequisites](../AGENTS.md#run). All examples here leave installed database behavior and real mission qualification open.
+
+## Find an operation
+
+| K1 verb and entry count | Where to follow the request | Proof boundary |
+| --- | --- | --- |
+| `system` (5), `operation` (22) | [API, MCP and CLI](platform-api-mcp-and-ks.md), [signed executor](../apps/verification-executor/src/knowledge-operation/http.ts) | Registry and parity checks. The retained protocol caller has no configured service. |
+| `discover` (7), `inspect` (12), `convert` (3) | [Source identity](capture-and-registration.md), [capture registration](../packages/knowledge-db/src/capture/register.ts) | Local CLI example. Remote acquisition and DB grants need separate proof. |
+| `verify` (15), `assert` (4) | [Verification and admission](verification-and-admission.md), [parser admission](../packages/application/src/verification/admission/verification-admission.ts) | Deterministic examples and candidate replay. Registration grants no publication rights. |
+| `schema` (4), `ingest` (9) | [Executor](executor-and-knowledge-cli.md), [statement admission](../packages/knowledge-db/src/ingestion/admission.ts) | See the separate path journal in the code map. The replay has no database. |
+| `retrieve` (15), `evaluate` (6) | [Search](retrieval-and-search.md), [evaluation](evaluation.md), [support](../packages/persistence/src/retrieval-evidence.ts) | Simulated storage and readback exercise digest and rank limits. |
+| `transform` (14) | [Jev](jev.md), [preparation](../packages/preparation/src/index.ts) | Tool registration and fixture jobs. No remote model. |
+
+## Historical walkthroughs and feature notes
 
 > **Archived:** the Checkpoint 2, 3 and 4 replays and the profile-dependent schema checks are bound to release 0.12.0. They are kept as records, not gates. See [fixtures/ARCHIVED-CHECKPOINTS.md](../fixtures/ARCHIVED-CHECKPOINTS.md).
 
@@ -21,7 +40,7 @@ Run `node --import tsx scripts/replay-operation-baseline.mjs` from a built check
 | [Platform API, MCP and `ks`](platform-api-mcp-and-ks.md#platform-api-mcp-and-ks) | The platform's catalogued operations over HTTP, MCP and the `ks` CLI, run by the durable worker | [Offline replay](../AGENTS.md#run) |
 | [Evaluation](evaluation.md#evaluation) | Retrieval evaluation datasets, verification benchmarks, the consumer-surface scorecard | Removed suite · no standalone gate |
 | [Jev decisions](jev.md#jev-decisions) | Closed-choice decision jobs on a local queue with bounded workers | Removed suite · no standalone gate |
-| [Database release check](database-release-check.md#database-release-check) | Every process checks the AI Engineer database release at startup, refuses another release and reports the one it runs on | Removed suite · no standalone gate |
+| [Database release check](database-release-check.md#database-release-check) | A configured AIENG host checks the installed range at startup in enforce mode | Offline verdict cases in `./dev replay` |
 
 How the features fit together is explained in the concept docs ([knowledge index](../knowledge/index.md#find-the-relevant-concept)). Database
 variables and the local-by-default rule are in [ENVIRONMENT](../docs/ENVIRONMENT.md#plane-selection).

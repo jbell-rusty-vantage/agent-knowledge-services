@@ -1,0 +1,28 @@
+# Follow an operation through Knowledge Services
+
+Use [features](../features/README.md) for user jobs and proof, [knowledge](../knowledge/index.md) for concepts, this map for engineering and [skills](../skills/) for consumer procedures. The [generated package inventory](agents/CODE-MAP.md) lists modules. [Operations](REFERENCE.md#operations) joins the version manifest to retained calls. [States](VOCABULARY.md) separates core operations from signed handles and placement.
+
+## Choose the boundary
+
+| Starting point | Follow in this checkout |
+| --- | --- |
+| Catalog consumer | Start at [mayDiscover](../packages/contracts/src/operations/registry.ts). Discovery checks principal, action and configured admission. Use the actual host and caller. Check the version, registry hash and per-entry hash in [the manifest](../packages/contracts/versions/1.0.0.json) before binding a client. |
+| Platform | [API](../apps/api/src/server.ts), [public MCP gateway](../apps/mcp/src/tools/gateway.ts), [ks command catalog](../apps/cli/src/catalog.ts) and [HTTP client](../packages/client/src/catalog.ts). Handlers share [application services](../packages/application/src/operations/surface.ts). Durable worker composition starts at [worker](../apps/worker/src/index.ts). |
+| Mission Control | MC dispatches and reconciles. [Executor HTTP](../apps/verification-executor/src/knowledge-operation/http.ts) routes signed `/knowledge-operation/v2` calls. [Auth](../packages/host/src/knowledge-operation/auth.ts) and [composition](../packages/host/src/knowledge-operation/config.ts) select credentials, application and binding before the [backend registry](../packages/host/src/knowledge-operation/registry.ts). KS owns verification and admission. Never import KS internals from MC. |
+| Domain | [Bindings](../packages/bindings/) provide adapters. [Schema workspace](../packages/knowledge-db/src/schema-workspace/) owns navigation inside a profile. [Route authority](../packages/host/src/knowledge-operation/route-authority.ts) and current grants constrain access. A profile or catalog listing alone gives no authority. See [configuration](ENVIRONMENT.md). |
+
+## Reopen an assertion
+
+These are distinct paths. No single fixture proves the complete deployed chain.
+
+1. **Capture.** [Executor acquisition](../apps/verification-executor/src/capture.ts) keeps custody of the response. [Registration](../packages/knowledge-db/src/capture/register.ts) binds source, fetch, artifact, source capture and document units in the tenant transaction. Repeating the URL and bytes can replay registration. Preserve the original digest, capture ID and selector. A new capture can document a correction but cannot prove what the older bytes contained.
+2. **Verify.** [Selector resolution](../packages/verification/src/evidence-selection/resolve-evidence-selector.ts) binds a selection to the capture, representation and digest. [Deterministic checks](../packages/verification/src/deterministic/) decide semantic eligibility. See [offline examples](../packages/verification/examples/run.ts) for ambiguous quotes, corrupted captures, recorded judgments and replay. A semantic judgment cannot repair a deterministic failure.
+3. **Check admission separately.** [Parser admission](../packages/application/src/verification/admission/verification-admission.ts) checks deployment and artifact custody. [Claim chain](../packages/knowledge-db/src/chain/) owns governed writes. [Candidate replay](../scripts/replay-candidate.mjs) registers a restricted revision once across retries. The named judge checks bytes. Another audience receives `SCOPE_DENIED` and a substituted digest receives `EXACT_REVISION_UNAVAILABLE`.
+4. **Recover support.** [RetrievalSupportResolver](../packages/persistence/src/retrieval-evidence.ts) rechecks claims and representations at the requested knowledge sequence. A vector hit is a pointer. Follow canonical target, admitted claim, assessment, locator, capture and source family. `RetrievalCitationReplay` checks tenant and selector, reopens original bytes and any separate representation, and verifies byte count, occurrence, normalization, version and digest. Keep effective time separate from admission time. See [historical visibility](../knowledge/retrieval-and-evidence.md).
+5. **Check placement independently.** The [statement path](../packages/knowledge-db/src/ingestion/admission.ts) journals scope, preview, independent human approval, apply and receipt in [ks_path.event](../packages/knowledge-db/src/ingestion/path-journal.ts). [Readback](../packages/knowledge-db/src/ingestion/readback.ts) binds independent observations to the exact approved checklist and target. A write receipt alone cannot prove findability.
+
+## Reproduce the boundary
+
+Run `./dev replay` from a prepared checkout. Inspect [retained cases](../fixtures/operation-baseline/replies.jsonl) by fixture ID and [the matrix](../fixtures/operation-baseline/matrix.json) by legacy operation. Authorized `system.describe` returns HTTP 200, MCP ok and CLI 0. Unknown operation returns 404, error and 2. The retained adapters predate public grouping. The two health rows and executor guide and describe rows have registration only. `system.about` arrived after the baseline.
+
+[Evidence tests](../scripts/test-evidence.mjs) replace SQL and object storage with test doubles. [Placement tests](../scripts/test-placement-readback.mjs) use a synthetic journal. [Signed cloud tests](../scripts/cloud/cloud.test.mjs) include a local HTTP fixture. Never infer installed schema compatibility, durable custody, a production grant or an accepted mission from these checks.

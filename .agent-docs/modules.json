@@ -28,7 +28,7 @@
     },
     {
       "path": "scripts",
-      "summary": "Experiment commands and the consumer-surface evaluation (`corepack pnpm eval:consumer-surface`); the proof and reconciliation scripts are not in the tree and have no root command.",
+      "summary": "Run ./dev replay for offline fixtures and ./dev check for the fast gate. Other proof scripts may require a disposable installation. Check each before use.",
       "inventory": "none"
     },
     {
@@ -842,18 +842,18 @@
       "path": "scripts/dev",
       "kind": "tooling",
       "state": "implemented",
-      "summary": "./dev: the agent front door (status, doctor, check, test, trace; db is a stub) copied from Mission Control (SPEC-03 K2). Standard-library Python.",
+      "summary": "Standard-library Python entry point for offline diagnosis, replay, checks and provenance. The db command opens live sessions.",
       "entrypoints": [
         "dev",
         "dev.ps1",
         "scripts/dev/dev_cli.py"
       ],
       "interface": [
-        "./dev status, doctor, check [--full], test TARGET [FILE..], trace ..., db (stub until Mission Control config/planes.toml)."
+        "./dev status [--offline], doctor, replay [--mismatch], check [--full], trace, planes, db"
       ],
       "tests": [],
       "constraints": [
-        "Wraps existing pnpm scripts and checks; never reaches a remote database; db waits for the shared planes registry."
+        "Use status --offline to skip TCP probes. Select and authorize a plane before db. No up or test verb."
       ],
       "uses": []
     },

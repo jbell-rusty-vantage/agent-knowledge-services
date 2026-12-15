@@ -51,7 +51,7 @@ Paths below are repository-relative. Use the task routes, then search the module
 | [docling](#docling) | services/docling | Pinned Docling Serve conversion deployment boundary. | implemented |
 | [parser](#parser) | services/parser | Isolated native PDF geometry and HTML DOM parser (folder renamed from services/verification-parser; image tags unchanged); separate from Docling and OCR. | implemented |
 | [script-experiments](#script-experiments) | scripts/experiments | Curated model-card verification experiments; run results are not canonical architecture. | partial |
-| [dev-runners](#dev-runners) | scripts/dev | ./dev: the agent front door (status, doctor, check, test, trace; db is a stub) copied from Mission Control (SPEC-03 K2). Standard-library Python. | implemented |
+| [dev-runners](#dev-runners) | scripts/dev | Standard-library Python entry point for offline diagnosis, replay, checks and provenance. The db command opens live sessions. | implemented |
 | [provenance-trace](#provenance-trace) | docs/tools | trace.py: the provenance chain (answers, decisions, specs, GitHub issues, commits) copied from Mission Control (SPEC-02, SPEC-03 K1), resolving AS and B08 ids from sibling checkouts. | implemented |
 | [skill-knowledge-research](#skill-knowledge-research) | skills/knowledge-research | Research method and verification procedure: orient in the knowledge base, frame questions, find leads with external tools, capture and locate quotes, state and check claims, hand back; one playbook per external tool; served to agents without a filesystem by the guide. | implemented |
 | [skill-schema-explore](#skill-schema-explore) | skills/schema-explore | Progressive-disclosure procedure for navigating the pinned schema workspace without querying the database. | implemented |
@@ -839,17 +839,17 @@ No module-specific architecture document registered. Do not infer a design decis
 
 **scripts/dev** · tooling · implemented
 
-./dev: the agent front door (status, doctor, check, test, trace; db is a stub) copied from Mission Control (SPEC-03 K2). Standard-library Python.
+Standard-library Python entry point for offline diagnosis, replay, checks and provenance. The db command opens live sessions.
 
 **Enter:** [`dev`](../../dev), [`dev.ps1`](../../dev.ps1), [`scripts/dev/dev_cli.py`](../../scripts/dev/dev_cli.py)
-**Interface:** ./dev status, doctor, check [--full], test TARGET [FILE..], trace ..., db (stub until Mission Control config/planes.toml).
+**Interface:** ./dev status [--offline], doctor, replay [--mismatch], check [--full], trace, planes, db
 **Package:** not a standalone package
 **Export subpaths:** none declared. Declared metadata; build outputs are not read.
 **Declared internal package dependencies:** none declared
 **Other runtime dependencies:** none declared
 **Reviewed runtime/data relationships:** none declared
 **Checks:** No specific test anchor registered.
-- Wraps existing pnpm scripts and checks; never reaches a remote database; db waits for the shared planes registry.
+- Use status --offline to skip TCP probes. Select and authorize a plane before db. No up or test verb.
 
 **Architecture and detailed docs:**
 

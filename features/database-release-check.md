@@ -3,10 +3,8 @@
 **What it does.** Knowledge Services knows which AI Engineer database release it was built for, asks the database it
 connects to which release it is before it starts, refuses to start on any other, and reports the release it runs on
 (VER-S1, decision D-117, 2026-11-20). One release number covers the whole AI Engineer database: the contract version.
-The database states it through `api.database_release()` (contract 0.12.0): `release`, a `state` word and what was
-stamped and observed. The AI Engineer service and Mission Control apply the identical rule; all three run the cases
-the contract package ships as `release-check.cases.json`. It applies to the AI Engineer database only, never to the
-Biotech database.
+The database states it through `api.database_release()`. The KS host applies the following rule on AIENG.
+Check other services independently. A KS startup report says nothing about enforcement in Mission Control.
 
 | The database answers | Verdict | In `enforce` mode |
 | --- | --- | --- |
@@ -18,7 +16,7 @@ Biotech database.
 | in range, state `ahead`, `component_drift` or `unverifiable` | `ok` with a warning | starts and logs the warning |
 | in range, state `current` | `ok` | starts |
 
-**Not applicable.** The first row is this service's own pre-check, the same one Mission Control makes; it is not in
+**Not applicable.** The first row is this service's own pre-check. It is absent from
 the shared cases. Before asking for the release a process asks the same connection whether the `api` schema exists
 (`select to_regnamespace('api') is null`). A database without it holds no AI Engineer contract, for example a
 disposable PostgreSQL with only the verification component, as in Mission Control drills: there is no release to
@@ -30,11 +28,10 @@ refused.
 **The range** is the `version` in `contract.version.json` of the vendored `@aiengineer/database-contract` package,
 read from the installed package at run time (`serviceReleaseRange()`); no version number is written in this
 repository's source. Until contract 1.0.0 a range is that exact version; `>=A.B.C <D.E.F` is the other form the rule
-reads. Moving the pin (`vendor/`, the three manifests, the lockfile) moves the range.
+reads. Moving the archive, manifests and lockfile changes the declaration. A process keeps the range it loaded.
 
 **The mode** is `AIENG_DB_RELEASE_CHECK`: `enforce` (the default), `warn` (always start, log the verdict) or `off` (do
-not ask the database). Any other word, an empty value included, is refused when the configuration loads. The name is
-the contract's, shared by the three services, so it has no `KS_` prefix. It is read only by
+not ask the database). Any other word, an empty value included, is refused when the configuration loads. The variable is read by
 `packages/host/src/config/database.ts` ([ENVIRONMENT](../docs/ENVIRONMENT.md#release-check)).
 
 **Code.** The rule, the range, the read and the startup decision:
@@ -79,7 +76,7 @@ worker refuse, warn and skip; Biotech is never asked);
 `apps/verification-executor/src/database-release.test.ts` and `reviewer-grant.test.ts`;
 `apps/api/src/tests/server.test.ts`; `apps/mcp/src/tests/host-lifecycle.test.ts`.
 
-**Proof boundary.** The former unit suite was removed. See the [offline replay](../AGENTS.md#run) for transport coverage only.
+**Proof boundary.** [Offline replay](../AGENTS.md#run) includes exact match, incompatible and missing-function cases with synthetic answers. It cannot observe any deployment.
 
 **Gotchas.**
 - A database that holds only the Knowledge Services verification component (a disposable PostgreSQL the component

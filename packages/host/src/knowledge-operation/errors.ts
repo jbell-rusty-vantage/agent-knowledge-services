@@ -16,8 +16,8 @@ import { BackendCapabilityMissing } from "./registry.js";
 
 /**
  * Every answer outside 2xx is a K01 `protocol-error.v2` whose HTTP status is mirrored from its code; the transport
- * status never replaces the domain outcome (a hold/rejection keeps `domainOutcome: true`). The table matches the one
- * Mission Control's parity fake serves (`tests/fixtures/knowledge_binding.py` `HTTP_STATUS`).
+ * status never replaces the domain outcome (a hold/rejection keeps `domainOutcome: true`).
+ * Mission Control consumers should check both fields against this mapping (see scripts/test-evidence.mjs).
  */
 export const HTTP_STATUS: Readonly<Record<ProtocolErrorCode, number>> = {
   ORIGIN_MISMATCH: 403,

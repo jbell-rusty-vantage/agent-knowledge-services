@@ -15,6 +15,12 @@ import { createJevMcpServer } from "../apps/jev/src/mcp.ts";
 import { candidateReplay, hash } from "./replay-candidate.mjs";
 import { protocol, jev, executorRoutes } from "../packages/contracts/src/operations/registry.ts";
 
+const flags = new Set(process.argv.slice(2));
+if (flags.size > 1 || [...flags].some((flag) => !["--capture", "--mismatch"].includes(flag))) {
+  console.error("Usage: replay-operation-baseline.mjs [--mismatch | --capture]. Never capture a deliberate mismatch.");
+  process.exit(2);
+}
+
 const root = "fixtures/operation-baseline/";
 const uuid = "00000000-0000-4000-8000-000000000001";
 const identity = {
@@ -251,22 +257,30 @@ function verify(file, data) {
     data,
     /fixture-only|Bearer |eyJ[\w-]+\.eyJ|-----BEGIN|"(?:authorization|password|privateKey|apiKey)"\s*:/i,
   );
-  if (process.argv.includes("--capture")) writeFileSync(path, data, { flag: "wx" });
+  if (flags.has("--capture")) writeFileSync(path, data, { flag: "wx" });
   const frozen = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
   if (frozen !== data) {
     const lines = frozen.split("\n");
-    const i = data.split("\n").findIndex((line, i) => line !== lines[i]);
-    throw Error(`baseline mismatch ${file} line ${i + 1}`);
+    const actual = data.split("\n");
+    let i = 0;
+    while (i < actual.length && actual[i] === lines[i]) i++;
+    const id = file === "replies.jsonl" && cases[i] ? ` (${cases[i].fixture})` : "";
+    throw Error(
+      `baseline mismatch ${file} line ${i + 1}${id}. Compare the handler and retained fixture. Do not refresh.`,
+    );
   }
   console.log(file, hash(data));
 }
 try {
   const matrix = await replay();
   const candidate = await candidateReplay();
-  if (process.argv.includes("--mismatch")) cases[0].status = 418;
+  if (flags.has("--mismatch")) cases[0].status = 418;
   verify("replies.jsonl", cases.map((c) => `${JSON.stringify(c)}\n`).join(""));
   verify("matrix.json", `${JSON.stringify(matrix, null, 2)}\n`);
   verify("candidate.json", `${JSON.stringify(candidate, null, 2)}\n`);
+  const uncalled = matrix.rows.filter((r) => !r.fixtures.length).map((r) => `${r.host}/${r.id}`);
+  console.log("Recorded refusals:", cases.filter((c) => c.disposition === "refusal").length);
+  console.log("Registration only:", uncalled.join(", "));
   console.log(
     cases.length,
     "transport cases. describe",

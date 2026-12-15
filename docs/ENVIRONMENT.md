@@ -1,4 +1,26 @@
-# Environment (database scope)
+# Environment and dependencies
+
+## Which release am I using?
+
+| Evidence | What it can establish |
+| --- | --- |
+| Checkout | Git HEAD and status describe local source. Compare with `git ls-remote origin refs/heads/main` for publication. The local tracking ref can lag. |
+| Declaration | `./dev status --offline` reads manifest paths and the vendor archive's `package/contract.version.json`. Check `pnpm-lock.yaml` separately. `consistent` concerns declarations only. |
+| Installation | `contract.installed` compares `package.json` and `contract.version.json` at the links under apps/verification-executor, packages/knowledge-db and packages/persistence. `installed_matches_pin` compares versions only. A missing, invalid or mismatched record blocks qualification. [Persistence](../packages/persistence/src/database-release.ts) resolves its installed package and caches that range per process. |
+| Staged executor | A staged copy has its own build and dependencies. In BellLabs, `../../../_local-launchers/research-ks.ps1` expects enforce and 0.15.0 for canonical 18998. Check a dated launch receipt and process identity separately. |
+| Configured target | The BellLabs register associates that stage with aieng-local on 55822. Corpus 55722 is separate. A bare checkout selects no universal store. Recheck the register and intended role before a connection. |
+| Observation | Record store identity, process, query, time, release, state and component result separately. A startup report is historical. Only a matching observation supports a live claim. Missing component data means unobserved. |
+
+Plain `./dev status` probes loopback ports for TCP responses only. `--offline` skips these probes. Neither queries a database. `./dev db` opens live sessions. Leave it out of offline diagnosis.
+
+## Other configuration
+
+[Configuration readers](REFERENCE.md#configuration-readers) lists names and source paths without values. The [server and judge schemas](../packages/host/src/config/index.ts) supply defaults for host, port, log level and judge settings. The judge tool catalog must stay empty.
+
+- **Clients.** Check `KNOWLEDGE_API_URL`, `KNOWLEDGE_TENANT_ID` and `KNOWLEDGE_API_TOKEN` for [remote CLI](../apps/cli/src/catalog.ts) calls. [MCP mounts](../apps/mcp/src/server/http.ts) use `KS_GATEWAY_EXECUTOR_ORIGIN` and `KS_GATEWAY_JEV_ORIGIN`. Mount configuration cannot confer grants.
+- **Signed operations.** [Authentication](../packages/host/src/knowledge-operation/auth.ts) needs `KS_KNOWLEDGE_ISSUER`, `KS_KNOWLEDGE_AUDIENCE` and exactly one of `KS_KNOWLEDGE_JWKS_FILE` or `KS_KNOWLEDGE_JWKS_URL`. [Composition](../packages/host/src/knowledge-operation/config.ts) requires `KS_KNOWLEDGE_BINDINGS_JSON` with authentication and rejects duplicate application/binding pairs. Seal key file and ID travel together. Keep route file and digest paired. Missing composition can yield `CAPABILITY_UNAVAILABLE`. Static tokens never authorize the signed protocol.
+- **Workers and providers.** [Worker](../apps/worker/src/index.ts) and [host](../packages/host/src/server/worker.ts) own execution, model, acquisition, parsing and storage settings. Supply only the settings for explicitly selected capabilities. Keep provider keys, ownership grants and signing material out of offline fixtures. The [Jev config](../apps/jev/src/config.ts) is separate.
+- **Scope.** The [restart fixture](../apps/worker/src/process-restart-fixture.ts) directly reads a runtime DSN for its local-only test repository. Do not copy that exception into runtime code.
 
 For disposable Claude Code and Codex tasks, use the [cloud runbook](CLOUD.md). The [database registry](../config/env.registry.yaml) lists names read by [the database config module](../packages/host/src/config/database.ts). The workstation owner keeps values in the local secret store. Never copy a private `.env`, commit a credential or include it in a diagnostic.
 
@@ -30,7 +52,7 @@ A binding in `KS_KNOWLEDGE_BINDINGS_JSON` sets `databaseUrlEnv` to `KS_AIENG_DB_
 <a id="release-check"></a>
 ## Release check
 
-Every process that opens the AI Engineer database asks it for its release (`api.database_release()`) before it starts and refuses a release it was not built for (VER-S1; rule, processes and reporting: [database release check](../features/database-release-check.md#database-release-check)). `AIENG_DB_RELEASE_CHECK` sets the mode: `enforce` (default) refuses, `warn` starts and logs the verdict, `off` does not ask. Any other word, an empty value included, fails the load with `AIENG_DB_RELEASE_CHECK must be enforce, warn or off`. The range is the version of the vendored `@aiengineer/database-contract`; it is not a variable. The AI Engineer service reads the same variable with the same meaning. Mission Control does not read it (checked at MC `61c0222d`): its processes do not check the release, and only its `tools/dev/aieng_cloud.py` reads `api.database_release()` directly. A process on the `BIOTECH` plane never reads it. A database without the `api` schema does not hold the AI Engineer contract (a disposable database with only the verification component, as in Mission Control drills): the verdict is `not_applicable` and the process starts in every mode, so such a target needs no setting.
+Every process that opens the AI Engineer database asks it for its release (`api.database_release()`) before it starts and refuses a release it was not built for (VER-S1; rule, processes and reporting: [database release check](../features/database-release-check.md#database-release-check)). `AIENG_DB_RELEASE_CHECK` sets the mode: `enforce` (default) refuses, `warn` starts and logs the verdict, `off` does not ask. Any other word, an empty value included, fails the load with `AIENG_DB_RELEASE_CHECK must be enforce, warn or off`. The range is the version of the installed `@aiengineer/database-contract`; it is not a variable. Check other consumers independently. This setting does not configure Mission Control. A process on the `BIOTECH` plane never reads it. A database without the `api` schema does not hold the AI Engineer contract (a disposable database with only the verification component, as in Mission Control drills): the verdict is `not_applicable` and the process starts in every mode, so such a target needs no setting.
 
 ## Isolated AI Engineer development
 
@@ -42,4 +64,4 @@ Set exactly these names in the host environment (for AWS, the secret JSON keys i
 
 ## Test-only variables
 
-The [persistence test harness](../packages/persistence/test/disposable.mjs) checks `KS_TEST_DATABASE_URL` against `KS_TEST_PROJECT_DIR` and the actual container identity. The matching Storage checks use `KS_TEST_SUPABASE_URL` and `KS_TEST_SUPABASE_SECRET_KEY`. With `KS_REQUIRE_CURRENT_SCHEMA=1`, missing settings fail closed. The [candidate fixture](../apps/verification-executor/tests/output-candidate.mjs) and Sprint V use [disposableAdminDsn](../packages/knowledge-db-contract/src/disposable-admin.ts) for local provisioning. It rejects a remote host with `DISPOSABLE_ADMIN_DSN_REMOTE_REFUSED` before any connection. Keep these test inputs out of the cloud host.
+Use [offline replay](../AGENTS.md#run) without any database inputs. The [disposable admin helper](../packages/knowledge-db-contract/src/disposable-admin.ts) belongs to isolated provisioning. It rejects remote hosts. Retired integration harness settings are outside this gate.
