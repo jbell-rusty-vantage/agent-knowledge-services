@@ -1,5 +1,7 @@
 # Next session: make the eve agent fully dynamic, then prove it on the biotech fixture
 
+> **Vercel update (2026-12-16).** Both Vantage projects were deleted. Treat hosted URLs and deployment instructions below as historical. See the [current deployment guidance](README.md).
+
 Rewritten 2026-11-24 at John's direction. **The first priority is a contract-driven agent.** One eve deployment, reused for any task, takes every capability as input: instructions, top-level skills, MCP servers, and subagents, with each subagent's own instructions, skills, MCP servers and model. Go deep and work at the level of Mission Control. Read the eve docs, source and community, prototype, and prove it.
 
 **Second:** test the new contract by finishing the biotech fixture. That means round-3 ingestion of the verified evidence, the schema-gap proposal, and the retrieval experiments. Drive it only through contract input, with nothing hand-coded for biotech.
@@ -8,7 +10,7 @@ Start from the [README](README.md#how-a-mission-runs), the [coordinator plan](CO
 
 ## Overnight handoff
 
-The dynamic contract is deployed. Sonnet 5.5 and GPT 6.2 Sol exercised scoped skills, MCP, hidden roles and an active session revision on the funded loopback host. The production Vantage project needs its own funded Gateway identity or an approved capped billing connection. The older baseline below describes the starting state of this session.
+The dynamic contract was deployed on Vantage. Sonnet 5.5 and GPT 6.2 Sol exercised scoped skills, MCP, hidden roles and an active session revision on the funded loopback host. The older baseline below describes the starting state of this session.
 
 On the Biotech graph, the next owner decision is the exact round-three batch. The planner accepted all 573 quoted occurrences and 83 typed proposals. The pre-approval retrieval benchmark has 216 independently scored answers. W2 passed a tagged disposable replay, with differences from W1 assertion identities. After batch approval and effect verification, rerun the same retrieval controls. The live paired write comparison still needs approved isolation and cleanup. Gateway spend reconciled at USD 7.9311014. [Experiment](results/r3-forms-experiment/report.md#outcome) · [Approval draft](reviews/batch-r3-1/README.md#decision)
 
@@ -24,7 +26,7 @@ On the Biotech graph, the next owner decision is the exact round-three batch. Th
 
 Commits: KS `3f9c99f`, `0bb6ba4` and BKS `179f50c`, `a5198f9`, all unpushed.
 
-**Deployments:**
+**Former deployments (historical)**
 
 | | Value |
 | --- | --- |

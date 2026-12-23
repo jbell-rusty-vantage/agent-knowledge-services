@@ -499,7 +499,7 @@ def guard_access(
         raise Refused(
             "PLANE_KIND",
             f"{plane_name} is a {plane.get('kind')} plane; `./dev db` reaches postgres planes only",
-            "graph and storage commands are not built yet (DATA-ACCESS §5.3)",
+            "use ./dev storage map --plane NAME for Storage. Graph access is unavailable",
         )
     if not write:
         return
@@ -1005,7 +1005,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="./dev", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--registry", type=Path, default=None, help=argparse.SUPPRESS)
-    groups = parser.add_subparsers(dest="group", required=True, metavar="planes|db")
+    groups = parser.add_subparsers(dest="group", required=True, metavar="planes|storage|db")
 
     planes = groups.add_parser("planes", help="the plane registry (standard library, no network)")
     pv = planes.add_subparsers(dest="verb", required=True, metavar="list|show|check")
@@ -1021,6 +1021,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="registry parses, postures valid, no credential values",
         description="Example: ./dev planes check",
     )
+
+    storage = groups.add_parser("storage", help="Supabase Storage, no write operations")
+    sv = storage.add_subparsers(dest="verb", required=True)
+    for verb, help_text in [
+        ("map", "offline bucket roles and owners"),
+        ("inspect", "compare bucket metadata with the registry using the parent reader"),
+        ("layout", "summarize key patterns by bucket without returning any object names"),
+        ("links", "count application references and matching Storage metadata using the parent reader"),
+    ]:
+        cmd = sv.add_parser(verb, help=help_text)
+        cmd.add_argument("--plane", required=True, choices=["aieng-storage", "biotech-storage"])
+        if verb != "map":
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument("--sql-only", action="store_true", help="print the fixed SELECT without connecting")
+            mode.add_argument("--snapshot", type=Path, help="compare a saved JSON observation offline")
 
     db = groups.add_parser("db", help="read-only database sessions on one named plane")
     dv = db.add_subparsers(dest="verb", required=True, metavar="status|schema|query")
@@ -1078,6 +1093,42 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         reg = load(args.registry)
+        if args.group == "storage":
+            from storage_catalog import describe, query, replay, report
+
+            try:
+                profile = describe(reg.planes, args.plane)
+            except ValueError as exc:
+                raise Refused("STORAGE_BINDING", str(exc), "review config/planes.toml") from None
+            if args.verb == "map":
+                emit(profile)
+                return EXIT_OK
+            sql = query(profile["domain"], args.verb)
+            classify(sql, write=False, installer="")
+            if args.sql_only:
+                print(sql)
+                return EXIT_OK
+            if args.snapshot:
+                try:
+                    result = replay(profile, args.verb, args.snapshot)
+                except (OSError, ValueError, TypeError, KeyError):
+                    raise Refused("STORAGE_SNAPSHOT", "invalid or mismatched metadata",
+                                  "check plane, project, operation and fields in docs/STORAGE.md") from None
+                emit(result)
+                return EXIT_FAILED if result["review"] else EXIT_OK
+            reader = argparse.Namespace(plane=profile["parent"], role="reader", yes_remote=False)
+            findings = []
+
+            def inspect(session: Session) -> dict[str, Any]:
+                columns, rows, truncated, count = session.rows(sql, limit=500)
+                if truncated:
+                    raise PlaneError("STORAGE_TRUNCATED", "inventory incomplete", "review the inventory limit")
+                result = report(profile, args.verb, [dict(zip(columns, row, strict=True)) for row in rows])
+                findings.extend(result["review"])
+                return {"row_count": count, "observed": dt.datetime.now(dt.UTC).isoformat(), **result}
+
+            _run(reg, reader, "storage " + args.verb, sql, inspect)
+            return EXIT_FAILED if findings else EXIT_OK
         if args.group == "planes":
             if args.verb == "list":
                 return planes_list(reg)

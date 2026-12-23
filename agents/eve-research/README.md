@@ -1,6 +1,8 @@
 # Eve research agent
 
-One Knowledge Services deployment accepts a versioned JSON contract per mission. Vercel Eve 1.3.0 supplies durable sessions, delegation, connections, skills and sandboxes. Mission Control can call the HTTP API using the Python client. The adapter into a Mission Control execution lane is still open. [Python client](clients/python/eve_missions.py) · [Framework findings](docs/DYNAMIC-CONTRACT-RESEARCH.md#runtime-boundary)
+> **Vercel update (2026-12-16).** The owner reported deleting `belllabs-eve-research` and `bks-executor` from Vantage. Do not use the former URLs or deploy either project under Overton’s Vercel account until requested.
+
+The Eve research agent accepts a versioned JSON contract per mission. Vercel Eve 1.3.0 supplies durable sessions, delegation, connections, skills and sandboxes. Mission Control can call the HTTP API using the Python client. The adapter into a Mission Control execution lane is still open. [Python client](clients/python/eve_missions.py) · [Framework findings](docs/DYNAMIC-CONTRACT-RESEARCH.md#runtime-boundary)
 
 The [biotech trial-screen fixture and offline handoff](docs/BKS-FIRST-SCREEN.md#review-the-contract-locally) show how to compose a parent and three scoped subagents from first-party PubMed and ClinicalTrials.gov skills, a frozen candidate set and an OpenAI Decisions rubric.
 
@@ -81,6 +83,11 @@ npm test
 npm run typecheck
 node scripts/sync-graph-workspace.mjs
 npm run build
+```
+
+The following commands document the former hosted workflow. Skip them while deployment is deferred.
+
+```sh
 npx eve deploy --non-interactive --yes
 node scripts/mission.mjs start fixtures/contract-proof-a.json
 node scripts/mission.mjs watch contract-proof-a-20261123 20
@@ -100,4 +107,4 @@ Graph roles can request the full response of a typed or catalog read in a sandbo
 
 ## Fixture and deployment proof
 
-Both requested models ran as lead and child with different role-local capabilities, and a later contract revision changed an existing session. The deployed production API enforces authentication and validates contracts. Its Vantage Gateway credit balance needs funding or an owner-authorized billing connection. The completed funded proofs used a loopback Eve host. [Dynamic proof outputs](results/README.md#dynamic-contract-proofs) · [Biotech experiment and costs](results/r3-forms-experiment/report.md#spend-and-deployment)
+Both requested models ran as lead and child with different role-local capabilities, and a later contract revision changed an existing session. The former Vantage API enforced authentication and validated contracts. Its Gateway identity returned a credit error. The completed funded proofs used a loopback Eve host. [Dynamic proof outputs](results/README.md#dynamic-contract-proofs) · [Biotech experiment and costs](results/r3-forms-experiment/report.md#spend-and-deployment)

@@ -15,6 +15,7 @@ library only, so ``./dev status`` and ``./dev doctor`` work before ``pnpm instal
   ./dev check [--full]                  fast gate or add pnpm verify and local registry/replay checks
   ./dev trace show|build|check|github|sources   the provenance chain (docs/tools/trace.py)
   ./dev planes list|show P|check        the data-plane registry config/planes.toml (no network)
+  ./dev storage map|inspect|layout|links --plane P   Supabase bucket roles and read-only diagnostics
   ./dev db status|schema|query --plane P   read-only database sessions (scripts/dev/planes.py,
                                         copied from Mission Control); --plane is always required
 
@@ -269,6 +270,7 @@ def status(offline: bool = False) -> int:
             "dirty": [line[3:] for line in porcelain if not line.startswith("??")],
             "untracked": [line[3:] for line in porcelain if line.startswith("??")],
             "contract": pin,
+            "storage": "See ./dev storage map --plane aieng-storage or biotech-storage (offline)",
             "hooks": {
                 "core.hooksPath": str(hooks) if hooks else None,
                 "commit-msg": commit_msg,
@@ -537,7 +539,11 @@ def planes(group: str, args: list[str]) -> int:
     planes.py, never here."""
 
     command = [sys.executable, "-X", "utf8", str(PLANES), group, *args]
-    if group == "db":
+    if group == "db" or (
+        group == "storage" and args[0] in {"inspect", "layout", "links"}
+        and "--sql-only" not in args and "--help" not in args
+        and not any(arg.split("=")[0] == "--snapshot" for arg in args)
+    ):
         try:
             import psycopg  # noqa: F401
         except ImportError:
@@ -582,11 +588,12 @@ def main() -> int:
         add_help=False,
     )
     sub.add_parser("planes", help="the data-plane registry: list | show PLANE | check", add_help=False)
+    sub.add_parser("storage", help="Supabase bucket map, inventory and reference checks", add_help=False)
     sub.add_parser("db", help="read-only database sessions: status | schema | query --plane P", add_help=False)
     argv = sys.argv[1:]
     if argv and argv[0] == "trace":
         return trace(argv[1:])
-    if argv and argv[0] in {"planes", "db"}:
+    if argv and argv[0] in {"planes", "storage", "db"}:
         return planes(argv[0], argv[1:] or ["--help"])
     args = parser.parse_args(argv)
     if args.command is None:

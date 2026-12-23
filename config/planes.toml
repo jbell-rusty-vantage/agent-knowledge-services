@@ -1,6 +1,6 @@
 # Data-plane registry: identities only, never credentials (SPEC-03 K3; design DATA-ACCESS §5).
 #
-# Read by scripts/dev/planes.py (`./dev planes list|show|check`, `./dev db status|schema|query`).
+# Read by scripts/dev/planes.py (`./dev planes`, `./dev storage` and `./dev db`).
 # Every fact here is public: project refs, hosts, ports, container names and the NAMES of the
 # variables that hold credentials. Values live in <workspace>/.secrets/<file>.env, in a repository
 # file named below, or in a local container's environment, and are resolved inside the process at
@@ -11,8 +11,7 @@
 # --write --confirm <container>) · retired (refused by every access command).
 # A fact marked `verified = false` was not checked against the live plane when this file was
 # written; `sources` names where each plane's facts come from (paths relative to the workspace).
-# Copied from Mission Control's config/planes.toml (31970844), keeping only the planes Knowledge
-# Services reaches. Mission Control's file stays the full registry; a fact changed there is changed here.
+# Originally copied from Mission Control (31970844). KS maintains its Storage inventory here.
 
 [registry]
 format_version = 1
@@ -72,14 +71,36 @@ posture = "protected"  # paid transcripts and the GLM pre-research record surviv
 parent = "aieng-db"
 project_ref = "wkythqbofmckbuoothhn"
 url = "https://wkythqbofmckbuoothhn.supabase.co"
-# Proposed in DATA-ACCESS §5.1; the owner names the final lists (J6).
-protected_buckets = ["ai-engineer-transcripts", "matthew-berman-transcripts", "research-ingestion-intents", "ai-engineer-cloud-bucket"]
-disposable_buckets = ["capability-bundles"]
-other_buckets = ["aieng-workspaces", "source-captures"]
+# Inventory only. Never infer deletion rights from the project, bucket name or row counts.
+protected_buckets = ["ai-engineer-transcripts", "matthew-berman-transcripts", "research-ingestion-intents", "ai-engineer-cloud-bucket", "ai-engineer-project-provenance", "aieng-workspaces", "source-captures", "content-derivatives", "research-reports", "mission-payloads", "capability-bundles"]
+disposable_buckets = []
+other_buckets = []
 sources = ["aiengineer/agent-engineer-db-contract/docs/RECOVERY-ASSESSMENT-2026-11-05-AIENG-DB-PURGE.md", "docs/state/2026-11-17/plan/inputs/DATA-ACCESS.md"]
 
 [plane.aieng-storage.roles]
 admin = { secrets = "aieng-db.env", name = "AIENG_DB_SECRET_KEY" }
+
+# Design only. This mapping does not select or provision a writer.
+[plane.aieng-storage.proposed_routes]
+original = "source-captures"
+derivative = "content-derivatives"
+intent = "research-ingestion-intents"
+evidence = "research-reports"
+
+# Bucket settings are a drift baseline, not an access grant or an effective upload limit.
+# An omitted limit means no per-bucket override was observed.
+[plane.aieng-storage.buckets]
+source-captures = { purpose = "Source originals", owner = "KS preparation", reference = "orchestration.artifact", limit_mib = 1024 }
+content-derivatives = { purpose = "Derived representations", owner = "KS preparation", reference = "orchestration.artifact", limit_mib = 1024 }
+research-ingestion-intents = { purpose = "Intents, plans, snapshots and receipts", owner = "KS ledger", reference = "orchestration.artifact" }
+research-reports = { purpose = "Report packages", owner = "KS reports", reference = "orchestration.artifact", limit_mib = 1024 }
+ai-engineer-cloud-bucket = { purpose = "Existing capture and intermediate profile", owner = "KS verification executor", reference = "orchestration.artifact", limit_mib = 64 }
+ai-engineer-transcripts = { purpose = "Retained transcript collection", owner = "AI Engineer" }
+matthew-berman-transcripts = { purpose = "Retained transcript collection", owner = "AI Engineer" }
+ai-engineer-project-provenance = { purpose = "Project provenance", owner = "AI Engineer", limit_mib = 50 }
+aieng-workspaces = { purpose = "Application workspace artifacts", owner = "AI Engineer" }
+capability-bundles = { purpose = "Versioned capability packages", owner = "MC catalog", limit_mib = 50 }
+mission-payloads = { purpose = "Historical mission payloads, verify runtime binding separately", owner = "MC", limit_mib = 50 }
 
 [plane.biotech-db]
 kind = "postgres"
@@ -104,6 +125,31 @@ session_pooler = { user = "postgres.bxnetwiimwhtlrjlbtab", verified = false }
 reader = { secrets = "biotech-db.env", name = "BIOTECH_DB_READER_DSN", missing = "J4 (DATA-ACCESS §6): create one read-only login per Supabase project and put its DSN in .secrets/biotech-db.env as BIOTECH_DB_READER_DSN" }
 runtime = { secrets = "biotech-db.env", name = "BIOTECH_DB_RUNTIME_DSN" }
 admin = { secrets = "biotech-db.env", name = "BIOTECH_DB_ADMIN_DSN" }
+
+[plane.biotech-storage]
+kind = "storage"
+domain = "biotech"
+location = "remote"
+posture = "protected"
+parent = "biotech-db"
+project_ref = "bxnetwiimwhtlrjlbtab"
+url = "https://bxnetwiimwhtlrjlbtab.supabase.co"
+protected_buckets = ["source-intake", "media-streams", "mission-packages", "capability-bundles"]
+disposable_buckets = []
+other_buckets = []
+
+[plane.biotech-storage.proposed_routes]
+original = "source-intake"
+published_media = "media-streams"
+derivative = "content-derivatives"
+intent = "research-ingestion-intents"
+evidence = "research-reports"
+
+[plane.biotech-storage.buckets]
+source-intake = { purpose = "Hashed originals", owner = "BKS intake", reference = "source_intake.blob", key = "sha256/<hex>", limit_mib = 50 }
+media-streams = { purpose = "Published media and stream assets", owner = "BKS intake", reference = "source_intake.published_object", key = "published_object.key" }
+mission-packages = { purpose = "Retained mission packages", owner = "Biotech" }
+capability-bundles = { purpose = "Versioned capability packages", owner = "MC catalog", limit_mib = 50 }
 
 [plane.aieng-graph]
 kind = "neo4j"

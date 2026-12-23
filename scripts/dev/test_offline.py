@@ -13,10 +13,108 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import dev_cli as dev
+import planes
+import storage_catalog as storage
 
 spec = importlib.util.spec_from_file_location("ks_trace", dev.TRACE)
 trace = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trace)
+
+
+class Storage(unittest.TestCase):
+    def setUp(self):
+        self.registry = planes.load().planes
+        self.ai = storage.describe(self.registry, "aieng-storage")
+        self.bio = storage.describe(self.registry, "biotech-storage")
+
+    def test_profile_and_reader_only_sql(self):
+        for profile, count in ((self.ai, 11), (self.bio, 4)):
+            self.assertEqual(len(profile["buckets"]), count)
+            for verb in ("inspect", "layout", "links"):
+                sql = storage.query(profile["domain"], verb)
+                self.assertEqual(planes.classify(sql, write=False, installer=""), "read")
+        self.assertNotIn("orchestration.artifact", storage.query("biotech", "links"))
+        self.assertNotIn("source_intake", storage.query("aieng", "links"))
+        with patch.object(planes, "open_session", side_effect=AssertionError):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(planes.main(["storage", "map", "--plane", "biotech-storage"]), 0)
+                self.assertEqual(json.loads(out.getvalue()), self.bio)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(planes.main(["storage", "links", "--plane", "aieng-storage", "--sql-only"]), 0)
+                self.assertEqual(out.getvalue().strip(), storage.query("aieng", "links"))
+
+    def test_reject_mixed_identity_or_unprotected_bucket(self):
+        for change in ({"parent": "aieng-db"}, {"project_ref": self.ai["project_ref"]},
+                       {"posture": "disposable"}, {"protected_buckets": []}):
+            with patch.dict(self.registry["biotech-storage"], change), self.assertRaises(ValueError):
+                storage.describe(self.registry, "biotech-storage")
+
+    def test_proposals_are_separate_from_inventory(self):
+        for profile, absent in [(self.ai, set()), (self.bio, {"derivative", "intent", "evidence"})]:
+            self.assertFalse(profile["writer_verified"])
+            routes = profile["proposed_routes"]
+            self.assertEqual({role for role, route in routes.items() if not route["in_inventory"]}, absent)
+        self.assertEqual(self.bio["proposed_routes"]["original"]["bucket"], "source-intake")
+
+    def test_inventory_diff(self):
+        rows = [
+            dict(bucket=name, public=False, objects_rls=True, filtered=False, allowed_mime_types=None,
+                 file_size_limit=spec["limit_mib"] * 1024**2 if "limit_mib" in spec else None)
+            for name, spec in self.bio["buckets"].items()
+        ]
+        self.assertEqual(storage.report(self.bio, "inspect", rows)["review"], [])
+        rows[0].update(public=True, objects_rls=False, filtered=True, file_size_limit=1, allowed_mime_types=[])
+        rows[-1]["bucket"] = "unknown"
+        self.assertEqual(len(storage.report(self.bio, "inspect", rows)["review"]), 7)
+
+    def test_layout_distinguishes_known_keys_from_legacy_and_published_media(self):
+        row = dict(bucket="source-intake", objects=2, intake_keys=2, ks_keys=0, filtered=False)
+        self.assertFalse(storage.report(self.bio, "layout", [row])["review"])
+        row.update(intake_keys=0)
+        self.assertTrue(storage.report(self.bio, "layout", [row])["review"])
+        row.update(bucket="media-streams")
+        self.assertFalse(storage.report(self.bio, "layout", [row])["review"])
+        row.update(bucket="research-ingestion-intents")
+        self.assertTrue(storage.report(self.ai, "layout", [row])["review"])
+        row.update(ks_keys=2)
+        self.assertFalse(storage.report(self.ai, "layout", [row])["review"])
+
+    def test_empty_or_partial_links_never_verify(self):
+        row = dict(source="orchestration.artifact", refs=1, unmatched=0, size_differences=0, filtered=False)
+        self.assertFalse(storage.report(self.ai, "links", [row])["review"])
+        self.assertTrue(storage.report(self.bio, "links", [row])["review"])
+        for change in ({"refs": 0}, {"unmatched": 1}, {"size_differences": 1}, {"filtered": True}):
+            self.assertTrue(storage.report(self.ai, "links", [row | change])["review"])
+
+    def test_snapshot_recomputes_verdict_and_refuses_substitution(self):
+        row = dict(source="orchestration.artifact", refs=2, unmatched=1, size_differences=0, filtered=False)
+        data = storage.report(self.ai, "links", [row])
+        data.update(observed="2026-12-16T03:00:00Z", review=[])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(storage.replay(self.ai, "links", path)["review"])
+            path.write_text(json.dumps(data) + " " * 1_000_001, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                storage.replay(self.ai, "links", path)
+            path.write_text(json.dumps(data), encoding="utf-8")
+            for profile, verb in [(self.bio, "links"), (self.ai, "inspect")]:
+                with self.assertRaises(ValueError):
+                    storage.replay(profile, verb, path)
+            for bad in ([row, row], [row | {"refs": False}], [row | {"path": "private"}]):
+                path.write_text(json.dumps(data | {"observations": bad}), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    storage.replay(self.ai, "links", path)
+
+    def test_inspection_uses_parent_reader_and_fails_on_drift(self):
+        def run(reg, args, command, sql, work):
+            self.assertEqual((args.plane, args.role, args.yes_remote), ("biotech-db", "reader", False))
+            session = SimpleNamespace(rows=lambda *a, **kw: ([], [], False, 0))
+            self.assertTrue(work(session)["review"])
+            return 0
+
+        with patch.object(planes, "_run", side_effect=run):
+            self.assertEqual(planes.main(["storage", "inspect", "--plane", "biotech-storage"]), 1)
 
 
 class Contracts(unittest.TestCase):

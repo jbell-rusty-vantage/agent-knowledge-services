@@ -1,5 +1,7 @@
 # Coordinator plan: from research to graph to evaluation
 
+> **Vercel update (2026-12-16).** Both Vantage projects were deleted. Treat hosted URLs and deployment instructions below as historical. See the [current deployment guidance](README.md).
+
 Written 2026-11-23 from the Mission Control coordinator's seat. This page states:
 
 - the agent profile I chose;
@@ -19,7 +21,7 @@ The machinery is described in the [README](README.md#how-a-mission-runs).
 
 ## Dynamic contract checkpoint
 
-The versioned contract replaces persona markers for new missions. Sonnet 5.5 and GPT 6.2 Sol each ran as lead and child in Eve 1.3.0 using the funded Gateway credential in a loopback process. Both child scopes discovered their private skill and Microsoft Learn connection. A subsequent revision in the same session withdrew the slot and changed the instruction word. The linked production deployment accepted the contract but its project Gateway identity returned a credit error on the first call. The hosted billing path and the Mission Control execution-lane adapter remain open. See the [contract](README.md#mission-spec) and [mission results](results/README.md).
+The versioned contract replaces persona markers for new missions. Sonnet 5.5 and GPT 6.2 Sol each ran as lead and child in Eve 1.3.0 using the funded Gateway credential in a loopback process. Both child scopes discovered their private skill and Microsoft Learn connection. A subsequent revision in the same session withdrew the slot and changed the instruction word. The linked production deployment accepted the contract but its project Gateway identity returned a credit error on the first call. The Mission Control execution-lane adapter remains open. See the [contract](README.md#mission-spec) and [mission results](results/README.md).
 
 The round-three approval draft covers all 573 source-quoted occurrences and nine typed intents. The same 72 questions ran through three scored arms on the pre-approval graph. The next proof is the post-apply replay. The paired write test has a disposable W2 result and W1 planner evidence. Gateway spending across the overnight work totaled USD 7.9311014. [Forms experiment](results/r3-forms-experiment/report.md#retrieval) · [Approval draft](reviews/batch-r3-1/README.md#decision)
 
@@ -133,7 +135,7 @@ Built and deployed on 2026-11-23 (see the README for commands):
 
 - **Graph backup.** `scripts/migration/export-graph.mjs` exported Aura `8032ec07`: 275 nodes and 755 relationships of earlier real ingestion, export digest `sha256:c78fd37f…`.
 - **Re-stamp.** `scripts/graph-restamp.mjs` (BKS) checks four gates: the confirmed host, the backup, the minor-additive change class, and that the latest marker equals the parent release. It applied the 13 missing D14 DDL items and appended the v2.3.0 marker. The receipt is in `runs/release-v2/custody/restamps/`, and a rerun reports `already-current`.
-- **Hosted executor.** `scripts/build-vercel-executor.mjs` (BKS) builds the executor as one Vercel Function, live at `https://bks-executor.vercel.app` (project `bks-executor`). It is bound to v2.3.0, and six principals share the graph's one installation (`belllabs-prod/biotech/bks`). The graph steward reads with a reader token and compiles with `graph_plan` using a planner token. Planning writes nothing, and applying needs a witness.
+- **Hosted executor.** `scripts/build-vercel-executor.mjs` (BKS) builds the executor as one Vercel Function, formerly hosted at `https://bks-executor.vercel.app` (project `bks-executor`). It is bound to v2.3.0, and six principals share the graph's one installation (`belllabs-prod/biotech/bks`). The graph steward reads with a reader token and compiles with `graph_plan` using a planner token. Planning writes nothing, and applying needs a witness.
 - **Approved apply.** `scripts/apply-approved-batch.mjs` (BKS) takes a `bks-batch-approval.v1` record with John's name and the sha256 of every approved intent file, and runs nothing if any byte differs. It plans as `lead-ops`, has the lead-operated issuer sign a 45 s witness, applies, verifies effects, and writes receipts to `runs/release-v2/custody/batches/<batchId>/`.
 
 - **Direct Cypher arm (John, 2026-11-24).** He wants direct Cypher, reads and writes, compared with the intent path. Deletes need his approval. The arm is live:

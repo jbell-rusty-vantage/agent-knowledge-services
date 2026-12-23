@@ -1,5 +1,7 @@
 # Environment and dependencies
 
+Use [Supabase Storage](STORAGE.md) for the two application bucket maps, key formats, metadata checks and proof cases.
+
 ## Which release am I using?
 
 | Evidence | What it can establish |

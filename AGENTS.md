@@ -9,6 +9,8 @@ Check completed Design issues and pushed source before using the sprint index fo
 
 ## Run
 
+The owner deleted [`belllabs-eve-research`](agents/eve-research/README.md) and its BKS dependency `bks-executor` from Vantage on Vercel (reported 2026-12-16). Do not recreate either project or deploy under Overton’s Vercel account unless requested.
+
 Start with Python 3.12+. PowerShell uses `./dev.ps1` for `./dev`. For a fresh isolated clone use Node 24+, pnpm 10.34.5, `corepack pnpm install --frozen-lockfile` then `corepack pnpm build`. Preserve shared installations. A bare clone can inspect status. Check and replay need dependencies (exit 3 if missing).
 
 | Task | Command or boundary |
